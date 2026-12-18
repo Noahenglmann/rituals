@@ -1,4 +1,4 @@
-.wr { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; }
+.wr { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 20px; }
 .wr-main { padding: 28px 34px 22px; display: flex; flex-direction: column; min-width: 0; min-height: calc(100vh - 130px); }
 .wr-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 16px; margin-bottom: 14px; flex-wrap: wrap; }
 .wr-top > div:first-child { min-width: 0; }
@@ -240,6 +240,56 @@ body.zen:not(.zen-ui) .wr-main { cursor: none; }
 .wr-pstone { display: inline-flex; vertical-align: middle; margin-right: 4px; }
 .wr-pstone .stone-pic { width: 20px; height: 20px; }
 @media (max-width: 1100px) {
-  .wr { grid-template-columns: minmax(0, 1fr) 280px; }
+  .wr { grid-template-columns: minmax(0, 1fr) 240px; }
   .wr-main { padding: 24px 24px 20px; }
 }
+
+/* several notes in a day */
+.wr-notes { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.wr-note { padding: 4px 11px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); font-size: 12px; font-weight: 600; transition: all 0.25s; }
+.wr-note:hover { color: var(--ink); background: var(--glass2); }
+.wr-note.on { color: var(--mint2); border-color: rgba(143, 240, 200, 0.45); background: rgba(143, 240, 200, 0.12); }
+.wr-top-btns svg.i { width: 15px; height: 15px; margin-right: 2px; }
+
+/* full moon ritual: the page turns silver and the moon rises behind the words */
+.wr-main.fullmoon { background: radial-gradient(120% 70% at 85% -10%, rgba(214, 232, 255, 0.16), transparent 60%), linear-gradient(160deg, rgba(40, 70, 104, 0.7), rgba(14, 34, 58, 0.66)); border-color: rgba(214, 232, 255, 0.22); }
+.wr-main.fullmoon h1 { background: linear-gradient(90deg, #fff, #cfe2ff 60%, #a9f0d6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.wr-ritual { position: relative; display: flex; gap: 18px; align-items: flex-start; margin: 0 0 14px; padding: 18px 20px; border-radius: 18px; overflow: hidden;
+  background: linear-gradient(120deg, rgba(214, 232, 255, 0.09), rgba(143, 240, 200, 0.05)); border: 1px solid rgba(214, 232, 255, 0.22); animation: wrIn 0.6s var(--ease) backwards; }
+.wr-ritual-moon { flex: 0 0 auto; width: 64px; height: 64px; border-radius: 50%; margin-top: 4px;
+  background: radial-gradient(circle at 38% 35%, #ffffff, #e4f0f4 45%, #b9d2da 100%);
+  box-shadow: 0 0 30px 6px rgba(214, 232, 255, 0.35), 0 0 80px 20px rgba(214, 232, 255, 0.12); animation: moonBreath 6s ease-in-out infinite; }
+@keyframes moonBreath { 50% { transform: scale(1.04); box-shadow: 0 0 40px 10px rgba(214, 232, 255, 0.45), 0 0 100px 28px rgba(214, 232, 255, 0.16); } }
+.wr-ritual .q { font-family: var(--serif); font-size: 22px; font-style: italic; margin: 4px 0 8px; }
+.wr-ritual ol { margin: 0 0 12px; padding-left: 20px; color: var(--muted); font-size: 13.5px; line-height: 1.7; }
+.wr-ritual .row { display: flex; gap: 8px; flex-wrap: wrap; }
+.wr-burn.glow { color: #ffd2a8; border-color: rgba(255, 170, 110, 0.5); animation: burnInvite 2.8s ease-in-out infinite; }
+@keyframes burnInvite { 50% { box-shadow: 0 0 22px -4px rgba(255, 170, 110, 0.65); } }
+.cal .c.fm::after { content: ''; position: absolute; top: 3px; right: 5px; width: 5px; height: 5px; border-radius: 50%; background: #e4f0f4; box-shadow: 0 0 6px rgba(214, 232, 255, 0.9); }
+
+/* calendar, opened from the little calendar button */
+.wr-side { align-self: start; position: sticky; top: 0; }
+.wr-icon { padding-left: 10px; padding-right: 10px; }
+.wr-icon svg.i { margin: 0; width: 16px; height: 16px; }
+.modal:has(.wr-calm) { width: min(520px, 92vw); }
+.wr-calm .head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.wr-calm .head h3 { font-family: var(--serif); font-weight: 400; font-size: 28px; margin: 0; }
+.wr-calm .head button { width: 34px; height: 34px; border-radius: 50%; color: var(--muted); font-size: 20px; }
+.wr-calm .head button:hover { background: var(--glass2); color: var(--ink); }
+.wr-calm .cal { gap: 6px; }
+.wr-calm .cal .c { aspect-ratio: auto; height: 56px; border-radius: 14px; flex-direction: column; gap: 5px; }
+.wr-calm .cal .c .d { font-size: 13px; line-height: 1; }
+.cm { width: 14px; height: 14px; }
+.cm-dark { fill: rgba(255, 255, 255, 0.07); stroke: rgba(255, 255, 255, 0.18); stroke-width: 0.6; }
+.cm-lit { fill: #e6f1f4; }
+.wr-calm .cal .c.done { border-radius: 14px; }
+.wr-calm .cal .c.done .cm-lit { fill: #05302a; }
+.wr-calm .cal .c.done .cm-dark { fill: rgba(5, 48, 42, 0.15); stroke: rgba(5, 48, 42, 0.4); }
+.wr-calm .cal .c.some::after { bottom: 4px; right: 6px; }
+.fm-moon { display: inline-block; width: 16px; height: 16px; border-radius: 50%; vertical-align: -3px;
+  background: radial-gradient(circle at 38% 35%, #fff, #e4f0f4 50%, #b9d2da); box-shadow: 0 0 10px 2px rgba(214, 232, 255, 0.7); }
+.wr-calm .cal .c.fm { background: radial-gradient(circle at 50% 70%, rgba(214, 232, 255, 0.16), transparent 70%); box-shadow: inset 0 0 0 1px rgba(214, 232, 255, 0.35); color: var(--ink); }
+.wr-calm .cal .c.fm.done { background: radial-gradient(circle, rgba(143, 240, 200, 0.95), rgba(63, 207, 156, 0.85)); }
+.wr-calm .cal .c.fm::after { display: none; }
+.wr-calm .cal .c.sel { outline-offset: -2px; }
+.cal-legend { margin-top: 14px; font-size: 12.5px; color: var(--muted); display: flex; align-items: center; justify-content: center; gap: 8px; }

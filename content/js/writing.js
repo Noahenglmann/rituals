@@ -1,20 +1,48 @@
-/* 300 Words a Day. Each day is a plain text file in Documents/Daily Writing. */
+/* Daily Writing (300 words a day). Each day is a plain text file in Documents/Daily Writing. */
 (function () {
   const { Store, Dates, esc, api } = B;
   const GOAL = 300;
   const count = (t) => { const m = t.trim().match(/\S+/g); return m ? m.length : 0; };
 
   // file access (falls back to browser storage when not in the Mac app)
-  const io = api ? api.writing : {
-    list: async () => { const o = {}; for (const [k, v] of Object.entries(JSON.parse(localStorage.getItem('dw') || '{}'))) o[k] = count(v); return o; },
+  // Each page is a text file. A day can hold several notes: 2026-12-18.txt, 2026-12-18-2.txt, …
+  // The file starts with the intention and prompt she wrote to (if any), then a little divider, then her words.
+  const MARK = '· · ·';
+  function stripHead(raw) {
+    const L = (raw || '').split('\n');
+    if (!/^(Intention|Prompt|Full moon):/.test(L[0] || '')) return raw || '';
+    const i = L.slice(0, 8).indexOf(MARK);
+    return i < 0 ? raw : L.slice(i + 1 + (L[i + 1] === '' ? 1 : 0)).join('\n');
+  }
+  function withHead(k, body) {
+    if (!body.trim()) return body;
+    const p = (Store.get('prompts', {}))[k], lines = [];
+    if (isFullMoon(dateOf(k))) lines.push('Full moon: a night for letting go');
+    if (p) { const st = stoneOf(p.cat); lines.push('Intention: ' + (st ? `${st.name} (${st.intention})` : p.cat)); lines.push('Prompt: ' + p.text); }
+    return lines.length ? lines.join('\n') + '\n' + MARK + '\n\n' + body : body;
+  }
+  const dateOf = (k) => k.slice(0, 10);
+  const noteNo = (k) => (k.length > 10 ? +k.slice(11) : 1);
+  const dayCounts = () => { const o = {}; for (const [k, n] of Object.entries(counts)) o[dateOf(k)] = (o[dateOf(k)] || 0) + n; return o; };
+  const notesOf = (d) => Object.keys(counts).filter((k) => dateOf(k) === d && counts[k] > 0).sort((a, b) => noteNo(a) - noteNo(b));
+  // the full moon falls on the night the moon is fullest
+  const illumAt = (d, off) => { const t = new Date(d + 'T21:00:00'); t.setDate(t.getDate() + off); return Sky.moon(t).illum; };
+  const isFullMoon = (d) => { const i = illumAt(d, 0); return i > 0.9 && i >= illumAt(d, -1) && i >= illumAt(d, 1); };
+
+  const rawIO = api ? api.writing : {
+    list: async () => { const o = {}; for (const [k, v] of Object.entries(JSON.parse(localStorage.getItem('dw') || '{}'))) o[k] = count(stripHead(v)); return o; },
     read: async (k) => JSON.parse(localStorage.getItem('dw') || '{}')[k] || '',
     write: async (k, t) => { const o = JSON.parse(localStorage.getItem('dw') || '{}'); o[k] = t; localStorage.setItem('dw', JSON.stringify(o)); return true; },
     open: async () => B.toast('Your writing lives in Documents → Daily Writing'),
     burn: async (k) => { const o = JSON.parse(localStorage.getItem('dw') || '{}'); delete o[k]; localStorage.setItem('dw', JSON.stringify(o)); return true; },
   };
+  const io = Object.assign({}, rawIO, {
+    read: async (k) => stripHead(await rawIO.read(k)),
+    write: (k, body) => rawIO.write(k, withHead(k, body)),
+  });
 
   let el, day = Dates.today(), counts = {}, month = Dates.today().slice(0, 7), saveTimer = null, lastText = '', celebrated = {};
-  let keysOn = Store.get('writeSounds', true), lastKey = 0;
+  let lastKey = 0;
 
   // Focus sound: two layers she can mix. A music track (content/music, listed in window.MUSIC) and a
   // frequency drone (content/frequencies, listed in window.FREQUENCIES). Each fades in and out gently.
@@ -51,6 +79,12 @@
     };
   }
   const Tracks = Layer('music', 'MUSIC', 'music'), Freqs = Layer('frequencies', 'FREQUENCIES', 'freq');
+  // the sound panel (top right) and the Touch Bar share these
+  window.Focus = { Tracks, Freqs };
+  document.addEventListener('sound:change', () => {
+    const k = document.querySelector('#wrKeys'); if (k) k.classList.toggle('on', Sound.typeOn);
+    if (typeof paintMusic === 'function') paintMusic();
+  });
   const Music = {
     get playing() { return Tracks.playing || Freqs.playing; },
     start() { const a = Tracks.start(), b = Freqs.start(); return a || b; },
@@ -74,28 +108,30 @@
     const text = await io.read(day);
     lastText = text;
     const prompt = (Store.get('prompts', {}))[day];
-    const isToday = day === Dates.today();
+    const date = dateOf(day), isToday = date === Dates.today(), full = isFullMoon(date);
+    const notes = notesOf(date); if (!notes.includes(day)) notes.push(day); notes.sort((a, b) => noteNo(a) - noteNo(b));
     el.innerHTML = `
       <div class="wr">
-        <div class="glass wr-main">
+        <div class="glass wr-main ${full ? 'fullmoon' : ''}">
           <div class="wr-top">
-            <div><div class="eyebrow">${isToday ? 'Today · ' : ''}${esc(Dates.nice(day, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }))}</div><h1>300 Words</h1></div>
-            <div class="wr-top-btns"><button class="btn ghost small wr-burn" id="wrBurn" title="Burn this page and delete it for good">${I('flame')}Burn</button><button class="btn ghost small" id="wrPromptBtn">${promptBtnLabel()}</button><button class="btn ghost small wr-fs" id="wrFs" title="Write in full screen"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full screen</button></div>
+            <div><div class="eyebrow">${isToday ? 'Today · ' : ''}${esc(Dates.nice(date, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }))}</div><h1>${full ? 'Full Moon' : 'Daily Writing'}</h1>
+              ${notes.length > 1 ? `<div class="wr-notes">${notes.map((k) => `<button class="wr-note ${k === day ? 'on' : ''}" data-k="${k}">Note ${noteNo(k)}</button>`).join('')}</div>` : ''}</div>
+            <div class="wr-top-btns"><button class="btn ghost small wr-icon" id="wrCalBtn" title="Calendar" aria-label="Calendar">${I('calendar')}</button><button class="btn ghost small" id="wrNew" title="Save this note and start a fresh one">${I('plus')}Save &amp; new note</button><button class="btn ghost small wr-burn ${full ? 'glow' : ''}" id="wrBurn" title="Burn this page and delete it for good">${I('flame')}Burn</button><button class="btn ghost small" id="wrPromptBtn">${promptBtnLabel()}</button><button class="btn ghost small wr-fs" id="wrFs" title="Write in full screen"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full screen</button></div>
           </div>
+          ${full ? ritualCard(isToday) : ''}
           <div id="wrPrompt"></div>
           <div class="zen-bar" id="zenBar"><div class="zen-count" id="zenCount"></div><button class="btn ghost small" id="zenExit">Leave full screen <kbd>esc</kbd></button></div>
-          <textarea class="wr-text" id="wrText" spellcheck="true" placeholder="Begin anywhere. Good or bad, it all counts. The only rule is to keep going…"></textarea>
+          <textarea class="wr-text" id="wrText" spellcheck="true" placeholder="${full ? 'Write a message to the moon. What are you ready to let go of?' : 'Begin anywhere. Good or bad, it all counts. The only rule is to keep going…'}"></textarea>
           <div class="wr-foot"><span id="wrSaved">${api ? 'Saves by itself to Documents › Daily Writing' : 'Saves by itself'}</span>
             <div class="wr-tools">
               <div class="wr-timer" id="wrTimer"></div>
-              <button class="wr-pill ${keysOn ? 'on' : ''}" id="wrKeys" title="Soft typewriter sounds while you write"><span class="dot"></span>Typing sounds</button>
+              <button class="wr-pill ${Sound.typeOn ? 'on' : ''}" id="wrKeys" title="Soft typewriter sounds while you write"><span class="dot"></span>Typing sounds</button>
               <div class="wr-music" id="wrMusic"></div>
               <button class="wr-link" id="wrPages">Your pages</button><button class="wr-link" id="wrOpen">Show my writing folder</button>
             </div></div>
         </div>
         <div class="wr-side">
           <div class="glass wr-moon" id="wrMoon"><canvas id="wrMoonC"></canvas><div class="n" id="wrN"></div><div class="t" id="wrT"></div><div class="wr-bar"><div id="wrBar"></div></div></div>
-          <div class="glass wr-cal" id="wrCal"></div>
         </div>
       </div>`;
     const ta = el.querySelector('#wrText');
@@ -103,9 +139,8 @@
     ta.addEventListener('input', onInput);
     ta.addEventListener('keydown', onKeySound);
     el.querySelector('#wrKeys').addEventListener('click', (e) => {
-      keysOn = !keysOn; Store.set('writeSounds', keysOn);
-      e.currentTarget.classList.toggle('on', keysOn);
-      if (keysOn) Sound.typeKey('enter');
+      Sound.setTypeOn(!Sound.typeOn);
+      if (Sound.typeOn) Sound.typeKey('enter');
       document.querySelector('#wrText').focus();
     });
     Music.onChange = paintMusic;
@@ -117,10 +152,41 @@
     el.querySelector('#zenExit').addEventListener('click', exitZen);
     el.querySelector('#wrOpen').addEventListener('click', () => io.open(day));
     el.querySelector('#wrPages').addEventListener('click', openPages);
+    el.querySelector('#wrNew').addEventListener('click', newNote);
+    el.querySelector('#wrCalBtn').addEventListener('click', openCal);
+    el.querySelectorAll('.wr-note').forEach((b) => b.addEventListener('click', async () => { if (b.dataset.k === day) return; await flush(); day = b.dataset.k; Sound.tap(); render(); }));
+    if (full) bindRitual();
     if (prompt && !prompt.hidden) showPrompt(false);
     paintCount(count(text), false);
     paintCal();
     if (isToday) setTimeout(() => { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }, 350);
+  }
+
+  // ---------- several notes in a day ----------
+  async function newNote() {
+    const ta = el.querySelector('#wrText');
+    if (!ta.value.trim()) { B.toast('This note is still blank. Write a little first, then start another'); Sound.soft(); return; }
+    clearTimeout(saveTimer); saveTimer = null;
+    await io.write(day, ta.value); counts[day] = count(ta.value); lastText = ta.value;
+    const d = dateOf(day);
+    const n = Math.max(noteNo(day), ...notesOf(d).map(noteNo)) + 1;
+    day = d + '-' + n;
+    Sound.chime(1); B.toast('Saved. Here’s a fresh page');
+    await render();
+  }
+
+  // ---------- full moon ritual ----------
+  function ritualCard(tonight) {
+    return `<div class="wr-ritual"><div class="wr-ritual-moon"></div><div class="wr-ritual-body">
+      <div class="eyebrow">Full moon ritual</div>
+      <div class="q">${tonight ? 'Tonight the moon is full. It’s a night for letting go.' : 'This was a full moon night, a night for letting go.'}</div>
+      <ol><li>Take a minute to breathe and settle.</li><li>Write what you’re ready to release.</li><li>When you’re done, burn the page and let the moon take it.</li></ol>
+      <div class="row"><button class="btn ghost small" id="ritBreathe">Breathe first</button><button class="btn ghost small" id="ritPrompt">Give me a release prompt</button></div></div></div>`;
+  }
+  function bindRitual() {
+    const b = el.querySelector('#ritBreathe'), p = el.querySelector('#ritPrompt');
+    if (b) b.addEventListener('click', () => { const h = B.views.home; if (h && h.breathe) h.breathe(); });
+    if (p) p.addEventListener('click', () => pickFrom('Let go'));
   }
 
   // Prompts: she picks an intention first, then gets one prompt for it.
@@ -162,6 +228,7 @@
     seen.push(text); Store.set('promptSeen', seen.slice(-240));
     const all = Store.get('prompts', {});
     all[day] = { cat, text }; Store.set('prompts', all);
+    resave();
     Sound.chime(2);
     showPrompt(true);
   }
@@ -262,11 +329,12 @@
   function askBurn() {
     const ta = document.querySelector('#wrText');
     if (!ta.value.trim()) { B.toast('There’s nothing on this page to burn yet'); Sound.soft(); return; }
-    const when = day === Dates.today() ? 'this page' : `your page from ${Dates.nice(day, { month: 'long', day: 'numeric' })}`;
-    const box = B.modal(`<div class="big-ico burn-ico">${I('flame')}</div><h2>Burn ${esc(when)}?</h2>
+    const date = dateOf(day), full = isFullMoon(date);
+    const when = date === Dates.today() ? 'this page' : `your page from ${Dates.nice(date, { month: 'long', day: 'numeric' })}`;
+    const box = B.modal(`<div class="big-ico burn-ico">${I('flame')}</div><h2>${full ? 'Release it to the full moon?' : `Burn ${esc(when)}?`}</h2>
       <p>The words will burn away and the page will be deleted for good. Rituals won’t keep a copy anywhere, and it can’t be brought back.</p>
       <label class="burn-lbl" for="burnWhy">What is your intention for burning it?</label>
-      <input class="burn-in" id="burnWhy" maxlength="120" placeholder="I’m letting go of…" autocomplete="off">
+      <input class="burn-in" id="burnWhy" maxlength="120" placeholder="${full ? 'Tonight I’m letting go of…' : 'I’m letting go of…'}" autocomplete="off">
       <div class="actions"><button class="btn ghost" data-close>Keep it</button><button class="btn burn-go" id="burnGo">${I('flame')} Yes, burn it</button></div>`);
     const inp = box.querySelector('#burnWhy');
     setTimeout(() => inp.focus(), 250);
@@ -424,11 +492,11 @@
   async function openPages() {
     await flush();
     counts = await io.list();
-    const days = Object.keys(counts).filter((k) => counts[k] > 0).sort().reverse();
+    const days = Object.keys(counts).filter((k) => counts[k] > 0).sort((a, b) => (dateOf(a) === dateOf(b) ? noteNo(b) - noteNo(a) : a < b ? 1 : -1));
     const firstLine = async (k) => { const t = (await io.read(k)).trim().replace(/\s+/g, ' '); return t.length > 90 ? t.slice(0, 90) + '…' : t; };
     const rows = await Promise.all(days.map(async (k) => `<div class="pg-row ${k === day ? 'cur' : ''}" data-k="${k}">
-        <div class="pg-d"><b>${esc(Dates.nice(k, { month: 'short', day: 'numeric' }))}</b><span>${esc(Dates.nice(k, { weekday: 'short' }))}</span></div>
-        <div class="pg-t"><p>${esc(await firstLine(k))}</p><span>${counts[k]} words${counts[k] >= GOAL ? ' · full moon' : ''}</span></div>
+        <div class="pg-d"><b>${esc(Dates.nice(dateOf(k), { month: 'short', day: 'numeric' }))}</b><span>${esc(Dates.nice(dateOf(k), { weekday: 'short' }))}${noteNo(k) > 1 ? ' · Note ' + noteNo(k) : ''}</span></div>
+        <div class="pg-t"><p>${esc(await firstLine(k))}</p><span>${counts[k]} words${isFullMoon(dateOf(k)) ? ' · full moon' : ''}</span></div>
         <button class="btn ghost small pg-open">Open</button><button class="pg-burn" title="Burn this page">${I('flame')}</button></div>`));
     const box = B.modal(`<div class="pg-wrap"><h2>Your pages</h2><p class="pg-sub">${days.length ? 'Every page you’ve kept. Open one to reread it, or burn it to let it go.' : 'Nothing saved yet. Your pages will gather here.'}</p>
       <div class="pg-list">${rows.join('')}</div><div class="actions"><button class="btn ghost" data-close>Close</button></div></div>`);
@@ -556,7 +624,7 @@
   document.addEventListener('click', (e) => { if (Timer.menu && e.target.isConnected && !e.target.closest('#wrTimer')) { Timer.menu = false; paintTimer(); } });
 
   function onKeySound(e) {
-    if (!keysOn || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (!Sound.typeOn || e.metaKey || e.ctrlKey || e.altKey) return;
     const k = e.key;
     let kind;
     if (k === ' ') kind = 'space';
@@ -618,14 +686,17 @@
       if (ok === false) { const sv = document.querySelector('#wrSaved'); if (sv) sv.textContent = 'Couldn’t save just now. Keep writing, I’ll try again.'; saveTimer = setTimeout(() => onInput({ target: document.querySelector('#wrText') }), 4000); return; }
       lastText = t;
       const n = count(t);
-      if (zen && n >= GOAL && (counts[day] || 0) < GOAL) paintCount(n, true); // still celebrate the full moon
+      if (zen) paintCount(n, true); // still celebrate reaching 300 while in full screen
       counts[day] = n;
       const s = document.querySelector('#wrSaved'); if (s) s.textContent = api ? 'Saved to Documents › Daily Writing ✓' : 'Saved ✓';
       paintCal();
     }, 600);
   }
 
-  function paintCount(n, live) {
+  function paintCount(mine, live) {
+    // the moon fills with everything written that day, across all of her notes
+    const date = dateOf(day), before = dayCounts()[date] || 0;
+    const n = before - (counts[day] || 0) + mine;
     const k = Math.min(1, n / GOAL);
     Sky.drawMoon(el.querySelector('#wrMoonC'), 0.02 + k * 0.48, 140);
     el.querySelector('#wrN').innerHTML = `${n}<small> / ${GOAL}</small>`;
@@ -633,40 +704,62 @@
     const left = GOAL - n;
     el.querySelector('#wrT').textContent = n === 0 ? 'A new moon. Let’s fill it.' : n < GOAL ? (left <= 50 ? `Almost full · ${left} to go` : `${left} words to a full moon`) : 'Full moon. You wrote today ✦';
     el.querySelector('#wrMoon').classList.toggle('full', n >= GOAL);
-    if (live && n >= GOAL && !celebrated[day] && (counts[day] || 0) < GOAL) {
-      celebrated[day] = true;
+    if (live && n >= GOAL && !celebrated[date] && before < GOAL) {
+      celebrated[date] = true;
       Sound.bowl(262); setTimeout(() => Sound.sparkle(), 400);
       B.burstAt(el.querySelector('#wrMoonC'), 34, 170);
-      B.toast('300 words. You did it, Bubsy ✦', 3000);
+      B.toast(isFullMoon(date) ? '300 words under a full moon. When you’re ready, burn the page to let it go' : '300 words. You did it, Bubsy ✦', 4200);
     }
   }
 
+  // a tiny moon in its real phase for each day of the calendar
+  function moonSvg(phase, r = 7) {
+    const c = r + 1, k = Math.cos(phase * 2 * Math.PI), rx = Math.abs(k) * r, gib = k < 0;
+    const lit = `M${c} ${c - r} A${r} ${r} 0 0 1 ${c} ${c + r} A${rx.toFixed(2)} ${r} 0 0 ${gib ? 1 : 0} ${c} ${c - r}Z`;
+    const flip = phase > 0.5 ? ` transform="translate(${2 * c} 0) scale(-1 1)"` : '';
+    return `<svg class="cm" viewBox="0 0 ${2 * c} ${2 * c}" aria-hidden="true"><circle cx="${c}" cy="${c}" r="${r}" class="cm-dark"/><path d="${lit}"${flip} class="cm-lit"/></svg>`;
+  }
+  function openCal() {
+    flush();
+    month = dateOf(day).slice(0, 7);
+    B.modal(`<div class="wr-calm" id="wrCalM"></div><div class="actions"><button class="btn ghost" data-close>Close</button></div>`);
+    Sound.tap();
+    paintCal();
+  }
   function paintCal() {
-    const box = el.querySelector('#wrCal');
+    const box = document.querySelector('#wrCalM');
+    if (!box) return;
     const [y, m] = month.split('-').map(Number);
     const first = new Date(y, m - 1, 1), days = new Date(y, m, 0).getDate();
     const lead = first.getDay();
-    const today = Dates.today();
+    const today = Dates.today(), dc = dayCounts();
     let cells = ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d) => `<div class="dow">${d}</div>`).join('');
     for (let i = 0; i < lead; i++) cells += '<div></div>';
     for (let d = 1; d <= days; d++) {
       const k = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-      const n = counts[k] || 0, fut = Dates.diff(k, today) > 0;
-      cells += `<div class="c ${n >= GOAL ? 'done' : n > 0 ? 'some' : ''} ${k === today ? 'today' : ''} ${k === day ? 'sel' : ''} ${fut ? 'future' : 'can'}" data-k="${k}" title="${n ? n + ' words' : ''}">${d}</div>`;
+      const n = dc[k] || 0, fut = Dates.diff(k, today) > 0, fm = isFullMoon(k);
+      const mo = Sky.moon(new Date(k + 'T21:00:00'));
+      const tip = (fm ? 'Full moon · a night to write to the moon and burn it' : mo.name) + (n ? ` · ${n} words` : '');
+      cells += `<div class="c ${n >= GOAL ? 'done' : n > 0 ? 'some' : ''} ${k === today ? 'today' : ''} ${k === dateOf(day) ? 'sel' : ''} ${fm ? 'fm' : ''} ${fut ? 'future' : 'can'}" data-k="${k}" title="${esc(tip)}">
+        <span class="d">${d}</span>${fm ? `<span class="fm-moon"></span>` : moonSvg(mo.phase)}</div>`;
     }
-    const streak = B.streak((k) => (counts[k] || 0) >= GOAL);
-    const monthWords = Object.entries(counts).filter(([k]) => k.startsWith(month)).reduce((a, [, n]) => a + n, 0);
-    const daysDone = Object.values(counts).filter((n) => n >= GOAL).length;
-    box.innerHTML = `<div class="head"><button id="calPrev">‹</button><h3>${first.toLocaleDateString(undefined, { month: 'long', year: 'numeric' })}</h3><button id="calNext">›</button></div>
+    const streak = B.streak((k) => (dc[k] || 0) >= GOAL);
+    const monthWords = Object.entries(dc).filter(([k]) => k.startsWith(month)).reduce((a, [, n]) => a + n, 0);
+    const daysDone = Object.values(dc).filter((n) => n >= GOAL).length;
+    box.innerHTML = `<div class="head"><button id="calPrev" aria-label="Previous month">‹</button><h3>${first.toLocaleDateString(undefined, { month: 'long', year: 'numeric' })}</h3><button id="calNext" aria-label="Next month">›</button></div>
       <div class="cal">${cells}</div>
-      <div class="wr-stats"><div>${streak}<span>Day streak</span></div><div>${daysDone}<span>Full moons</span></div><div>${monthWords.toLocaleString()}<span>Words this month</span></div></div>`;
-    box.querySelector('#calPrev').addEventListener('click', () => { const d = new Date(y, m - 2, 1); month = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; paintCal(); });
-    box.querySelector('#calNext').addEventListener('click', () => { const d = new Date(y, m, 1); month = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; paintCal(); });
+      <div class="cal-legend"><span class="fm-moon"></span> Full moon: write a message to the moon, then burn it</div>
+      <div class="wr-stats"><div>${streak}<span>Day streak</span></div><div>${daysDone}<span>Days at 300</span></div><div>${monthWords.toLocaleString()}<span>Words this month</span></div></div>`;
+    box.querySelector('#calPrev').addEventListener('click', () => { const d = new Date(y, m - 2, 1); month = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; Sound.tap(); paintCal(); });
+    box.querySelector('#calNext').addEventListener('click', () => { const d = new Date(y, m, 1); month = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; Sound.tap(); paintCal(); });
     box.querySelectorAll('.c.can').forEach((c) => c.addEventListener('click', async () => {
       await flush();
+      B.closeModal();
       day = c.dataset.k; Sound.tap(); render();
     }));
   }
+  // writes the page again so the intention and prompt at the top of the file stay current
+  function resave() { const ta = document.querySelector('#wrText'); if (ta && ta.value.trim()) { clearTimeout(saveTimer); saveTimer = null; io.write(day, ta.value); lastText = ta.value; } }
   async function flush() {
     if (!saveTimer) return;
     clearTimeout(saveTimer); saveTimer = null;
@@ -677,20 +770,20 @@
 
   // keep the home card up to date without reading files every time
   let todayCount = 0;
-  io.list().then((c) => { counts = c; todayCount = c[Dates.today()] || 0; });
+  io.list().then((c) => { counts = c; todayCount = dayCounts()[Dates.today()] || 0; });
   function status() {
-    const n = counts[Dates.today()] || 0;
-    const s = B.streak((k) => (counts[k] || 0) >= GOAL);
+    const dc = dayCounts(), n = dc[Dates.today()] || 0;
+    const s = B.streak((k) => (dc[k] || 0) >= GOAL);
     return { text: n >= GOAL ? 'Wrote today ✦' : n ? `${n} of 300 words` : 'Today’s page is blank', done: n >= GOAL, extra: s ? `${s} day streak` : '' };
   }
 
   B.views.writing = {
     render,
     onShow() {
-      if (Dates.diff(day, Dates.today()) !== 0 && !lastText) day = Dates.today(); month = day.slice(0, 7); render();
+      if (Dates.diff(dateOf(day), Dates.today()) !== 0 && !lastText) day = Dates.today(); month = day.slice(0, 7); render();
       if (Store.get('focusMusic', false) && !Music.playing) Music.start();
     },
-    onHide() { exitZen(); if (Music.playing) Music.stop(600); return flush(); },
+    onHide() { exitZen(); return flush(); }, // focus music keeps playing; she controls it from the sound panel
     status,
   };
 })();

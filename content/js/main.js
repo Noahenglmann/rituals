@@ -48,10 +48,6 @@
     if (v && v.onKey) v.onKey(e);
   });
 
-  const st = document.getElementById('soundToggle');
-  const paintSound = () => st.classList.toggle('off', !Sound.on);
-  st.addEventListener('click', () => { Sound.toggle(); paintSound(); if (Sound.on) Sound.chime(2); });
-  paintSound();
 
   // When a new day starts while the app is open, refresh what she sees.
   setInterval(() => {

@@ -24,7 +24,7 @@
     { id: 'cribbage', title: 'Cribbage', glyph: '☾', sub: 'A relaxing game against the Moon, to 121.', orb: 'radial-gradient(circle at 35% 35%, #e6f3ff, #6aa6d8 40%, transparent 70%)' },
     { id: 'blackjack', title: 'Blackjack', glyph: '♠', sub: 'A calm table, and a coach to teach you counting.', orb: 'radial-gradient(circle at 35% 35%, #dff7ff, #3aa0c8 45%, transparent 70%)' },
     { id: 'sets', title: 'Constellations', glyph: '✶', sub: 'Collect three star sets before the computers do.', orb: 'radial-gradient(circle at 35% 35%, #e3ffef, #2fae86 45%, transparent 70%)' },
-    { id: 'writing', title: '300 Words', glyph: '✎', sub: 'Write 300 words today. Good or bad, you wrote.', orb: 'radial-gradient(circle at 35% 35%, #d7fff6, #2bc4c9 45%, transparent 70%)' },
+    { id: 'writing', title: 'Daily Writing', glyph: '✎', sub: 'Write 300 words today. Good or bad, you wrote.', orb: 'radial-gradient(circle at 35% 35%, #d7fff6, #2bc4c9 45%, transparent 70%)' },
   ];
 
   function greeting() {
@@ -123,5 +123,5 @@
     setTimeout(step, 900);
   }
 
-  B.views.home = { render, onShow: render, GAMES };
+  B.views.home = { render, onShow: render, GAMES, breathe };
 })();

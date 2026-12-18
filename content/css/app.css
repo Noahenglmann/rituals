@@ -283,3 +283,24 @@ button, button:focus, button:focus-visible, [tabindex]:focus { outline: none; }
   .nav button { padding: 8px 7px; }
   .nav button .ico { display: none; }
 }
+
+/* sound panel under the music button */
+.sound-toggle.on { color: #062430; background: linear-gradient(135deg, var(--mint2), var(--mint) 45%, var(--sky)); opacity: 1; text-decoration: none; }
+.sp { position: fixed; top: 60px; right: 14px; z-index: 45; width: 300px; max-height: calc(100vh - 80px); overflow: auto; padding: 14px 16px 6px;
+  background: linear-gradient(160deg, #164052, #0a2232); border-radius: 22px; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.7);
+  opacity: 0; transform: translateY(-8px) scale(0.98); transform-origin: top right; pointer-events: none; transition: opacity 0.25s var(--ease), transform 0.35s var(--spring); -webkit-app-region: no-drag; }
+.sp.show { opacity: 1; transform: none; pointer-events: auto; }
+.sp-sec { padding: 4px 0 12px; border-bottom: 1px solid var(--line); margin-bottom: 10px; }
+.sp-sec:last-child { border-bottom: 0; margin-bottom: 0; }
+.sp-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sp-t { font-weight: 600; font-size: 14px; }
+.sp-h { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); font-weight: 600; }
+.sp-sub { margin-top: 10px; font-size: 12.5px; color: var(--muted); transition: opacity 0.25s; }
+.sp-sub.dim { opacity: 0.4; }
+.sp .switch { transform: scale(0.85); transform-origin: right center; }
+.sp-vol { -webkit-appearance: none; appearance: none; width: 150px; height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--sky), var(--mint)); outline: none; cursor: pointer; }
+.sp-vol::-webkit-slider-thumb { -webkit-appearance: none; width: 15px; height: 15px; border-radius: 50%; background: #fff; box-shadow: 0 1px 5px rgba(0, 0, 0, 0.4); }
+.sp-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.sp-opt { padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); font-size: 12px; font-weight: 600; transition: all 0.25s; }
+.sp-opt:hover { color: var(--ink); background: var(--glass2); }
+.sp-opt.on { color: var(--mint2); border-color: rgba(143, 240, 200, 0.45); background: rgba(143, 240, 200, 0.12); }
