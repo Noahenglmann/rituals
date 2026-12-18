@@ -174,7 +174,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; margin: 0; letter-spac
 
 /* ---------- home ---------- */
 .home { max-width: 1120px; margin: 0 auto; }
-.hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: center; margin: 6px 0 30px; }
+.hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: stretch; margin: 6px 0 30px; }
 .hero .greet h1 { font-size: 64px; line-height: 1.02; font-weight: 400; margin: 10px 0 14px; }
 .hero .greet h1 em { font-style: italic; color: var(--mint2); text-shadow: 0 0 40px rgba(143, 240, 200, 0.4); }
 .hero .greet .date { color: var(--muted); font-size: 15px; }
@@ -390,3 +390,7 @@ button, button:focus, button:focus-visible, [tabindex]:focus { outline: none; }
   display: flex; flex-direction: column; gap: 6px; transform: rotate(5deg); }
 .mini-writing .mp i { height: 3px; border-radius: 2px; background: rgba(60, 80, 90, 0.16); }
 .mini-writing .mp i.on { background: rgba(30, 60, 80, 0.62); }
+/* the greeting column and the moon card share one top and one bottom line */
+.hero .greet { display: flex; flex-direction: column; }
+.hero .greet .principle { margin-top: auto; }
+.hero .greet .date { margin-bottom: 22px; }
