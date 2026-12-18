@@ -196,7 +196,7 @@
     const box = document.getElementById('stoneSection');
     if (box) { box.innerHTML = section(); bind(box); }
   }
-  window.Stones = { STONES, held, open: (id) => detail(byId(id)), hasPic: (id) => !!HAS[id], gemSvg: (id) => gemSvg(byId(id)), section: () => `<div id="stoneSection">${section()}</div>`, bind: () => { const b = document.getElementById('stoneSection'); if (b) bind(b); }, paintBadge };
+  window.Stones = { STONES, held, pic: (id) => pic(byId(id)), open: (id) => detail(byId(id)), hasPic: (id) => !!HAS[id], gemSvg: (id) => gemSvg(byId(id)), section: () => `<div id="stoneSection">${section()}</div>`, bind: () => { const b = document.getElementById('stoneSection'); if (b) bind(b); }, paintBadge };
   document.addEventListener('DOMContentLoaded', () => paintBadge());
   if (document.readyState !== 'loading') setTimeout(() => paintBadge(), 0);
 })();

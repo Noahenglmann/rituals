@@ -136,8 +136,23 @@
     if (p && p.hidden) { p.hidden = false; Store.set('prompts', all); Sound.tap(); showPrompt(); }
     else showPicker();
   }
+  // Writing about a stone: prompts shaped around the stone she chose.
+  const STONE_PROMPTS = [
+    (s) => `Why did you reach for ${s.name.toLowerCase()} today? What were you hoping it would help with?`,
+    (s) => `${s.name} is a stone of ${s.intention.toLowerCase()}. Where in your life could you use a little more of that right now?`,
+    (s) => `Say its words to yourself: “${s.line}” What comes up when you read that? Does it feel true yet?`,
+    (s) => `Describe ${s.name.toLowerCase()} as if to someone who has never seen it: its colour, its weight, how it would feel in your hand.`,
+    (s) => `Imagine it’s tonight and ${s.name.toLowerCase()} did its job. What happened today that felt like ${s.intention.toLowerCase()}?`,
+    (s) => `What would you like to leave with ${s.name.toLowerCase()} today, and what would you like it to give back to you?`,
+    (s) => `Write about a time you felt real ${s.intention.toLowerCase()}. Where were you, and who was there?`,
+    (s) => `If ${s.name.toLowerCase()} could talk, what would it say about the week you’ve had?`,
+    (s) => `Why this stone and not the others? What was it about ${s.name.toLowerCase()} that pulled you in?`,
+    (s) => `Write one small intention to carry with ${s.name.toLowerCase()} for the rest of today, then a few lines on how you’ll keep it.`,
+  ];
+  const stoneOf = (cat) => cat && cat.startsWith('stone:') && window.Stones ? Stones.STONES.find((x) => x.id === cat.slice(6)) : null;
   function pickFrom(cat) {
-    const list = PROMPTS[cat] || PROMPTS[Object.keys(PROMPTS)[0]];
+    const st = stoneOf(cat);
+    const list = st ? STONE_PROMPTS.map((f) => f(st)) : PROMPTS[cat] || PROMPTS[Object.keys(PROMPTS)[0]];
     const seen = Store.get('promptSeen', []);
     let pool = list.filter((t) => !seen.includes(t));
     if (!pool.length) pool = list;
@@ -150,13 +165,22 @@
     Sound.chime(2);
     showPrompt(true);
   }
+  // the stones, at the top of the picker: the one she's holding today first and largest
+  function stoneRow(cur) {
+    if (!window.Stones) return '';
+    const held = Stones.held();
+    const list = held ? [held, ...Stones.STONES.filter((x) => x.id !== held.id)] : Stones.STONES;
+    return `<div class="wr-stones"><div class="wr-stones-h">${held ? 'Write about the stone you’re holding, or another one' : 'Or write about a stone'}</div>
+      <div class="wr-stones-row">${list.map((x, n) => `<button class="wr-st ${held && x.id === held.id ? 'held' : ''} ${cur && cur.cat === 'stone:' + x.id ? 'on' : ''}" data-cat="stone:${x.id}" style="--sc:${x.c[1]};--d:${n * 18}ms" title="${esc(x.name)} · ${esc(x.intention)}">${Stones.pic(x.id)}<span>${esc(x.name)}</span>${held && x.id === held.id ? '<em>Today’s stone</em>' : ''}</button>`).join('')}</div></div>`;
+  }
   function showPicker() {
     const box = el.querySelector('#wrPrompt');
     const cur = (Store.get('prompts', {}))[day];
     box.innerHTML = `<div class="wr-intent"><div class="wr-intent-head"><div><div class="eyebrow">Set an intention</div><div class="q">What would you like to write about today?</div></div>
       <button class="wr-x" id="wrPickClose" title="Close">✕</button></div>
+      ${stoneRow(cur)}
       <div class="wr-intent-grid">${intentions().map((it, n) => `<button class="wr-int ${cur && cur.cat === it.name ? 'on' : ''}" data-cat="${esc(it.name)}" style="--d:${n * 22}ms"><span class="ic">${it.icon}</span><span class="nm">${esc(it.name)}</span><span class="bl">${esc(it.blurb)}</span></button>`).join('')}</div></div>`;
-    box.querySelectorAll('[data-cat]').forEach((b) => b.addEventListener('click', () => pickFrom(b.dataset.cat)));
+    box.querySelectorAll('[data-cat]').forEach((b) => b.addEventListener('click', () => { if (b.dataset.cat.startsWith('stone:') && window.Sound) { const x = stoneOf(b.dataset.cat); if (x) Sound.stoneTone(x.id, 330); } pickFrom(b.dataset.cat); }));
     box.querySelector('#wrPickClose').addEventListener('click', () => { Sound.tap(); if (cur && !cur.hidden) showPrompt(); else { box.innerHTML = ''; setPromptBtn(); } });
     el.querySelector('#wrPromptBtn').style.visibility = 'hidden';
     Sound.tap();
@@ -166,7 +190,9 @@
     const p = (Store.get('prompts', {}))[day];
     el.querySelector('#wrPromptBtn').style.visibility = '';
     if (!p || p.hidden) { box.innerHTML = ''; setPromptBtn(); return; }
-    box.innerHTML = `<div class="wr-prompt ${fresh ? 'fresh' : ''}"><div class="eyebrow"><span class="ic">${iconOf(p.cat)}</span> ${esc(p.cat)}</div><div class="p">${esc(p.text)}</div>
+    const st = stoneOf(p.cat);
+    const head = st ? `<span class="wr-pstone" style="--sc:${st.c[1]}">${Stones.pic(st.id)}</span> Your stone · ${esc(st.name)}` : `<span class="ic">${iconOf(p.cat)}</span> ${esc(p.cat)}`;
+    box.innerHTML = `<div class="wr-prompt ${fresh ? 'fresh' : ''}"><div class="eyebrow">${head}</div><div class="p">${esc(p.text)}</div>
       <div class="row"><button class="btn ghost small" id="wrAnother">↻ Another one</button><button class="btn ghost small" id="wrHide">Hide</button></div></div>`;
     box.querySelector('#wrAnother').addEventListener('click', () => pickFrom(p.cat));
     box.querySelector('#wrHide').addEventListener('click', () => {
