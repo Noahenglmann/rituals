@@ -1,4 +1,5 @@
-/* Focus music for the writing page. Put the MP3 files in this folder and list them here. */
-window.MUSIC = [
-  // { file: 'example.mp3', title: 'Example track' },
-];
+/* Focus sound for the writing page.
+   MUSIC: songs in content/music.  FREQUENCIES: background frequencies in content/frequencies.
+   Each entry: { file: 'name.mp3', title: 'Shown name', note: 'optional short description' } */
+window.MUSIC = [];
+window.FREQUENCIES = [];

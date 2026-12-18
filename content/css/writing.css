@@ -189,3 +189,13 @@ body.zen:not(.zen-ui) .wr-main { cursor: none; }
 .td-x { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; color: var(--faint); }
 .td-x:hover { background: var(--glass2); color: var(--ink); }
 .td-x svg.i { width: 14px; height: 14px; }
+/* focus sound mixer */
+.wr-music { position: relative; }
+.wr-mix { position: absolute; bottom: 44px; left: 50%; transform: translateX(-50%); width: 340px; padding: 14px; border-radius: 18px; background: rgba(10, 30, 44, 0.97); border: 1px solid var(--line); box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.7); animation: wrIn 0.3s var(--ease) backwards; z-index: 6; display: flex; flex-direction: column; gap: 14px; text-align: left; }
+.mx-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.mx-h span { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); font-weight: 600; }
+.mx-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.wr-foot .mx-opt { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); text-decoration: none; color: var(--muted); font-size: 12.5px; font-weight: 600; transition: all 0.25s; }
+.wr-foot .mx-opt:hover { color: var(--ink); background: var(--glass2); }
+.wr-foot .mx-opt.on { color: var(--mint2); border-color: rgba(143, 240, 200, 0.45); background: rgba(143, 240, 200, 0.12); }
+.mx-empty { font-size: 12.5px; color: var(--faint); font-style: italic; }

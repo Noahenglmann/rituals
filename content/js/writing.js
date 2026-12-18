@@ -16,11 +16,12 @@
   let el, day = Dates.today(), counts = {}, month = Dates.today().slice(0, 7), saveTimer = null, lastText = '', celebrated = {};
   let keysOn = Store.get('writeSounds', true), lastKey = 0;
 
-  // Focus music: MP3s in content/music, listed in music/tracks.js. Fades in and out gently.
-  const Music = (() => {
-    const audio = new Audio(); audio.preload = 'auto';
-    const list = () => window.MUSIC || [];
-    let i = Store.get('musicTrack', 0), vol = Store.get('musicVol', 0.5), playing = false, fadeT = null, errors = 0, onChange = null;
+  // Focus sound: two layers she can mix. A music track (content/music, listed in window.MUSIC) and a
+  // frequency drone (content/frequencies, listed in window.FREQUENCIES). Each fades in and out gently.
+  function Layer(dir, listName, key) {
+    const audio = new Audio(); audio.preload = 'auto'; audio.loop = true;
+    const list = () => window[listName] || [];
+    let cur = Store.get(key + 'Pick', null), vol = Store.get(key + 'Vol', 0.5), playing = false, fadeT = null;
     function fadeTo(target, ms, done) {
       clearInterval(fadeT);
       const from = audio.volume, t0 = performance.now();
@@ -30,44 +31,33 @@
         if (k >= 1) { clearInterval(fadeT); fadeT = null; if (done) done(); }
       }, 40);
     }
-    function load() {
-      const l = list(); if (!l.length) return;
-      i = ((i % l.length) + l.length) % l.length;
-      audio.src = 'music/' + encodeURI(l[i].file);
-      audio.loop = l.length === 1;
-    }
-    function start() {
-      if (!list().length) return false;
-      if (!audio.src) load();
-      playing = true; audio.volume = 0;
-      audio.play().then(() => { errors = 0; }).catch(() => {});
-      fadeTo(vol, 1800);
-      if (onChange) onChange();
-      return true;
-    }
-    function stop(ms = 900) { playing = false; fadeTo(0, ms, () => { if (!playing) audio.pause(); }); if (onChange) onChange(); }
-    function skip(d = 1) {
-      i += d; Store.set('musicTrack', ((i % list().length) + list().length) % list().length); load();
-      if (playing) { audio.volume = 0; audio.play().catch(() => {}); fadeTo(vol, 1200); }
-      if (onChange) onChange();
-    }
-    audio.addEventListener('ended', () => skip(1));
-    audio.addEventListener('error', () => {
-      if (!playing) return;
-      if (++errors >= list().length) { stop(0); B.toast('The focus music could not be played'); return; }
-      skip(1);
-    });
+    const item = () => list().find((t) => t.file === cur) || null;
     return {
-      start, stop, skip,
+      get list() { return list(); },
+      get cur() { return cur; },
       get playing() { return playing; },
-      get count() { return list().length; },
-      get title() { const l = list(); return l.length ? (l[((i % l.length) + l.length) % l.length].title || '') : ''; },
       get vol() { return vol; },
+      pick(file) {
+        cur = file; Store.set(key + 'Pick', file);
+        if (!file) { this.stop(); return; }
+        const t = item(); if (!t) return;
+        const go = () => { audio.src = dir + '/' + encodeURI(t.file); audio.volume = 0; playing = true; audio.play().catch(() => {}); fadeTo(vol, 1800); };
+        if (playing) fadeTo(0, 600, go); else go();
+      },
+      start() { if (!item()) return false; if (!audio.src) { this.pick(cur); return true; } playing = true; audio.volume = 0; audio.play().catch(() => {}); fadeTo(vol, 1800); return true; },
+      stop(ms = 900) { if (!playing) return; playing = false; fadeTo(0, ms, () => { if (!playing) audio.pause(); }); },
       duck(level, ms) { if (!playing) return; fadeTo(vol * level, 2500, () => setTimeout(() => { if (playing) fadeTo(vol, 4000); }, ms)); },
-      setVol(v) { vol = v; Store.set('musicVol', v); if (playing && !fadeT) audio.volume = v; },
-      set onChange(f) { onChange = f; },
+      setVol(v) { vol = v; Store.set(key + 'Vol', v); if (playing && !fadeT) audio.volume = v; },
     };
-  })();
+  }
+  const Tracks = Layer('music', 'MUSIC', 'music'), Freqs = Layer('frequencies', 'FREQUENCIES', 'freq');
+  const Music = {
+    get playing() { return Tracks.playing || Freqs.playing; },
+    start() { const a = Tracks.start(), b = Freqs.start(); return a || b; },
+    stop(ms) { Tracks.stop(ms); Freqs.stop(ms); },
+    duck(l, ms) { Tracks.duck(l, ms); Freqs.duck(l, ms); },
+    set onChange(f) {},
+  };
 
   async function render() {
     el = document.getElementById('view-writing');
@@ -424,23 +414,29 @@
     Sound.typeKey(kind);
   }
 
+  let mixOpen = false;
   function paintMusic() {
     const box = document.querySelector('#wrMusic');
     if (!box) return;
     const on = Music.playing;
+    const now = [Tracks.list.find((t) => t.file === Tracks.cur && Tracks.playing), Freqs.list.find((t) => t.file === Freqs.cur && Freqs.playing)].filter(Boolean).map((t) => t.title);
+    const layer = (L, name, id, empty) => `<div class="mx-sec"><div class="mx-h"><span>${name}</span>
+        ${L.list.length ? `<input type="range" class="wr-vol" data-vol="${id}" min="0" max="1" step="0.01" value="${L.vol}" title="Volume">` : ''}</div>
+      ${L.list.length ? `<div class="mx-list"><button class="mx-opt ${!L.playing ? 'on' : ''}" data-pick="${id}" data-file="">Off</button>${L.list.map((t) => `<button class="mx-opt ${L.playing && L.cur === t.file ? 'on' : ''}" data-pick="${id}" data-file="${esc(t.file)}" title="${esc(t.note || t.title)}">${esc(t.title)}</button>`).join('')}</div>` : `<div class="mx-empty">${empty}</div>`}</div>`;
     box.className = 'wr-music' + (on ? ' on' : '');
-    box.innerHTML = `<button class="wr-pill ${on ? 'on' : ''}" id="wrMusicBtn" title="Calm music to help you focus"><span class="dot"></span>Focus music</button>
-      ${on ? `<span class="wr-track" title="${esc(Music.title)}">${esc(Music.title)}</span>
-      ${Music.count > 1 ? '<button class="wr-skip" id="wrSkip" title="Next song">›</button>' : ''}
-      <input type="range" class="wr-vol" id="wrVol" min="0" max="1" step="0.01" value="${Music.vol}" title="Volume">` : ''}`;
-    box.querySelector('#wrMusicBtn').addEventListener('click', () => {
-      if (Music.playing) { Music.stop(); Store.set('focusMusic', false); }
-      else if (Music.start()) Store.set('focusMusic', true);
-      else B.toast('Focus music is on its way. It arrives in a little update soon ✦', 3200);
-    });
-    const sk = box.querySelector('#wrSkip'); if (sk) sk.addEventListener('click', () => Music.skip(1));
-    const v = box.querySelector('#wrVol'); if (v) v.addEventListener('input', () => Music.setVol(+v.value));
+    box.innerHTML = `<button class="wr-pill ${on ? 'on' : ''}" id="wrMusicBtn" title="Music and frequencies to help you focus"><span class="dot"></span>Focus sound</button>
+      ${on && now.length ? `<span class="wr-track" title="${esc(now.join(' + '))}">${esc(now.join(' + '))}</span>` : ''}
+      ${mixOpen ? `<div class="wr-mix">${layer(Tracks, 'Writing music', 't', 'Songs are on their way in a little update.')}${layer(Freqs, 'Frequencies', 'f', 'Frequencies are on their way in a little update.')}</div>` : ''}`;
+    box.querySelector('#wrMusicBtn').addEventListener('click', () => { mixOpen = !mixOpen; Sound.tap(); paintMusic(); });
+    box.querySelectorAll('[data-pick]').forEach((b) => b.addEventListener('click', () => {
+      const L = b.dataset.pick === 't' ? Tracks : Freqs;
+      L.pick(b.dataset.file || null);
+      Store.set('focusMusic', Music.playing);
+      setTimeout(paintMusic, 50);
+    }));
+    box.querySelectorAll('[data-vol]').forEach((v) => v.addEventListener('input', () => (v.dataset.vol === 't' ? Tracks : Freqs).setVol(+v.value)));
   }
+  document.addEventListener('click', (e) => { if (mixOpen && e.target.isConnected && !e.target.closest('#wrMusic')) { mixOpen = false; paintMusic(); } });
 
   function onInput(e) {
     const t = e.target.value;
