@@ -118,7 +118,8 @@
     box.querySelectorAll('.cal-d.sel').forEach((x) => x.classList.remove('sel'));
     const c = box.querySelector(`.cal-d[data-d="${d}"]`); if (c) c.classList.add('sel');
     const m = Sky.moon(Dates.parse(d)), list = dayOf(d);
-    const stone = (Store.get('stoneLog', {}))[d], st = stone && window.Stones && Stones.STONES.find((s) => s.id === stone);
+    // the stone she held longest that day
+    const stone = window.Stones && Stones.mostHeld ? Stones.mostHeld(d) : null;
     const prompt = (Store.get('prompts', {}))[d];
     const r = box.querySelector('#calDay');
     // every panel still showing slides away (moving fast across days can leave more than one), so none pile up
@@ -127,7 +128,7 @@
     el.innerHTML = `<div class="cal-dhead">${moonImg(d, 84, 'cal-big')}
         <div><div class="eyebrow">${esc(Dates.nice(d, { weekday: 'long' }))}</div><h3>${esc(Dates.nice(d, { month: 'long', day: 'numeric' }))}</h3>
         <div class="cal-mn">${esc(m.name)} · ${Math.round(m.illum * 100)}% lit</div></div></div>
-      ${st ? `<div class="cal-stone">${Stones.pic(st.id)}<div><span>Held</span> ${esc(st.name)}</div></div>` : ''}
+      ${stone ? `<div class="cal-stones"><div class="eyebrow">The stone you held</div><div class="cal-stone-row"><div class="cal-stone" style="--j:0">${Stones.pic(stone.id)}<div><b>${esc(stone.name)}</b><span>${esc(stone.intention || '')}</span></div></div></div></div>` : ''}
       <ul class="cal-list">${list.length ? list.map((g, i) => { const G = GAMES.find((x) => x.id === g.id); return `<li style="--c:${G.c};--j:${i}">${I(G.icon)}<span>${esc(G.name)}</span><b>${esc(g.text)}</b></li>`; }).join('')
         : `<li class="none">${Dates.diff(d, Dates.today()) === 0 ? 'Nothing yet today. The day is still yours.' : 'A quiet day.'}</li>`}</ul>
       <div class="cal-note" hidden></div>`;

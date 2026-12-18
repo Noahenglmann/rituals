@@ -90,6 +90,33 @@
   });
 
   const today = () => B.Dates.today();
+  // how long she holds each stone: stoneTime[day] is a list of { id, from, to } (ms); the open one has no 'to' yet
+  const endOfDay = (d) => { const t = new Date(d + 'T00:00:00'); t.setDate(t.getDate() + 1); return t.getTime(); };
+  function timeStop(at = Date.now()) {
+    const T = B.Store.get('stoneTime', {}); let changed = false;
+    for (const [d, list] of Object.entries(T)) for (const x of list) if (!x.to) { x.to = Math.min(at, endOfDay(d)); changed = true; }
+    if (changed) B.Store.set('stoneTime', T);
+  }
+  function timeStart(id) {
+    timeStop();
+    const T = B.Store.get('stoneTime', {}), d = today();
+    (T[d] = T[d] || []).push({ id, from: Date.now() });
+    B.Store.set('stoneTime', T);
+  }
+  // milliseconds held per stone on a day
+  function timeOn(d) {
+    const out = {}, now = Date.now(), end = endOfDay(d);
+    for (const x of (B.Store.get('stoneTime', {}))[d] || []) out[x.id] = (out[x.id] || 0) + Math.max(0, (x.to || Math.min(now, end)) - x.from);
+    return out;
+  }
+  // the stone she held longest that day (days before timing began: the one she picked)
+  function mostHeld(d) {
+    const t = timeOn(d), ids = Object.keys(t);
+    if (ids.length) return byId(ids.sort((a, b) => t[b] - t[a])[0]) || null;
+    const l = [].concat((B.Store.get('stoneLog', {}))[d] || []);
+    if (l.length) return byId(l[l.length - 1]) || null;
+    const h = B.Store.get('stone', null); return h && h.day === d ? byId(h.id) || null : null;
+  }
   function held() { const h = B.Store.get('stone', null); return h && h.day === today() ? byId(h.id) : null; }
 
   function detail(s) {
@@ -107,13 +134,15 @@
         <div class="actions">${cur && cur.id === s.id ? '<button class="btn ghost" data-close>Close</button><button class="btn ghost" id="sdLet">Set it down</button>' : `<button class="btn ghost" data-close>Not today</button><button class="btn" id="sdHold">Hold this stone today</button>`}</div>
       </div>`);
     const h = box.querySelector('#sdHold'); if (h) h.addEventListener('click', () => hold(s, box.querySelector('.sd-pic .stone-pic')));
-    const l = box.querySelector('#sdLet'); if (l) l.addEventListener('click', () => { B.Store.set('stone', null); B.closeModal(); Sound.soft(); paintBadge(); refreshHome(); });
+    const l = box.querySelector('#sdLet'); if (l) l.addEventListener('click', () => { B.Store.set('stone', null); timeStop(); B.closeModal(); Sound.soft(); paintBadge(); refreshHome(); });
   }
 
   // Selecting a stone: it lifts out of the card and floats up to the top right, where it stays all day.
   function hold(s, fromEl) {
     B.Store.set('stone', { day: today(), id: s.id });
-    { const log = B.Store.get('stoneLog', {}); log[today()] = s.id; B.Store.set('stoneLog', log); }
+    timeStart(s.id);
+    // every stone she holds is kept for the day, in the order she picked them up
+    { const log = B.Store.get('stoneLog', {}), t = today(); const day = [].concat(log[t] || []).filter((x) => x !== s.id); day.push(s.id); log[t] = day; B.Store.set('stoneLog', log); }
     const from = fromEl.getBoundingClientRect();
     const fly = document.createElement('div');
     fly.className = 'stone-fly';
@@ -210,7 +239,7 @@
     const box = document.getElementById('stoneSection');
     if (box) { box.innerHTML = section(); bind(box); }
   }
-  window.Stones = { STONES, held, pic: (id) => pic(byId(id)), open: (id) => detail(byId(id)), hasPic: (id) => !!HAS[id], gemSvg: (id) => gemSvg(byId(id)), section: () => `<div id="stoneSection">${section()}</div>`, bind: () => { const b = document.getElementById('stoneSection'); if (b) bind(b); }, paintBadge };
+  window.Stones = { STONES, held, timeOn, mostHeld, pic: (id) => pic(byId(id)), open: (id) => detail(byId(id)), hasPic: (id) => !!HAS[id], gemSvg: (id) => gemSvg(byId(id)), section: () => `<div id="stoneSection">${section()}</div>`, bind: () => { const b = document.getElementById('stoneSection'); if (b) bind(b); }, paintBadge };
   document.addEventListener('DOMContentLoaded', () => paintBadge());
   if (document.readyState !== 'loading') setTimeout(() => paintBadge(), 0);
 })();

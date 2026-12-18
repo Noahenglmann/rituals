@@ -455,3 +455,10 @@ body.modal-on main, body.modal-on .nav, body.modal-on .stone-badge { filter: blu
 .mv-turn { margin-top: 14px; display: inline-flex; align-items: center; gap: 7px; color: var(--faint); font-size: 12px; letter-spacing: 0.04em; }
 .mv-turn svg { width: 13px; height: 13px; }
 .mv-credit { margin-top: 14px; }
+/* Daily Page isn't a game: set apart by a line, in parchment and ink */
+.nav .nav-page { font-family: var(--serif); font-size: 16px; font-weight: 600; font-style: italic; letter-spacing: 0.01em; color: #efdcb6; padding: 6px 14px 6px 12px; }
+.nav .nav-page .ico, .nav .nav-page svg { color: #e9cf9a; opacity: 1; }
+.nav .nav-page:hover { color: #fbeed2; }
+.nav .nav-page.active { color: #3d2a12; }
+.nav .nav-page.active .ico, .nav .nav-page.active svg { color: #5a3d17; }
+.nav .nav-page.active ~ .nav-glow { background: linear-gradient(135deg, #fbf1dc, #ecd3a2 55%, #d9b679); box-shadow: 0 0 24px rgba(236, 211, 162, 0.45); }
