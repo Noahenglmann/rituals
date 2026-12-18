@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'">
+<title>Bubsy Daily</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/wordle.css">
+<link rel="stylesheet" href="css/cards.css">
+<link rel="stylesheet" href="css/cribbage.css">
+<link rel="stylesheet" href="css/writing.css">
+<link rel="stylesheet" href="css/puzzles.css">
+<link rel="stylesheet" href="css/blackjack.css">
+<link rel="stylesheet" href="css/sets.css">
+</head>
+<body class="night">
+  <div class="sky" aria-hidden="true">
+    <div class="aurora a1"></div><div class="aurora a2"></div><div class="aurora a3"></div>
+    <canvas id="stars"></canvas>
+  </div>
+
+  <div class="titlebar"></div>
+
+  <nav class="nav" id="nav">
+    <button data-view="home" class="active"><span class="ico">☼</span><span>Today</span></button>
+    <button data-view="wordle"><span class="ico">✦</span><span>Word</span></button>
+    <button data-view="crossword"><span class="ico">✚</span><span>Crossword</span></button>
+    <button data-view="hive"><span class="ico">⬡</span><span>Honeycomb</span></button>
+    <button data-view="cribbage"><span class="ico">☾</span><span>Cribbage</span></button>
+    <button data-view="blackjack"><span class="ico">♠</span><span>Blackjack</span></button>
+    <button data-view="sets"><span class="ico">✶</span><span>Constellations</span></button>
+    <button data-view="writing"><span class="ico">✎</span><span>300 Words</span></button>
+    <div class="nav-glow" id="navGlow"></div>
+  </nav>
+  <button class="sound-toggle" id="soundToggle" title="Sound on/off">♪</button>
+
+  <main>
+    <section class="view active" id="view-home"></section>
+    <section class="view" id="view-wordle"></section>
+    <section class="view" id="view-crossword"></section>
+    <section class="view" id="view-hive"></section>
+    <section class="view" id="view-cribbage"></section>
+    <section class="view" id="view-blackjack"></section>
+    <section class="view" id="view-sets"></section>
+    <section class="view" id="view-writing"></section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <div class="modal-back" id="modalBack"><div class="modal" id="modal"></div></div>
+
+  <script src="js/words.js"></script>
+  <script src="js/prompts.js"></script>
+  <script src="js/cross-data.js"></script>
+  <script src="js/hive-data.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/sky.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/wordle.js"></script>
+  <script src="js/cards.js"></script>
+  <script src="js/cribbage-engine.js"></script>
+  <script src="js/cribbage.js"></script>
+  <script src="js/blackjack.js"></script>
+  <script src="js/sets-engine.js"></script>
+  <script src="js/sets.js"></script>
+  <script src="js/crossword.js"></script>
+  <script src="js/hive.js"></script>
+  <script src="js/writing.js"></script>
+  <script src="js/updates.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

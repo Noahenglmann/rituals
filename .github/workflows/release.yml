@@ -1,0 +1,27 @@
+# Push a tag like v1.0.1 (matching content/version.json) to publish an update.
+# Bubsy's app sees it next time it opens and asks if she'd like it.
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check the tag matches content/version.json
+        run: |
+          V=$(node -p "require('./content/version.json').version")
+          [ "v$V" = "$GITHUB_REF_NAME" ] || { echo "Tag $GITHUB_REF_NAME doesn't match content/version.json ($V)"; exit 1; }
+      - run: npm ci --include=dev
+      - name: Build (the update message comes from content/whats-new.txt)
+        run: bash scripts/build-mac.sh
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --title "$GITHUB_REF_NAME" --notes "$(cat dist/manifest.json)"

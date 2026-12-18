@@ -1,0 +1,21 @@
+const { contextBridge, ipcRenderer } = require('electron');
+
+contextBridge.exposeInMainWorld('bubsy', {
+  isApp: true,
+  store: {
+    load: () => ipcRenderer.sendSync('store:load'),
+    save: (obj) => ipcRenderer.invoke('store:save', obj),
+  },
+  writing: {
+    list: () => ipcRenderer.invoke('writing:list'),
+    read: (date) => ipcRenderer.invoke('writing:read', date),
+    write: (date, text) => ipcRenderer.invoke('writing:write', date, text),
+    open: (date) => ipcRenderer.invoke('writing:open', date),
+  },
+  update: {
+    check: () => ipcRenderer.invoke('update:check'),
+    install: (manifest) => ipcRenderer.invoke('update:install', manifest),
+    onProgress: (cb) => ipcRenderer.on('update:progress', (e, p) => cb(p)),
+  },
+  info: () => ipcRenderer.invoke('app:info'),
+});

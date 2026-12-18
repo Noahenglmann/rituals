@@ -1,0 +1,429 @@
+MOON|Earth's natural satellite
+STAR|Twinkler in the night sky
+SUN|It rises in the east
+COMET|Icy visitor with a glowing tail
+ORBIT|Path around a planet
+LUNAR|Relating to the moon
+SOLAR|Powered by sunlight, perhaps
+VENUS|Planet named for a goddess of love
+MARS|The Red Planet
+SATURN|Ringed planet
+PLUTO|Dwarf planet, once the ninth
+NOVA|Suddenly brightening star
+GALAXY|The Milky Way, for one
+COSMOS|The whole universe
+ECLIPSE|When the moon blocks the sun
+DAWN|First light of day
+DUSK|Twilight's darker end
+TWILIGHT|Time between sunset and dark
+HALO|Ring of light around a saint's head
+AURA|Energy field around a person
+REIKI|Japanese healing practice using palm energy
+CHAKRA|One of seven energy centers
+KARMA|What goes around comes around
+ZEN|State of calm awareness
+OM|Sacred sound in meditation
+LOTUS|Flower in a classic yoga pose
+YOGA|Practice with downward dog
+CALM|Peaceful and still
+PEACE|Harmony and quiet
+HEAL|Make well again
+BREATH|Inhale and exhale
+CRYSTAL|Amethyst or quartz, to a healer
+SAGE|Herb burned to cleanse a room
+INCENSE|Fragrant smoke stick
+TAROT|Deck used for readings
+ZODIAC|Twelve-sign astrological circle
+ARIES|The Ram of the zodiac
+TAURUS|The Bull of the zodiac
+GEMINI|The Twins of the zodiac
+CANCER|The Crab of the zodiac
+LEO|Lion sign of the zodiac
+VIRGO|The Maiden of the zodiac
+LIBRA|The Scales of the zodiac
+SCORPIO|Sign with a stinger
+PISCES|The Fish of the zodiac
+OCEAN|Pacific or Atlantic
+TIDE|It rises with the moon's pull
+WAVE|Surfer's ride
+SHORE|Where land meets sea
+SAND|Beach stuff
+SHELL|Seaside find
+CORAL|Reef builder
+PEARL|Oyster's gem
+RIVER|The Nile or the Amazon
+LAKE|Body of water surrounded by land
+RAIN|Drops from the clouds
+CLOUD|Fluffy thing in the sky
+SNOW|Winter flakes
+FROST|Morning ice on the grass
+STORM|Thunder and lightning event
+WIND|Breeze, but stronger
+MIST|Light fog
+RAINBOW|Arc of seven colors
+BLOOM|Open into a flower
+PETAL|Part of a rose
+ROSE|Flower with thorns
+TULIP|Dutch spring flower
+DAISY|She loves me, she loves me not flower
+LILY|Easter flower
+IVY|Climbing vine
+FERN|Leafy forest plant without flowers
+MOSS|Soft green growth on stones
+OAK|Tree that grows from an acorn
+PINE|Evergreen with needles
+MAPLE|Syrup tree
+WILLOW|Weeping tree
+SEED|Tiny start of a plant
+ROOT|Underground part of a plant
+LEAF|It falls in autumn
+GARDEN|Place to grow vegetables
+MEADOW|Grassy field
+FOREST|Lots and lots of trees
+GROVE|Small group of trees
+HONEY|Sweet stuff from bees
+BEE|Buzzing pollinator
+OWL|Wise night bird
+DOVE|Bird of peace
+SWAN|Graceful white bird
+CROW|Black bird that caws
+ROBIN|Red-breasted songbird
+FOX|Clever red animal
+DEER|Animal with antlers
+BEAR|Grizzly, for one
+WOLF|It howls at the moon
+CAT|Purring pet
+KITTEN|Young cat
+PUPPY|Young dog
+BUNNY|Easter animal
+OTTER|Playful river swimmer
+WHALE|Biggest animal in the sea
+TURTLE|Shelled reptile
+PANDA|Black and white bamboo eater
+KOALA|Eucalyptus-munching marsupial
+TIGER|Striped big cat
+LION|King of the jungle
+ZEBRA|Striped horse relative
+HORSE|Animal you can ride
+LLAMA|Woolly Andean animal
+TEA|Chamomile or Earl Grey
+COFFEE|Morning brew
+LATTE|Espresso with steamed milk
+COCOA|Hot chocolate base
+CAKE|Birthday dessert
+PIE|Apple ___
+COOKIE|Chocolate chip treat
+BREAD|Sourdough, for one
+TOAST|Breakfast bread, browned
+JAM|Spread made from fruit
+BUTTER|It goes on toast
+LEMON|Sour yellow fruit
+LIME|Small green citrus
+MANGO|Tropical orange-fleshed fruit
+PEACH|Fuzzy summer fruit
+APPLE|Fruit a day keeps the doctor away
+BERRY|Straw or blue, for one
+GRAPE|Fruit that becomes wine
+MELON|Cantaloupe, for one
+CHERRY|Sundae topper
+OLIVE|Martini garnish
+PASTA|Spaghetti or penne
+PIZZA|Pie with pepperoni, maybe
+SOUP|Bowl of broth
+SALAD|Leafy green dish
+CHEESE|Cheddar or brie
+SUGAR|Sweetener
+SPICE|Cinnamon, for one
+MINT|Fresh herb in a mojito
+BASIL|Herb in pesto
+THYME|Herb that sounds like a clock word
+GINGER|Spicy root
+VANILLA|Classic ice cream flavor
+CANDY|Halloween haul
+HEART|Symbol of love
+LOVE|All you need, per the Beatles
+KISS|Smooch
+HUG|Warm squeeze
+SMILE|Happy face
+LAUGH|Respond to a joke
+JOY|Great happiness
+BLISS|Perfect happiness
+DREAM|What you have while you sleep
+SLEEP|Rest at night
+NAP|Afternoon snooze
+PILLOW|Head rest in bed
+BLANKET|Cozy cover
+COZY|Warm and snug
+SWEATER|Knit top for cold days
+SCARF|Neck warmer
+MITTEN|Glove without fingers
+BOOTS|Rain or snow footwear
+CANDLE|Wax light with a wick
+FIRE|Campfire's flame
+EMBER|Glowing coal
+FLAME|Candle's light
+SPARK|Tiny flash of fire
+GLOW|Soft, steady light
+SHINE|Glimmer brightly
+GLITTER|Sparkly craft stuff
+GOLD|Precious yellow metal
+SILVER|Second-place medal
+COPPER|Penny metal
+JEWEL|Precious stone
+GEM|Ruby or emerald
+RUBY|Red gemstone
+OPAL|Iridescent October birthstone
+AMBER|Fossilized tree resin
+JADE|Green stone
+ONYX|Black gemstone
+TOPAZ|November birthstone
+QUARTZ|Common crystal mineral
+RING|Wedding band
+LOCKET|Necklace that holds a photo
+CROWN|Royal headpiece
+QUEEN|Chess's most powerful piece
+KING|Piece you must protect in chess
+CASTLE|Royal fortress
+TOWER|Tall structure
+BRIDGE|It crosses a river
+ROAD|Path for cars
+PATH|Trail through the woods
+MAP|Guide for a road trip
+TRIP|Journey
+TRAVEL|Go places
+BEACH|Sandy vacation spot
+ISLAND|Land surrounded by water
+PARIS|City of Light
+ROME|Eternal City
+JAPAN|Land of the Rising Sun
+TOKYO|Japan's capital
+MUSIC|Songs and melodies
+SONG|Tune with lyrics
+PIANO|Instrument with 88 keys
+GUITAR|Six-stringed instrument
+VIOLIN|Instrument played with a bow
+FLUTE|Woodwind instrument
+DRUM|Beat it
+HARP|Angel's instrument
+DANCE|Move to the music
+BALLET|Dance in tutus
+WALTZ|Ballroom dance in three-four time
+SING|Use your voice musically
+CHOIR|Group of singers
+POEM|Verse on a page
+POET|Writer of verses
+STORY|Tale
+NOVEL|Long work of fiction
+BOOK|Something to read
+PAGE|Leaf of a book
+INK|Pen filler
+PEN|Writing tool
+PAPER|Notebook material
+DIARY|Daily journal
+LETTER|Something mailed
+WORD|Unit of language
+VERSE|Line of poetry
+RHYME|Moon and June do this
+ART|Painting or sculpture
+PAINT|Use a brush
+BRUSH|Painter's tool
+COLOR|Red, blue or green
+CANVAS|Painter's surface
+CLAY|Pottery material
+DRAW|Sketch
+SKETCH|Rough drawing
+PHOTO|Snapshot
+CAMERA|Picture taker
+MOVIE|Film
+FILM|Movie
+STAGE|Where actors perform
+GAME|Cribbage, for one
+CARDS|Deck of 52
+DECK|Pack of cards
+ACE|One-spot card
+JACK|Card for nobs in cribbage
+PEG|Cribbage scoring marker
+CRIB|Dealer's extra cribbage hand
+CHESS|Game with checkmate
+DICE|Pair of cubes in a board game
+PUZZLE|Jigsaw, for one
+CLUE|Crossword hint
+RIDDLE|Brain teaser
+QUEST|Heroic journey
+MAGIC|Hocus-pocus
+WAND|Wizard's tool
+SPELL|Witch's incantation
+FAIRY|Tinker Bell, for one
+ANGEL|Heavenly being
+WISH|Make one on a shooting star
+HOPE|Optimistic feeling
+FAITH|Belief
+GRACE|Elegance
+MERCY|Compassion
+TRUST|Belief in someone
+KIND|Nice and caring
+GENTLE|Soft and tender
+BRAVE|Courageous
+WISE|Very smart
+HAPPY|Glad
+SUNNY|Bright and cheerful
+SWEET|Sugary
+QUIET|Hushed
+SOFT|Not hard
+WARM|Nicely heated
+BRIGHT|Full of light
+GOLDEN|Like the color of the sun
+VELVET|Soft, plush fabric
+SILK|Smooth fabric from worms
+LACE|Delicate fabric with holes
+LINEN|Light summer fabric
+WOOL|Sheep's coat
+QUILT|Patchwork bedcover
+HOME|Where the heart is
+HOUSE|Place to live
+DOOR|Way into a room
+WINDOW|Glass pane in a wall
+ROOF|Top of a house
+GATE|Fence opening
+CABIN|Cottage in the woods
+NEST|Bird's home
+HIVE|Bee's home
+DEN|Fox's home
+SOFA|Couch
+CHAIR|Seat with legs
+TABLE|Dining furniture
+LAMP|Bedside light
+CLOCK|Time teller
+HOUR|Sixty minutes
+DAY|Twenty-four hours
+WEEK|Seven days
+MONTH|About four weeks
+YEAR|Twelve months
+TODAY|This very day
+NIGHT|Time for stars
+NOON|Midday
+MORNING|Time for breakfast
+EVENING|Time after sunset
+SPRING|Season of blossoms
+SUMMER|Warmest season
+AUTUMN|Season of falling leaves
+WINTER|Season of snow
+APRIL|Month of showers
+JUNE|Month for weddings
+MAY|Month after April
+FRIDAY|Day before Saturday
+SUNDAY|Day named after the sun
+MONDAY|Day named after the moon
+EARTH|Our home planet
+WORLD|The globe
+SKY|It's blue on a sunny day
+SPACE|The final frontier
+ROCKET|Spaceship launcher
+ALIEN|Visitor from another planet
+PLANET|Jupiter or Neptune
+ASTRAL|Of the stars
+CELESTIAL|Heavenly
+METEOR|Shooting star
+CRATER|Dent on the moon
+TELESCOPE|Stargazer's tool
+DIPPER|Big or Little constellation
+ORION|Hunter constellation with a belt
+NEBULA|Cloud of gas in space
+SUNRISE|Morning event in the east
+SUNSET|Evening event in the west
+SHADOW|Dark shape you cast
+LIGHT|Opposite of dark
+DARK|Without light
+ECHO|Sound bouncing back
+WHISPER|Speak very softly
+SECRET|Something kept hidden
+MYSTERY|Whodunit
+SPIRIT|Soul
+SOUL|Inner self
+MIND|Where thoughts happen
+BODY|Head to toe
+HEALTH|Wellness
+ENERGY|Vital force
+FLOW|Go with it
+BALANCE|Yin and yang, together
+HARMONY|Musical agreement
+UNITY|Oneness
+INTENT|Purpose
+MANTRA|Repeated meditative phrase
+GURU|Spiritual teacher
+TEMPLE|Place of worship
+SHRINE|Sacred spot
+ALTAR|Sacred table
+PRAYER|Words to the heavens
+BLESS|Say after a sneeze
+GIFT|Present
+BOW|Ribbon on a present
+RIBBON|Hair tie, maybe
+PARTY|Celebration
+CHEERS|Toast word
+WINE|Merlot or chardonnay
+JUICE|Orange drink
+WATER|H2O
+MILK|Cookie's partner
+ICE|Frozen water
+STEAM|Hot water vapor
+BUBBLE|Soapy sphere
+BATH|Tub soak
+SOAP|Bubble maker
+SPA|Relaxing retreat
+OIL|Lavender essential ___
+LAVENDER|Purple calming herb
+JASMINE|Fragrant white flower
+VIOLET|Purple flower
+LILAC|Pale purple flower
+IRIS|Flower or part of the eye
+POPPY|Red flower
+ORCHID|Exotic flower
+PEONY|Big fluffy bloom
+SUNFLOWER|Tall yellow flower that follows the sun
+CACTUS|Prickly desert plant
+DESERT|Sahara, for one
+CANYON|Grand one in Arizona
+MOUNTAIN|Everest, for one
+HILL|Small mountain
+VALLEY|Low land between hills
+CAVE|Bat's home
+STONE|Rock
+PEBBLE|Little rock
+CLIFF|Steep edge
+COAST|Seashore
+HARBOR|Port for boats
+BOAT|Sailboat or rowboat
+SAIL|Catch the wind
+ANCHOR|Ship's stopper
+NORTH|Direction of the pole star
+SOUTH|Opposite of north
+EAST|Where the sun rises
+WEST|Where the sun sets
+COMPASS|Direction finder
+ARROW|Archer's shot
+BOW|Archer's tool
+KITE|Flyer on a string
+BALLOON|Party floater
+FEATHER|Bird covering
+WING|Flying part of a bird
+FLY|Soar
+SOAR|Fly high
+FLOAT|Drift on water
+DRIFT|Float along
+SWIM|Move through water
+RUN|Jog fast
+WALK|Stroll
+HIKE|Long walk in nature
+SKIP|Hop along
+JUMP|Leap
+REST|Take a break
+RELAX|Unwind
+BREATHE|Inhale and exhale
+LISTEN|Pay attention with your ears
+SEE|Look at
+TOUCH|Feel
+HEAR|Listen to
+TASTE|Savor
+SMELL|Sniff
+SENSE|Sixth one is intuition

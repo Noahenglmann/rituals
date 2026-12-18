@@ -1,0 +1,164 @@
+// Bubsy Daily: the Mac app shell.
+// It shows the web content (games, writing) and keeps it up to date from GitHub.
+const { app, BrowserWindow, ipcMain, shell, Menu, nativeTheme } = require('electron');
+const path = require('path');
+const fs = require('fs');
+const os = require('os');
+const updater = require('./updater');
+
+app.setName('Bubsy Daily');
+nativeTheme.themeSource = 'dark';
+
+const BUNDLED_CONTENT = path.join(__dirname, '..', 'content');
+const USER = () => app.getPath('userData');
+const DATA_FILE = () => path.join(USER(), 'bubsy-data.json');
+const WRITING_DIR = () => path.join(app.getPath('documents'), 'Daily Writing');
+
+let win = null;
+
+// ---------- which content to show ----------
+function readVersion(dir) {
+  try { return JSON.parse(fs.readFileSync(path.join(dir, 'version.json'), 'utf8')).version; } catch { return null; }
+}
+function activeContentDir() {
+  // Use a downloaded update if it is newer than what shipped inside the app.
+  const bundledV = readVersion(BUNDLED_CONTENT) || '0.0.0';
+  try {
+    const active = JSON.parse(fs.readFileSync(path.join(USER(), 'content', 'active.json'), 'utf8'));
+    const dir = path.join(USER(), 'content', active.version);
+    if (fs.existsSync(path.join(dir, 'index.html')) && updater.newer(active.version, bundledV)) return dir;
+  } catch {}
+  return BUNDLED_CONTENT;
+}
+
+// ---------- window ----------
+function createWindow() {
+  win = new BrowserWindow({
+    width: 1200, height: 820, minWidth: 980, minHeight: 700,
+    title: 'Bubsy Daily',
+    titleBarStyle: 'hiddenInset',
+    trafficLightPosition: { x: 18, y: 18 },
+    backgroundColor: '#0b0a1f',
+    show: false,
+    webPreferences: {
+      preload: path.join(__dirname, 'preload.js'),
+      contextIsolation: true,
+      nodeIntegration: false,
+      spellcheck: true,
+    },
+  });
+  loadContent();
+  win.once('ready-to-show', () => win.show());
+  // Links open in her browser, never inside the app.
+  win.webContents.setWindowOpenHandler(({ url }) => { shell.openExternal(url); return { action: 'deny' }; });
+  win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith('file://')) { e.preventDefault(); shell.openExternal(url); } });
+  // If an update is somehow broken, fall back to the version inside the app.
+  win.webContents.on('did-fail-load', () => {
+    if (win.__usingFallback) return;
+    win.__usingFallback = true;
+    try { fs.rmSync(path.join(USER(), 'content', 'active.json'), { force: true }); } catch {}
+    win.loadFile(path.join(BUNDLED_CONTENT, 'index.html'));
+  });
+  win.on('closed', () => { win = null; });
+}
+function loadContent() {
+  win.loadFile(path.join(activeContentDir(), 'index.html'));
+}
+
+// ---------- data store (game progress, streaks, settings) ----------
+ipcMain.on('store:load', (e) => {
+  try { e.returnValue = JSON.parse(fs.readFileSync(DATA_FILE(), 'utf8')); }
+  catch {
+    // Try the backup before giving up.
+    try { e.returnValue = JSON.parse(fs.readFileSync(DATA_FILE() + '.bak', 'utf8')); } catch { e.returnValue = {}; }
+  }
+});
+ipcMain.handle('store:save', (e, obj) => {
+  const file = DATA_FILE();
+  const tmp = file + '.tmp';
+  fs.writeFileSync(tmp, JSON.stringify(obj));
+  if (fs.existsSync(file)) fs.copyFileSync(file, file + '.bak');
+  fs.renameSync(tmp, file);
+  return true;
+});
+
+// ---------- 300 words a day ----------
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+function ensureWritingDir() { fs.mkdirSync(WRITING_DIR(), { recursive: true }); return WRITING_DIR(); }
+function countWords(t) { const m = t.trim().match(/\S+/g); return m ? m.length : 0; }
+ipcMain.handle('writing:list', () => {
+  const dir = ensureWritingDir();
+  const out = {};
+  for (const f of fs.readdirSync(dir)) {
+    const m = f.match(/^(\d{4}-\d{2}-\d{2})\.txt$/);
+    if (!m) continue;
+    try { out[m[1]] = countWords(fs.readFileSync(path.join(dir, f), 'utf8')); } catch {}
+  }
+  return out;
+});
+ipcMain.handle('writing:read', (e, date) => {
+  if (!DATE_RE.test(date)) return '';
+  try { return fs.readFileSync(path.join(ensureWritingDir(), date + '.txt'), 'utf8'); } catch { return ''; }
+});
+ipcMain.handle('writing:write', (e, date, text) => {
+  if (!DATE_RE.test(date) || typeof text !== 'string') return false;
+  const file = path.join(ensureWritingDir(), date + '.txt');
+  if (!text.trim() && !fs.existsSync(file)) return true; // don't create empty files
+  fs.writeFileSync(file + '.tmp', text);
+  fs.renameSync(file + '.tmp', file);
+  return true;
+});
+ipcMain.handle('writing:open', (e, date) => {
+  const dir = ensureWritingDir();
+  if (date && DATE_RE.test(date) && fs.existsSync(path.join(dir, date + '.txt'))) shell.showItemInFolder(path.join(dir, date + '.txt'));
+  else shell.openPath(dir);
+});
+
+// ---------- updates ----------
+ipcMain.handle('update:check', async () => {
+  const contentVersion = readVersion(activeContentDir()) || '0.0.0';
+  return updater.check({ contentVersion, shellVersion: app.getVersion() });
+});
+ipcMain.handle('update:install', async (e, manifest) => {
+  const send = (p) => { if (win && !win.isDestroyed()) win.webContents.send('update:progress', p); };
+  const res = await updater.install(manifest, {
+    shellVersion: app.getVersion(),
+    userData: USER(),
+    appBundle: currentAppBundle(),
+    onProgress: send,
+  });
+  if (res.type === 'content') { setTimeout(() => loadContent(), 600); }
+  if (res.type === 'app') { setTimeout(() => app.exit(0), 400); }
+  return res;
+});
+ipcMain.handle('app:info', () => ({
+  shellVersion: app.getVersion(),
+  contentVersion: readVersion(activeContentDir()),
+  platform: process.platform,
+  writingDir: WRITING_DIR(),
+}));
+function currentAppBundle() {
+  // .../Bubsy Daily.app/Contents/MacOS/Bubsy Daily  ->  .../Bubsy Daily.app
+  const exe = app.getPath('exe');
+  const i = exe.indexOf('.app/');
+  return i > 0 ? exe.slice(0, i + 4) : null;
+}
+
+// ---------- app lifecycle ----------
+if (!app.requestSingleInstanceLock()) {
+  app.quit();
+} else {
+  app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
+  app.whenReady().then(() => {
+    Menu.setApplicationMenu(Menu.buildFromTemplate([
+      { label: 'Bubsy Daily', submenu: [{ role: 'about' }, { type: 'separator' }, { role: 'hide' }, { role: 'hideOthers' }, { type: 'separator' }, { role: 'quit' }] },
+      { label: 'Edit', submenu: [{ role: 'undo' }, { role: 'redo' }, { type: 'separator' }, { role: 'cut' }, { role: 'copy' }, { role: 'paste' }, { role: 'selectAll' }] },
+      { label: 'View', submenu: [{ role: 'togglefullscreen' }, { role: 'resetZoom' }, { role: 'zoomIn' }, { role: 'zoomOut' }] },
+      { label: 'Window', submenu: [{ role: 'minimize' }, { role: 'zoom' }, { role: 'close' }] },
+    ]));
+    app.setAboutPanelOptions({ applicationName: 'Bubsy Daily', applicationVersion: app.getVersion(), credits: 'Made with love, for Bubsy.' });
+    createWindow();
+  });
+  app.on('activate', () => { if (!win) createWindow(); });
+  app.on('window-all-closed', () => app.quit());
+}

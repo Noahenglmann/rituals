@@ -1,0 +1,122 @@
+/* Today: greeting, moon, a Reiki thought for the day, and the games. */
+(function () {
+  const { Dates, esc } = B;
+  const PRINCIPLES = [
+    'Just for today, I will not worry.',
+    'Just for today, I will not be angry.',
+    'Just for today, I will be grateful.',
+    'Just for today, I will do my work honestly.',
+    'Just for today, I will be kind to every living thing.',
+  ];
+  const CHAKRAS = [
+    { name: 'Solar Plexus', color: '#ffd76a', note: 'Your inner sun. I am confident, warm and whole.' },        // Sun
+    { name: 'Third Eye', color: '#7f8cff', note: 'Moon day. I trust what I quietly know.' },                   // Mon
+    { name: 'Root', color: '#ff7a7a', note: 'Feet on the earth. I am safe, steady and held.' },               // Tue
+    { name: 'Throat', color: '#6fd0ff', note: 'My voice matters. I speak and write my truth.' },              // Wed
+    { name: 'Sacral', color: '#ffad6a', note: 'Creative waters flow. I let joy in.' },                         // Thu
+    { name: 'Heart', color: '#7ff0b2', note: 'Green light of the heart. I give and receive love easily.' },   // Fri
+    { name: 'Crown', color: '#d1a8ff', note: 'Open to the stars. I am connected to everything.' },           // Sat
+  ];
+  const GAMES = [
+    { id: 'wordle', title: 'Daily Word', glyph: '✦', sub: 'Six tries to find the day’s five-letter word.', orb: 'radial-gradient(circle at 35% 35%, #c6fbe4, #3fc7a0 45%, transparent 70%)' },
+    { id: 'crossword', title: 'Mini Crossword', glyph: '✚', sub: 'A small, cozy crossword for every day.', orb: 'radial-gradient(circle at 35% 35%, #d6ecff, #4f8fff 45%, transparent 70%)' },
+    { id: 'hive', title: 'Honeycomb', glyph: '⬡', sub: 'Seven letters. How many words can you find?', orb: 'radial-gradient(circle at 35% 35%, #e7ffd6, #6fd08a 45%, transparent 70%)' },
+    { id: 'cribbage', title: 'Cribbage', glyph: '☾', sub: 'A relaxing game against the Moon, to 121.', orb: 'radial-gradient(circle at 35% 35%, #e6f3ff, #6aa6d8 40%, transparent 70%)' },
+    { id: 'blackjack', title: 'Blackjack', glyph: '♠', sub: 'A calm table, and a coach to teach you counting.', orb: 'radial-gradient(circle at 35% 35%, #dff7ff, #3aa0c8 45%, transparent 70%)' },
+    { id: 'sets', title: 'Constellations', glyph: '✶', sub: 'Collect three star sets before the computers do.', orb: 'radial-gradient(circle at 35% 35%, #e3ffef, #2fae86 45%, transparent 70%)' },
+    { id: 'writing', title: '300 Words', glyph: '✎', sub: 'Write 300 words today. Good or bad, you wrote.', orb: 'radial-gradient(circle at 35% 35%, #d7fff6, #2bc4c9 45%, transparent 70%)' },
+  ];
+
+  function greeting() {
+    const h = new Date().getHours();
+    if (h < 5) return 'Hello, night owl';
+    if (h < 12) return 'Good morning';
+    if (h < 17) return 'Good afternoon';
+    if (h < 21) return 'Good evening';
+    return 'Good night';
+  }
+
+  function render() {
+    const el = document.getElementById('view-home');
+    const today = Dates.today();
+    const now = new Date();
+    const m = Sky.moon(now), s = Sky.sunSign(now);
+    const dayIndex = Dates.diff(today, '2026-01-01');
+    const principle = PRINCIPLES[((dayIndex % 5) + 5) % 5];
+    const ch = CHAKRAS[now.getDay()];
+    const daysToFull = Math.round(m.toFull);
+    const fullLine = m.name === 'Full Moon' ? 'The moon is full tonight' : daysToFull <= 1 ? 'Full moon tomorrow' : `Full moon in ${daysToFull} days`;
+
+    el.innerHTML = `
+      <div class="home">
+        <div class="hero">
+          <div class="greet">
+            <div class="eyebrow">${esc(Dates.nice(today, { weekday: 'long' }))}</div>
+            <h1>${greeting()},<br><em>Bubsy</em></h1>
+            <div class="date">${esc(Dates.nice(today, { month: 'long', day: 'numeric', year: 'numeric' }))} · Sun in ${s.sign} ${s.glyph}</div>
+            <div class="principle">
+              <div class="eyebrow">Reiki thought for today</div>
+              <p>${esc(principle)}</p>
+            </div>
+          </div>
+          <div class="glass moon-card">
+            <canvas id="homeMoon"></canvas>
+            <div>
+              <div class="eyebrow">Tonight’s moon</div>
+              <h3>${m.name}</h3>
+              <div class="meta">
+                <b>${Math.round(m.illum * 100)}%</b> lit · Moon in <b>${m.sign}</b> ${m.signGlyph}<br>
+                ${fullLine}
+              </div>
+              <div class="chakra-row">
+                <span class="chakra-dot" style="color:${ch.color}"></span>
+                <div class="meta"><b>${ch.name} chakra</b><br>${esc(ch.note)}</div>
+              </div>
+              <button class="btn ghost small breathe-btn" id="breatheBtn">Take a minute to breathe</button>
+            </div>
+          </div>
+        </div>
+        <div class="section-title"><h2>Today’s little rituals</h2></div>
+        <div class="cards">
+          ${GAMES.map((g) => {
+            const st = (B.views[g.id] && B.views[g.id].status) ? B.views[g.id].status() : { text: '', done: false };
+            return `<button class="glass game-card" data-go="${g.id}">
+              <div class="orb" style="background:${g.orb}"></div>
+              <div class="glyph">${g.glyph}</div>
+              <h3>${g.title}</h3>
+              <div class="sub">${g.sub}</div>
+              <div class="status"><span class="pill ${st.done ? 'done' : ''}">${esc(st.text)}</span>${st.extra ? `<span style="color:var(--muted);font-weight:500">${esc(st.extra)}</span>` : ''}</div>
+            </button>`;
+          }).join('')}
+        </div>
+      </div>`;
+    Sky.drawMoon(el.querySelector('#homeMoon'), m.phase, 150);
+    el.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => { Sound.tap(); B.go(b.dataset.go); }));
+    el.querySelector('#breatheBtn').addEventListener('click', breathe);
+  }
+
+  function breathe() {
+    const box = B.modal(`
+      <div class="breath-wrap">
+        <div class="eyebrow">One minute · Breathe with the light</div>
+        <div class="breath-orb" id="orb"></div>
+        <div class="breath-text" id="btxt">Settle in…</div>
+        <button class="btn ghost small" data-close>I’m done</button>
+      </div>`, { close: () => clearInterval(timer) });
+    const orb = box.querySelector('#orb'), txt = box.querySelector('#btxt');
+    let n = 0, timer = null;
+    const steps = [['Breathe in…', 1, 4000], ['Hold…', 1, 2000], ['Breathe out…', 0.55, 5000]];
+    function step() {
+      const [label, scale, ms] = steps[n % 3];
+      if (!document.getElementById('modalBack').classList.contains('show')) return;
+      txt.textContent = label; orb.style.transitionDuration = ms + 'ms'; orb.style.transform = `scale(${scale})`;
+      if (n % 3 === 0) Sound.bowl(196);
+      n++;
+      if (n >= 15) { txt.textContent = 'Beautiful. Carry this calm with you.'; orb.style.transform = 'scale(0.8)'; return; }
+      timer = setTimeout(step, ms);
+    }
+    setTimeout(step, 900);
+  }
+
+  B.views.home = { render, onShow: render };
+})();

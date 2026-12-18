@@ -1,0 +1,23 @@
+{
+  "name": "bubsy-daily",
+  "version": "1.0.0",
+  "description": "Bubsy Daily",
+  "main": "shell/main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack": "bash scripts/build-mac.sh"
+  },
+  "author": "Noah",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "adm-zip": "^0.6.1"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "an-array-of-english-words": "^2.0.0",
+    "electron": "^37.10.3",
+    "wordlist-english": "^1.2.1"
+  },
+  "productName": "Bubsy Daily",
+  "private": true
+}

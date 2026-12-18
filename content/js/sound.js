@@ -1,0 +1,56 @@
+/* Soft synthesized sounds: chimes, singing bowls, card taps. No audio files needed. */
+(function () {
+  let ac = null, master = null;
+  let on = B.Store.get('sound', true);
+  function ctx() {
+    if (!ac) {
+      ac = new (window.AudioContext || window.webkitAudioContext)();
+      master = ac.createGain(); master.gain.value = 0.55; master.connect(ac.destination);
+    }
+    if (ac.state === 'suspended') ac.resume();
+    return ac;
+  }
+  function tone(freq, { type = 'sine', dur = 0.6, vol = 0.2, attack = 0.005, delay = 0, detune = 0 } = {}) {
+    if (!on) return;
+    const a = ctx(), t = a.currentTime + delay;
+    const o = a.createOscillator(), g = a.createGain();
+    o.type = type; o.frequency.value = freq; o.detune.value = detune;
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(vol, t + attack);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.05);
+  }
+  function noise({ dur = 0.05, vol = 0.12, freq = 2500, q = 1, delay = 0 } = {}) {
+    if (!on) return;
+    const a = ctx(), t = a.currentTime + delay;
+    const buf = a.createBuffer(1, Math.ceil(a.sampleRate * dur), a.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
+    const s = a.createBufferSource(); s.buffer = buf;
+    const f = a.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = q;
+    const g = a.createGain(); g.gain.value = vol;
+    s.connect(f); f.connect(g); g.connect(master); s.start(t);
+  }
+  const PENT = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.5];
+  const Sound = {
+    get on() { return on; },
+    toggle() { on = !on; B.Store.set('sound', on); return on; },
+    tap() { noise({ dur: 0.04, vol: 0.12, freq: 3200, q: 0.8 }); },
+    key() { noise({ dur: 0.03, vol: 0.06, freq: 4200, q: 1.2 }); },
+    card() { noise({ dur: 0.07, vol: 0.16, freq: 1800, q: 0.6 }); tone(180, { dur: 0.08, vol: 0.05 }); },
+    flip(i = 0) { tone(PENT[i % PENT.length], { dur: 0.35, vol: 0.07, delay: 0, type: 'triangle' }); noise({ dur: 0.03, vol: 0.05, freq: 5000 }); },
+    peg() { tone(1400, { dur: 0.09, vol: 0.06, type: 'triangle' }); noise({ dur: 0.04, vol: 0.1, freq: 900, q: 2 }); },
+    chime(n = 1) { for (let i = 0; i < Math.min(n, 6); i++) tone(PENT[(i * 2) % PENT.length] * 1, { dur: 1.2, vol: 0.09, delay: i * 0.07 }); },
+    sparkle() { [0, 2, 4, 5, 7].forEach((p, i) => tone(PENT[p], { dur: 1.4, vol: 0.08, delay: i * 0.08 })); },
+    win() { [0, 2, 4, 7, 5, 7].forEach((p, i) => { tone(PENT[p], { dur: 1.6, vol: 0.1, delay: i * 0.11 }); tone(PENT[p] / 2, { dur: 1.6, vol: 0.05, delay: i * 0.11 }); }); },
+    soft() { tone(330, { dur: 0.25, vol: 0.07, type: 'triangle' }); tone(311, { dur: 0.3, vol: 0.05, delay: 0.08, type: 'triangle' }); },
+    bowl(f = 220) {
+      // singing bowl: a few inharmonic partials with a long, slow fade
+      tone(f, { dur: 6, vol: 0.12, attack: 0.02 });
+      tone(f * 2.71, { dur: 4.5, vol: 0.05, attack: 0.02, detune: 4 });
+      tone(f * 5.1, { dur: 3, vol: 0.025, attack: 0.02 });
+      tone(f * 1.003, { dur: 6, vol: 0.08, attack: 0.02 });
+    },
+  };
+  window.Sound = Sound;
+})();

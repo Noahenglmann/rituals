@@ -1,0 +1,65 @@
+.crib { max-width: 1060px; margin: 0 auto; }
+.crib .game-head { max-width: none; }
+.cb-board { padding: 8px 18px 6px; margin-bottom: 12px; position: relative; }
+.cb-board svg { width: 100%; height: auto; display: block; }
+.cb-board .hole { fill: rgba(255, 255, 255, 0.13); }
+.cb-board .hole.five { fill: rgba(255, 255, 255, 0.2); }
+.cb-board .lane-me { stroke: rgba(143, 240, 200, 0.12); }
+.cb-board .lane-ai { stroke: rgba(140, 200, 255, 0.12); }
+.cb-board .score-me, .cb-board .score-ai { font-family: var(--serif); font-size: 36px; }
+.cb-board .score-me { fill: var(--mint2); }
+.cb-board .score-ai { fill: var(--lav2); }
+.cb-board .lbl { font-family: var(--sans); font-size: 11px; letter-spacing: 0.18em; fill: var(--faint); text-transform: uppercase; }
+.cb-board .peg-me { fill: #c6fbe4; filter: url(#glowMe); }
+.cb-board .peg-ai { fill: #cfe6ff; filter: url(#glowAi); }
+.cb-board .peg-back { opacity: 0.45; }
+
+.cb-table { display: grid; grid-template-columns: 1fr 230px; gap: 16px; }
+.cb-felt { padding: 14px 20px 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 4px; }
+.cb-hand { display: flex; justify-content: center; gap: 10px; min-height: 128px; align-items: flex-end; position: relative; z-index: 3; }
+.cb-hand.ai { min-height: 80px; align-items: flex-start; z-index: 1; }
+.cb-hand.ai .pcard { --cw: 56px; margin: 0 -14px; }
+.cb-hand.me .pcard { --cw: 88px; }
+.cb-mid { display: flex; align-items: center; justify-content: center; gap: 28px; min-height: 130px; position: relative; z-index: 2; }
+.cb-pile { display: flex; align-items: center; min-width: 260px; justify-content: center; }
+.cb-pile .pcard { --cw: 70px; margin-left: -42px; }
+.cb-pile .pcard:first-child { margin-left: 0; }
+.cb-pile .pcard.mine { transform: translateY(10px); }
+.cb-pile .pcard.theirs { transform: translateY(-10px); }
+.cb-pile .pcard.old { filter: brightness(0.5); }
+.cb-count { text-align: center; min-width: 110px; }
+.cb-count .n { font-family: var(--serif); font-size: 46px; line-height: 1; }
+.cb-count .t { font-size: 11px; letter-spacing: 0.2em; color: var(--faint); text-transform: uppercase; }
+.cb-starter { text-align: center; }
+.cb-starter .pcard { --cw: 66px; margin: 0 auto 4px; }
+.cb-starter .t { font-size: 11px; letter-spacing: 0.2em; color: var(--faint); text-transform: uppercase; }
+.cb-bar { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 48px; margin-top: 8px; }
+.cb-msg { font-family: var(--serif); font-size: 24px; font-style: italic; color: var(--ink); text-align: center; }
+
+.cb-side { padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+.cb-side .eyebrow { margin-bottom: 4px; }
+.cb-crib { display: flex; justify-content: center; min-height: 92px; }
+.cb-crib .pcard { --cw: 56px; margin-left: -38px; }
+.cb-crib .pcard:first-child { margin-left: 0; }
+.cb-log { font-size: 13.5px; color: var(--muted); line-height: 1.65; overflow: auto; max-height: 260px; }
+.cb-log div { animation: fadeUp 0.5s var(--ease) both; }
+.cb-log b { color: var(--ink); font-weight: 600; }
+.cb-log .me b { color: var(--mint2); }
+.cb-log .ai b { color: var(--lav2); }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } }
+
+.float-pts {
+  position: fixed; z-index: 30; pointer-events: none; font-family: var(--serif); font-size: 30px; font-style: italic;
+  color: var(--mint2); text-shadow: 0 0 20px rgba(143, 240, 200, 0.7); animation: floatUp 1.8s var(--ease) forwards; white-space: nowrap;
+  transform: translateX(-50%);
+}
+.float-pts.ai { color: var(--lav2); text-shadow: 0 0 20px rgba(140, 200, 255, 0.7); }
+@keyframes floatUp { 0% { opacity: 0; transform: translate(-50%, 10px); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -60px); } }
+
+.count-list { text-align: left; margin: 8px 0 4px; }
+.count-list .ci { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; animation: fadeUp 0.4s var(--ease) both; }
+.count-list .ci span:last-child { color: var(--mint2); font-weight: 600; }
+.count-total { font-family: var(--serif); font-size: 26px; margin-top: 10px; }
+.show-cards { display: flex; justify-content: center; gap: 8px; margin: 6px 0 4px; }
+.show-cards .pcard { --cw: 64px; }
+.show-cards .pcard.starter { margin-left: 14px; }
