@@ -31,23 +31,46 @@
     const g = a.createGain(); g.gain.value = vol;
     s.connect(f); f.connect(g); g.connect(master); s.start(t);
   }
+  // Recorded sounds: content/sounds/<name>.mp3. Each one that exists replaces the built-in synth version.
+  const BUF = {};
+  const FILES = ['ui-tap', 'ui-soft', 'chime', 'sparkle', 'win', 'singing-bowl', 'key-tap', 'card-deal', 'card-flip', 'chip', 'peg',
+    'type-key-1', 'type-key-2', 'type-key-3', 'type-space', 'type-enter', 'type-backspace', 'burn', 'stone-hold'];
+  function loadSamples() {
+    const a = ctx();
+    FILES.forEach((f) => {
+      const x = new XMLHttpRequest(); x.open('GET', 'sounds/' + f + '.mp3'); x.responseType = 'arraybuffer';
+      x.onload = () => { if (x.response && x.response.byteLength) a.decodeAudioData(x.response, (b) => { BUF[f] = b; }, () => {}); };
+      x.onerror = () => {}; x.send();
+    });
+  }
+  // plays the recording if there is one; returns false so the caller can fall back to the synth
+  function sample(name, { vol = 1, force = false } = {}) {
+    const b = BUF[name]; if (!b) return false;
+    if (!on && !force) return true;
+    const a = ctx(), src = a.createBufferSource(), g = a.createGain();
+    src.buffer = b; g.gain.value = vol; src.connect(g); g.connect(master); src.start();
+    return true;
+  }
+  setTimeout(() => { try { loadSamples(); } catch {} }, 600);
   const PENT = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.5];
   const Sound = {
     get on() { return on; },
     toggle() { on = !on; B.Store.set('sound', on); return on; },
-    tap() { noise({ dur: 0.04, vol: 0.12, freq: 3200, q: 0.8 }); },
-    key() { noise({ dur: 0.03, vol: 0.06, freq: 4200, q: 1.2 }); },
-    card() { noise({ dur: 0.07, vol: 0.16, freq: 1800, q: 0.6 }); tone(180, { dur: 0.08, vol: 0.05 }); },
-    flip(i = 0) { tone(PENT[i % PENT.length], { dur: 0.35, vol: 0.07, delay: 0, type: 'triangle' }); noise({ dur: 0.03, vol: 0.05, freq: 5000 }); },
-    peg() { tone(1400, { dur: 0.09, vol: 0.06, type: 'triangle' }); noise({ dur: 0.04, vol: 0.1, freq: 900, q: 2 }); },
-    chime(n = 1) { for (let i = 0; i < Math.min(n, 6); i++) tone(PENT[(i * 2) % PENT.length] * 1, { dur: 1.2, vol: 0.09, delay: i * 0.07 }); },
-    sparkle() { [0, 2, 4, 5, 7].forEach((p, i) => tone(PENT[p], { dur: 1.4, vol: 0.08, delay: i * 0.08 })); },
-    win() { [0, 2, 4, 7, 5, 7].forEach((p, i) => { tone(PENT[p], { dur: 1.6, vol: 0.1, delay: i * 0.11 }); tone(PENT[p] / 2, { dur: 1.6, vol: 0.05, delay: i * 0.11 }); }); },
-    soft() { tone(330, { dur: 0.25, vol: 0.07, type: 'triangle' }); tone(311, { dur: 0.3, vol: 0.05, delay: 0.08, type: 'triangle' }); },
+    tap() { if (sample('ui-tap')) return; noise({ dur: 0.04, vol: 0.12, freq: 3200, q: 0.8 }); },
+    key() { if (sample('key-tap')) return; noise({ dur: 0.03, vol: 0.06, freq: 4200, q: 1.2 }); },
+    card() { if (sample('card-deal')) return; noise({ dur: 0.07, vol: 0.16, freq: 1800, q: 0.6 }); tone(180, { dur: 0.08, vol: 0.05 }); },
+    flip(i = 0) { if (sample('card-flip')) return; tone(PENT[i % PENT.length], { dur: 0.35, vol: 0.07, delay: 0, type: 'triangle' }); noise({ dur: 0.03, vol: 0.05, freq: 5000 }); },
+    peg() { if (sample('peg')) return; tone(1400, { dur: 0.09, vol: 0.06, type: 'triangle' }); noise({ dur: 0.04, vol: 0.1, freq: 900, q: 2 }); },
+    chime(n = 1) { if (sample('chime')) return; for (let i = 0; i < Math.min(n, 6); i++) tone(PENT[(i * 2) % PENT.length] * 1, { dur: 1.2, vol: 0.09, delay: i * 0.07 }); },
+    sparkle() { if (sample('sparkle')) return; [0, 2, 4, 5, 7].forEach((p, i) => tone(PENT[p], { dur: 1.4, vol: 0.08, delay: i * 0.08 })); },
+    win() { if (sample('win')) return; [0, 2, 4, 7, 5, 7].forEach((p, i) => { tone(PENT[p], { dur: 1.6, vol: 0.1, delay: i * 0.11 }); tone(PENT[p] / 2, { dur: 1.6, vol: 0.05, delay: i * 0.11 }); }); },
+    soft() { if (sample('ui-soft')) return; tone(330, { dur: 0.25, vol: 0.07, type: 'triangle' }); tone(311, { dur: 0.3, vol: 0.05, delay: 0.08, type: 'triangle' }); },
     // soft typewriter keys for the writing page. These have their own switch there,
     // so they play even when the game sounds are off.
     typeKey(kind = 'key') {
       const f = true, r = Math.random();
+      const file = kind === 'space' ? 'type-space' : kind === 'enter' ? 'type-enter' : kind === 'back' ? 'type-backspace' : 'type-key-' + (1 + Math.floor(r * 3));
+      if (sample(file, { force: true, vol: 0.8 }) || (kind === 'key' && sample('type-key-1', { force: true, vol: 0.8 }))) return;
       if (kind === 'space') { noise({ dur: 0.06, vol: 0.07, freq: 900 + r * 200, q: 0.9, force: f }); tone(140, { dur: 0.05, vol: 0.03, force: f }); }
       else if (kind === 'enter') { noise({ dur: 0.09, vol: 0.08, freq: 700, q: 0.7, force: f }); tone(1568, { dur: 0.9, vol: 0.018, delay: 0.05, force: f }); tone(2093, { dur: 0.7, vol: 0.01, delay: 0.05, force: f }); }
       else if (kind === 'back') { noise({ dur: 0.035, vol: 0.05, freq: 1500, q: 1.4, force: f }); }
@@ -55,6 +78,7 @@
     },
     // a soft fire: a breathy whoosh and a few crackles. Plays even with game sounds off (she chose to burn).
     fire(ms = 3200) {
+      if (sample('burn', { force: true })) return;
       noise({ dur: 1.6, vol: 0.05, freq: 380, q: 0.4, force: true });
       const n = Math.round(ms / 70);
       for (let i = 0; i < n; i++) if (Math.random() < 0.55) noise({ dur: 0.012 + Math.random() * 0.025, vol: 0.03 + Math.random() * 0.06, freq: 900 + Math.random() * 2600, q: 1.5, delay: i * 0.07 + Math.random() * 0.05, force: true });
@@ -70,7 +94,10 @@
       tone(PENT[0] / 2, { dur: 6, vol: 0.05, attack: 2.5, delay: 0.2, force: true });
     },
     bell() { tone(523.25, { dur: 3, vol: 0.08, force: true }); tone(784, { dur: 2.4, vol: 0.05, delay: 0.25, force: true }); tone(1046.5, { dur: 2, vol: 0.03, delay: 0.5, force: true }); },
+    chip() { if (sample('chip')) return; noise({ dur: 0.05, vol: 0.1, freq: 2200, q: 1.2 }); tone(900, { dur: 0.08, vol: 0.04, type: 'triangle' }); },
+    stone() { if (sample('stone-hold', { force: true })) return; [0, 2, 4, 7].forEach((p, i) => tone(PENT[p] * 2, { dur: 1.6, vol: 0.05, delay: 0.25 + i * 0.09, force: true })); noise({ dur: 0.9, vol: 0.04, freq: 1800, q: 0.5, force: true }); },
     bowl(f = 220) {
+      if (sample('singing-bowl')) return;
       // singing bowl: a few inharmonic partials with a long, slow fade
       tone(f, { dur: 6, vol: 0.12, attack: 0.02 });
       tone(f * 2.71, { dur: 4.5, vol: 0.05, attack: 0.02, detune: 4 });

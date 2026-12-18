@@ -119,7 +119,7 @@
     Object.assign(fly.style, { left: from.left + 'px', top: from.top + 'px', width: from.width + 'px', height: from.height + 'px', '--sc': s.c[1] });
     document.body.appendChild(fly);
     B.closeModal();
-    Sound.bowl(262);
+    Sound.stone();
     paintBadge(true);
     const badge = document.getElementById('stoneBadge');
     const to = badge.querySelector('.stone-pic').getBoundingClientRect();
@@ -132,7 +132,7 @@
       fly.remove();
       badge.classList.add('arrive');
       B.burstAt(badge.querySelector('.stone-pic'), 16, 60);
-      Sound.sparkle();
+      Sound.chime(2);
       setTimeout(() => badge.classList.remove('arrive'), 1400);
       B.toast(`You’re holding ${s.name} today. ${s.line}`, 3600);
     };

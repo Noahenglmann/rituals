@@ -246,7 +246,7 @@
   }
   function again() { if (busy) return; phase = 'bet'; dealer = []; hands = []; msg = 'Place your bet'; sub = ''; render(); }
 
-  function addChip(n) { if (phase !== 'bet') return; if (bet + n > bank) { B.toast('That’s all your stars'); return; } bet += n; Sound.tap(); render(); }
+  function addChip(n) { if (phase !== 'bet') return; if (bet + n > bank) { B.toast('That’s all your stars'); return; } bet += n; Sound.chip(); render(); }
   function clearBet() { if (phase !== 'bet') return; bet = 0; Sound.tap(); render(); }
 
   const badge = (c, hidden) => (mode === 'show' && !hidden ? `<span class="hl-badge ${hilo(c) > 0 ? 'p' : hilo(c) < 0 ? 'm' : 'z'}">${hilo(c) > 0 ? '+1' : hilo(c) < 0 ? '−1' : '0'}</span>` : '');
