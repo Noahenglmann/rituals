@@ -119,9 +119,11 @@
           <span class="wr-rsep"></span>
           <button class="wr-rb" id="wrPages" title="Your pages">${I('book-open')}</button>
           <button class="wr-rb" id="wrOpen" title="Show my writing folder">${I('folder')}</button>
+          <span class="wr-rsep"></span>
+          <button class="wr-rb wr-fs" id="wrFs" title="Full screen" aria-label="Full screen">${I('maximize-2')}</button>
+          <button class="wr-rb wr-burn ${full ? 'glow' : ''}" id="wrBurn" title="Burn this page" aria-label="Burn this page">${I('flame')}</button>
         </nav>
         <div class="glass wr-main ${full ? 'fullmoon' : ''}">
-          <div class="wr-corner"><button class="wr-ci wr-burn ${full ? 'glow' : ''}" id="wrBurn" title="Burn this page" aria-label="Burn this page">${I('flame')}</button><button class="wr-ci wr-fs" id="wrFs" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
           <div class="wr-top">
             <div><div class="eyebrow">${isToday ? 'Today · ' : ''}${esc(Dates.nice(date, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }))}</div><h1>${full ? 'Full Moon' : 'Daily Page'}</h1>
               ${notes.length > 1 ? `<div class="wr-notes">${notes.map((k) => `<button class="wr-note ${k === day ? 'on' : ''}" data-k="${k}">Entry ${noteNo(k)}</button>`).join('')}</div>` : ''}</div>
@@ -149,7 +151,7 @@
     paintMusic();
     el.querySelector('#wrPromptBtn').addEventListener('click', onPromptBtn);
     el.querySelector('#wrBreathe').addEventListener('click', breatheFirst);
-    el.querySelector('#wrFs').addEventListener('click', enterZen);
+    el.querySelector('#wrFs').addEventListener('click', () => (zen ? exitZen() : enterZen()));
     el.querySelector('#wrBurn').addEventListener('click', askBurn);
     paintTimer();
     el.querySelector('#zenExit').addEventListener('click', exitZen);
@@ -695,6 +697,7 @@
     document.body.appendChild(main);
     const rail = el.querySelector('#wrRail'); if (rail) document.body.appendChild(rail);
     document.body.classList.add('zen');
+    { const f = document.getElementById('wrFs'); if (f) { f.innerHTML = I('minimize-2'); f.title = 'Leave full screen'; } }
     Sky.pause(true); // nothing moves behind the page while she writes
     // tonight's moon, small and quiet in the top left corner; it comes into full colour when the mouse finds it
     const room = (innerWidth - 760) / 2;
@@ -716,6 +719,7 @@
   function exitZen() {
     if (!zen) return;
     zen = false;
+    { const f = document.getElementById('wrFs'); if (f) { f.innerHTML = I('maximize-2'); f.title = 'Full screen'; } }
     clearTimeout(zenIdle);
     const main = document.querySelector('body > .wr-main');
     document.body.classList.remove('zen', 'zen-ui');
