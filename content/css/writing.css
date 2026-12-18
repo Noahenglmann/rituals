@@ -405,8 +405,12 @@ body.burn-focus .titlebar ~ * .nav-glow { opacity: 0; }
 .lt-lid { filter: drop-shadow(1px 5px 5px rgba(0, 0, 0, 0.3)); }
 .lighter.in:not(.open):hover .lt-art { transform: translateY(-4px); }
 /* the lid swings up and over on its hinge, with a little bounce at the end */
-.lt-lid { transform-origin: 6.8% 37.8%; transition: transform 0.56s cubic-bezier(.25,1.45,.45,1); will-change: transform; }
-.lighter.open .lt-lid { transform: rotate(-118deg); }
+/* closing: it falls shut and stops on the case, never past it, then settles with a tiny rebound */
+.lt-lid { transform-origin: 6.8% 37.8%; transition: transform 0.36s cubic-bezier(.55,0,.85,.45); will-change: transform; }
+.lighter.shut .lt-lid { animation: ltShut 0.3s ease-out 0.36s; }
+@keyframes ltShut { 0% { transform: rotate(0deg); } 35% { transform: rotate(-4deg); } 100% { transform: rotate(0deg); } }
+/* opening: it flips up and over with a little bounce at the end */
+.lighter.open .lt-lid { transform: rotate(-118deg); transition: transform 0.56s cubic-bezier(.25,1.45,.45,1); }
 .lt-wheel { transform-origin: 83.3% 23.4%; will-change: transform; transition: transform 0.38s cubic-bezier(.12,.85,.3,1); }
 .lighter.strike .lt-art { animation: ltKick 0.22s ease-out; }
 @keyframes ltKick { 0% { transform: none; } 35% { transform: translate(-1px, 2px); } 100% { transform: none; } }
@@ -521,3 +525,18 @@ textarea::spelling-error, input::spelling-error { text-decoration: underline wav
 .ink-caret.on { opacity: 1; animation: caretBreathe 2.2s ease-in-out infinite; }
 .ink-caret.on.typing { animation: none; opacity: 1; }
 @keyframes caretBreathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.28; } }
+/* a letter as the pen draws it in */
+.ink-new { position: absolute; z-index: 1; pointer-events: none; }
+.ink-new i { position: absolute; inset: 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent 40%, #000 60%); -webkit-mask-size: 280% 100%; -webkit-mask-repeat: no-repeat;
+  animation: inkWipe 0.22s cubic-bezier(.35,.1,.45,1) both; }
+.ink-new i.flip { transform: scaleX(-1); filter: brightness(0.96) saturate(0.92); animation-name: inkWipeR; }
+.ink-new b { position: absolute; left: -4px; right: -4px; top: 6px; bottom: 4px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(120, 80, 30, 0.22), transparent); mix-blend-mode: multiply; animation: inkDry 0.6s ease-out both; }
+@keyframes inkWipe { from { -webkit-mask-position: 100% 0; } to { -webkit-mask-position: 0% 0; } }
+@keyframes inkWipeR { from { -webkit-mask-position: 0% 0; -webkit-mask-image: linear-gradient(270deg, transparent 40%, #000 60%); } to { -webkit-mask-position: 100% 0; -webkit-mask-image: linear-gradient(270deg, transparent 40%, #000 60%); } }
+@keyframes inkDry { from { opacity: 1; } to { opacity: 0; } }
+/* the pages' stand-ins for the zoom to the burn: flat pictures that glide on the graphics chip */
+.burn-clone { position: fixed; z-index: 600; pointer-events: none; will-change: transform; }
+.burn-clone .bc-shadow { position: absolute; inset: 0; width: 100%; height: 100%; will-change: opacity; }
+.burn-clone .bc-face { position: absolute; }

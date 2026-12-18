@@ -303,6 +303,36 @@
     document.addEventListener('selectionchange', () => { if (document.activeElement === ta) queue(); });
   }
 
+  // Fresh ink: each letter she types is drawn in by a quick wipe of the pen from left to right,
+  // with a faint wet sheen that dries away. A small patch of the very same parchment sits over the
+  // new letter and slides off it from the left, so what appears is her real letter, joined to the last.
+  // One tiny element per keystroke, gone in half a second, so long pages cost nothing.
+  function inkWrite(ta) {
+    ta.addEventListener('input', (e) => {
+      if (e.inputType !== 'insertText' || !e.data || e.data.length !== 1 || /\s/.test(e.data) || e.isComposing) return;
+      const s = ta.selectionStart; if (s < 1 || ta.value[s - 1] !== e.data) return;
+      if (!caretMirror) { caretMirror = document.createElement('div'); caretMirror.className = 'sheet-ta caret-mirror'; document.body.appendChild(caretMirror); }
+      const m = caretMirror, v = ta.value;
+      let end = s; while (end < v.length && !/\s/.test(v[end])) end++;
+      m.textContent = v.slice(0, s - 1);
+      const g = document.createElement('span'); g.textContent = v[s - 1]; m.appendChild(g);
+      m.appendChild(document.createTextNode(v.slice(s, end)));
+      const gx = g.offsetLeft, gy = g.offsetTop, gw = g.offsetWidth, gh = g.offsetHeight;
+      if (!gw) return;
+      const side = ta.parentElement, back = side.classList.contains('back');
+      const PADX = 2, x = ta.offsetLeft + gx, y = ta.offsetTop + gy, w = gw + PADX, SW = side.offsetWidth, SH = side.offsetHeight;
+      const ink = document.createElement('div'); ink.className = 'ink-new';
+      Object.assign(ink.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: gh + 'px' });
+      const patch = document.createElement('i');
+      const px = back ? -(SW - x - w) : -x;
+      patch.style.background = `linear-gradient(to bottom, transparent 32px, rgba(120, 88, 48, 0.1) 32px, rgba(120, 88, 48, 0.1) 33px, transparent 33px) 0 ${-gy}px / 100% 34px repeat-y, url(img/parchment.webp) ${px}px ${-y}px / ${SW}px ${SH}px no-repeat`;
+      if (back) patch.classList.add('flip');
+      ink.append(patch, document.createElement('b'));
+      ta.after(ink);
+      setTimeout(() => ink.remove(), 560);
+    });
+  }
+
   // A sheet has two sides. She can turn it over whenever she likes and write on the back.
   // In the file the back follows the front after a vertical tab on its own line.
   const BACK_BREAK = '\n\v\n';
@@ -329,7 +359,7 @@
     fa.value = front || ''; ba.value = back || '';
     if (placeholder) d.hint = magicHint(fa, () => d.hintText || placeholder);
     d.hasBack = back != null;
-    guard(fa); guard(ba); inkCaret(fa); inkCaret(ba);
+    guard(fa); guard(ba); inkCaret(fa); inkCaret(ba); inkWrite(fa); inkWrite(ba);
     d.querySelector('.sheet-flip').addEventListener('click', () => flip(d));
     return d;
   }
@@ -692,8 +722,11 @@
       if (pre) {
         Sound.paperRustle();
         await pre.paperIn(2400, { settle: false });
+        // the real page appears underneath, and the picture of it melts away over it
         finish();
-        requestAnimationFrame(() => requestAnimationFrame(() => pre.dispose()));
+        pre.canvas.style.transition = 'opacity 1s ease';
+        requestAnimationFrame(() => requestAnimationFrame(() => { pre.canvas.style.opacity = '0'; }));
+        setTimeout(() => pre.dispose(), 1150);
         return;
       }
     }
@@ -812,8 +845,25 @@
     const pre = window.BurnGL ? BurnGL.prepare({ rect: r, paper, dpr }) : null;
     if (pre) { pre.canvas.style.transition = 'none'; pre.canvas.style.opacity = '0'; }
     // All the heavy lifting is done before anything moves, so the zoom has the machine to itself.
-    // The pages get their own layers now, the rest of the page fades away, and only then the camera pulls back.
-    sheets.forEach((s) => { s.style.willChange = 'transform'; });
+    // Each page is swapped for a flat picture of itself (parchment, ink and shadow in one image), so
+    // the move is a single picture gliding on the graphics chip: no live text boxes, no blurs.
+    const M = 40;
+    const clones = sheets.map((s, i) => {
+      const w = sr[i].width, h = sr[i].height, k = Math.min(dpr, 2);
+      const face = paintSheets([s], [{ x: 0, y: 0 }], w, h, w, h, k);
+      const c = document.createElement('div'); c.className = 'burn-clone';
+      Object.assign(c.style, { left: (sr[i].left - M) + 'px', top: (sr[i].top - M) + 'px', width: (w + M * 2) + 'px', height: (h + M * 2) + 'px' });
+      // its shadow, drawn small (it is blurred anyway) and stretched, so it costs almost nothing
+      const sh = document.createElement('canvas'), q = 0.25;
+      sh.width = Math.round((w + M * 2) * q); sh.height = Math.round((h + M * 2) * q);
+      const sg = sh.getContext('2d'); sg.scale(q, q); sg.filter = `brightness(0) blur(${14 * q}px)`; sg.globalAlpha = 0.5; sg.drawImage(face, M, M + 16, w, h);
+      face.className = 'bc-face'; sh.className = 'bc-shadow';
+      Object.assign(face.style, { left: M + 'px', top: M + 'px', width: w + 'px', height: h + 'px' });
+      c.append(sh, face);
+      document.body.appendChild(c);
+      return c;
+    });
+    ta.style.visibility = 'hidden';
     document.body.classList.add('burn-focus');
     await new Promise((r2) => requestAnimationFrame(() => requestAnimationFrame(r2)));
     await new Promise((r2) => setTimeout(r2, 120));
@@ -827,18 +877,23 @@
     const burned = day;
     const gone = io.burn(burned);
     // the camera pulls back: each page glides to its place
-    const pz = parseFloat(ta.style.zoom) || 1, ZOOM = 1700;
-    const anims = sheets.map((s, i) => s.animate([
-      { transform: 'none' },
-      { transform: `translate(${(spots[i].x - sr[i].left) / pz}px, ${(spots[i].y - sr[i].top) / pz}px) scale(${pw / w0})` },
-    ], { duration: ZOOM, easing: 'cubic-bezier(.6,0,.2,1)', fill: 'forwards' }));
+    const ZOOM = 1800;
+    const anims = clones.map((c, i) => {
+      const k = pw / sr[i].width;
+      // scale about the page's own corner (inside the shadow margin), then carry it to its spot
+      c.style.transformOrigin = `${M}px ${M}px`;
+      // the shadow thins away as the page settles, since the fire takes over from here
+      c.firstChild.animate([{ opacity: 1 }, { opacity: 1, offset: 0.55 }, { opacity: 0 }], { duration: ZOOM, fill: 'forwards' });
+      return c.animate([
+        { transform: 'translate(0px, 0px) scale(1)' },
+        { transform: `translate(${spots[i].x - sr[i].left}px, ${spots[i].y - sr[i].top}px) scale(${k})` },
+      ], { duration: ZOOM, easing: 'cubic-bezier(.55,0,.25,1)', fill: 'forwards' });
+    });
     Sound.paperRustle();
     await Promise.all([gone, ...anims.map((a) => a.finished.catch(() => {}))]);
     // hand over to the canvas in the same frame, so nothing blinks
     if (pre) pre.canvas.style.opacity = '1'; else { document.body.appendChild(cv); cx.drawImage(paper, 0, 0); }
-    ta.style.visibility = 'hidden';
-    anims.forEach((a) => a.cancel());
-    sheets.forEach((s) => { s.style.willChange = ''; });
+    clones.forEach((c) => c.remove());
     ta.value = ''; lastText = ''; delete counts[burned];
     if (pre) requestAnimationFrame(() => { pre.canvas.style.transition = ''; });
     await new Promise((r2) => setTimeout(r2, 450));
@@ -950,6 +1005,8 @@
     after.innerHTML = `<div class="t"><span class="burn-wisp"></span>Released.</div>`;
     document.body.appendChild(after);
     Sound.bowl(196);
+    // as the word appears it breathes out, and the ash around it drifts away
+    if (ash && ash.gust) setTimeout(() => ash.gust(innerWidth / 2, r.top + r.height / 2, 1), 350);
     setTimeout(() => { after.classList.add('out'); if (intent) intent.classList.remove('show'); }, 4200);
     // the ash stays in the air for her to play with; she brings the page back when she is ready
     const again = document.createElement('button');

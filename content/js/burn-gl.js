@@ -495,6 +495,16 @@ void main(){
     const api = {
       add,
       count: () => flakes.length,
+      // a soft breath outward from (x, y): flakes near it are pushed away and set turning, more the closer they are
+      gust(x, y, strength = 1, reach = 420) {
+        for (const f of flakes) {
+          const dx = f.x - x, dy = f.y - y, d = Math.hypot(dx, dy) || 1;
+          if (d > reach) continue;
+          const k = Math.pow(1 - d / reach, 1.4) * strength * (0.7 + Math.random() * 0.6);
+          f.vx += dx / d * 260 * k; f.vy += dy / d * 200 * k - 30 * k;
+          f.w += (Math.random() - 0.5) * 10 * k;
+        }
+      },
       // sprinkle a few more where the page was, so the air is full when the fire is done
       scatter(rect, n) { for (let i = 0; i < n; i++) add(rect.left + Math.random() * rect.width, rect.top + Math.random() * rect.height * 0.9, (Math.random() - 0.5) * 10, -(4 + Math.random() * 10)); },
       fadeOut() { fading = true; return new Promise((res) => setTimeout(res, 3600)); },

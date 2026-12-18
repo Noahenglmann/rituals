@@ -264,7 +264,7 @@ void main() {
         await new Promise((r2) => setTimeout(r2, 260));
         el.dataset.wick = 'ember';
         await new Promise((r2) => setTimeout(r2, 520));
-        Sound.lighterClose(); el.classList.remove('open'); I = 0;
+        Sound.lighterClose(); el.classList.remove('open'); el.classList.add('shut'); I = 0;
         await new Promise((r2) => setTimeout(r2, 500));
         el.classList.add('gone');
         await new Promise((r2) => setTimeout(r2, 1300));
