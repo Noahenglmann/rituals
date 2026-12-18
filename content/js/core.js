@@ -45,12 +45,14 @@
     const box = document.getElementById('modal');
     box.innerHTML = html;
     back.classList.add('show');
+    document.body.classList.add('modal-on');      // the app behind softly blurs
     back.dataset.dismiss = dismiss ? '1' : '';
     onClose = close || null;
     return box;
   }
   function closeModal() {
     document.getElementById('modalBack').classList.remove('show');
+    document.body.classList.remove('modal-on');
     const f = onClose; onClose = null; if (f) f();
   }
   document.addEventListener('click', (e) => {

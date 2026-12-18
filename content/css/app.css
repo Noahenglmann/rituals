@@ -394,3 +394,6 @@ button, button:focus, button:focus-visible, [tabindex]:focus { outline: none; }
 .hero .greet { display: flex; flex-direction: column; }
 .hero .greet .principle { margin-top: auto; }
 .hero .greet .date { margin-bottom: 22px; }
+/* when a card pops up, the app behind it fades into a soft blur (a filter on the app itself; no backdrop-filter) */
+main { transition: filter 0.5s ease; }
+body.modal-on main, body.modal-on .nav, body.modal-on .stone-badge { filter: blur(7px); }
