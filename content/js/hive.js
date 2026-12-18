@@ -28,7 +28,7 @@
       <div class="hv">
         <div class="game-head">
           <div><div class="eyebrow">${esc(Dates.nice(day))}</div><h1>Honeycomb</h1></div>
-          <div class="tools"><button class="btn ghost small" id="hvHelp">How to play</button></div>
+          
         </div>
         <div class="days" id="hvDays"></div>
         <div class="hv-wrap">
@@ -52,9 +52,7 @@
     el.querySelector('#hvDel').addEventListener('click', () => { input = input.slice(0, -1); Sound.key(); paintInput(); });
     el.querySelector('#hvShuf').addEventListener('click', shuffle);
     el.querySelector('#hvEnter').addEventListener('click', submit);
-    el.querySelector('#hvHelp').addEventListener('click', help);
     paintComb(); paintInput(); paintSide();
-    if (!Store.get('hiveSeenHelp')) { Store.set('hiveSeenHelp', true); setTimeout(help, 400); }
   }
   function paintComb() {
     const comb = el.querySelector('#hvComb');

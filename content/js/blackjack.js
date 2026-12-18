@@ -262,7 +262,7 @@
       <div class="bj">
         <div class="game-head">
           <div><div class="eyebrow">${st.hands} hands played · ${st.wins} won · best ${st.best} ✦</div><h1>Blackjack</h1></div>
-          <div class="tools"><button class="btn ghost small" id="bjHelp">How to play</button></div>
+          <div class="tools"><button class="bj-coachbtn ${mode === 'off' ? '' : 'on'}" id="bjCoachBtn" title="Counting coach ${mode === 'off' ? 'off' : 'on'}" aria-label="Counting coach" aria-pressed="${mode !== 'off'}">${I('graduation-cap')}</button></div>
         </div>
         <div class="glass bj-table">
           <div class="bj-row">
@@ -298,12 +298,13 @@
             </div>
           </div>
         </div>
-        ${coachPanel()}
+        ${mode === 'off' ? '' : coachPanel()}
       </div>`;
     const on = (id, f) => { const b = el.querySelector(id); if (b) b.addEventListener('click', f); };
     el.querySelectorAll('[data-chip]').forEach((b) => b.addEventListener('click', () => addChip(+b.dataset.chip)));
     on('#bjDeal', deal); on('#bjClear', clearBet); on('#bjHit', hit); on('#bjStand', stand); on('#bjDouble', double); on('#bjSplit', split); on('#bjAgain', again);
-    on('#bjHelp', help); on('#bjHint', showHint);
+    on('#bjHint', showHint);
+    on('#bjCoachBtn', () => { if (mode === 'off') setMode(Store.get('bjCoachLast', 'show')); else { Store.set('bjCoachLast', mode); setMode('off'); } });
     el.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
   }
   function coachPanel() {
@@ -312,7 +313,7 @@
     const tip = phase === 'bet' ? (mode === 'off' ? '' : betAdvice()) : '';
     return `<div class="glass bj-coach">
       <div class="bj-modes"><span class="eyebrow">Counting coach</span>
-        ${[['show', 'Show me'], ['quiz', 'Quiz me'], ['off', 'Just play']].map(([m, l]) => `<button class="${mode === m ? 'on' : ''}" data-mode="${m}">${l}</button>`).join('')}
+        ${[['show', 'Show me'], ['quiz', 'Quiz me']].map(([m, l]) => `<button class="${mode === m ? 'on' : ''}" data-mode="${m}">${l}</button>`).join('')}
       </div>
       ${mode === 'off' ? '<div class="bj-tip">The coach is resting. Pick “Show me” to learn card counting while you play.</div>' : `
       <div class="bj-stats">

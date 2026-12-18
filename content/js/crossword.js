@@ -35,7 +35,7 @@
       <div class="cw">
         <div class="game-head">
           <div><div class="eyebrow">${esc(Dates.nice(day))}</div><h1>Mini Crossword</h1></div>
-          <div class="tools"><button class="btn ghost small" id="cwHelp">How to play</button></div>
+          
         </div>
         <div class="days" id="cwDays"></div>
         <div class="cw-wrap">
@@ -71,7 +71,6 @@
     }));
     el.querySelector('#cwCheck').addEventListener('click', check);
     el.querySelector('#cwReveal').addEventListener('click', reveal);
-    el.querySelector('#cwHelp').addEventListener('click', help);
     paint();
   }
 

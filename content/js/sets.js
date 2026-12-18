@@ -297,19 +297,18 @@
           <div class="eyebrow" style="margin:22px 0 10px">How many computer players?</div>
           <div class="cpu-pick">${[1, 2, 3, 4].map((n) => `<button class="${n === last ? 'on' : ''}" data-n="${n}">${n}</button>`).join('')}</div>
           ${st.games ? `<p style="color:var(--muted);margin-top:16px">Record: ${st.wins} wins in ${st.games} games</p>` : ''}
-          <div class="actions" style="display:flex;gap:10px;justify-content:center;margin-top:22px"><button class="btn" id="stStart">Start the game</button><button class="btn ghost" id="stHelp">How to play</button></div>
+          <div class="actions" style="display:flex;gap:10px;justify-content:center;margin-top:22px"><button class="btn" id="stStart">Start the game</button></div>
         </div></div>`;
       let n = last;
       el.querySelectorAll('.cpu-pick button').forEach((b) => b.addEventListener('click', () => { n = +b.dataset.n; Store.set('setsCPUs', n); el.querySelectorAll('.cpu-pick button').forEach((x) => x.classList.toggle('on', x === b)); Sound.tap(); }));
       el.querySelector('#stStart').addEventListener('click', () => newGame(n));
-      el.querySelector('#stHelp').addEventListener('click', help);
       return;
     }
     const me = g.players[0];
     const myTurn = g.cur.human && !g.over;
     el.innerHTML = `<div class="stg">
       <div class="game-head"><div><div class="eyebrow">${myTurn ? 'Your turn' : esc(g.cur.name) + ' is playing…'} · ${g.deck.length} cards in the deck</div><h1>Constellations</h1></div>
-        <div class="tools"><button class="btn ghost small" id="stHelp">How to play</button><button class="btn ghost small" id="stQuit">New game</button></div></div>
+        <div class="tools"><button class="btn ghost small" id="stQuit">New game</button></div></div>
       <div class="st-opps">${g.players.slice(1).map((q) => `<div class="glass st-opp ${g.cur === q ? 'turn' : ''}">
         <div class="st-opp-h"><b>${esc(q.name)}</b><span>✋ ${q.hand.length} · ${G.bankTotal(q)} ✦ banked · ${G.completeColors(q).length}/3 sets</span></div>
         <div class="st-minis">${setsHTML(q, true)}</div></div>`).join('')}</div>
@@ -335,7 +334,6 @@
     el.querySelectorAll('.st-mine .sc.wildt').forEach((c) => c.addEventListener('click', () => clickTableWild(c.dataset.id)));
     el.querySelectorAll('.st-mine .sc.pend:not(.wildt), .st-pend .sc').forEach((c) => c.addEventListener('click', () => takeBack(c.dataset.id)));
     el.querySelector('#stEnd').addEventListener('click', endMyTurn);
-    el.querySelector('#stHelp').addEventListener('click', help);
     el.querySelector('#stQuit').addEventListener('click', () => {
       if (g.over) { g = null; return render(); }
       B.modal(`<h2>Start over?</h2><p>This game will end.</p><div class="actions"><button class="btn" id="qY">New game</button><button class="btn ghost" data-close>Keep playing</button></div>`);

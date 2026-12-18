@@ -292,7 +292,7 @@
       <div class="crib">
         <div class="game-head">
           <div><div class="eyebrow">Hand ${S.hand} · ${S.dealer === 'me' ? 'Your crib' : 'The Moon’s crib'} · Record ${st.wins}–${st.losses}</div><h1>Cribbage</h1></div>
-          <div class="tools"><button class="btn ghost small" id="cbHelp">How to play</button><button class="btn ghost small" id="cbNew">New game</button></div>
+          <div class="tools"><button class="btn ghost small" id="cbNew">New game</button></div>
         </div>
         <div class="glass cb-board">${boardSVG()}</div>
         <div class="cb-table">
@@ -327,7 +327,6 @@
     const tc = el.querySelector('#toCrib'); if (tc) tc.addEventListener('click', sendToCrib);
     const ag = el.querySelector('#again2'); if (ag) ag.addEventListener('click', newGame);
     el.querySelector('#cbNew').addEventListener('click', confirmNew);
-    el.querySelector('#cbHelp').addEventListener('click', help);
   }
   function renderIntro() {
     const st = stats();
@@ -338,11 +337,10 @@
           <h1 style="font-size:52px;font-weight:400;margin:8px 0">Cribbage</h1>
           <p style="color:var(--muted);line-height:1.6">A cozy game against the Moon, first to 121.<br>The counting is done for you, so you can just enjoy it.</p>
           ${st.wins + st.losses ? `<p style="color:var(--muted)">Your record: <b style="color:var(--mint2)">${st.wins}</b> wins, ${st.losses} losses</p>` : ''}
-          <div class="actions" style="display:flex;gap:10px;justify-content:center;margin-top:22px"><button class="btn" id="cbStart">Deal the cards</button><button class="btn ghost" id="cbHelp2">How to play</button></div>
+          <div class="actions" style="display:flex;gap:10px;justify-content:center;margin-top:22px"><button class="btn" id="cbStart">Deal the cards</button></div>
         </div>
       </div>`;
     el.querySelector('#cbStart').addEventListener('click', () => { Sound.card(); newGame(); });
-    el.querySelector('#cbHelp2').addEventListener('click', help);
   }
   function clickCard(id) {
     if (busy) return;

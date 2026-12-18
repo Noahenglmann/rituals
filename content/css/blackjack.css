@@ -94,3 +94,9 @@
 .bj-table { height: auto; min-height: clamp(400px, calc(100vh - 330px), 540px); }
 .bj-hands .bj-hand:only-child .res { display: none; }
 .bet-ring { width: 64px; height: 64px; font-size: 22px; }
+/* the counting coach, on and off from one small icon */
+.bj-coachbtn { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--muted);
+  border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); transition: all 0.25s var(--ease); }
+.bj-coachbtn svg.i { width: 19px; height: 19px; }
+.bj-coachbtn:hover { color: var(--ink); background: var(--glass2); }
+.bj-coachbtn.on { color: #062430; border-color: transparent; background: linear-gradient(135deg, var(--mint2), var(--mint) 45%, var(--sky)); box-shadow: 0 0 18px rgba(143, 240, 200, 0.35); }

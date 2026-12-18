@@ -31,7 +31,7 @@
       <div class="wordle">
         <div class="game-head">
           <div><div class="eyebrow">No. ${n} · ${esc(Dates.nice(day))}</div><h1>Daily Word</h1></div>
-          <div class="tools"><button class="btn ghost small" id="wdHelp">How to play</button><button class="btn ghost small" id="wdStats">Stats</button></div>
+          <div class="tools"><button class="btn ghost small" id="wdStats">Stats</button></div>
         </div>
         <div class="days" id="wdDays"></div>
         <div class="wd-board" id="wdBoard">
@@ -55,8 +55,6 @@
     if (r.done) note(r.won ? `Solved in ${r.guesses.length} ✦` : `The word was <b>${answer}</b>`);
     el.querySelectorAll('.key').forEach((b) => b.addEventListener('click', () => press(b.dataset.k)));
     el.querySelector('#wdStats').addEventListener('click', showStats);
-    el.querySelector('#wdHelp').addEventListener('click', help);
-    if (!Store.get('wordleSeenHelp')) { Store.set('wordleSeenHelp', true); setTimeout(help, 400); }
   }
   function note(html) { const n = el.querySelector('#wdNote'); if (n) n.innerHTML = html; }
 
