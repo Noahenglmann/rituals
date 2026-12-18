@@ -182,11 +182,12 @@ void main() {
     let state = 'closed', strikes = 0, busy = false, wheelAng = 0;
     const wheel = el.querySelector('.lt-wheel');
 
+    el.dataset.state = 'closed';
     const lit = new Promise((resolve) => {
       const click = () => {
         if (busy || dead) return;
         if (state === 'closed') {
-          state = 'open'; busy = true;
+          state = 'open'; busy = true; el.dataset.state = 'open';
           Sound.lighterOpen();
           el.classList.add('open');
           say('');
@@ -199,7 +200,7 @@ void main() {
           if (strikes >= needed) {
             Sound.lighterLight(); burst(26);
             setTimeout(() => { target = 1.25; setTimeout(() => { target = 1; }, 260); }, 90);
-            state = 'lit'; say(''); setTimeout(() => { el.dataset.wick = 'lit'; }, 90); Store().set('wickUsed', true);
+            state = 'lit'; el.dataset.state = 'lit'; say(''); setTimeout(() => { el.dataset.wick = 'lit'; }, 90); Store().set('wickUsed', true);
             el.style.cursor = 'default';
             setTimeout(() => { busy = false; resolve(); }, 900);
           } else {
@@ -211,6 +212,7 @@ void main() {
         }
       };
       el.addEventListener('click', click);
+      el._act = click;   // used by the Touch Bar buttons Open lighter and Flick lighter
       el.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); click(); } });
       el.tabIndex = 0;
       setTimeout(() => { try { el.focus({ preventScroll: true }); } catch {} }, 400);
@@ -261,10 +263,14 @@ void main() {
           const cleanup = () => { el.removeEventListener('pointerdown', down); el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); };
           el.addEventListener('pointerdown', down); el.addEventListener('pointermove', move); el.addEventListener('pointerup', up);
           el.style.cursor = 'grab';
+          el.dataset.state = 'touch';
+          // the Touch Bar button Burn page: the flame goes to the page by itself
+          el._act = () => { if (el.dataset.state !== 'touch') return; el.dataset.state = 'burning'; cleanup(); auto(); };
         });
       },
       // after the page has caught: draw back, flip the lid shut, and fade away
       async away() {
+        el.dataset.state = 'burning';
         el.classList.add('leaving');
         el.style.top = (parseFloat(el.style.top) + 70) + 'px';
         await new Promise((r2) => setTimeout(r2, 1200));

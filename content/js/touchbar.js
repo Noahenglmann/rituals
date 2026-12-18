@@ -46,6 +46,19 @@
   };
   let current = []; // the elements behind the action buttons now showing
   const visible = (b) => b && b.offsetParent !== null && getComputedStyle(b).visibility !== 'hidden';
+  // the burn ritual: only its own steps, and nothing that leaves the page mid-ritual
+  const burnMode = () => document.body.classList.contains('burn-focus') || !!document.querySelector('.burn-again') || !!document.querySelector('.lighter:not(.lt-peek)');
+  function burnActions() {
+    const lt = document.querySelector('.lighter:not(.lt-peek)');
+    const st = lt && lt.dataset.state;
+    const act = (label, icon, color) => ({ el: lt, run: () => lt._act && lt._act(), label, icon, color, enabled: true });
+    if (st === 'closed') return [act('Open lighter', 'flame', WARM)];
+    if (st === 'open') return [act('Flick lighter', 'flame', WARM)];
+    if (st === 'touch') return [act('Burn page', 'flame', WARM)];
+    const again = document.querySelector('.burn-again.show');
+    if (again) return [{ el: again, label: 'New page', icon: 'plus', color: GO, enabled: true }];
+    return [];
+  }
   function collectActions(view) {
     // a pop-up is open: its buttons come first (like "Yes, burn it")
     const back = document.getElementById('modalBack');
@@ -56,20 +69,28 @@
     }
     return (ACTIONS[view] || []).map(([sel, label, icon, color]) => { const b = document.querySelector(sel); return visible(b) ? { el: b, label: label || b.textContent.trim().slice(0, 22), icon, color, enabled: !b.disabled } : null; }).filter(Boolean);
   }
-  let last = '';
+  let last = '', burning = false;
   async function push() {
     const active = (document.querySelector('.view.active') || {}).id || '';
     const view = active.replace('view-', '');
     const nav = [...document.querySelectorAll('#nav button[data-view]')].filter((b) => !b.classList.contains('hidden')).map((b) => b.dataset.view);
     const s = window.Stones ? Stones.held() : null;
-    const acts = collectActions(view);
-    const key = [view, nav.join(','), s ? s.id + Stones.hasPic(s.id) : '', acts.map((a) => a.label + a.enabled).join(',')].join('|');
+    const modalOpen = document.getElementById('modalBack').classList.contains('show');
+    burning = !modalOpen && burnMode();
+    const acts = burning ? burnActions() : collectActions(view);
+    const key = [burning, view, nav.join(','), s ? s.id + Stones.hasPic(s.id) : '', acts.map((a) => a.label + a.enabled).join(',')].join('|');
     if (key === last) return;
     last = key;
     const LABEL = {};
     document.querySelectorAll('#nav button[data-view]').forEach((b) => { LABEL[b.dataset.view] = b.textContent.trim(); });
     const items = await Promise.all(nav.map(async (id) => ({ id, label: id === view && !acts.length ? LABEL[id] : '', png: await iconPng(ICON[id] || 'sparkle') })));
-    current = acts.map((a) => a.el);
+    current = acts.map((a) => a.run || a.el);
+    if (burning) {
+      // no tabs while the page burns: the left button only says what is happening
+      tb.set({ active: view, nav: [], stone: { name: 'Letting go', label: 'Letting go', color: '#4a2412', png: await iconPng('flame') },
+        actions: await Promise.all(acts.map(async (a, i) => ({ id: 'act:' + i, label: a.label, color: a.color, enabled: a.enabled, png: a.icon ? await iconPng(a.icon) : null }))) });
+      return;
+    }
     const actions = await Promise.all(acts.map(async (a, i) => ({ id: 'act:' + i, label: a.label, color: a.color, enabled: a.enabled, png: a.icon ? await iconPng(a.icon) : null })));
     const stone = s ? { name: s.name, label: s.intention, color: shade(s.c[1]), png: await stonePng(s) } : null;
     tb.set({ active: view, nav: items, stone, actions });
@@ -77,10 +98,12 @@
   tb.onClick((id) => {
     if (id.startsWith('act:')) {
       const b = current[+id.slice(4)];
-      if (b && b.isConnected && !b.disabled) b.click();
+      if (typeof b === 'function') b();
+      else if (b && b.isConnected && !b.disabled) b.click();
       last = ''; setTimeout(push, 60); // show the new state straight away
       return;
     }
+    if (burning) return;   // tabs and the stone wait until the ritual is over
     if (id === 'stone') {
       const s = window.Stones && Stones.held();
       if (s) Stones.open(s.id);
