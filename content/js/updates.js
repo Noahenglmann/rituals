@@ -4,6 +4,21 @@
   if (!api || !api.update) return;
   let asking = false, snoozedUntil = 0;
 
+  // whats-new.txt: plain lines become paragraphs, lines starting with "•" or "-" become a bullet list
+  function notesHtml(notes) {
+    if (!notes) return '<p>A little update for Rituals is ready.</p>';
+    let out = '', list = [];
+    const endList = () => { if (list.length) { out += '<ul class="up-list">' + list.map((t) => `<li>${B.esc(t)}</li>`).join('') + '</ul>'; list = []; } };
+    for (const raw of String(notes).split(/\r?\n/)) {
+      const line = raw.trim();
+      if (!line) { endList(); continue; }
+      const b = line.match(/^[•\-*]\s*(.+)$/);
+      if (b) list.push(b[1]); else { endList(); out += `<p>${B.esc(line)}</p>`; }
+    }
+    endList();
+    return out;
+  }
+
   async function check() {
     if (asking || Date.now() < snoozedUntil) return;
     if (document.getElementById('modalBack').classList.contains('show')) return; // don't interrupt a game dialog
@@ -15,7 +30,7 @@
     B.modal(`
       <div class="big-ico">✦</div>
       <h2>Noah added new features</h2>
-      <p>${m.notes ? B.esc(m.notes) : 'A little update for Rituals is ready.'}</p>
+      ${notesHtml(m.notes)}
       <p style="font-size:13px">Your games, streaks and writing stay just as they are.</p>
       <div class="progress" id="upProg" style="display:none"><div></div></div>
       <div class="actions" id="upActs"><button class="btn" id="upYes">Update now</button><button class="btn ghost" id="upNo">Maybe later</button></div>`, { dismiss: false });

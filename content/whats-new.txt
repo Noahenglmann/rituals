@@ -1,1 +1,5 @@
-Noah added new features for you. Your Daily Page is now real parchment written in handwriting: set an intention and it's written at the top, fold the corner to write on the back, and when something needs letting go, scroll to the bottom and burn it with your own lighter. The moon is NASA's real moon, lit like tonight. Today has a new calendar of your month under the moon, with your streaks and the notes you wrote. Blackjack has new card backs, and typing is quiet now.
+Here's what's new:
+• Sound settings have on/off switches for app sounds, music and frequencies, with new volume sliders
+• Daily Word has a calendar so you can pick any past day
+• A breathing circle on Today that opens full screen, with music
+• The moon close-up has real stars around it
