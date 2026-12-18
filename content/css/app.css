@@ -59,10 +59,10 @@ body { transition: --bg0 6s ease, --bg1 6s ease, --bg2 6s ease, --horizon 6s eas
 .sky::before { content: ''; position: absolute; inset: 0; opacity: calc(var(--moonlight) * 0.9);
   background: radial-gradient(70% 60% at 82% 8%, rgba(205, 228, 255, 0.10), transparent 70%); }
 body.moon-waning .sky::before { background: radial-gradient(70% 60% at 18% 8%, rgba(205, 228, 255, 0.10), transparent 70%); }
-.aurora { position: absolute; opacity: calc(0.45 * var(--aurora)); will-change: transform; }
-.a1 { width: 60vw; height: 50vh; left: -10vw; top: -12vh; background: radial-gradient(closest-side, #1fae86 0%, color-mix(in srgb, #1fae86 45%, transparent) 45%, transparent 100%); animation: drift1 38s ease-in-out infinite alternate; }
-.a2 { width: 55vw; height: 55vh; right: -15vw; top: 20vh; background: radial-gradient(closest-side, #2f7fff 0%, color-mix(in srgb, #2f7fff 45%, transparent) 45%, transparent 100%); opacity: calc(0.28 * var(--aurora)); animation: drift2 46s ease-in-out infinite alternate; }
-.a3 { width: 50vw; height: 40vh; left: 20vw; bottom: -20vh; background: radial-gradient(closest-side, #2bc4c9 0%, color-mix(in srgb, #2bc4c9 45%, transparent) 45%, transparent 100%); opacity: calc(0.3 * var(--aurora)); animation: drift3 52s ease-in-out infinite alternate; }
+.aurora { position: absolute; opacity: calc(0.4 * var(--aurora)); will-change: transform; }
+.a1 { width: 60vw; height: 50vh; left: -10vw; top: -12vh; background: radial-gradient(closest-side, #1fae86 0%, color-mix(in srgb, #1fae86 32%, transparent) 40%, transparent 100%); animation: drift1 38s ease-in-out infinite alternate; }
+.a2 { width: 55vw; height: 55vh; right: -15vw; top: 20vh; background: radial-gradient(closest-side, #2f7fff 0%, color-mix(in srgb, #2f7fff 32%, transparent) 40%, transparent 100%); opacity: calc(0.22 * var(--aurora)); animation: drift2 46s ease-in-out infinite alternate; }
+.a3 { width: 50vw; height: 40vh; left: 20vw; bottom: -20vh; background: radial-gradient(closest-side, #2bc4c9 0%, color-mix(in srgb, #2bc4c9 32%, transparent) 40%, transparent 100%); opacity: calc(0.25 * var(--aurora)); animation: drift3 52s ease-in-out infinite alternate; }
 @keyframes drift1 { to { transform: translate(14vw, 8vh) scale(1.15); } }
 @keyframes drift2 { to { transform: translate(-12vw, -10vh) scale(0.9); } }
 @keyframes drift3 { to { transform: translate(-10vw, -6vh) scale(1.2); } }
