@@ -21,7 +21,7 @@
     { id: 'wordle', title: 'Daily Word', glyph: '✦', sub: 'Six tries to find the day’s five-letter word.', orb: 'radial-gradient(circle at 35% 35%, #c6fbe4, #3fc7a0 45%, transparent 70%)' },
     { id: 'crossword', title: 'Mini Crossword', glyph: '✚', sub: 'A small, cozy crossword for every day.', orb: 'radial-gradient(circle at 35% 35%, #d6ecff, #4f8fff 45%, transparent 70%)' },
     { id: 'hive', title: 'Honeycomb', glyph: '⬡', sub: 'Seven letters. How many words can you find?', orb: 'radial-gradient(circle at 35% 35%, #e7ffd6, #6fd08a 45%, transparent 70%)' },
-    { id: 'cribbage', title: 'Cribbage', glyph: '☾', sub: 'A relaxing game against the Moon, to 121.', orb: 'radial-gradient(circle at 35% 35%, #e6f3ff, #6aa6d8 40%, transparent 70%)' },
+    { id: 'cribbage', title: 'Cribbage', glyph: '⚲', sub: 'A relaxing game against the Moon, to 121.', orb: 'radial-gradient(circle at 35% 35%, #e6f3ff, #6aa6d8 40%, transparent 70%)' },
     { id: 'blackjack', title: 'Blackjack', glyph: '♠', sub: 'A calm table, and a coach to teach you counting.', orb: 'radial-gradient(circle at 35% 35%, #dff7ff, #3aa0c8 45%, transparent 70%)' },
     { id: 'sets', title: 'Constellations', glyph: '✶', sub: 'Collect three star sets before the computers do.', orb: 'radial-gradient(circle at 35% 35%, #e3ffef, #2fae86 45%, transparent 70%)' },
     { id: 'writing', title: 'Daily Writing', glyph: '✎', sub: 'Write 300 words today. Good or bad, you wrote.', orb: 'radial-gradient(circle at 35% 35%, #d7fff6, #2bc4c9 45%, transparent 70%)' },
