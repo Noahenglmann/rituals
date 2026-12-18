@@ -419,6 +419,8 @@ body.zen .lt-peek { display: none; }
 @keyframes ltShut { 0% { transform: rotate(0deg); } 35% { transform: rotate(-4deg); } 100% { transform: rotate(0deg); } }
 /* opening: it flips up and over with a little bounce at the end */
 .lighter.open .lt-lid { transform: rotate(-118deg); transition: transform 0.56s cubic-bezier(.25,1.45,.45,1); }
+/* the wheel tucks in behind the chimney: the part that would show past its right wall is hidden */
+.lt-wheel-clip { clip-path: inset(0 0 0 78.4%); }
 .lt-wheel { transform-origin: 83.3% 23.4%; will-change: transform; transition: transform 0.38s cubic-bezier(.12,.85,.3,1); }
 .lighter.strike .lt-art { animation: ltKick 0.22s ease-out; }
 @keyframes ltKick { 0% { transform: none; } 35% { transform: translate(-1px, 2px); } 100% { transform: none; } }

@@ -17,7 +17,7 @@
   <img class="lt-l lt-wick w-ember" src="${IMG}wick-ember.webp" alt="">
   <img class="lt-l lt-body" src="${IMG}body.webp" alt="">
   <div class="lt-l lt-warm"></div>
-  <img class="lt-l lt-wheel" src="${IMG}wheel.webp" alt="">
+  <div class="lt-l lt-wheel-clip"><img class="lt-l lt-wheel" src="${IMG}wheel.webp" alt=""></div>
   <img class="lt-l lt-fork" src="${IMG}fork.webp" alt="">
   <img class="lt-l lt-lid" src="${IMG}lid.webp" alt="">
 </div>`;
