@@ -199,3 +199,8 @@ body.zen:not(.zen-ui) .wr-main { cursor: none; }
 .wr-foot .mx-opt:hover { color: var(--ink); background: var(--glass2); }
 .wr-foot .mx-opt.on { color: var(--mint2); border-color: rgba(143, 240, 200, 0.45); background: rgba(143, 240, 200, 0.12); }
 .mx-empty { font-size: 12.5px; color: var(--faint); font-style: italic; }
+.wr-perm { max-width: 560px; margin: 60px auto 0; padding: 34px 38px; text-align: center; }
+.wr-perm .big-ico { font-size: 40px; color: var(--mint2); }
+.wr-perm h2 { margin: 8px 0 10px; }
+.wr-perm p { color: var(--muted); line-height: 1.6; margin-bottom: 10px; }
+.wr-perm .actions { display: flex; gap: 10px; justify-content: center; margin-top: 16px; }

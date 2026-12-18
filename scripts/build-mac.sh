@@ -10,7 +10,7 @@ rm -rf "$OUT" && mkdir -p "$OUT"
 for ARCH in x64 arm64; do
   npx @electron/packager . "Rituals" --platform=darwin --arch=$ARCH --out="$OUT/tmp" \
     --icon=build/icon.icns --app-bundle-id=com.rituals.app --app-version="$SHELLV" \
-    --app-category-type=public.app-category.games --overwrite \
+    --app-category-type=public.app-category.games --extend-info=build/extend-info.plist --overwrite \
     --ignore='^/(tools|dist|scripts|build|\.github)($|/)' --ignore='^/node_modules/(an-array-of-english-words|wordlist-english|@electron|electron)($|/)' >/dev/null
   APP="$OUT/tmp/Rituals-darwin-$ARCH/Rituals.app"
   # Apple Silicon only runs signed code; an ad hoc signature is enough. Intel needs none.

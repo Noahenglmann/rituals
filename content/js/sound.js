@@ -34,7 +34,9 @@
   // Recorded sounds: content/sounds/<name>.mp3. Each one that exists replaces the built-in synth version.
   const BUF = {};
   const FILES = ['ui-tap', 'ui-soft', 'chime', 'sparkle', 'win', 'singing-bowl', 'key-tap', 'card-deal', 'card-flip', 'chip', 'peg',
-    'type-key-1', 'type-key-2', 'type-key-3', 'type-space', 'type-enter', 'type-backspace', 'burn', 'stone-hold'];
+    'type-key-1', 'type-key-2', 'type-key-3', 'type-space', 'type-enter', 'type-backspace', 'burn', 'stone-hold',
+    'stone-clear-quartz', 'stone-rose-quartz', 'stone-amethyst', 'stone-citrine', 'stone-black-tourmaline', 'stone-green-aventurine',
+    'stone-tigers-eye', 'stone-carnelian', 'stone-lapis-lazuli', 'stone-moonstone', 'stone-smoky-quartz', 'stone-hematite', 'stone-selenite'];
   function loadSamples() {
     const a = ctx();
     FILES.forEach((f) => {
@@ -95,6 +97,15 @@
     },
     bell() { tone(523.25, { dur: 3, vol: 0.08, force: true }); tone(784, { dur: 2.4, vol: 0.05, delay: 0.25, force: true }); tone(1046.5, { dur: 2, vol: 0.03, delay: 0.5, force: true }); },
     chip() { if (sample('chip')) return; noise({ dur: 0.05, vol: 0.1, freq: 2200, q: 1.2 }); tone(900, { dur: 0.08, vol: 0.04, type: 'triangle' }); },
+    // each stone has its own sound; until the recordings arrive, a bowl tuned to the stone's chakra note
+    stoneOf(id, hz) {
+      if (sample('stone-' + id, { force: true })) return;
+      if (sample('stone-hold', { force: true })) return;
+      tone(hz, { dur: 4, vol: 0.09, attack: 0.03, force: true });
+      tone(hz * 2.71, { dur: 2.6, vol: 0.03, attack: 0.03, detune: 4, force: true });
+      tone(hz * 1.003, { dur: 4, vol: 0.06, attack: 0.03, force: true });
+      [0, 2, 4, 7].forEach((p, i) => tone(PENT[p] * 2, { dur: 1.4, vol: 0.035, delay: 0.3 + i * 0.1, force: true }));
+    },
     stone() { if (sample('stone-hold', { force: true })) return; [0, 2, 4, 7].forEach((p, i) => tone(PENT[p] * 2, { dur: 1.6, vol: 0.05, delay: 0.25 + i * 0.09, force: true })); noise({ dur: 0.9, vol: 0.04, freq: 1800, q: 0.5, force: true }); },
     bowl(f = 220) {
       if (sample('singing-bowl')) return;

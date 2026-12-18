@@ -12,6 +12,8 @@ contextBridge.exposeInMainWorld('bubsy', {
     write: (date, text) => ipcRenderer.invoke('writing:write', date, text),
     open: (date) => ipcRenderer.invoke('writing:open', date),
     burn: (date) => ipcRenderer.invoke('writing:burn', date),
+    access: () => ipcRenderer.invoke('writing:access'),
+    fixAccess: () => ipcRenderer.invoke('writing:fixAccess'),
   },
   update: {
     check: () => ipcRenderer.invoke('update:check'),

@@ -93,10 +93,16 @@ ipcMain.handle('store:save', (e, obj) => {
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 function ensureWritingDir() { fs.mkdirSync(WRITING_DIR(), { recursive: true }); return WRITING_DIR(); }
 function countWords(t) { const m = t.trim().match(/\S+/g); return m ? m.length : 0; }
+// macOS asks once before an app may use the Documents folder. If she said no (or hasn't been asked yet), say so kindly.
+ipcMain.handle('writing:access', () => {
+  try { fs.readdirSync(ensureWritingDir()); return 'ok'; } catch (e) { return e.code === 'EPERM' || e.code === 'EACCES' ? 'denied' : 'error'; }
+});
+ipcMain.handle('writing:fixAccess', () => shell.openExternal('x-apple.systempreferences:com.apple.preference.security?Privacy_FilesAndFolders'));
 ipcMain.handle('writing:list', () => {
-  const dir = ensureWritingDir();
   const out = {};
-  for (const f of fs.readdirSync(dir)) {
+  let names = [], dir;
+  try { dir = ensureWritingDir(); names = fs.readdirSync(dir); } catch { return out; }
+  for (const f of names) {
     const m = f.match(/^(\d{4}-\d{2}-\d{2})\.txt$/);
     if (!m) continue;
     try { out[m[1]] = countWords(fs.readFileSync(path.join(dir, f), 'utf8')); } catch {}
@@ -105,15 +111,17 @@ ipcMain.handle('writing:list', () => {
 });
 ipcMain.handle('writing:read', (e, date) => {
   if (!DATE_RE.test(date)) return '';
-  try { return fs.readFileSync(path.join(ensureWritingDir(), date + '.txt'), 'utf8'); } catch { return ''; }
+  try { return fs.readFileSync(path.join(WRITING_DIR(), date + '.txt'), 'utf8'); } catch { return ''; }
 });
 ipcMain.handle('writing:write', (e, date, text) => {
   if (!DATE_RE.test(date) || typeof text !== 'string') return false;
+  try {
   const file = path.join(ensureWritingDir(), date + '.txt');
   if (!text.trim() && !fs.existsSync(file)) return true; // don't create empty files
   fs.writeFileSync(file + '.tmp', text);
   fs.renameSync(file + '.tmp', file);
   return true;
+  } catch { return false; }
 });
 // Burn: remove the day's page for good (straight delete, not the Trash).
 ipcMain.handle('writing:burn', (e, date) => {

@@ -2,59 +2,60 @@
    Pictures: content/stones/<id>.png when they exist, otherwise a drawn gem in the stone's colours. */
 (function () {
   const STONES = [
-    { id: 'clear-quartz', name: 'Clear quartz', intention: 'Clarity', line: 'I see my path clearly.', shape: 'point', c: ['#ffffff', '#cfe6f2', '#8fb3c9'],
+    { id: 'clear-quartz', note: 'B', name: 'Clear quartz', intention: 'Clarity', line: 'I see my path clearly.', shape: 'point', c: ['#ffffff', '#cfe6f2', '#8fb3c9'],
       what: 'Clear quartz is pure silicon dioxide, one of the most common minerals on Earth. It grows as six-sided crystals that end in a point.',
       history: 'The word crystal comes from the Greek krystallos, meaning ice, because the ancient Greeks believed clear quartz was water frozen so hard it could never melt. It was carved into crystal balls for scrying, and today its steady vibration keeps time inside quartz watches.',
       use: 'Often called the master healer, clear quartz is said to amplify whatever intention you hold with it. Carry it when you want to think clearly and see the next step.' },
-    { id: 'rose-quartz', name: 'Rose quartz', intention: 'Love and self-compassion', line: 'I am gentle with myself.', shape: 'tumble', c: ['#ffe3ec', '#f5a9c0', '#d77898'],
+    { id: 'rose-quartz', note: 'F', name: 'Rose quartz', intention: 'Love and self-compassion', line: 'I am gentle with myself.', shape: 'tumble', c: ['#ffe3ec', '#f5a9c0', '#d77898'],
       what: 'Rose quartz is a soft pink quartz. Its colour comes from tiny traces of minerals inside the crystal, which also give it a cloudy, glowing look.',
       history: 'It has been carved into beads and charms for thousands of years. A Greek legend tells that Aphrodite cut herself on a briar while rushing to save Adonis, and their blood stained white quartz pink.',
       use: 'Known as the stone of love, it is held to open the heart, starting with love for yourself. Carry it on days when you need softness.' },
-    { id: 'amethyst', name: 'Amethyst', intention: 'Calm', line: 'I am at peace.', shape: 'cluster', c: ['#efdcff', '#b07ee0', '#6d3fa6'],
+    { id: 'amethyst', note: 'A', name: 'Amethyst', intention: 'Calm', line: 'I am at peace.', shape: 'cluster', c: ['#efdcff', '#b07ee0', '#6d3fa6'],
       what: 'Amethyst is purple quartz. Its colour comes from traces of iron inside the crystal, deepened by natural radiation in the earth over millions of years.',
       history: 'Its name comes from the Greek amethystos, meaning not drunk. The Greeks believed it kept the mind clear, and carved wine cups from it. Later, bishops wore it in their rings, and it is February’s birthstone.',
       use: 'Amethyst is the classic stone of calm, said to quiet a busy mind and help with rest. Hold it when you want to slow down.' },
-    { id: 'citrine', name: 'Citrine', intention: 'Abundance and success', line: 'I welcome abundance.', shape: 'point', c: ['#fff4c4', '#f2c34e', '#c98a1e'],
+    { id: 'citrine', note: 'E', name: 'Citrine', intention: 'Abundance and success', line: 'I welcome abundance.', shape: 'point', c: ['#fff4c4', '#f2c34e', '#c98a1e'],
       what: 'Citrine is golden yellow quartz. Natural citrine is rare, and much of what you find is amethyst that the earth or a jeweller has gently heated.',
       history: 'Its name comes from the French citron, meaning lemon. Shopkeepers traditionally kept a piece in the till, which earned it the nickname “the merchant’s stone”. It is one of November’s birthstones.',
       use: 'Citrine is linked to sunshine, abundance and success. Carry it when you’re working towards something and want to feel open to good things.' },
-    { id: 'black-tourmaline', name: 'Black tourmaline', intention: 'Protection', line: 'I am safe and protected.', shape: 'column', c: ['#5a6068', '#25292e', '#0b0d10'],
+    { id: 'black-tourmaline', note: 'C', name: 'Black tourmaline', intention: 'Protection', line: 'I am safe and protected.', shape: 'column', c: ['#5a6068', '#25292e', '#0b0d10'],
       what: 'Black tourmaline, also called schorl, grows as long, striped columns. It is one of the most common tourmalines in the world.',
       history: 'The name comes from the Sinhalese turmali, a word gem traders in Sri Lanka used for mixed stones. When warmed, tourmaline becomes electrically charged, and 18th-century Dutch traders used it to pull ash out of their pipes.',
       use: 'It is the best known protection stone, said to absorb heavy energy and keep you grounded. Carry it into days that feel crowded or tense.' },
-    { id: 'green-aventurine', name: 'Green aventurine', intention: 'Luck and opportunity', line: 'I am open to new opportunities.', shape: 'tumble', c: ['#d8f7df', '#64c48a', '#2c8455'],
+    { id: 'green-aventurine', note: 'F', name: 'Green aventurine', intention: 'Luck and opportunity', line: 'I am open to new opportunities.', shape: 'tumble', c: ['#d8f7df', '#64c48a', '#2c8455'],
       what: 'Green aventurine is quartz filled with tiny flakes of green mica, which make it sparkle softly when it catches the light.',
       history: 'Its name comes from the Italian a ventura, meaning by chance, after a sparkling glass made by accident in Venice in the 1700s. The stone was named after the glass, which is why it is tied to luck.',
       use: 'Often called the stone of opportunity, it is carried for luck and fresh chances. Hold it when you want to say yes to something new.' },
-    { id: 'tigers-eye', name: 'Tiger’s eye', intention: 'Courage and confidence', line: 'I act with courage.', shape: 'tumble', c: ['#f2c779', '#b9792c', '#5b3512'],
+    { id: 'tigers-eye', note: 'E', name: 'Tiger’s eye', intention: 'Courage and confidence', line: 'I act with courage.', shape: 'tumble', c: ['#f2c779', '#b9792c', '#5b3512'],
       what: 'Tiger’s eye is quartz that has grown around fine mineral fibres. As you turn it, a band of light glides across the stone, like the eye of a cat.',
       history: 'Ancient Egyptians set it in the eyes of statues to suggest a watchful, all-seeing gaze, and Roman soldiers are said to have carried it into battle for bravery.',
       use: 'Tiger’s eye is the stone of courage and self-belief. Carry it on a day when you need to be brave or stand a little taller.' },
-    { id: 'carnelian', name: 'Carnelian', intention: 'Motivation and creativity', line: 'I take action today.', shape: 'tumble', c: ['#ffc7a1', '#e76a35', '#9d2f12'],
+    { id: 'carnelian', note: 'D', name: 'Carnelian', intention: 'Motivation and creativity', line: 'I take action today.', shape: 'tumble', c: ['#ffc7a1', '#e76a35', '#9d2f12'],
       what: 'Carnelian is a warm orange-red chalcedony, a kind of quartz made of crystals too small to see, coloured by iron.',
       history: 'People have treasured it for thousands of years. Ancient Egyptians made it into amulets, and Romans carved it into signet rings because hot sealing wax doesn’t stick to it.',
       use: 'Carnelian is the stone of motivation and creative fire. Hold it when you want to begin something, make something, or simply get moving.' },
-    { id: 'lapis-lazuli', name: 'Lapis lazuli', intention: 'Truth and wisdom', line: 'I speak my truth.', shape: 'tumble', c: ['#7fa2ff', '#2846b4', '#122062'],
+    { id: 'lapis-lazuli', note: 'G', name: 'Lapis lazuli', intention: 'Truth and wisdom', line: 'I speak my truth.', shape: 'tumble', c: ['#7fa2ff', '#2846b4', '#122062'],
       what: 'Lapis lazuli is a deep blue rock, mostly the mineral lazurite, often flecked with gold-coloured pyrite like stars in a night sky.',
       history: 'It has been mined in the mountains of Afghanistan for over 6,000 years. It lines the eyes and stripes of Tutankhamun’s golden mask, and was ground into ultramarine, the precious blue that Renaissance painters saved for the robes of saints.',
       use: 'Lapis is the stone of truth and wisdom, linked to the throat and third eye. Carry it when you want to speak honestly and trust what you know.' },
-    { id: 'moonstone', name: 'Moonstone', intention: 'New beginnings', line: 'I begin again.', shape: 'round', c: ['#ffffff', '#e4ecf5', '#a9c6ea'],
+    { id: 'moonstone', note: 'A', name: 'Moonstone', intention: 'New beginnings', line: 'I begin again.', shape: 'round', c: ['#ffffff', '#e4ecf5', '#a9c6ea'],
       what: 'Moonstone is a feldspar made of thin layers. Light scatters between them, giving it a soft blue sheen that seems to float under the surface.',
       history: 'The Romans believed moonstone was formed from frozen moonlight. It is sacred in Hindu tradition, and Art Nouveau jewellers loved it for its glow.',
       use: 'Linked to the moon’s cycles, moonstone is the stone of new beginnings and gentle intuition. Hold it when you’re starting a fresh chapter.' },
-    { id: 'smoky-quartz', name: 'Smoky quartz', intention: 'Letting go', line: 'I release what no longer serves me.', shape: 'point', c: ['#e8d6c2', '#8a6a4e', '#3e2c1f'],
+    { id: 'smoky-quartz', note: 'C', name: 'Smoky quartz', intention: 'Letting go', line: 'I release what no longer serves me.', shape: 'point', c: ['#e8d6c2', '#8a6a4e', '#3e2c1f'],
       what: 'Smoky quartz is quartz that natural radiation deep in the earth has darkened, from a pale haze to rich chocolate brown.',
       history: 'It is Scotland’s national gem, set into kilt pins and called cairngorm after the mountains where it was found. In 12th-century China, judges wore flat panes of smoky quartz as early sunglasses to hide their expressions.',
       use: 'Smoky quartz is the stone of release, said to gently draw out worry and help you let go. Carry it when you’re ready to put something down.' },
-    { id: 'hematite', name: 'Hematite', intention: 'Focus and grounding', line: 'I am grounded and focused.', shape: 'round', c: ['#eef1f5', '#8c949e', '#2f343a'],
+    { id: 'hematite', note: 'C', name: 'Hematite', intention: 'Focus and grounding', line: 'I am grounded and focused.', shape: 'round', c: ['#eef1f5', '#8c949e', '#2f343a'],
       what: 'Hematite is iron oxide. Polished, it shines like silver metal, and it feels surprisingly heavy in your hand.',
       history: 'Its name comes from the Greek haima, meaning blood, because the powdered stone is deep red. That red powder is ochre, one of the first paints humans used on cave walls.',
       use: 'Hematite is the grounding stone, said to bring scattered thoughts back down to earth. Hold it when you need to focus.' },
-    { id: 'selenite', name: 'Selenite', intention: 'Cleansing and reset', line: 'I clear my energy and start fresh.', shape: 'wand', c: ['#ffffff', '#eef3f6', '#c4d2db'],
+    { id: 'selenite', note: 'B', name: 'Selenite', intention: 'Cleansing and reset', line: 'I clear my energy and start fresh.', shape: 'wand', c: ['#ffffff', '#eef3f6', '#c4d2db'],
       what: 'Selenite is a clear, satiny form of gypsum. It is soft enough to scratch with a fingernail and dissolves in water, so it is best kept dry.',
       history: 'It is named after Selene, the Greek goddess of the moon, for its soft glow. In the Cave of Crystals in Naica, Mexico, selenite beams grow up to 12 metres long.',
       use: 'Selenite is the stone of cleansing, said to clear stale energy and reset a space. Hold it when you want to begin the day fresh.' },
   ];
+  const HZ = { C: 261.63, D: 293.66, E: 329.63, F: 349.23, G: 392.0, A: 440.0, B: 493.88 };
   const byId = (id) => STONES.find((s) => s.id === id);
 
   // A drawn gem, used until the stone pictures arrive.
@@ -119,7 +120,7 @@
     Object.assign(fly.style, { left: from.left + 'px', top: from.top + 'px', width: from.width + 'px', height: from.height + 'px', '--sc': s.c[1] });
     document.body.appendChild(fly);
     B.closeModal();
-    Sound.stone();
+    Sound.stoneOf(s.id, HZ[s.note] || 330);
     paintBadge(true);
     const badge = document.getElementById('stoneBadge');
     const to = badge.querySelector('.stone-pic').getBoundingClientRect();
@@ -132,7 +133,6 @@
       fly.remove();
       badge.classList.add('arrive');
       B.burstAt(badge.querySelector('.stone-pic'), 16, 60);
-      Sound.chime(2);
       setTimeout(() => badge.classList.remove('arrive'), 1400);
       B.toast(`You’re holding ${s.name} today. ${s.line}`, 3600);
     };

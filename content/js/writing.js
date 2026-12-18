@@ -61,6 +61,15 @@
 
   async function render() {
     el = document.getElementById('view-writing');
+    if (io.access && (await io.access()) === 'denied') {
+      el.innerHTML = `<div class="glass wr-perm"><div class="big-ico">${I('pen-line')}</div><h2>One quick thing first</h2>
+        <p>Rituals keeps your writing in your Documents folder, in a folder called Daily Writing, and your Mac needs to say that’s okay.</p>
+        <p>Click the button below, find <b>Rituals</b> in the list, and switch on <b>Documents Folder</b>. Then come back here.</p>
+        <div class="actions"><button class="btn" id="wrFix">Open the setting</button><button class="btn ghost" id="wrRetry">I’ve done it</button></div></div>`;
+      el.querySelector('#wrFix').addEventListener('click', () => io.fixAccess());
+      el.querySelector('#wrRetry').addEventListener('click', () => render());
+      return;
+    }
     counts = await io.list();
     const text = await io.read(day);
     lastText = text;
@@ -446,7 +455,8 @@
     clearTimeout(saveTimer);
     document.querySelector('#wrSaved').textContent = 'Saving…';
     saveTimer = setTimeout(async () => {
-      await io.write(day, t);
+      const ok = await io.write(day, t);
+      if (ok === false) { const sv = document.querySelector('#wrSaved'); if (sv) sv.textContent = 'Couldn’t save just now. Keep writing, I’ll try again.'; saveTimer = setTimeout(() => onInput({ target: document.querySelector('#wrText') }), 4000); return; }
       lastText = t;
       counts[day] = n;
       const s = document.querySelector('#wrSaved'); if (s) s.textContent = api ? 'Saved to Documents › Daily Writing ✓' : 'Saved ✓';
