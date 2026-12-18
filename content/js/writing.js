@@ -14,6 +14,59 @@
 
   let el, day = Dates.today(), counts = {}, month = Dates.today().slice(0, 7), saveTimer = null, lastText = '', celebrated = {};
   let cat = Store.get('promptCat', 'Journal');
+  let keysOn = Store.get('writeSounds', true), lastKey = 0;
+
+  // Focus music: MP3s in content/music, listed in music/tracks.js. Fades in and out gently.
+  const Music = (() => {
+    const audio = new Audio(); audio.preload = 'auto';
+    const list = () => window.MUSIC || [];
+    let i = Store.get('musicTrack', 0), vol = Store.get('musicVol', 0.5), playing = false, fadeT = null, errors = 0, onChange = null;
+    function fadeTo(target, ms, done) {
+      clearInterval(fadeT);
+      const from = audio.volume, t0 = performance.now();
+      fadeT = setInterval(() => {
+        const k = Math.min(1, (performance.now() - t0) / ms);
+        audio.volume = Math.max(0, Math.min(1, from + (target - from) * k));
+        if (k >= 1) { clearInterval(fadeT); fadeT = null; if (done) done(); }
+      }, 40);
+    }
+    function load() {
+      const l = list(); if (!l.length) return;
+      i = ((i % l.length) + l.length) % l.length;
+      audio.src = 'music/' + encodeURI(l[i].file);
+      audio.loop = l.length === 1;
+    }
+    function start() {
+      if (!list().length) return false;
+      if (!audio.src) load();
+      playing = true; audio.volume = 0;
+      audio.play().then(() => { errors = 0; }).catch(() => {});
+      fadeTo(vol, 1800);
+      if (onChange) onChange();
+      return true;
+    }
+    function stop(ms = 900) { playing = false; fadeTo(0, ms, () => { if (!playing) audio.pause(); }); if (onChange) onChange(); }
+    function skip(d = 1) {
+      i += d; Store.set('musicTrack', ((i % list().length) + list().length) % list().length); load();
+      if (playing) { audio.volume = 0; audio.play().catch(() => {}); fadeTo(vol, 1200); }
+      if (onChange) onChange();
+    }
+    audio.addEventListener('ended', () => skip(1));
+    audio.addEventListener('error', () => {
+      if (!playing) return;
+      if (++errors >= list().length) { stop(0); B.toast('The focus music could not be played'); return; }
+      skip(1);
+    });
+    return {
+      start, stop, skip,
+      get playing() { return playing; },
+      get count() { return list().length; },
+      get title() { const l = list(); return l.length ? (l[((i % l.length) + l.length) % l.length].title || '') : ''; },
+      get vol() { return vol; },
+      setVol(v) { vol = v; Store.set('musicVol', v); if (playing && !fadeT) audio.volume = v; },
+      set onChange(f) { onChange = f; },
+    };
+  })();
 
   async function render() {
     el = document.getElementById('view-writing');
@@ -31,7 +84,12 @@
           </div>
           <div id="wrPrompt"></div>
           <textarea class="wr-text" id="wrText" spellcheck="true" placeholder="Begin anywhere. Good or bad, it all counts. The only rule is to keep going…"></textarea>
-          <div class="wr-foot"><span id="wrSaved">${api ? 'Saves by itself to Documents › Daily Writing' : 'Saves by itself'}</span><button id="wrOpen">Show my writing folder</button></div>
+          <div class="wr-foot"><span id="wrSaved">${api ? 'Saves by itself to Documents › Daily Writing' : 'Saves by itself'}</span>
+            <div class="wr-tools">
+              <button class="wr-pill ${keysOn ? 'on' : ''}" id="wrKeys" title="Soft typewriter sounds while you write"><span class="dot"></span>Typing sounds</button>
+              <div class="wr-music" id="wrMusic"></div>
+              <button class="wr-link" id="wrOpen">Show my writing folder</button>
+            </div></div>
         </div>
         <div class="wr-side">
           <div class="glass wr-moon" id="wrMoon"><canvas id="wrMoonC"></canvas><div class="n" id="wrN"></div><div class="t" id="wrT"></div><div class="wr-bar"><div id="wrBar"></div></div></div>
@@ -41,6 +99,15 @@
     const ta = el.querySelector('#wrText');
     ta.value = text;
     ta.addEventListener('input', onInput);
+    ta.addEventListener('keydown', onKeySound);
+    el.querySelector('#wrKeys').addEventListener('click', (e) => {
+      keysOn = !keysOn; Store.set('writeSounds', keysOn);
+      e.currentTarget.classList.toggle('on', keysOn);
+      if (keysOn) Sound.typeKey('enter');
+      el.querySelector('#wrText').focus();
+    });
+    Music.onChange = paintMusic;
+    paintMusic();
     el.querySelector('#wrPromptBtn').addEventListener('click', () => showPrompt(true));
     el.querySelector('#wrOpen').addEventListener('click', () => io.open(day));
     if (prompt) showPrompt(false);
@@ -68,6 +135,39 @@
     box.querySelector('#wrAnother').addEventListener('click', () => showPrompt(true));
     box.querySelector('#wrHide').addEventListener('click', () => { const a = Store.get('prompts', {}); delete a[day]; Store.set('prompts', a); box.innerHTML = ''; el.querySelector('#wrPromptBtn').textContent = '✦ Give me a prompt'; });
     el.querySelector('#wrPromptBtn').textContent = 'Change prompt';
+  }
+
+  function onKeySound(e) {
+    if (!keysOn || e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key;
+    let kind;
+    if (k === ' ') kind = 'space';
+    else if (k === 'Enter') kind = 'enter';
+    else if (k === 'Backspace' || k === 'Delete') kind = 'back';
+    else if (k.length === 1) kind = 'key';
+    else return;
+    const now = performance.now();
+    if (now - lastKey < 28) return;
+    lastKey = now;
+    Sound.typeKey(kind);
+  }
+
+  function paintMusic() {
+    const box = el && el.querySelector('#wrMusic');
+    if (!box) return;
+    const on = Music.playing;
+    box.className = 'wr-music' + (on ? ' on' : '');
+    box.innerHTML = `<button class="wr-pill ${on ? 'on' : ''}" id="wrMusicBtn" title="Calm music to help you focus"><span class="dot"></span>Focus music</button>
+      ${on ? `<span class="wr-track" title="${esc(Music.title)}">${esc(Music.title)}</span>
+      ${Music.count > 1 ? '<button class="wr-skip" id="wrSkip" title="Next song">›</button>' : ''}
+      <input type="range" class="wr-vol" id="wrVol" min="0" max="1" step="0.01" value="${Music.vol}" title="Volume">` : ''}`;
+    box.querySelector('#wrMusicBtn').addEventListener('click', () => {
+      if (Music.playing) { Music.stop(); Store.set('focusMusic', false); }
+      else if (Music.start()) Store.set('focusMusic', true);
+      else B.toast('Focus music is on its way. It arrives in a little update soon ✦', 3200);
+    });
+    const sk = box.querySelector('#wrSkip'); if (sk) sk.addEventListener('click', () => Music.skip(1));
+    const v = box.querySelector('#wrVol'); if (v) v.addEventListener('input', () => Music.setVol(+v.value));
   }
 
   function onInput(e) {
@@ -146,8 +246,11 @@
 
   B.views.writing = {
     render,
-    onShow() { if (Dates.diff(day, Dates.today()) !== 0 && !lastText) day = Dates.today(); month = day.slice(0, 7); render(); },
-    onHide: flush,
+    onShow() {
+      if (Dates.diff(day, Dates.today()) !== 0 && !lastText) day = Dates.today(); month = day.slice(0, 7); render();
+      if (Store.get('focusMusic', false) && !Music.playing) Music.start();
+    },
+    onHide() { if (Music.playing) Music.stop(600); return flush(); },
     status,
   };
 })();

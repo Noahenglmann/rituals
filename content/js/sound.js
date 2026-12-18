@@ -10,8 +10,8 @@
     if (ac.state === 'suspended') ac.resume();
     return ac;
   }
-  function tone(freq, { type = 'sine', dur = 0.6, vol = 0.2, attack = 0.005, delay = 0, detune = 0 } = {}) {
-    if (!on) return;
+  function tone(freq, { type = 'sine', dur = 0.6, vol = 0.2, attack = 0.005, delay = 0, detune = 0, force = false } = {}) {
+    if (!on && !force) return;
     const a = ctx(), t = a.currentTime + delay;
     const o = a.createOscillator(), g = a.createGain();
     o.type = type; o.frequency.value = freq; o.detune.value = detune;
@@ -20,8 +20,8 @@
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.05);
   }
-  function noise({ dur = 0.05, vol = 0.12, freq = 2500, q = 1, delay = 0 } = {}) {
-    if (!on) return;
+  function noise({ dur = 0.05, vol = 0.12, freq = 2500, q = 1, delay = 0, force = false } = {}) {
+    if (!on && !force) return;
     const a = ctx(), t = a.currentTime + delay;
     const buf = a.createBuffer(1, Math.ceil(a.sampleRate * dur), a.sampleRate);
     const d = buf.getChannelData(0);
@@ -44,6 +44,15 @@
     sparkle() { [0, 2, 4, 5, 7].forEach((p, i) => tone(PENT[p], { dur: 1.4, vol: 0.08, delay: i * 0.08 })); },
     win() { [0, 2, 4, 7, 5, 7].forEach((p, i) => { tone(PENT[p], { dur: 1.6, vol: 0.1, delay: i * 0.11 }); tone(PENT[p] / 2, { dur: 1.6, vol: 0.05, delay: i * 0.11 }); }); },
     soft() { tone(330, { dur: 0.25, vol: 0.07, type: 'triangle' }); tone(311, { dur: 0.3, vol: 0.05, delay: 0.08, type: 'triangle' }); },
+    // soft typewriter keys for the writing page. These have their own switch there,
+    // so they play even when the game sounds are off.
+    typeKey(kind = 'key') {
+      const f = true, r = Math.random();
+      if (kind === 'space') { noise({ dur: 0.06, vol: 0.07, freq: 900 + r * 200, q: 0.9, force: f }); tone(140, { dur: 0.05, vol: 0.03, force: f }); }
+      else if (kind === 'enter') { noise({ dur: 0.09, vol: 0.08, freq: 700, q: 0.7, force: f }); tone(1568, { dur: 0.9, vol: 0.018, delay: 0.05, force: f }); tone(2093, { dur: 0.7, vol: 0.01, delay: 0.05, force: f }); }
+      else if (kind === 'back') { noise({ dur: 0.035, vol: 0.05, freq: 1500, q: 1.4, force: f }); }
+      else { noise({ dur: 0.028, vol: 0.055, freq: 2400 + r * 1400, q: 1.1, force: f }); tone(190 + r * 40, { dur: 0.035, vol: 0.022, force: f }); }
+    },
     bowl(f = 220) {
       // singing bowl: a few inharmonic partials with a long, slow fade
       tone(f, { dur: 6, vol: 0.12, attack: 0.02 });

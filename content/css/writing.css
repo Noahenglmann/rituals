@@ -43,3 +43,19 @@
 .wr-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 14px; text-align: center; }
 .wr-stats div { font-family: var(--serif); font-size: 26px; }
 .wr-stats span { display: block; font-family: var(--sans); font-size: 10.5px; color: var(--faint); letter-spacing: 0.08em; text-transform: uppercase; }
+.wr-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.wr-foot .wr-link { color: var(--muted); font-size: 12.5px; text-decoration: underline; text-underline-offset: 3px; margin-left: 4px; }
+.wr-foot .wr-pill { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px 6px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); font-size: 12.5px; font-weight: 600; text-decoration: none; transition: all 0.3s var(--ease); }
+.wr-foot .wr-pill:hover { color: var(--ink); background: var(--glass2); }
+.wr-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.22); transition: all 0.35s var(--ease); }
+.wr-foot .wr-pill.on { color: var(--mint2); border-color: rgba(143, 240, 200, 0.4); background: rgba(143, 240, 200, 0.1); }
+.wr-pill.on .dot { background: var(--mint); box-shadow: 0 0 10px var(--mint); }
+.wr-music { display: flex; align-items: center; gap: 8px; border-radius: 999px; transition: all 0.35s var(--ease); }
+.wr-music.on { padding-right: 12px; background: rgba(111, 180, 255, 0.07); }
+.wr-music.on .wr-pill .dot { animation: wrPulse 2.4s ease-in-out infinite; }
+@keyframes wrPulse { 50% { transform: scale(1.5); opacity: 0.6; } }
+.wr-track { max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-style: italic; font-family: var(--serif); font-size: 14px; }
+.wr-foot .wr-skip { width: 24px; height: 24px; border-radius: 50%; text-decoration: none; font-size: 17px; line-height: 1; color: var(--muted); }
+.wr-foot .wr-skip:hover { background: var(--glass2); color: var(--ink); }
+.wr-vol { -webkit-appearance: none; appearance: none; width: 80px; height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--sky), var(--mint)); outline: none; cursor: pointer; }
+.wr-vol::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 1px 5px rgba(0, 0, 0, 0.4); }
