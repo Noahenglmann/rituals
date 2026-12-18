@@ -1,6 +1,6 @@
 // Rituals: the Mac app shell.
 // It shows the web content (games, writing) and keeps it up to date from GitHub.
-const { app, BrowserWindow, ipcMain, shell, Menu, nativeTheme } = require('electron');
+const { app, BrowserWindow, ipcMain, shell, Menu, nativeTheme, TouchBar, nativeImage } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const os = require('os');
@@ -73,6 +73,33 @@ function loadContent() {
 }
 
 // ---------- data store (game progress, streaks, settings) ----------
+// ---------- Touch Bar (MacBook Pros that have one) ----------
+// The page sends what to show: the stone she's holding, and themed buttons for each part of the app.
+ipcMain.on('touchbar', (e, p) => {
+  if (process.platform !== 'darwin' || !win || !p) return;
+  try {
+    const { TouchBarButton, TouchBarSpacer, TouchBarLabel } = TouchBar;
+    const img = (url, h) => { if (!url) return undefined; const i = nativeImage.createFromDataURL(url); return i.isEmpty() ? undefined : i.resize({ height: h }); };
+    const send = (id) => win && win.webContents.send('touchbar:click', id);
+    const items = [];
+    if (p.stone) {
+      items.push(new TouchBarButton({ icon: img(p.stone.png, 24), iconPosition: 'left', label: p.stone.label, backgroundColor: p.stone.color, accessibilityLabel: p.stone.name, click: () => send('stone') }));
+    } else {
+      items.push(new TouchBarButton({ label: 'Hold a stone', backgroundColor: '#123a48', click: () => send('stone') }));
+    }
+    items.push(new TouchBarSpacer({ size: 'large' }));
+    for (const b of p.nav || []) {
+      items.push(new TouchBarButton({
+        icon: img(b.png, 18), iconPosition: 'left', label: b.label, accessibilityLabel: b.label,
+        backgroundColor: b.id === p.active ? '#3fcf9c' : '#123a48',
+        click: () => send(b.id),
+      }));
+    }
+    if (!items.length) items.push(new TouchBarLabel({ label: 'Rituals' }));
+    win.setTouchBar(new TouchBar({ items, escapeItem: null }));
+  } catch (err) { /* no Touch Bar, or an image it didn't like: never let this break the app */ }
+});
+
 ipcMain.on('store:load', (e) => {
   try { e.returnValue = JSON.parse(fs.readFileSync(DATA_FILE(), 'utf8')); }
   catch {
