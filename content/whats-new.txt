@@ -1,5 +1,5 @@
 Here's what's new:
+• A breathing circle on Today. Tap it for a full-screen breathing room with three rhythms and your music
+• The moon close-up shows the real stars behind the moon tonight, and you can drag the moon to turn it
+• Daily Word has a calendar, so you can pick any day you've played
 • Sound settings have on/off switches for app sounds, music and frequencies, with new volume sliders
-• Daily Word has a calendar so you can pick any past day
-• A breathing circle on Today that opens full screen, with music
-• The moon close-up has real stars around it
