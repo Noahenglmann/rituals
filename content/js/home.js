@@ -76,6 +76,7 @@
             </div>
           </div>
         </div>
+        ${window.Stones ? Stones.section() : ''}
         <div class="section-title"><h2>Today’s little rituals</h2></div>
         <div class="cards">
           ${GAMES.filter((g) => !B.Store.get('hiddenGames', []).includes(g.id)).map((g) => {
@@ -93,6 +94,7 @@
     Sky.drawMoon(el.querySelector('#homeMoon'), m.phase, 150);
     el.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => { Sound.tap(); B.go(b.dataset.go); }));
     el.querySelector('#breatheBtn').addEventListener('click', breathe);
+    if (window.Stones) { Stones.bind(); Stones.paintBadge(); }
   }
 
   function breathe() {
