@@ -108,7 +108,7 @@ void main() {
   const BOX_X = 2.2, BOX_Y = 1.6, BELOW = 0.2;   // the flame canvas is this much bigger than the flame box; BELOW is extra canvas under the wick
 
   // rect: the page on screen. Resolves with where the flame touched the page (page coordinates).
-  function run({ rect, alive }) {
+  function run({ rect, alive, instant }) {
     const el = document.createElement('div');
     el.className = 'lighter';
     el.innerHTML = ART + `<canvas class="lt-flame"></canvas><canvas class="lt-sparks"></canvas><div class="lt-glow"></div><div class="lt-hint"></div>`;
@@ -131,8 +131,8 @@ void main() {
     // where it sits: in the middle of the page to start, the flame later reaching the page's lower edge
     const place = (cx, wickY) => { el.style.left = (cx - WICK.x) + 'px'; el.style.top = (wickY - WICK.y) + 'px'; };
     // it rests to the right of the page
-    const restX = Math.min(innerWidth - LW / 2 - 20, rect.right + LW / 2 + 40);
-    place(restX, rect.top + rect.height * 0.42);
+    const rs = restSpot(rect);
+    place(rs.left + WICK.x, rs.top + WICK.y);
     const say = (t) => { hint.classList.remove('show'); setTimeout(() => { hint.textContent = t; if (t) hint.classList.add('show'); }, 220); };
 
     let I = 0, target = 0, sparks = [], raf = 0, t0 = performance.now(), dead = false, lastNow = t0;
@@ -167,7 +167,10 @@ void main() {
       }
     };
 
-    requestAnimationFrame(() => el.classList.add('in'));
+    if (instant) {      // the little lighter from the page corner has already glided here: take its place without a fade
+      el.style.transition = 'none'; el.classList.add('in'); void el.offsetWidth;
+      requestAnimationFrame(() => { el.style.transition = ''; });
+    } else requestAnimationFrame(() => el.classList.add('in'));
     setTimeout(() => say('Click the lighter to open it'), 700);
 
     // how many strikes it takes to catch: 1 to 4, usually 2 or 3
@@ -276,5 +279,44 @@ void main() {
   }
 
   const Store = () => (window.B && B.Store) || { get: (k, d) => d, set() {} };
-  window.Lighter = { run, preload };
+  // where the lighter waits beside the pages before it is lit (its top left corner)
+  function restSpot(rect) {
+    const restX = Math.min(innerWidth - LW / 2 - 20, rect.right + LW / 2 + 40);
+    return { left: restX - WICK.x, top: rect.top + rect.height * 0.42 - WICK.y };
+  }
+
+  // The little lighter that appears in the corner once she reaches the bottom of her page.
+  // It floats beside the burn question, then glides to where the real one waits for the fire.
+  function peek(onClick) {
+    const el = document.createElement('div');
+    el.className = 'lighter lt-peek';
+    el.innerHTML = ART;
+    el.style.width = LW + 'px'; el.style.height = LH + 'px';
+    el.setAttribute('role', 'button'); el.setAttribute('aria-label', 'Burn this page'); el.title = 'Burn this page';
+    el.tabIndex = -1;
+    document.body.appendChild(el);
+    preload();
+    const to = (x, y, k) => { el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${k})`; };
+    const corner = () => { const k = 0.4; to(innerWidth - LW * k - 30, innerHeight - LH * k - 26, k); };
+    corner();
+    el.addEventListener('click', () => { if (el.classList.contains('on')) onClick(); });
+    addEventListener('resize', () => { if (el.dataset.at === 'corner') corner(); });
+    return {
+      el,
+      show(on) {
+        if (on) { el.dataset.wick = Store().get('wickUsed', false) ? 'burned' : 'fresh'; if (el.dataset.at !== 'corner') { el.style.transition = 'none'; corner(); void el.offsetWidth; el.style.transition = ''; } el.dataset.at = 'corner'; }
+        el.classList.toggle('on', !!on);
+      },
+      corner() { el.dataset.at = 'corner'; corner(); },
+      beside(box) {     // float at the side of the burn question
+        const k = 0.62, r = box.getBoundingClientRect();
+        el.dataset.at = 'side';
+        to(Math.min(innerWidth - LW * k - 24, r.right + 48), r.top + r.height / 2 - LH * k / 2, k);
+      },
+      toBurn(rect) { const p = restSpot(rect); el.dataset.at = 'burn'; el.classList.add('slow'); to(p.left, p.top, 1); },
+      hide() { el.classList.remove('on', 'slow'); el.dataset.at = ''; },
+      get at() { return el.classList.contains('on') ? el.dataset.at : ''; },
+    };
+  }
+  window.Lighter = { run, preload, peek, restSpot };
 })();

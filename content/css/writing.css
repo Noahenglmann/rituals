@@ -395,6 +395,14 @@ body.burn-focus #wrPrompt, body.burn-focus .wr-foot, body.burn-focus .wr-ritual 
 body.burn-focus .wr-main::before { opacity: 0; }
 body.burn-focus .titlebar ~ * .nav-glow { opacity: 0; }
 /* the lighter */
+.lighter.lt-peek { left: 0; top: 0; z-index: 660; opacity: 0; pointer-events: none; transform-origin: 0 0;
+  transition: opacity 0.9s ease, transform 0.95s cubic-bezier(.3,.7,.2,1), filter 0.9s ease; filter: blur(6px); }
+.lighter.lt-peek.on { opacity: 1; pointer-events: auto; filter: none; }
+.lighter.lt-peek.slow { transition: opacity 0.9s ease, transform 1.7s cubic-bezier(.45,0,.25,1), filter 0.9s ease; }
+.lighter.lt-peek[data-at="corner"]:hover .lt-art { transform: translateY(-10px) rotate(-3deg); }
+.lt-peek .lt-wick.w-fresh { opacity: 0; }
+.lighter.lt-peek[data-wick="fresh"] .w-fresh, .lighter.lt-peek[data-wick="burned"] .w-burned { opacity: 1; }
+body.zen .lt-peek { display: none; }
 .lighter { position: fixed; z-index: 650; opacity: 0; transform: translateY(46px) scale(0.96);
   transition: opacity 1.3s ease, transform 1.3s cubic-bezier(.2,.8,.2,1), left 1.5s cubic-bezier(.45,0,.25,1), top 1.5s cubic-bezier(.45,0,.25,1); cursor: pointer; outline: none; --fire: 0; }
 .lighter.in { opacity: 1; transform: none; }

@@ -121,7 +121,6 @@
           <button class="wr-rb" id="wrOpen" title="Show my writing folder">${I('folder')}</button>
           <span class="wr-rsep"></span>
           <button class="wr-rb wr-fs" id="wrFs" title="Full screen" aria-label="Full screen">${I('maximize-2')}</button>
-          <button class="wr-rb wr-burn ${full ? 'glow' : ''}" id="wrBurn" title="Burn this page" aria-label="Burn this page">${I('flame')}</button>
         </nav>
         <div class="glass wr-main ${full ? 'fullmoon' : ''}">
           <div class="wr-top">
@@ -152,7 +151,6 @@
     el.querySelector('#wrPromptBtn').addEventListener('click', onPromptBtn);
     el.querySelector('#wrBreathe').addEventListener('click', breatheFirst);
     el.querySelector('#wrFs').addEventListener('click', () => (zen ? exitZen() : enterZen()));
-    el.querySelector('#wrBurn').addEventListener('click', askBurn);
     paintTimer();
     el.querySelector('#zenExit').addEventListener('click', exitZen);
     el.querySelector('#wrOpen').addEventListener('click', () => io.open(day));
@@ -761,7 +759,7 @@
       ta.style.visibility = '';
       s.classList.add('shadow-in');
       document.body.classList.remove('burn-focus');
-      burning = false;
+      burning = false; setTimeout(peekUpdate, 400);
       ta.focus();
     };
     if (window.BurnGL && W > 0) {
@@ -781,6 +779,17 @@
     }
     finish();
   }
+  // The little lighter: it appears in the bottom right corner when she has scrolled to the very
+  // bottom of her page, and slips away again when she scrolls back up. Clicking it asks about the burn.
+  let peek = null;
+  function peekUpdate() {
+    if (!window.Lighter) return;
+    if (!peek) peek = Lighter.peek(askBurn);
+    if (burning || peek.at === 'side' || peek.at === 'burn') return;
+    const sc = scroller();
+    const here = !!el && B.current && B.current() === 'writing' && !zen && !!sc && sc.scrollHeight > 0 && sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 48;
+    peek.show(here);
+  }
     function askBurn() {
     if (burning) return;
     const ta = document.querySelector('#wrText');
@@ -792,11 +801,13 @@
       <label class="burn-lbl" for="burnWhy">I’m letting go of</label>
       <input class="burn-in" id="burnWhy" maxlength="120" placeholder="…" autocomplete="off">
       <button class="burn-nowords" id="burnNoWords">There’s no words</button>
-      <div class="actions"><button class="btn ghost" data-close>Keep it</button><button class="btn burn-go" id="burnGo">${I('flame')} Yes, burn it</button></div>`);
+      <div class="actions"><button class="btn ghost" data-close>Keep it</button><button class="btn burn-go" id="burnGo">${I('flame')} Yes, burn it</button></div>`,
+      { close: () => { if (peek && peek.at === 'side') { peek.corner(); setTimeout(peekUpdate, 50); } } });
+    if (peek && peek.at === 'corner') setTimeout(() => { const m = document.getElementById('modal'); if (m && peek.at === 'corner') peek.beside(m); }, 120);
     const inp = box.querySelector('#burnWhy');
     setTimeout(() => inp.focus(), 250);
     let nowords = false;
-    const go = () => { if (burning) return; burning = true; const why = nowords ? '\u0000' : inp.value.trim(); B.closeModal(); if (document.activeElement) document.activeElement.blur(); setTimeout(() => burn(why), 350); };
+    const go = () => { if (burning) return; burning = true; if (peek && peek.at === 'side') peek.el.dataset.at = 'burn'; const why = nowords ? '\u0000' : inp.value.trim(); B.closeModal(); if (document.activeElement) document.activeElement.blur(); setTimeout(() => burn(why), 350); };
     box.querySelector('#burnGo').addEventListener('click', go);
     box.querySelector('#burnNoWords').addEventListener('click', () => { inp.value = ''; nowords = true; go(); });
     inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
@@ -895,6 +906,7 @@
     const gx = Math.round(left + (aw - gw) / 2), gy = Math.round(top + (ah - gh) / 2);
     const r = { left: gx, top: gy, width: gw, height: gh, right: gx + gw, bottom: gy + gh };
     const spots = sheets.map((s, i) => ({ x: gx + (i % cols) * (pw + gap), y: gy + Math.floor(i / cols) * (ph + gap) }));
+    if (peek && peek.at === 'burn') peek.toBurn(r);       // the little lighter glides to where it will wait for the fire
     if (why) {
       intent = document.createElement('div'); intent.className = 'burn-intent';
       intent.innerHTML = `<div class="k">I’m letting go of</div><div class="v">${esc(why)}</div>`;
@@ -966,9 +978,11 @@
     // the lighter: she opens it, strikes it until it catches, and it lights the page where the flame touches
     let ignite = null, lighter = null;
     if (window.Lighter) {
-      lighter = Lighter.run({ rect: r, alive });
+      const fromPeek = !!peek && peek.at === 'burn';
+      lighter = Lighter.run({ rect: r, alive, instant: fromPeek });
+      if (peek) { const pk = peek; requestAnimationFrame(() => { pk.el.style.transition = 'none'; pk.hide(); requestAnimationFrame(() => { pk.el.style.transition = ''; }); }); }
       ignite = await lighter.touch();
-      if (!alive()) { lighter.dispose(); cv.remove(); if (pre) pre.dispose(); glow.remove(); if (intent) intent.remove(); burning = false; document.body.classList.remove('burn-focus'); return; }
+      if (!alive()) { lighter.dispose(); cv.remove(); if (pre) pre.dispose(); glow.remove(); if (intent) intent.remove(); burning = false; setTimeout(peekUpdate, 400); document.body.classList.remove('burn-focus'); return; }
       setTimeout(() => lighter.away(), 1100);
     }
     const stopFire = Sound.fire(30000);
@@ -979,7 +993,7 @@
       const ok = await gl.done;
       gl.canvas.classList.add('gone'); glow.remove();
       setTimeout(() => gl.dispose(), 900);
-      if (!ok) { if (stopFire) stopFire(); if (ash) ash.dispose(); if (intent) intent.remove(); burning = false; document.body.classList.remove('burn-focus'); return; }
+      if (!ok) { if (stopFire) stopFire(); if (ash) ash.dispose(); if (intent) intent.remove(); burning = false; setTimeout(peekUpdate, 400); document.body.classList.remove('burn-focus'); return; }
     } else {
 
       // Each little cell of the page catches fire at its own moment: nearer the spark first, with ragged noise.
@@ -1377,9 +1391,11 @@
     onShow() {
       if (openDay) { day = openDay; openDay = null; } else if (Dates.diff(dateOf(day), Dates.today()) !== 0 && !lastText) day = Dates.today();
       month = day.slice(0, 7); render();
+      if (!el.peekWired) { el.peekWired = true; el.addEventListener('scroll', peekUpdate, { passive: true }); el.addEventListener('input', () => setTimeout(peekUpdate, 30)); addEventListener('resize', peekUpdate); }
+      setTimeout(peekUpdate, 300);
       if (Store.get('focusMusic', false) && !Music.playing) Music.start();
     },
-    onHide() { exitZen(); return flush(); }, // focus music keeps playing; she controls it from the sound panel
+    onHide() { exitZen(); if (peek) peek.hide(); return flush(); }, // focus music keeps playing; she controls it from the sound panel
     status,
   };
 })();

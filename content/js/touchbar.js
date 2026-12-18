@@ -37,7 +37,7 @@
   const WARM = '#8a3b1c', GO = '#1f7a62';
   const ACTIONS = {
     home: [['#breatheBtn', 'Breathe', 'waves']],
-    writing: [['#wrBurn', 'Burn', 'flame', WARM], ['#wrPromptBtn', null, 'sparkle'], ['#wrTBtn', 'Timer', 'timer'], ['#wrFs', 'Full screen', 'maximize-2'], ['#wrPages', 'Pages', 'pen-line']],
+    writing: [['.lt-peek.on', 'Burn', 'flame', WARM], ['#wrPromptBtn', null, 'sparkle'], ['#wrTBtn', 'Timer', 'timer'], ['#wrFs', 'Full screen', 'maximize-2'], ['#wrPages', 'Pages', 'pen-line']],
     blackjack: [['#bjDeal', 'Deal', 'play', GO], ['#bjClear', 'Clear', 'x'], ['#bjHit', 'Hit', 'hand', GO], ['#bjStand', 'Stand', 'square'], ['#bjDouble', 'Double', 'coins'], ['#bjSplit', 'Split', 'arrow-left-right'], ['#bjAgain', 'Next hand', 'refresh-cw', GO], ['#bjHint', 'Tip', 'wand-sparkles']],
     cribbage: [['#toCrib', 'Send to crib', 'check', GO], ['#again2', 'Play again', 'refresh-cw', GO]],
     crossword: [['#cwCheck', 'Check', 'check'], ['#cwReveal', 'Reveal', 'wand-sparkles']],
