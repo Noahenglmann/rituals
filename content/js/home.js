@@ -118,6 +118,8 @@
             </button>`;
           }).join('')}
         </div>
+        <div class="section-title"><h2>Your month under the moon</h2></div>
+        <div class="glass cal-wrap" id="homeCal"></div>
       </div>`;
     const hm = el.querySelector('#homeMoon');
     Sky.drawMoon(hm, m.phase, 150);
@@ -126,6 +128,7 @@
     el.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => { Sound.nav(b.dataset.go); B.go(b.dataset.go); }));
     el.querySelector('#breatheBtn').addEventListener('click', breathe);
     if (window.Stones) { Stones.bind(); Stones.paintBadge(); }
+    if (window.Calendar) Calendar.mount(el.querySelector('#homeCal'));
   }
 
   // the real moon arrives a moment after the app opens: swap it in

@@ -590,3 +590,6 @@ textarea::spelling-error, input::spelling-error { text-decoration: underline wav
 .sheet-head .sh-del:hover { color: #a0402e; }
 .head-measure { position: fixed !important; left: -4000px !important; top: 0 !important; visibility: hidden; display: block !important; height: auto; }
 #wrPromptBtn.gone { display: none !important; }
+/* full screen writing: no scroll bar on the side; it still scrolls with the trackpad */
+body.zen .wr-main { scrollbar-width: none; }
+body.zen .wr-main::-webkit-scrollbar { display: none; width: 0; height: 0; }
