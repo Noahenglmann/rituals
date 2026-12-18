@@ -8,8 +8,10 @@ SHELLV=$(node -p "require('./package.json').version")
 OUT=dist
 rm -rf "$OUT" && mkdir -p "$OUT"
 for ARCH in x64 arm64; do
+  # Intel Macs can't run macOS 26, which rounds icons itself, so they get the icon already rounded, with the standard margin.
+  ICON=build/icon.icns; [ "$ARCH" = x64 ] && ICON=build/icon-classic.icns
   npx @electron/packager . "Rituals" --platform=darwin --arch=$ARCH --out="$OUT/tmp" \
-    --icon=build/icon.icns --app-bundle-id=com.rituals.app --app-version="$SHELLV" \
+    --icon=$ICON --app-bundle-id=com.rituals.app --app-version="$SHELLV" \
     --app-category-type=public.app-category.games --extend-info=build/extend-info.plist --overwrite \
     --ignore='^/(tools|dist|scripts|build|\.github)($|/)' --ignore='^/node_modules/(an-array-of-english-words|wordlist-english|@electron|electron)($|/)' >/dev/null
   APP="$OUT/tmp/Rituals-darwin-$ARCH/Rituals.app"
