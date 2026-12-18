@@ -1,0 +1,53 @@
+/* Breathing: the little circle on Today and the full-screen room */
+.hero .greet { position: relative; }
+.br-mini { position: absolute; right: 6px; top: 50%; transform: translateY(-62%); display: flex; flex-direction: column; align-items: center; gap: 12px;
+  background: none; border: 0; padding: 8px; cursor: pointer; color: var(--muted); -webkit-app-region: no-drag; }
+.br-mini-orb { position: relative; width: 96px; height: 96px; display: block; }
+.br-mini-orb::before, .br-mini-orb span { content: ''; position: absolute; inset: 0; border-radius: 50%; animation: brMini 12s ease-in-out infinite; }
+.br-mini-orb::before { border: 1px solid rgba(143, 240, 200, 0.35); animation-name: brMiniRing; }
+.br-mini-orb span { background: radial-gradient(circle at 40% 35%, #f2fff9, var(--mint) 42%, #2f7fff 92%);
+  box-shadow: 0 0 34px rgba(143, 240, 200, 0.45), 0 0 80px rgba(47, 127, 255, 0.25); }
+.br-mini-t { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; transition: color 0.3s; }
+.br-mini:hover .br-mini-t { color: var(--mint2); }
+.br-mini:hover .br-mini-orb span { box-shadow: 0 0 44px rgba(143, 240, 200, 0.65), 0 0 100px rgba(47, 127, 255, 0.35); }
+/* in 4, hold 2, out 6: the same calm rhythm as the room */
+@keyframes brMini { 0% { transform: scale(0.62); } 33% { transform: scale(1); } 50% { transform: scale(1); } 100% { transform: scale(0.62); } }
+@keyframes brMiniRing { 0% { transform: scale(0.7); opacity: 0.2; } 33% { transform: scale(1.14); opacity: 0.9; } 50% { transform: scale(1.14); opacity: 0.9; } 100% { transform: scale(0.7); opacity: 0.2; } }
+@media (max-width: 1180px) { .br-mini-orb { width: 76px; height: 76px; } }
+
+.breathview { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; -webkit-app-region: no-drag; opacity: 0; transition: opacity 0.7s var(--ease); }
+.breathview::before { content: ''; position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(55% 60% at 50% 44%, rgba(18, 52, 66, 0.86), rgba(3, 12, 20, 0.93) 72%); }
+.breathview.show { opacity: 1; }
+.breathview.closing { opacity: 0; transition-duration: 0.5s; }
+body.breathing .view.active, body.breathing .nav, body.breathing .stone-badge { visibility: hidden; transition: visibility 0s linear 0.7s; }
+.br-stage { position: relative; width: min(40vh, 370px); height: min(40vh, 370px); display: flex; align-items: center; justify-content: center; margin-top: -40px; }
+.br-orb, .br-ring { position: absolute; inset: 0; border-radius: 50%; transform: scale(0.5); transition-property: transform; transition-timing-function: cubic-bezier(0.45, 0, 0.55, 1); will-change: transform; }
+.br-orb { background: radial-gradient(circle at 40% 35%, #f2fff9, var(--mint) 40%, #2f7fff 90%);
+  box-shadow: 0 0 70px rgba(143, 240, 200, 0.5), 0 0 180px rgba(47, 127, 255, 0.3); }
+.br-ring { border: 1px solid rgba(143, 240, 200, 0.28); box-shadow: 0 0 40px rgba(143, 240, 200, 0.08) inset; }
+.br-words { position: absolute; top: calc(100% + 34px); left: 50%; transform: translateX(-50%); text-align: center; white-space: nowrap; }
+.br-say { font-family: var(--serif); font-style: italic; font-size: 40px; color: var(--ink); }
+.br-say.in { animation: brSay 0.9s var(--ease); }
+@keyframes brSay { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.br-count { margin-top: 6px; color: var(--faint); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; }
+.br-rhythms { position: absolute; top: 26px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; }
+.br-r { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line); color: var(--muted); border-radius: 14px; padding: 8px 16px; text-align: center; cursor: pointer; transition: all 0.25s; }
+.br-r b { display: block; font-weight: 600; font-size: 14px; color: var(--ink); }
+.br-r span { font-size: 11.5px; }
+.br-r:hover { background: rgba(255, 255, 255, 0.1); }
+.br-r.on { border-color: rgba(143, 240, 200, 0.6); background: rgba(143, 240, 200, 0.12); }
+.br-r.on b { color: var(--mint2); }
+.br-music { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; padding: 10px 18px 10px 14px; border-radius: 999px; min-width: 440px; }
+.br-m-ico { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(143, 240, 200, 0.12); color: var(--mint2); flex: none; }
+.br-m-ico svg { width: 16px; height: 16px; }
+.br-m-t { flex: 1; min-width: 0; }
+.br-m-t .eyebrow { font-size: 10px; margin: 0; }
+.br-m-name { font-size: 14px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 180px; }
+.br-m-b { width: 34px; height: 34px; border-radius: 50%; border: 0; background: none; color: var(--ink); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.2s, transform 0.2s; flex: none; }
+.br-m-b svg { width: 16px; height: 16px; }
+.br-m-b:hover { background: rgba(255, 255, 255, 0.1); }
+.br-m-play { width: 42px; height: 42px; background: linear-gradient(135deg, var(--mint), #6fb8ff); color: #06222b; }
+.br-m-play:hover { background: linear-gradient(135deg, var(--mint), #6fb8ff); transform: scale(1.06); }
+.br-m-play svg { fill: currentColor; }
+.br-m-vol { width: 110px; flex: none; --a: #8c9cff; --b: #c9a6ff; }

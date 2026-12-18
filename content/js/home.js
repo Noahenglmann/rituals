@@ -79,6 +79,7 @@
       <div class="home">
         <div class="hero">
           <div class="greet">
+            ${window.Breath ? Breath.mini() : ''}
             <div class="eyebrow">${esc(Dates.nice(today, { weekday: 'long' }))}</div>
             <h1><span id="greetWord">${greeting()}</span>,<br><em>Bubsy</em></h1>
             <div class="date">${esc(Dates.nice(today, { month: 'long', day: 'numeric', year: 'numeric' }))} · Sun in ${s.sign}</div>
@@ -100,7 +101,6 @@
                 <span class="chakra-dot" style="color:${ch.color}"></span>
                 <div class="meta"><b>${ch.name} chakra</b><br>${esc(ch.note)}</div>
               </div>
-              <button class="btn ghost small breathe-btn" id="breatheBtn">Take a minute to breathe</button>
             </div>
           </div>
         </div>
@@ -126,7 +126,7 @@
     hm.title = 'See the moon up close';
     hm.addEventListener('click', () => window.Moon && Moon.open());
     el.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => { Sound.nav(b.dataset.go); B.go(b.dataset.go); }));
-    el.querySelector('#breatheBtn').addEventListener('click', breathe);
+    const bb = el.querySelector('#breatheBtn'); if (bb) bb.addEventListener('click', () => { Sound.tap(); breathe(); });
     if (window.Stones) { Stones.bind(); Stones.paintBadge(); }
     if (window.Calendar) Calendar.mount(el.querySelector('#homeCal'));
   }
@@ -134,28 +134,7 @@
   // the real moon arrives a moment after the app opens: swap it in
   document.addEventListener('moon:ready', () => { const c = document.getElementById('homeMoon'); if (c) Sky.drawMoon(c, Sky.moon(new Date()).phase, 150); });
 
-  function breathe() {
-    const box = B.modal(`
-      <div class="breath-wrap">
-        <div class="eyebrow">One minute · Breathe with the light</div>
-        <div class="breath-orb" id="orb"></div>
-        <div class="breath-text" id="btxt">Settle in…</div>
-        <button class="btn ghost small" data-close>I’m done</button>
-      </div>`, { close: () => clearInterval(timer) });
-    const orb = box.querySelector('#orb'), txt = box.querySelector('#btxt');
-    let n = 0, timer = null;
-    const steps = [['Breathe in…', 1, 4000], ['Hold…', 1, 2000], ['Breathe out…', 0.55, 5000]];
-    function step() {
-      const [label, scale, ms] = steps[n % 3];
-      if (!document.getElementById('modalBack').classList.contains('show')) return;
-      txt.textContent = label; orb.style.transitionDuration = ms + 'ms'; orb.style.transform = `scale(${scale})`;
-      if (n % 3 === 0) Sound.bowl(196);
-      n++;
-      if (n >= 15) { txt.textContent = 'Beautiful. Carry this calm with you.'; orb.style.transform = 'scale(0.8)'; return; }
-      timer = setTimeout(step, ms);
-    }
-    setTimeout(step, 900);
-  }
+  function breathe() { if (window.Breath) Breath.open(); }
 
   B.views.home = { render, onShow: render, GAMES, breathe };
 })();
