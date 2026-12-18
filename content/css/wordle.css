@@ -51,3 +51,16 @@
 .dist .r { display: flex; align-items: center; gap: 8px; margin: 5px 0; font-size: 13px; }
 .dist .bar { height: 22px; border-radius: 6px; background: rgba(255, 255, 255, 0.1); min-width: 22px; display: flex; align-items: center; justify-content: flex-end; padding: 0 8px; font-weight: 600; transition: width 0.8s var(--ease); }
 .dist .bar.hi { background: linear-gradient(90deg, #5e9fff, #3fcf9c); color: #05302a; }
+.wd-legend { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-top: 10px; color: var(--muted); font-size: 12.5px; }
+.wd-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.wd-legend i { width: 14px; height: 14px; border-radius: 4px; }
+.wd-legend .lg-g { background: linear-gradient(150deg, #b9f5c6, #3cc46a); }
+.wd-legend .lg-y { background: linear-gradient(150deg, #fff0a8, #f2c230); }
+.wd-legend .lg-x { background: rgba(120, 150, 170, 0.35); }
+@media (max-height: 880px) {
+  .wd-row { grid-template-columns: repeat(5, 48px); }
+  .tile { width: 48px; height: 48px; font-size: 28px; }
+  .wd-board { gap: 5px; margin: 2px 0 8px; } .wd-row { gap: 5px; }
+  .key { height: 44px; } .kb { gap: 6px; }
+  .wd-legend { margin-top: 2px; } .wd-note { min-height: 22px; }
+}

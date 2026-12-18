@@ -27,6 +27,31 @@
     { id: 'writing', title: 'Daily Writing', glyph: '✎', sub: 'Write 300 words today. Good or bad, you wrote.', orb: 'radial-gradient(circle at 35% 35%, #d7fff6, #2bc4c9 45%, transparent 70%)' },
   ];
 
+  // a small, quiet preview of each game for the corner of its card
+  function preview(id) {
+    const V = B.views[id] || {};
+    if (id === 'wordle') {
+      const rows = (V.previewRows && V.previewRows()) || [];
+      return Array.from({ length: 4 }, (_, i) => `<div class="mr">${Array.from({ length: 5 }, (_, j) => `<i class="${rows[i] ? rows[i][j] : i === rows.length ? 'cur' : ''}"></i>`).join('')}</div>`).join('');
+    }
+    if (id === 'crossword') {
+      const black = [4, 20];
+      return `<div class="mg">${Array.from({ length: 25 }, (_, i) => `<i class="${black.includes(i) ? 'b' : ''}">${[0, 1, 2, 3].includes(i) ? '<b></b>' : ''}</i>`).join('')}</div>`;
+    }
+    if (id === 'hive') return `<div class="mh">${[0, 1, 2, 3, 4, 5, 6].map((n) => `<i class="h${n}"></i>`).join('')}</div>`;
+    if (id === 'cribbage') {
+      const row = (cls, peg) => `<div class="mb-row">${Array.from({ length: 10 }, (_, i) => `<i class="${i === peg ? 'peg ' + cls : ''}"></i>`).join('')}</div>`;
+      return `<div class="mb">${row('me', 6)}${row('ai', 3)}</div>`;
+    }
+    if (id === 'blackjack') return `<div class="mc"><span class="c1">A<em>♠</em></span><span class="c2">K<em class="red">♥</em></span></div>`;
+    if (id === 'sets') return `<svg class="ms" viewBox="0 0 120 90"><path d="M14 64 L40 40 L66 52 L94 18 L108 46" /><circle cx="14" cy="64" r="3"/><circle cx="40" cy="40" r="2.4"/><circle cx="66" cy="52" r="3.4"/><circle cx="94" cy="18" r="2.6"/><circle cx="108" cy="46" r="2"/></svg>`;
+    if (id === 'writing') {
+      const n = V.todayWords ? V.todayWords() : 0, lines = 7, full = Math.min(lines, Math.ceil((n / 300) * lines));
+      return `<div class="mp">${Array.from({ length: lines }, (_, i) => `<i class="${i < full ? 'on' : ''}" style="width:${[86, 92, 70, 88, 80, 90, 54][i]}%"></i>`).join('')}</div>`;
+    }
+    return '';
+  }
+
   function greeting() {
     const h = (Sky.now ? Sky.now() : new Date()).getHours();
     if (h < 5) return 'Hello, night owl';
@@ -85,7 +110,7 @@
           ${GAMES.filter((g) => !B.Store.get('hiddenGames', []).includes(g.id)).map((g) => {
             const st = (B.views[g.id] && B.views[g.id].status) ? B.views[g.id].status() : { text: '', done: false };
             return `<button class="glass game-card" data-go="${g.id}">
-              <div class="orb" style="background:${g.orb}"></div>
+              <div class="mini mini-${g.id}" aria-hidden="true">${preview(g.id)}</div>
               <div class="glyph">${g.glyph}</div>
               <h3>${g.title}</h3>
               <div class="sub">${g.sub}</div>

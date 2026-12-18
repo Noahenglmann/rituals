@@ -37,6 +37,7 @@
         <div class="wd-board" id="wdBoard">
           ${Array.from({ length: 6 }, (_, i) => `<div class="wd-row" data-r="${i}">${Array.from({ length: 5 }, () => '<div class="tile"><div class="in"><div class="f"></div><div class="b"></div></div></div>').join('')}</div>`).join('')}
         </div>
+        <div class="wd-legend"><span><i class="lg-g"></i>Right letter, right spot</span><span><i class="lg-y"></i>Right letter, wrong spot</span><span><i class="lg-x"></i>Not in the word</span></div>
         <div class="wd-note" id="wdNote"></div>
         <div class="kb" id="wdKb">
           ${ROWS.map((row) => `<div class="kb-row">${[...row].map((c) => `<button class="key ${c === '⏎' || c === '⌫' ? 'wide' : ''}" data-k="${c}">${c === '⏎' ? 'Enter' : c}</button>`).join('')}</div>`).join('')}
@@ -171,5 +172,7 @@
     return { text: 'Today’s word is waiting', extra: s ? `${s} day streak` : '' };
   }
 
-  B.views.wordle = { render, onShow() { if (Dates.diff(day, Dates.today()) > 0) day = Dates.today(); render(); }, onKey, status, _answerFor: answerFor };
+  B.views.wordle = { render, onShow() { if (Dates.diff(day, Dates.today()) > 0) day = Dates.today(); render(); }, onKey, status, _answerFor: answerFor,
+    // today's colours only (never the letters), for the little preview on Today
+    previewRows() { const r = rec(Dates.today()), a = answerFor(Dates.today()); return r.guesses.map((g) => evaluate(g, a)); } };
 })();

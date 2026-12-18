@@ -795,6 +795,7 @@
   // keep the home card up to date without reading files every time
   let todayCount = 0;
   io.list().then((c) => { counts = c; todayCount = dayCounts()[Dates.today()] || 0; });
+  function todayWords() { return dayCounts()[Dates.today()] || 0; }
   function status() {
     const dc = dayCounts(), n = dc[Dates.today()] || 0;
     const s = B.streak((k) => (dc[k] || 0) >= GOAL);
@@ -802,6 +803,7 @@
   }
 
   B.views.writing = {
+    todayWords,
     render,
     onShow() {
       if (Dates.diff(dateOf(day), Dates.today()) !== 0 && !lastText) day = Dates.today(); month = day.slice(0, 7); render();
