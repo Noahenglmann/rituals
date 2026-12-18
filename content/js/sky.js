@@ -6,7 +6,8 @@
   let W = 0, H = 0, dpr = 1, stars = [], shooters = [], mx = 0, my = 0, tmx = 0, tmy = 0;
   const tints = ['255,255,255', '255,255,255', '255,255,255', '200,255,236', '190,222,255', '255,240,210'];
   function resize() {
-    dpr = Math.min(2, window.devicePixelRatio || 1);
+    // stars are only dots: 1.5x is sharp enough and far lighter than 2x on Intel graphics
+    dpr = Math.min(1.5, window.devicePixelRatio || 1);
     W = cv.clientWidth; H = cv.clientHeight;
     cv.width = W * dpr; cv.height = H * dpr;
     const n = Math.round((W * H) / 4200);
@@ -15,14 +16,18 @@
       r: Math.random() < 0.92 ? 0.3 + Math.random() * 0.9 : 1.2 + Math.random() * 1.1,
       a: 0.25 + Math.random() * 0.75, t: Math.random() * Math.PI * 2, s: 0.4 + Math.random() * 1.6,
       c: tints[Math.floor(Math.random() * tints.length)], z: 0.2 + Math.random() * 0.8,
-    }));
+    })).sort((a, b) => (a.c < b.c ? -1 : a.c > b.c ? 1 : 0)); // group by tint: fewer colour changes per frame
+    stars.forEach((st) => { st.fill = `rgb(${st.c})`; });
   }
   window.addEventListener('resize', resize);
   window.addEventListener('mousemove', (e) => { tmx = (e.clientX / W - 0.5) * 2; tmy = (e.clientY / H - 0.5) * 2; });
-  let last = 0, nextShoot = performance.now() + 4000;
+  let last = 0, nextShoot = performance.now() + 4000, focused = document.hasFocus(), paused = false;
+  window.addEventListener('focus', () => { focused = true; });
+  window.addEventListener('blur', () => { focused = false; });
   function frame(now) {
     requestAnimationFrame(frame);
-    if (document.hidden || now - last < 33) return;
+    // about 24 fps for a gentle twinkle; much slower when she's in another app
+    if (document.hidden || paused || now - last < (focused ? 41 : 160)) return;
     last = now;
     mx += (tmx - mx) * 0.04; my += (tmy - my) * 0.04;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -31,19 +36,23 @@
     const A = window.Sky && Sky.ambient;
     if (A && A.moon) drawBodies();
     const vis = A ? A.starVis : 1, newMoon = A && A.moon ? 1 - A.moon.illum : 0.5;
+    let fill = '';
     for (const s of stars) {
       // faint stars disappear first as the sky brightens or the moon is full
       const sv = s.r > 1.2 ? Math.min(1, vis * 1.3) : vis * (0.75 + 0.35 * newMoon);
       if (sv < 0.04) continue;
       const tw = (0.55 + 0.45 * Math.sin(t * s.s + s.t)) * Math.min(1, sv);
       const x = s.x - mx * 10 * s.z, y = s.y - my * 8 * s.z;
-      ctx.fillStyle = `rgba(${s.c},${(s.a * tw).toFixed(3)})`;
+      if (s.fill !== fill) { fill = s.fill; ctx.fillStyle = fill; }
+      ctx.globalAlpha = s.a * tw;
+      if (s.r < 1) { ctx.fillRect(x - s.r, y - s.r, s.r * 2, s.r * 2); continue; } // tiny: a square is a dot
       ctx.beginPath(); ctx.arc(x, y, s.r, 0, 6.283); ctx.fill();
       if (s.r > 1.5) {
-        ctx.fillStyle = `rgba(${s.c},${(0.12 * tw).toFixed(3)})`;
+        ctx.globalAlpha = 0.12 * tw;
         ctx.beginPath(); ctx.arc(x, y, s.r * 4, 0, 6.283); ctx.fill();
       }
     }
+    ctx.globalAlpha = 1;
     if (now > nextShoot) {
       // more shooting stars on dark nights, almost none by day
       const dark = A ? A.night * (0.6 + 0.4 * newMoon) : 1;
@@ -254,5 +263,5 @@
   }
   setTimeout(updateAmbient, 0); setInterval(updateAmbient, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) updateAmbient(); });
-  window.Sky = { moon, sunSign, drawMoon, ambient, now: () => clock(), preview(d) { clock = d ? () => new Date(d) : () => new Date(); updateAmbient(); } };
+  window.Sky = { pause(b) { paused = !!b; }, moon, sunSign, drawMoon, ambient, now: () => clock(), preview(d) { clock = d ? () => new Date(d) : () => new Date(); updateAmbient(); } };
 })();

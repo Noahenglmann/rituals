@@ -182,13 +182,13 @@
       <div class="wr-intent-grid">${intentions().map((it, n) => `<button class="wr-int ${cur && cur.cat === it.name ? 'on' : ''}" data-cat="${esc(it.name)}" style="--d:${n * 22}ms"><span class="ic">${it.icon}</span><span class="nm">${esc(it.name)}</span><span class="bl">${esc(it.blurb)}</span></button>`).join('')}</div></div>`;
     box.querySelectorAll('[data-cat]').forEach((b) => b.addEventListener('click', () => { if (b.dataset.cat.startsWith('stone:') && window.Sound) { const x = stoneOf(b.dataset.cat); if (x) Sound.stoneTone(x.id, 330); } pickFrom(b.dataset.cat); }));
     box.querySelector('#wrPickClose').addEventListener('click', () => { Sound.tap(); if (cur && !cur.hidden) showPrompt(); else { box.innerHTML = ''; setPromptBtn(); } });
-    el.querySelector('#wrPromptBtn').style.visibility = 'hidden';
+    el.querySelector('#wrPromptBtn').style.display = 'none';
     Sound.tap();
   }
   function showPrompt(fresh) {
     const box = el.querySelector('#wrPrompt');
     const p = (Store.get('prompts', {}))[day];
-    el.querySelector('#wrPromptBtn').style.visibility = '';
+    el.querySelector('#wrPromptBtn').style.display = '';
     if (!p || p.hidden) { box.innerHTML = ''; setPromptBtn(); return; }
     const st = stoneOf(p.cat);
     const head = st ? `<span class="wr-pstone" style="--sc:${st.c[1]}">${Stones.pic(st.id)}</span> Your stone · ${esc(st.name)}` : `<span class="ic">${iconOf(p.cat)}</span> ${esc(p.cat)}`;
@@ -221,6 +221,7 @@
     zenHome = main.parentNode;
     document.body.appendChild(main);
     document.body.classList.add('zen');
+    Sky.pause(true); // nothing moves behind the page while she writes
     paintZenCount();
     const ta = main.querySelector('#wrText');
     const fs = document.documentElement.requestFullscreen;
@@ -235,6 +236,8 @@
     clearTimeout(zenIdle);
     const main = document.querySelector('body > .wr-main');
     document.body.classList.remove('zen', 'zen-ui');
+    Sky.pause(false);
+    { const t = document.querySelector('#wrText'); if (t) { paintedN = count(t.value); paintCount(paintedN, false); } }
     if (main && zenHome) zenHome.insertBefore(main, zenHome.firstChild);
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     const ta = main && main.querySelector('#wrText');
@@ -591,17 +594,31 @@
   }
   document.addEventListener('click', (e) => { if (mixOpen && e.target.isConnected && !e.target.closest('#wrMusic')) { mixOpen = false; paintMusic(); } });
 
+  // Typing must feel instant, so the counters repaint at most once a frame, and the
+  // sidebar (hidden in full screen) waits until she leaves full screen.
+  let paintQueued = false, paintedN = -1;
+  function queuePaint() {
+    if (paintQueued) return;
+    paintQueued = true;
+    requestAnimationFrame(() => {
+      paintQueued = false;
+      const ta = document.querySelector('#wrText'); if (!ta) return;
+      if (zen) { paintZenCount(); zenScroll(); return; }
+      const n = count(ta.value);
+      if (n !== paintedN) { paintedN = n; paintCount(n, true); }
+    });
+  }
   function onInput(e) {
     const t = e.target.value;
-    const n = count(t);
-    paintCount(n, true);
-    if (zen) { paintZenCount(); zenScroll(); }
+    queuePaint();
     clearTimeout(saveTimer);
     document.querySelector('#wrSaved').textContent = 'Saving…';
     saveTimer = setTimeout(async () => {
       const ok = await io.write(day, t);
       if (ok === false) { const sv = document.querySelector('#wrSaved'); if (sv) sv.textContent = 'Couldn’t save just now. Keep writing, I’ll try again.'; saveTimer = setTimeout(() => onInput({ target: document.querySelector('#wrText') }), 4000); return; }
       lastText = t;
+      const n = count(t);
+      if (zen && n >= GOAL && (counts[day] || 0) < GOAL) paintCount(n, true); // still celebrate the full moon
       counts[day] = n;
       const s = document.querySelector('#wrSaved'); if (s) s.textContent = api ? 'Saved to Documents › Daily Writing ✓' : 'Saved ✓';
       paintCal();
