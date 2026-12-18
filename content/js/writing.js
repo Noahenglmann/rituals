@@ -539,87 +539,97 @@
     await becomePaper(cv, glassSrc, paper, W, H, dpr);
     await new Promise((r2) => setTimeout(r2, 350));
     const srcPaper = paper;
-    Sound.fire(4300);
+    const stopFire = Sound.fire(30000);
+    const alive = () => document.body.contains(main);
+    const gl = window.BurnGL && BurnGL.run({ rect: r, paper: srcPaper, dpr, light: glow, alive, transform: getComputedStyle(cv).transform !== 'none' ? 'perspective(1400px) rotate(-0.6deg) scale(0.99)' : '' });
+    if (gl) {
+      cv.remove();
+      const ok = await gl.done;
+      gl.canvas.classList.add('gone'); glow.remove();
+      setTimeout(() => gl.dispose(), 900);
+      if (!ok) { if (stopFire) stopFire(); burning = false; return; }
+    } else {
 
-    // Each little cell of the page catches fire at its own moment: nearer the spark first, with ragged noise.
-    const C = 4, cw = Math.ceil(W / C), ch = Math.ceil(H / C);
-    const n = noise2(Math.random() * 100);
-    const ix = W * (0.3 + Math.random() * 0.4), iy = H * 0.98;
-    const far = Math.max(Math.hypot(ix, iy), Math.hypot(W - ix, iy));
-    const thr = new Float32Array(cw * ch);
-    for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) {
-      const px = x * C, py = y * C;
-      thr[y * cw + x] = (Math.hypot((px - ix) * 0.8, py - iy) / far) * 0.78 + n(px / 70, py / 70) * 0.3;
-    }
-    const mask = document.createElement('canvas'); mask.width = cw; mask.height = ch;
-    const mx = mask.getContext('2d'), md = mx.createImageData(cw, ch);
-    const fire = document.createElement('canvas'); fire.width = cw; fire.height = ch;
-    const fx = fire.getContext('2d'), fd = fx.createImageData(cw, ch);
-    fire.className = 'burn-glow';
-    Object.assign(fire.style, { left: r.left + 'px', top: r.top + 'px', width: W + 'px', height: H + 'px' });
-    document.body.appendChild(fire);
-    const T = 4300, t0 = performance.now(), EDGE = 0.03, CHAR = 0.1;
-    const sparks = []; let lastNow = t0;
-    await new Promise((res) => {
-      const step = (now) => {
-        const k = Math.min(1, (now - t0) / T);
-        const t = -0.05 + 1.25 * (k * k * (3 - 2 * k) * 0.55 + k * 0.45); // slow catch, then it takes hold
-        const dt = Math.min(3, (now - lastNow) / 16.7); lastNow = now; // move by time, not by frame count
-        const edgeCells = [];
-        for (let i = 0; i < thr.length; i++) {
-          const d = thr[i] - t, o = i * 4;
-          // what is left of the paper
-          md.data[o + 3] = d <= 0 ? 0 : d >= 0.02 ? 255 : Math.round(d / 0.02 * 255); // soft, so the edge scales up smooth
-          // charring and the glowing edge just ahead of it
-          if (d < 0) { fd.data[o + 3] = 0; }
-          else if (d < EDGE) {
-            const g = 1 - d / EDGE;
-            fd.data[o] = 255; fd.data[o + 1] = 150 + 90 * g; fd.data[o + 2] = 60 + 80 * g; fd.data[o + 3] = 255;
-            if (Math.random() < 0.012) edgeCells.push(i);
-          } else if (d < CHAR) {
-            const c = 1 - (d - EDGE) / (CHAR - EDGE);
-            fd.data[o] = 46; fd.data[o + 1] = 22; fd.data[o + 2] = 12; fd.data[o + 3] = Math.round(190 * c);
-          } else if (d < CHAR + 0.08) {
-            const c = 1 - (d - CHAR) / 0.08; // a warm scorch creeping ahead
-            fd.data[o] = 120; fd.data[o + 1] = 60; fd.data[o + 2] = 20; fd.data[o + 3] = Math.round(70 * c);
-          } else fd.data[o + 3] = 0;
-        }
-        mx.putImageData(md, 0, 0); fx.putImageData(fd, 0, 0);
-        cx.setTransform(1, 0, 0, 1, 0, 0);
-        cx.clearRect(0, 0, cv.width, cv.height);
-        cx.globalCompositeOperation = 'source-over'; cx.drawImage(srcPaper, 0, 0);
-        cx.imageSmoothingEnabled = true;
-        cx.globalCompositeOperation = 'destination-in'; cx.drawImage(mask, 0, 0, cv.width, cv.height);
-        cx.globalCompositeOperation = 'source-atop'; cx.drawImage(fire, 0, 0, cv.width, cv.height);
-        cx.globalCompositeOperation = 'source-over';
-        // embers lift off the edge; flakes of ash drift up and turn
-        for (const i of edgeCells.slice(0, Math.ceil(6 * dt))) {
-          const ash = Math.random() < 0.35;
-          sparks.push({ x: (i % cw) * C, y: Math.floor(i / cw) * C, vx: (Math.random() - 0.5) * 0.8, vy: -(0.6 + Math.random() * 1.6), life: 1, ash, r: ash ? 2 + Math.random() * 3 : 1 + Math.random() * 1.4, a: Math.random() * 6 });
-        }
-        cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        for (let i = sparks.length - 1; i >= 0; i--) {
-          const p = sparks[i];
-          p.x += (p.vx + Math.sin(now / 300 + p.a) * 0.4) * dt; p.y += p.vy * dt; p.vy *= Math.pow(0.995, dt); p.life -= (p.ash ? 0.012 : 0.02) * dt; p.a += 0.08 * dt;
-          if (p.life <= 0 || p.y < -20) { sparks.splice(i, 1); continue; }
-          if (p.ash) {
-            cx.save(); cx.translate(p.x, p.y); cx.rotate(p.a); cx.globalAlpha = p.life * 0.7;
-            cx.fillStyle = '#2b2522'; cx.fillRect(-p.r, -p.r * 0.6, p.r * 2, p.r * 1.2);
-            cx.fillStyle = 'rgba(255,140,60,0.6)'; cx.fillRect(-p.r, p.r * 0.4, p.r * 2, 0.8); cx.restore();
-          } else {
-            cx.globalAlpha = p.life; cx.fillStyle = '#ffd08a'; cx.shadowColor = 'rgba(255,140,50,0.9)'; cx.shadowBlur = 8;
-            cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.283); cx.fill(); cx.shadowBlur = 0;
+      // Each little cell of the page catches fire at its own moment: nearer the spark first, with ragged noise.
+      const C = 4, cw = Math.ceil(W / C), ch = Math.ceil(H / C);
+      const n = noise2(Math.random() * 100);
+      const ix = W * (0.3 + Math.random() * 0.4), iy = H * 0.98;
+      const far = Math.max(Math.hypot(ix, iy), Math.hypot(W - ix, iy));
+      const thr = new Float32Array(cw * ch);
+      for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) {
+        const px = x * C, py = y * C;
+        thr[y * cw + x] = (Math.hypot((px - ix) * 0.8, py - iy) / far) * 0.78 + n(px / 70, py / 70) * 0.3;
+      }
+      const mask = document.createElement('canvas'); mask.width = cw; mask.height = ch;
+      const mx = mask.getContext('2d'), md = mx.createImageData(cw, ch);
+      const fire = document.createElement('canvas'); fire.width = cw; fire.height = ch;
+      const fx = fire.getContext('2d'), fd = fx.createImageData(cw, ch);
+      fire.className = 'burn-glow';
+      Object.assign(fire.style, { left: r.left + 'px', top: r.top + 'px', width: W + 'px', height: H + 'px' });
+      document.body.appendChild(fire);
+      const T = 26000, t0 = performance.now(), EDGE = 0.03, CHAR = 0.1;
+      const sparks = []; let lastNow = t0;
+      await new Promise((res) => {
+        const step = (now) => {
+          const k = Math.min(1, (now - t0) / T);
+          const t = -0.05 + 1.25 * (k * k * (3 - 2 * k) * 0.55 + k * 0.45); // slow catch, then it takes hold
+          const dt = Math.min(3, (now - lastNow) / 16.7); lastNow = now; // move by time, not by frame count
+          const edgeCells = [];
+          for (let i = 0; i < thr.length; i++) {
+            const d = thr[i] - t, o = i * 4;
+            // what is left of the paper
+            md.data[o + 3] = d <= 0 ? 0 : d >= 0.02 ? 255 : Math.round(d / 0.02 * 255); // soft, so the edge scales up smooth
+            // charring and the glowing edge just ahead of it
+            if (d < 0) { fd.data[o + 3] = 0; }
+            else if (d < EDGE) {
+              const g = 1 - d / EDGE;
+              fd.data[o] = 255; fd.data[o + 1] = 150 + 90 * g; fd.data[o + 2] = 60 + 80 * g; fd.data[o + 3] = 255;
+              if (Math.random() < 0.012) edgeCells.push(i);
+            } else if (d < CHAR) {
+              const c = 1 - (d - EDGE) / (CHAR - EDGE);
+              fd.data[o] = 46; fd.data[o + 1] = 22; fd.data[o + 2] = 12; fd.data[o + 3] = Math.round(190 * c);
+            } else if (d < CHAR + 0.08) {
+              const c = 1 - (d - CHAR) / 0.08; // a warm scorch creeping ahead
+              fd.data[o] = 120; fd.data[o + 1] = 60; fd.data[o + 2] = 20; fd.data[o + 3] = Math.round(70 * c);
+            } else fd.data[o + 3] = 0;
           }
-        }
-        cx.globalAlpha = 1;
-        glow.style.opacity = Math.min(1, k * 3) * (1 - Math.max(0, k - 0.8) * 5) * (0.75 + Math.random() * 0.25);
-        const kk = (now - t0) / T; // unclamped: lets the last embers drift, but never longer than ~1.5 s
-        if (kk < 1 || (sparks.length && kk < 1.35)) requestAnimationFrame(step); else res();
-      };
-      requestAnimationFrame(step);
-    });
-    cv.classList.add('gone'); fire.classList.add('gone'); glow.remove();
-    setTimeout(() => { cv.remove(); fire.remove(); }, 900);
+          mx.putImageData(md, 0, 0); fx.putImageData(fd, 0, 0);
+          cx.setTransform(1, 0, 0, 1, 0, 0);
+          cx.clearRect(0, 0, cv.width, cv.height);
+          cx.globalCompositeOperation = 'source-over'; cx.drawImage(srcPaper, 0, 0);
+          cx.imageSmoothingEnabled = true;
+          cx.globalCompositeOperation = 'destination-in'; cx.drawImage(mask, 0, 0, cv.width, cv.height);
+          cx.globalCompositeOperation = 'source-atop'; cx.drawImage(fire, 0, 0, cv.width, cv.height);
+          cx.globalCompositeOperation = 'source-over';
+          // embers lift off the edge; flakes of ash drift up and turn
+          for (const i of edgeCells.slice(0, Math.ceil(6 * dt))) {
+            const ash = Math.random() < 0.35;
+            sparks.push({ x: (i % cw) * C, y: Math.floor(i / cw) * C, vx: (Math.random() - 0.5) * 0.8, vy: -(0.6 + Math.random() * 1.6), life: 1, ash, r: ash ? 2 + Math.random() * 3 : 1 + Math.random() * 1.4, a: Math.random() * 6 });
+          }
+          cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          for (let i = sparks.length - 1; i >= 0; i--) {
+            const p = sparks[i];
+            p.x += (p.vx + Math.sin(now / 300 + p.a) * 0.4) * dt; p.y += p.vy * dt; p.vy *= Math.pow(0.995, dt); p.life -= (p.ash ? 0.012 : 0.02) * dt; p.a += 0.08 * dt;
+            if (p.life <= 0 || p.y < -20) { sparks.splice(i, 1); continue; }
+            if (p.ash) {
+              cx.save(); cx.translate(p.x, p.y); cx.rotate(p.a); cx.globalAlpha = p.life * 0.7;
+              cx.fillStyle = '#2b2522'; cx.fillRect(-p.r, -p.r * 0.6, p.r * 2, p.r * 1.2);
+              cx.fillStyle = 'rgba(255,140,60,0.6)'; cx.fillRect(-p.r, p.r * 0.4, p.r * 2, 0.8); cx.restore();
+            } else {
+              cx.globalAlpha = p.life; cx.fillStyle = '#ffd08a'; cx.shadowColor = 'rgba(255,140,50,0.9)'; cx.shadowBlur = 8;
+              cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.283); cx.fill(); cx.shadowBlur = 0;
+            }
+          }
+          cx.globalAlpha = 1;
+          glow.style.opacity = Math.min(1, k * 3) * (1 - Math.max(0, k - 0.8) * 5) * (0.75 + Math.random() * 0.25);
+          const kk = (now - t0) / T; // unclamped: lets the last embers drift, but never longer than ~1.5 s
+          if (kk < 1 || (sparks.length && kk < 1.35)) requestAnimationFrame(step); else res();
+        };
+        requestAnimationFrame(step);
+      });
+      cv.classList.add('gone'); fire.classList.add('gone'); glow.remove();
+      setTimeout(() => { cv.remove(); fire.remove(); }, 900);
+    }
     const after = document.createElement('div');
     after.className = 'burn-after';
     Object.assign(after.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });

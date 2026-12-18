@@ -53,7 +53,7 @@
     if (!on && !force) return true;
     const a = ctx(), src = a.createBufferSource(), g = a.createGain();
     src.buffer = b; g.gain.value = v; src.connect(g); g.connect(master); src.start();
-    return true;
+    return { src, g, a };
   }
   setTimeout(() => { try { loadSamples(); } catch {} }, 600);
   const PENT = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.5];
@@ -74,7 +74,8 @@
     soft() { if (sample('ui-soft')) return; tone(330, { dur: 0.25, vol: 0.07, type: 'triangle' }); tone(311, { dur: 0.3, vol: 0.05, delay: 0.08, type: 'triangle' }); },
     // a soft fire: a breathy whoosh and a few crackles. Plays even with game sounds off (she chose to burn).
     fire(ms = 3200) {
-      if (sample('burn', { force: true })) return;
+      const h = sample('burn', { force: true });
+      if (h) return h.src ? () => { try { h.g.gain.setTargetAtTime(0, h.a.currentTime, 0.4); h.src.stop(h.a.currentTime + 2); } catch {} } : null;
       noise({ dur: 1.6, vol: 0.05, freq: 380, q: 0.4, force: true });
       const n = Math.round(ms / 70);
       for (let i = 0; i < n; i++) if (Math.random() < 0.55) noise({ dur: 0.012 + Math.random() * 0.025, vol: 0.03 + Math.random() * 0.06, freq: 900 + Math.random() * 2600, q: 1.5, delay: i * 0.07 + Math.random() * 0.05, force: true });
