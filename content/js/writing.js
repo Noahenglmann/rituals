@@ -1,4 +1,4 @@
-/* Daily Writing (300 words a day). Each day is a plain text file in Documents/Daily Writing. */
+/* Daily Page (300 words a day). Each day is a plain text file in Documents/Daily Writing. */
 (function () {
   const { Store, Dates, esc, api } = B;
   const GOAL = 300;
@@ -104,6 +104,7 @@
       return;
     }
     counts = await io.list();
+    try { await document.fonts.load('500 26px Caveat'); } catch {}
     const text = await io.read(day);
     lastText = text;
     const prompt = (Store.get('prompts', {}))[day];
@@ -122,22 +123,27 @@
         <div class="glass wr-main ${full ? 'fullmoon' : ''}">
           <div class="wr-corner"><button class="wr-ci wr-burn ${full ? 'glow' : ''}" id="wrBurn" title="Burn this page" aria-label="Burn this page">${I('flame')}</button><button class="wr-ci wr-fs" id="wrFs" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
           <div class="wr-top">
-            <div><div class="eyebrow">${isToday ? 'Today · ' : ''}${esc(Dates.nice(date, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }))}</div><h1>${full ? 'Full Moon' : 'Daily Writing'}</h1>
-              ${notes.length > 1 ? `<div class="wr-notes">${notes.map((k) => `<button class="wr-note ${k === day ? 'on' : ''}" data-k="${k}">Note ${noteNo(k)}</button>`).join('')}</div>` : ''}</div>
+            <div><div class="eyebrow">${isToday ? 'Today · ' : ''}${esc(Dates.nice(date, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }))}</div><h1>${full ? 'Full Moon' : 'Daily Page'}</h1>
+              ${notes.length > 1 ? `<div class="wr-notes">${notes.map((k) => `<button class="wr-note ${k === day ? 'on' : ''}" data-k="${k}">Entry ${noteNo(k)}</button>`).join('')}</div>` : ''}</div>
             <div class="wr-top-btns"><button class="btn ghost small" id="wrPromptBtn">${promptBtnLabel()}</button><button class="btn ghost small wr-breathe" id="wrBreathe" title="A minute of guided breathing, with your prompt in front of you">${I('waves')}Breathe first</button></div>
           </div>
           ${full ? ritualCard(isToday) : ''}
           <div id="wrPrompt"></div>
           <div class="zen-bar" id="zenBar"><div class="zen-count" id="zenCount"></div><button class="btn ghost small" id="zenExit">Leave full screen <kbd>esc</kbd></button></div>
-          <textarea class="wr-text" id="wrText" spellcheck="true" placeholder="${full ? 'Write a message to the moon. What are you ready to let go of?' : 'Begin anywhere. Good or bad, it all counts. The only rule is to keep going…'}"></textarea>
-          <div class="wr-foot"><span class="wr-count" id="wrCount"><span id="wrN"></span><span class="wr-bar"><span id="wrBar"></span></span></span><span id="wrSaved"></span><button class="wr-newbtn" id="wrNew" title="Save this note and start a new one" aria-label="New note">${I('plus')}New</button>
+          <div class="wr-sheets" id="wrText"></div>
+          <div class="wr-more" id="wrMore"><span class="wr-more-t">This page is full</span><button class="wr-mb" id="wrAddPage">${I('plus')}Add a new page</button><button class="wr-mb wr-mb-burn" id="wrBurnB">${I('flame')}Burn</button></div>
+          <div class="wr-foot"><span class="wr-count" id="wrCount"><span id="wrN"></span><span class="wr-bar"><span id="wrBar"></span></span></span><span id="wrSaved"></span><button class="wr-newbtn" id="wrNew" title="Save this entry and start a fresh one" aria-label="New entry">${I('plus')}New</button>
 </div>
         </div>
         <div class="wr-spacer"></div>
       </div>`;
     const ta = el.querySelector('#wrText');
+    setupSheets(ta, full ? 'Write a message to the moon. What are you ready to let go of?' : 'Begin anywhere. Good or bad, it all counts. The only rule is to keep going…');
     ta.value = text;
     ta.addEventListener('input', onInput);
+    el.querySelector('#wrAddPage').addEventListener('click', addPage);
+    el.querySelector('#wrBurnB').addEventListener('click', askBurn);
+    paintMore();
     Music.onChange = paintMusic;
     paintMusic();
     el.querySelector('#wrPromptBtn').addEventListener('click', onPromptBtn);
@@ -158,10 +164,126 @@
     if (isToday) setTimeout(() => { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }, 350);
   }
 
+  // ---------- the pages: sheets of parchment she writes on by hand ----------
+  // Each sheet holds about 330 words. A full sheet takes no more; she adds the next page herself.
+  // In the file the pages are kept apart by a form feed on its own line.
+  const PAGE_BREAK = '\n\f\n';
+  const splitPages = (t) => (t || '').split(/\n?\f\n?/);
+  let measurer = null;
+  function fits(text) {
+    if (!measurer || !measurer.isConnected) {
+      measurer = document.createElement('textarea');
+      measurer.className = 'sheet-ta sheet-measure'; measurer.tabIndex = -1; measurer.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(measurer);
+    }
+    measurer.value = text;
+    return measurer.scrollHeight <= measurer.clientHeight + 1;
+  }
+  // a page is "full" once not even a few more words would fit
+  const nearlyFull = (t) => t.trim() && !fits(t + ' mmmmm mmmmm mmmmm');
+  // older, longer pages flow onto as many sheets as they need
+  function paginate(text) {
+    const out = [];
+    for (let chunk of splitPages(text)) {
+      let guard = 0;
+      while (!fits(chunk) && guard++ < 40) {
+        let lo = 0, hi = chunk.length;
+        while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (fits(chunk.slice(0, mid))) lo = mid; else hi = mid - 1; }
+        let cut = Math.max(chunk.lastIndexOf(' ', lo), chunk.lastIndexOf('\n', lo));
+        if (cut < lo * 0.6) cut = lo;
+        out.push(chunk.slice(0, cut)); chunk = chunk.slice(cut).replace(/^[ \n]/, '');
+      }
+      out.push(chunk);
+    }
+    return out.length ? out : [''];
+  }
+  function sheetEl(i, text, placeholder) {
+    const d = document.createElement('div'); d.className = 'sheet';
+    d.innerHTML = `<textarea class="sheet-ta" spellcheck="true" aria-label="Page ${i + 1}"></textarea><div class="sheet-no">${i + 1}</div>`;
+    const ta = d.firstChild; ta.value = text; if (placeholder) ta.placeholder = placeholder;
+    let good = text, sel = [0, 0];
+    ta.addEventListener('beforeinput', () => { good = ta.value; sel = [ta.selectionStart, ta.selectionEnd]; });
+    ta.addEventListener('input', (e) => {
+      if (ta.scrollHeight > ta.clientHeight + 1) {      // it would run off the page: keep the page as it was
+        ta.value = good; ta.setSelectionRange(sel[0], sel[1]);
+        e.stopImmediatePropagation();
+        pageFull(ta);
+        return;
+      }
+      good = ta.value;
+    });
+    return d;
+  }
+  // #wrText is the stack of sheets. It reads and writes like one text box, so the rest of the page
+  // (saving, counting, burning) treats all her pages as one piece of writing.
+  function setupSheets(box, placeholder) {
+    const tas = () => [...box.querySelectorAll('.sheet-ta')];
+    const last = () => { const a = tas(); return a[a.length - 1]; };
+    const mount = (v) => { box.innerHTML = ''; paginate(v).forEach((t, i) => box.appendChild(sheetEl(i, t, i === 0 ? placeholder : ''))); fitSheets(); };
+    Object.defineProperties(box, {
+      value: { configurable: true, get: () => tas().map((t) => t.value).join(PAGE_BREAK), set: mount },
+      selectionStart: { configurable: true, get: () => 0, set() {} },
+      selectionEnd: { configurable: true, get: () => 0, set() { box.focus(); } },
+      scrollTop: { configurable: true, get: () => 0, set() {} },
+      scrollHeight: { configurable: true, get: () => 0 },
+      placeholder: { configurable: true, get: () => placeholder, set(v) { placeholder = v; const f = tas()[0]; if (f) f.placeholder = v; } },
+    });
+    box.focus = (o) => { const t = last(); if (t) { t.focus({ preventScroll: true }); t.setSelectionRange(t.value.length, t.value.length); } };
+    box.setSelectionRange = () => box.focus();
+    box.lastSheet = last;
+  }
+  // the sheets keep their proportions and shrink to fit a narrow window
+  function fitSheets() {
+    const box = el && el.querySelector('#wrText'); if (!box) return;
+    const host = box.parentElement, room = host.clientWidth - (parseFloat(getComputedStyle(host).paddingLeft) || 0) - (parseFloat(getComputedStyle(host).paddingRight) || 0);
+    const z = Math.min(1, Math.max(0.5, room / 760));
+    box.style.zoom = z.toFixed(3);
+  }
+  addEventListener('resize', () => { if (el && el.querySelector('#wrText')) fitSheets(); });
+  // the last page is full: offer the next page, and the burn
+  function paintMore() {
+    const box = el && el.querySelector('#wrText'), more = el && el.querySelector('#wrMore'); if (!box || !more) return;
+    const t = box.lastSheet && box.lastSheet();
+    more.classList.toggle('show', !!t && !!nearlyFull(t.value));
+  }
+  function pageFull(ta) {
+    const box = el.querySelector('#wrText');
+    if (ta === box.lastSheet()) { paintMore(); const b = el.querySelector('#wrAddPage'); if (b) { b.classList.remove('nudge'); void b.offsetWidth; b.classList.add('nudge'); } }
+    else B.toast('This page is full');
+    Sound.soft();
+  }
+  // smooth, eased scrolling for the moves the app makes itself
+  let glideRaf = 0;
+  function glide(sc, to, ms = 1200) {
+    cancelAnimationFrame(glideRaf);
+    const from = sc.scrollTop, t0 = performance.now();
+    to = Math.max(0, Math.min(to, sc.scrollHeight - sc.clientHeight));
+    const ease = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+    return new Promise((res) => {
+      const step = (now) => { const k = Math.min(1, (now - t0) / ms); sc.scrollTop = from + (to - from) * ease(k); if (k < 1) glideRaf = requestAnimationFrame(step); else res(); };
+      glideRaf = requestAnimationFrame(step);
+    });
+  }
+  const scroller = () => (zen ? document.querySelector('body > .wr-main') : el);
+  async function addPage() {
+    const box = el.querySelector('#wrText'); if (!box) return;
+    const t = box.lastSheet(); if (t && !t.value.trim()) { t.focus(); return; }
+    const n = box.querySelectorAll('.sheet').length;
+    const s = sheetEl(n, '');
+    s.classList.add('arrive');
+    box.appendChild(s);
+    el.querySelector('#wrMore').classList.remove('show');
+    Sound.paperRustle();
+    onInput();
+    const sc = scroller(), sr = s.getBoundingClientRect(), hr = sc.getBoundingClientRect();
+    await glide(sc, sc.scrollTop + (sr.top - hr.top) - 60, 1400);
+    s.querySelector('.sheet-ta').focus({ preventScroll: true });
+  }
+
   // ---------- several notes in a day ----------
   async function newNote() {
     const ta = el.querySelector('#wrText');
-    if (!ta.value.trim()) { B.toast('This note is still blank. Write a little first, then start another'); Sound.soft(); return; }
+    if (!ta.value.trim()) { B.toast('This entry is still blank. Write a little first, then start another'); Sound.soft(); return; }
     clearTimeout(saveTimer); saveTimer = null;
     await io.write(day, ta.value); counts[day] = count(ta.value); lastText = ta.value;
     const d = dateOf(day);
@@ -453,140 +575,92 @@
   }
   // A real sheet of paper, drawn once: warm cream, soft mottling, grain, a few fibres, a deckled edge,
   // aged edges, and her words in dark ink where they sat on the screen.
-  function makePaper(ta, W, H, dpr) {
-    const c = document.createElement('canvas'); c.width = W * dpr; c.height = H * dpr;
+  // The pages as they look at the end of the zoom, painted onto one canvas for the fire.
+  const PARCH = new Image(); PARCH.src = 'img/parchment.webp';
+  function paintSheets(sheets, spots, pw, ph, W, H, dpr) {
+    const c = document.createElement('canvas'); c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
     const g = c.getContext('2d'); g.scale(dpr, dpr);
-    const m = 8, pw = W - m * 2, ph = H - m * 2, n = noise2(Math.random() * 50);
-    const outline = () => {
-      g.beginPath();
-      const e = (a, b) => (n(a, b) - 0.5) * 3.2;
-      let first = true; const to = (x, y) => { if (first) { g.moveTo(x, y); first = false; } else g.lineTo(x, y); };
-      for (let x = 0; x <= pw; x += 5) to(m + x, m + e(x / 30, 0.5));
-      for (let y = 0; y <= ph; y += 5) to(m + pw + e(7.5, y / 30), m + y);
-      for (let x = pw; x >= 0; x -= 5) to(m + x, m + ph + e(x / 30, 11.5));
-      for (let y = ph; y >= 0; y -= 5) to(m + e(17.5, y / 30), m + y);
-      g.closePath();
-    };
-    outline();
-    g.save(); g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 26; g.shadowOffsetY = 12;
-    const base = g.createLinearGradient(0, m, 0, m + ph); base.addColorStop(0, '#f7f0e1'); base.addColorStop(1, '#ebdec6');
-    g.fillStyle = base; g.fill(); g.restore();
-    g.save(); outline(); g.clip();
-    // soft mottling, painted small and stretched so it stays smooth
-    const lw = Math.max(2, Math.ceil(pw / 10)), lh = Math.max(2, Math.ceil(ph / 10));
-    const lc = document.createElement('canvas'); lc.width = lw; lc.height = lh;
-    const lx = lc.getContext('2d'), ld = lx.createImageData(lw, lh);
-    for (let y = 0; y < lh; y++) for (let x = 0; x < lw; x++) {
-      const v = n(x / 7 + 3, y / 7 + 3), o = (y * lw + x) * 4;
-      ld.data[o] = 150; ld.data[o + 1] = 112; ld.data[o + 2] = 60; ld.data[o + 3] = Math.max(0, Math.min(255, (v - 0.35) * 90));
-    }
-    lx.putImageData(ld, 0, 0); g.imageSmoothingEnabled = true; g.drawImage(lc, m, m, pw, ph);
-    // fine grain
-    const t = document.createElement('canvas'); t.width = t.height = 128;
-    const tx = t.getContext('2d'), td = tx.createImageData(128, 128);
-    for (let i = 0; i < td.data.length; i += 4) { const d = Math.random() < 0.5; td.data[i] = d ? 90 : 255; td.data[i + 1] = d ? 70 : 255; td.data[i + 2] = d ? 40 : 250; td.data[i + 3] = Math.random() * 18; }
-    tx.putImageData(td, 0, 0); g.fillStyle = g.createPattern(t, 'repeat'); g.fillRect(m, m, pw, ph);
-    // fibres
-    g.lineWidth = 0.6;
-    for (let i = 0, k = (pw * ph) / 1800; i < k; i++) {
-      const x = m + Math.random() * pw, y = m + Math.random() * ph, a = Math.random() * Math.PI, l = 5 + Math.random() * 14;
-      g.strokeStyle = Math.random() < 0.6 ? `rgba(150,115,70,${0.06 + Math.random() * 0.08})` : `rgba(255,255,248,${0.2 + Math.random() * 0.2})`;
-      g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + Math.cos(a) * l / 2 + (Math.random() - 0.5) * 4, y + Math.sin(a) * l / 2 + (Math.random() - 0.5) * 4, x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke();
-    }
-    // aged, slightly darker edges and a soft light from the top left
-    const vg = g.createRadialGradient(W * 0.42, H * 0.35, Math.min(pw, ph) * 0.3, W / 2, H / 2, Math.hypot(pw, ph) * 0.62);
-    vg.addColorStop(0, 'rgba(120,80,30,0)'); vg.addColorStop(1, 'rgba(120,78,28,0.26)'); g.fillStyle = vg; g.fillRect(m, m, pw, ph);
-    const sh = g.createLinearGradient(m, m, m + pw, m + ph); sh.addColorStop(0, 'rgba(255,255,255,0.18)'); sh.addColorStop(0.5, 'rgba(255,255,255,0)'); g.fillStyle = sh; g.fillRect(m, m, pw, ph);
-    // the words, in ink that has soaked in a little
-    g.globalAlpha = 0.9; g.shadowColor = 'rgba(50,35,20,0.45)'; g.shadowBlur = 0.8;
-    g.save(); g.translate(22, 14); paintText(g, ta, W - 44, H - 28, '#2a221c'); g.restore();
-    g.restore();
-    return c;
-  }
-  // The page on screen turns into that sheet: a warm light sweeps out from the middle, the glass
-  // gives way to paper and the words darken to ink, while the sheet settles as if laid on a table.
-  function becomePaper(cv, glass, paper, W, H, dpr) {
-    const cx = cv.getContext('2d');
-    const C = 5, cw = Math.ceil(W / C), ch = Math.ceil(H / C), n = noise2(Math.random() * 100);
-    const ox = W * 0.5, oy = H * 0.42, far = Math.hypot(Math.max(ox, W - ox), Math.max(oy, H - oy));
-    const thr = new Float32Array(cw * ch);
-    for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) thr[y * cw + x] = (Math.hypot(x * C - ox, (y * C - oy) * 1.15) / far) * 0.8 + n(x * C / 90, y * C / 90) * 0.22;
-    const mask = document.createElement('canvas'); mask.width = cw; mask.height = ch;
-    const mx = mask.getContext('2d'), md = mx.createImageData(cw, ch);
-    const shine = document.createElement('canvas'); shine.width = cw; shine.height = ch;
-    const sx = shine.getContext('2d'), sd = sx.createImageData(cw, ch);
-    const tmp = document.createElement('canvas'); tmp.width = cv.width; tmp.height = cv.height;
-    const tx = tmp.getContext('2d');
-    cv.animate([
-      { transform: 'perspective(1400px) rotateX(0deg) scale(1)', offset: 0 },
-      { transform: 'perspective(1400px) rotateX(7deg) translateY(-6px) scale(0.985)', offset: 0.45 },
-      { transform: 'perspective(1400px) rotateX(0deg) rotate(-0.6deg) scale(0.99)', offset: 1 },
-    ], { duration: 1700, easing: 'cubic-bezier(.3,.7,.2,1)', fill: 'forwards' });
-    const T = 1500, t0 = performance.now();
-    return new Promise((res) => {
-      const step = (now) => {
-        const k = Math.min(1, (now - t0) / T), t = -0.06 + 1.2 * (k * k * (3 - 2 * k));
-        for (let i = 0; i < thr.length; i++) {
-          const d = thr[i] - t, o = i * 4;
-          md.data[o + 3] = d <= 0 ? 255 : d >= 0.04 ? 0 : Math.round((1 - d / 0.04) * 255);
-          const s = d > -0.05 && d < 0.06 ? 1 - Math.abs(d - 0.005) / 0.055 : 0;
-          sd.data[o] = 255; sd.data[o + 1] = 214; sd.data[o + 2] = 160; sd.data[o + 3] = Math.max(0, s) * s * 95;
-        }
-        mx.putImageData(md, 0, 0); sx.putImageData(sd, 0, 0);
-        tx.globalCompositeOperation = 'copy'; tx.drawImage(paper, 0, 0);
-        tx.globalCompositeOperation = 'destination-in'; tx.imageSmoothingEnabled = true; tx.drawImage(mask, 0, 0, tmp.width, tmp.height);
-        cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv.width, cv.height);
-        cx.globalAlpha = Math.max(0, 1 - k * 1.3); cx.drawImage(glass, 0, 0); cx.globalAlpha = 1;
-        cx.drawImage(tmp, 0, 0);
-        cx.globalCompositeOperation = 'lighter'; cx.imageSmoothingEnabled = true; cx.drawImage(shine, 0, 0, cv.width, cv.height);
-        cx.globalCompositeOperation = 'source-over';
-        if (k < 1) requestAnimationFrame(step); else res();
-      };
-      requestAnimationFrame(step);
+    sheets.forEach((s, i) => {
+      const ta = s.querySelector('.sheet-ta'), LW = s.offsetWidth, k = pw / LW;
+      g.save(); g.translate(spots[i].x, spots[i].y);
+      if (PARCH.complete && PARCH.naturalWidth) g.drawImage(PARCH, 0, 0, pw, ph);
+      else { g.fillStyle = '#efe2c4'; g.fillRect(0, 0, pw, ph); }
+      g.scale(k, k); g.translate(ta.offsetLeft, ta.offsetTop);
+      g.shadowColor = 'rgba(60, 40, 20, 0.35)'; g.shadowBlur = 0.6 * k * dpr;
+      g.fillStyle = 'rgba(120, 88, 48, 0.1)';
+      for (let y = 32; y < ta.clientHeight; y += 34) g.fillRect(0, y, ta.clientWidth, 1);
+      paintText(g, ta, ta.clientWidth, ta.clientHeight);
+      g.shadowBlur = 0; g.font = "500 21px Caveat, cursive"; g.fillStyle = 'rgba(90, 66, 42, 0.45)'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+      g.fillText(String(i + 1), LW / 2 - ta.offsetLeft, s.offsetHeight - ta.offsetTop - 32);
+      g.restore();
     });
+    return c;
   }
   async function burn(why) {
     const ta = document.querySelector('#wrText');
     const main = document.querySelector('.wr-main');
     clearTimeout(saveTimer); saveTimer = null;
     document.body.classList.add('burn-focus');
-    const r = ta.getBoundingClientRect();
+    const sheetsAll = [...ta.querySelectorAll('.sheet')];
+    // the pages that have words on them (a blank page she just added is left out)
+    const sheets = sheetsAll.filter((s, i) => i === 0 || s.querySelector('.sheet-ta').value.trim());
+    sheetsAll.forEach((s) => { if (!sheets.includes(s)) s.style.visibility = 'hidden'; });
     let intent = null;
     const noWords = why === '\u0000';
     if (noWords) why = '';
+    // Zoom out until every page fits on the screen, side by side when there are several,
+    // leaving room above for her intention and to the right for the lighter.
+    const sr = sheets.map((s) => s.getBoundingClientRect());
+    const w0 = sr[0].width, h0 = sr[0].height, n = sheets.length, gap = 26;
+    const top = why ? 128 : 56, bot = 44, left = 48, right = Math.min(300, innerWidth * 0.24);
+    const aw = innerWidth - left - right, ah = innerHeight - top - bot;
+    let best = null;
+    for (let c = 1; c <= n; c++) {
+      const rows = Math.ceil(n / c);
+      const s = Math.min(1, (aw - (c - 1) * gap) / (c * w0), (ah - (rows - 1) * gap) / (rows * h0));
+      if (!best || s > best.s) best = { cols: c, rows, s };
+    }
+    const { cols, rows, s: sc } = best;
+    const pw = Math.round(w0 * sc), ph = Math.round(h0 * sc);
+    const gw = cols * pw + (cols - 1) * gap, gh = rows * ph + (rows - 1) * gap;
+    const gx = Math.round(left + (aw - gw) / 2), gy = Math.round(top + (ah - gh) / 2);
+    const r = { left: gx, top: gy, width: gw, height: gh, right: gx + gw, bottom: gy + gh };
+    const spots = sheets.map((s, i) => ({ x: gx + (i % cols) * (pw + gap), y: gy + Math.floor(i / cols) * (ph + gap) }));
     if (why) {
       intent = document.createElement('div'); intent.className = 'burn-intent';
       intent.innerHTML = `<div class="k">I’m letting go of</div><div class="v">${esc(why)}</div>`;
       Object.assign(intent.style, { left: r.left + 'px', width: r.width + 'px', top: Math.max(14, r.top - 92) + 'px' });
       document.body.appendChild(intent); requestAnimationFrame(() => requestAnimationFrame(() => intent.classList.add('show')));
     }
-    const W = Math.round(r.width), H = Math.round(r.height), dpr = Math.min(2, devicePixelRatio || 1);
-    // the page: its words on a faint sheet of paper
-    const src = document.createElement('canvas'); src.width = W * dpr; src.height = H * dpr;
-    const sx = src.getContext('2d'); sx.scale(dpr, dpr);
-    const sheet = sx.createLinearGradient(0, 0, 0, H);
-    sheet.addColorStop(0, 'rgba(255,246,230,0.035)'); sheet.addColorStop(1, 'rgba(255,240,220,0.06)');
-    sx.fillStyle = sheet; sx.fillRect(0, 0, W, H);
-    paintText(sx, ta, W, H);
-    const glassSrc = src;
-    const paper = makePaper(ta, W, H, dpr);
-    // the GPU page: set up now, so turning to paper and burning are both smooth
-    const pre = window.BurnGL ? BurnGL.prepare({ rect: r, paper, glass: glassSrc, dpr }) : null;
+    const W = gw, H = gh, dpr = Math.min(2, devicePixelRatio || 1);
+    // the same pages, painted for the fire: parchment, and her words in ink
+    const paper = paintSheets(sheets, spots.map((p) => ({ x: p.x - gx, y: p.y - gy })), pw, ph, W, H, dpr);
+    // the GPU page: set up now (hidden), so it is ready the moment the zoom settles
+    const pre = window.BurnGL ? BurnGL.prepare({ rect: r, paper, dpr }) : null;
+    if (pre) { pre.canvas.style.transition = 'none'; pre.canvas.style.opacity = '0'; }
     const cv = document.createElement('canvas');
     cv.className = 'burn-canvas'; cv.width = W * dpr; cv.height = H * dpr;
     Object.assign(cv.style, { left: r.left + 'px', top: r.top + 'px', width: W + 'px', height: H + 'px' });
     const cx = cv.getContext('2d');
-    if (!pre) { document.body.appendChild(cv); cx.drawImage(src, 0, 0); }
-    ta.style.visibility = 'hidden';
     const glow = document.createElement('div'); glow.className = 'burn-light'; main.appendChild(glow);
     // delete straight away, so nothing is left even if the app is closed mid-burn
     const burned = day;
-    await io.burn(burned);
+    const gone = io.burn(burned);
+    // the camera pulls back: each page glides to its place
+    const pz = parseFloat(ta.style.zoom) || 1, ZOOM = 1700;
+    const anims = sheets.map((s, i) => s.animate([
+      { transform: 'none' },
+      { transform: `translate(${(spots[i].x - sr[i].left) / pz}px, ${(spots[i].y - sr[i].top) / pz}px) scale(${pw / w0})` },
+    ], { duration: ZOOM, easing: 'cubic-bezier(.6,0,.2,1)', fill: 'forwards' }));
+    Sound.paperRustle();
+    await Promise.all([gone, ...anims.map((a) => a.finished.catch(() => {}))]);
+    // hand over to the canvas in the same frame, so nothing blinks
+    if (pre) pre.canvas.style.opacity = '1'; else { document.body.appendChild(cv); cx.drawImage(paper, 0, 0); }
+    ta.style.visibility = 'hidden';
+    anims.forEach((a) => a.cancel());
     ta.value = ''; lastText = ''; delete counts[burned];
-    // first it becomes a real sheet of paper, then it burns
-    Sound.paperMagic();
-    if (pre) await pre.paperIn(1500); else await becomePaper(cv, glassSrc, paper, W, H, dpr);
-    await new Promise((r2) => setTimeout(r2, 350));
+    if (pre) requestAnimationFrame(() => { pre.canvas.style.transition = ''; });
+    await new Promise((r2) => setTimeout(r2, 450));
     const srcPaper = paper;
     const alive = () => document.body.contains(main);
     // the lighter: she opens it, strikes it until it catches, and it lights the page where the flame touches
@@ -725,7 +799,7 @@
     const days = Object.keys(counts).filter((k) => counts[k] > 0).sort((a, b) => (dateOf(a) === dateOf(b) ? noteNo(b) - noteNo(a) : a < b ? 1 : -1));
     const firstLine = async (k) => { const t = (await io.read(k)).trim().replace(/\s+/g, ' '); return t.length > 90 ? t.slice(0, 90) + '…' : t; };
     const rows = await Promise.all(days.map(async (k) => `<div class="pg-row ${k === day ? 'cur' : ''}" data-k="${k}">
-        <div class="pg-d"><b>${esc(Dates.nice(dateOf(k), { month: 'short', day: 'numeric' }))}</b><span>${esc(Dates.nice(dateOf(k), { weekday: 'short' }))}${noteNo(k) > 1 ? ' · Note ' + noteNo(k) : ''}</span></div>
+        <div class="pg-d"><b>${esc(Dates.nice(dateOf(k), { month: 'short', day: 'numeric' }))}</b><span>${esc(Dates.nice(dateOf(k), { weekday: 'short' }))}${noteNo(k) > 1 ? ' · Entry ' + noteNo(k) : ''}</span></div>
         <div class="pg-t"><p>${esc(await firstLine(k))}</p><span>${counts[k]} words${isFullMoon(dateOf(k)) ? ' · full moon' : ''}</span></div>
         <button class="btn ghost small pg-open">Open</button><button class="pg-burn" title="Burn this page">${I('flame')}</button></div>`));
     const box = B.modal(`<div class="pg-wrap"><h2>Your pages</h2><p class="pg-sub">${days.length ? 'Every page you’ve kept. Open one to reread it, or burn it to let it go.' : 'Nothing saved yet. Your pages will gather here.'}</p>
@@ -885,19 +959,21 @@
     requestAnimationFrame(() => {
       paintQueued = false;
       const ta = document.querySelector('#wrText'); if (!ta) return;
-      if (zen) { paintZenCount(); zenScroll(); return; }
+      paintMore();
+      if (zen) { paintZenCount(); return; }
       const n = count(ta.value);
       if (n !== paintedN) { paintedN = n; paintCount(n, true); }
     });
   }
-  function onInput(e) {
-    const t = e.target.value;
+  function onInput() {
+    const box = document.querySelector('#wrText'); if (!box) return;
+    const t = box.value;
     queuePaint();
     clearTimeout(saveTimer);
     { const sv = document.querySelector('#wrSaved'); if (sv && sv.textContent) { sv.textContent = ''; sv.classList.remove('show'); } }
     saveTimer = setTimeout(async () => {
       const ok = await io.write(day, t);
-      if (ok === false) { const sv = document.querySelector('#wrSaved'); if (sv) { sv.textContent = 'Couldn’t save just now. Keep writing, I’ll try again.'; sv.classList.add('show'); } saveTimer = setTimeout(() => onInput({ target: document.querySelector('#wrText') }), 4000); return; }
+      if (ok === false) { const sv = document.querySelector('#wrSaved'); if (sv) { sv.textContent = 'Couldn’t save just now. Keep writing, I’ll try again.'; sv.classList.add('show'); } saveTimer = setTimeout(() => onInput(), 4000); return; }
       lastText = t;
       const n = count(t);
       if (zen) paintCount(n, true); // still celebrate reaching 300 while in full screen

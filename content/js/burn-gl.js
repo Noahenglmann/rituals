@@ -303,7 +303,7 @@ void main(){
       gl.disableVertexAttribArray(aPos);
     };
     // warm the burn shader now (drivers finish compiling on first use), then show the glass page
-    drawBurn(-1, 0); drawIn(0);
+    drawBurn(-1, 0); if (opts.glass) drawIn(0);
     document.body.appendChild(cv);
     // the noise for the burn map, a few milliseconds each frame
     let pump = 0;

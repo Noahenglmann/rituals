@@ -82,6 +82,7 @@
     win() { if (sample('win')) return; [0, 2, 4, 7, 5, 7].forEach((p, i) => { tone(PENT[p], { dur: 1.6, vol: 0.1, delay: i * 0.11 }); tone(PENT[p] / 2, { dur: 1.6, vol: 0.05, delay: i * 0.11 }); }); },
     soft() { if (sample('ui-soft')) return; tone(330, { dur: 0.25, vol: 0.07, type: 'triangle' }); tone(311, { dur: 0.3, vol: 0.05, delay: 0.08, type: 'triangle' }); },
     // the burning ritual: the page turning to paper, and the lighter. These play even with game sounds off (she chose to burn).
+    paperRustle() { sample('paper-rustle', { force: true, vol: 0.75 }); },
     paperMagic() { sample('paper-magic', { force: true, vol: 0.8 }); setTimeout(() => sample('paper-rustle', { force: true, vol: 0.9 }), 380); },
     lighterOpen() { if (!sample('lighter-open', { force: true })) tone(2600, { dur: 0.4, vol: 0.05, force: true }); },
     lighterFlick() { const k = ['lighter-flick2', 'lighter-flick4', 'lighter-flick5'][Math.floor(Math.random() * 3)]; if (!sample(k, { force: true, vol: 0.8 })) noise({ dur: 0.08, vol: 0.08, freq: 4000, q: 1, force: true }); },
