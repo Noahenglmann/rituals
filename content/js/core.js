@@ -93,6 +93,8 @@
 
   // which games she has played today, so the top bar can fill in their tabs
   function played(id) {
+    // a log of every day she played each game, for the calendar on the Today page
+    { const log = Store.get('playLog', {}), d = Dates.today(); const day = log[d] || (log[d] = {}); day[id] = (day[id] || 0) + 1; Store.set('playLog', log); }
     const m = Store.get('playedOn', {}); if (m[id] === Dates.today()) return;
     m[id] = Dates.today(); Store.set('playedOn', m);
     document.dispatchEvent(new CustomEvent('played', { detail: id }));

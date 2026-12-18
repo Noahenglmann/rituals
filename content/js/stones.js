@@ -113,6 +113,7 @@
   // Selecting a stone: it lifts out of the card and floats up to the top right, where it stays all day.
   function hold(s, fromEl) {
     B.Store.set('stone', { day: today(), id: s.id });
+    { const log = B.Store.get('stoneLog', {}); log[today()] = s.id; B.Store.set('stoneLog', log); }
     const from = fromEl.getBoundingClientRect();
     const fly = document.createElement('div');
     fly.className = 'stone-fly';

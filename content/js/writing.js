@@ -335,20 +335,23 @@
     const box = el && el.querySelector('#wrText'); if (!box) return;
     const head = box.querySelector('.sheet-head'), ta = box.querySelector('.sheet .front .sheet-ta');
     if (!head || !ta) return;
+    // fresh: true writes the whole heading in again; 'q' writes in only the prompt (a new prompt for the same intention)
+    const freshK = fresh === true, freshQ = !!fresh;
     const p = curPrompt(), n = headLines();
     ta.style.top = (84 + n * LINE) + 'px'; ta.style.height = (PAGE_H - n * LINE) + 'px';
     if (!p) { head.innerHTML = ''; head.classList.remove('on'); return; }
     const st = stoneOf(p.cat);
     const intent = st ? st.intention : p.cat;
     let w = 0;
-    const kWords = `Today my intention is: ${intent.toLowerCase()}`.split(/(\s+)/).map((x) => (/^\s+$/.test(x) ? x : `<span style="animation-delay:${fresh ? 0.25 + (w++) * 0.13 : 0}s">${esc(x)}</span>`)).join('');
-    w += 2;
-    const words = p.text.split(/(\s+)/).map((x) => (/^\s+$/.test(x) ? x : `<span style="animation-delay:${fresh ? 0.35 + (w++) * 0.13 : 0}s">${esc(x)}</span>`)).join('');
-    head.innerHTML = `<div class="sh-k ${fresh ? 'fresh' : ''}">${kWords}</div><div class="sh-q ${fresh ? 'fresh' : ''}">${words}</div>
-      <div class="sh-acts"><button class="sh-b" data-a="new" title="Another prompt" aria-label="Another prompt">${I('refresh-cw')}</button><button class="sh-b sh-del" data-a="del" title="Remove the prompt" aria-label="Remove the prompt">${I('trash-2')}</button></div>`;
+    const kWords = `Today my intention is: ${intent.toLowerCase()}`.split(/(\s+)/).map((x) => (/^\s+$/.test(x) ? x : `<span style="animation-delay:${freshK ? 0.25 + (w++) * 0.13 : 0}s">${esc(x)}</span>`)).join('');
+    w = freshK ? w + 2 : 0;
+    const words = p.text.split(/(\s+)/).map((x) => (/^\s+$/.test(x) ? x : `<span style="animation-delay:${freshQ ? 0.35 + (w++) * 0.13 : 0}s">${esc(x)}</span>`)).join('');
+    head.innerHTML = `<div class="sh-k ${freshK ? 'fresh' : ''}">${kWords}</div><div class="sh-q ${freshQ ? 'fresh' : ''}">${words}</div>
+      <div class="sh-acts"><button class="sh-b" data-a="edit" title="Change my intention" aria-label="Change my intention">${I('pencil')}</button><button class="sh-b" data-a="new" title="Another prompt" aria-label="Another prompt">${I('refresh-cw')}</button><button class="sh-b sh-del" data-a="del" title="Remove the prompt" aria-label="Remove the prompt">${I('trash-2')}</button></div>`;
     head.style.height = (n * LINE) + 'px';
     head.classList.add('on');
-    head.querySelector('[data-a="new"]').addEventListener('click', () => pickFrom(p.cat));
+    head.querySelector('[data-a="new"]').addEventListener('click', () => pickFrom(p.cat, null, true));
+    head.querySelector('[data-a="edit"]').addEventListener('click', () => { showPicker(); const pk = el.querySelector('#wrPrompt'), sc = scroller(); if (pk && sc) glide(sc, Math.max(0, sc.scrollTop + pk.getBoundingClientRect().top - sc.getBoundingClientRect().top - 96), 700); });
     head.querySelector('[data-a="del"]').addEventListener('click', () => {
       head.classList.add('leaving');
       Sound.soft();
@@ -596,7 +599,7 @@
   ];
   const stoneOf = (cat) => cat && cat.startsWith('stone:') && window.Stones ? Stones.STONES.find((x) => x.id === cat.slice(6)) : null;
   const stoneList = (st) => (window.STONE_PROMPTS && STONE_PROMPTS[st.id]) || STONE_PROMPTS_ANY.map((f) => f(st));
-  function pickFrom(cat, chosen) {
+  function pickFrom(cat, chosen, sameIntent) {
     const st = stoneOf(cat);
     const list = chosen ? [chosen] : st ? stoneList(st) : PROMPTS[cat] || PROMPTS[Object.keys(PROMPTS)[0]];
     const seen = Store.get('promptSeen', []);
@@ -610,7 +613,7 @@
     all[day] = { cat, text }; Store.set('prompts', all);
     resave();
     Sound.chime(2);
-    showPrompt(true);
+    showPrompt(sameIntent ? 'q' : true);
   }
   // today's stone, at the top of the picker, with prompts written for it
   function stoneRow(cur) {
@@ -650,7 +653,7 @@
     if (!p || p.hidden) { box.innerHTML = ''; paintHead(false); setPromptBtn(); return; }
     // the prompt lives on the page itself now, as its heading
     box.innerHTML = '';
-    paintHead(!!fresh);
+    paintHead(fresh || false);
     setPromptBtn();
     if (fresh) { const sc = scroller(), h = el.querySelector('#wrText .sheet'); if (sc && h) glide(sc, Math.max(0, sc.scrollTop + h.getBoundingClientRect().top - sc.getBoundingClientRect().top - 150), 900); }
   }
@@ -725,7 +728,7 @@
 
   // ---------- Burn a page ----------
   // Works for any saved day: today's page, or one she reopens from the calendar or "Your pages".
-  let burning = false;
+  let burning = false, openDay = null;
   // After a burn she asks for a new page, and it forms out of the air the way the page once
   // turned into paper: a sheet of parchment spreading from the middle, settling onto the desk.
   async function newPageIn(ta) {
@@ -1341,9 +1344,14 @@
 
   B.views.writing = {
     todayWords,
+    // for the calendar: words written on each date, and the first entry of a date
+    dayCounts: async () => { counts = await io.list(); return dayCounts(); },
+    readDay: async (d) => { const keys = Object.keys(counts).filter((k) => dateOf(k) === d && counts[k] > 0).sort((a, b) => noteNo(a) - noteNo(b)); if (!keys.length) return null; return { text: await io.read(keys[0]), entries: keys.length }; },
+    open: (d) => { openDay = d; B.go('writing'); },
     render,
     onShow() {
-      if (Dates.diff(dateOf(day), Dates.today()) !== 0 && !lastText) day = Dates.today(); month = day.slice(0, 7); render();
+      if (openDay) { day = openDay; openDay = null; } else if (Dates.diff(dateOf(day), Dates.today()) !== 0 && !lastText) day = Dates.today();
+      month = day.slice(0, 7); render();
       if (Store.get('focusMusic', false) && !Music.playing) Music.start();
     },
     onHide() { exitZen(); return flush(); }, // focus music keeps playing; she controls it from the sound panel

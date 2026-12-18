@@ -545,8 +545,8 @@ textarea::spelling-error, input::spelling-error { text-decoration: underline wav
 .sheet-head:not(.on) { display: none; }
 .sheet-head.on { pointer-events: auto; }
 .sheet-head.leaving { opacity: 0; filter: blur(4px); }
-.sheet-head .sh-k { font: 400 25px/34px 'La Belle Aurore', cursive; color: #3a2a1c; padding-right: 70px; }
-.sheet-head .sh-q { font: 400 21px/34px 'La Belle Aurore', cursive; color: rgba(70, 50, 32, 0.78); padding-right: 70px; }
+.sheet-head .sh-k { font: 400 25px/34px 'La Belle Aurore', cursive; color: #3a2a1c; padding-right: 104px; }
+.sheet-head .sh-q { font: 400 21px/34px 'La Belle Aurore', cursive; color: rgba(70, 50, 32, 0.78); padding-right: 104px; }
 .sheet-head .sh-k span, .sheet-head .sh-q span { display: inline-block; }
 .sheet-head .fresh span { animation: hintIn 1.9s cubic-bezier(.3,.6,.25,1) both; }
 .sheet-head .sh-acts { position: absolute; right: -8px; top: 0; display: flex; gap: 4px; pointer-events: auto; }
