@@ -78,7 +78,7 @@
         </div>
         <div class="section-title"><h2>Today’s little rituals</h2></div>
         <div class="cards">
-          ${GAMES.map((g) => {
+          ${GAMES.filter((g) => !B.Store.get('hiddenGames', []).includes(g.id)).map((g) => {
             const st = (B.views[g.id] && B.views[g.id].status) ? B.views[g.id].status() : { text: '', done: false };
             return `<button class="glass game-card" data-go="${g.id}">
               <div class="orb" style="background:${g.orb}"></div>
@@ -118,5 +118,5 @@
     setTimeout(step, 900);
   }
 
-  B.views.home = { render, onShow: render };
+  B.views.home = { render, onShow: render, GAMES };
 })();

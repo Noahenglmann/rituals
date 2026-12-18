@@ -19,6 +19,8 @@
     nav.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b.dataset.view === view));
     document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === 'view-' + view));
     placeGlow();
+    glow.style.opacity = view === 'settings' ? '0' : '1';
+    document.getElementById('settingsBtn').classList.toggle('on', view === 'settings');
     const v = B.views[view];
     if (v && v.onShow) v.onShow();
     B.Store.set('lastView', view);
@@ -27,6 +29,15 @@
   B.current = () => current;
 
   nav.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { Sound.tap(); go(b.dataset.view); }));
+  // games she has switched off in Settings stay out of the top bar
+  B.applyNav = () => {
+    const hidden = B.Store.get('hiddenGames', []);
+    nav.querySelectorAll('button').forEach((b) => b.classList.toggle('hidden', hidden.includes(b.dataset.view)));
+    placeGlow();
+  };
+  B.applyNav();
+  const sb = document.getElementById('settingsBtn');
+  sb.addEventListener('click', () => { Sound.tap(); go(current === 'settings' ? 'home' : 'settings'); });
   window.addEventListener('resize', placeGlow);
 
   document.addEventListener('keydown', (e) => {

@@ -57,8 +57,8 @@
   // time-of-day tint
   function tint() {
     const h = new Date().getHours();
-    document.body.classList.remove('dawn', 'day', 'dusk', 'night');
-    document.body.classList.add(h >= 5 && h < 10 ? 'dawn' : h >= 10 && h < 17 ? 'day' : h >= 17 && h < 21 ? 'dusk' : 'night');
+    document.body.classList.remove('tod-dawn', 'tod-day', 'tod-dusk', 'tod-night');
+    document.body.classList.add('tod-' + (h >= 5 && h < 10 ? 'dawn' : h >= 10 && h < 17 ? 'day' : h >= 17 && h < 21 ? 'dusk' : 'night'));
   }
   tint(); setInterval(tint, 60000);
 

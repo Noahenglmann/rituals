@@ -40,9 +40,9 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 input, textarea { font: inherit; color: inherit; }
 
 /* time-of-day sky tints */
-body.dawn { --bg2: #1f4a5a; --bg1: #0e2a40; }
-body.day { --bg2: #145160; --bg1: #0b2d45; }
-body.dusk { --bg2: #123c52; --bg1: #0a1f38; }
+body.tod-dawn { --bg2: #1f4a5a; --bg1: #0e2a40; }
+body.tod-day { --bg2: #145160; --bg1: #0b2d45; }
+body.tod-dusk { --bg2: #123c52; --bg1: #0a1f38; }
 
 /* ---------- sky ---------- */
 .sky { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
@@ -232,3 +232,19 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; margin: 0; letter-spac
 .day.today .d1 { color: var(--mint2); }
 .day.locked { opacity: 0.35; cursor: not-allowed; }
 .day.lost .d3 { color: var(--rose); }
+
+.settings-btn { right: 60px; font-size: 16px; }
+.settings-btn.on { color: #062430; background: linear-gradient(135deg, var(--mint2), var(--mint) 45%, var(--sky)); }
+.nav button.hidden { display: none; }
+.set { max-width: 640px; margin: 0 auto; }
+.set h1 { font-size: 44px; font-weight: 400; margin: 6px 0 18px; }
+.set-card { padding: 22px 24px; margin-bottom: 16px; }
+.set-card h3 { font-size: 24px; margin-bottom: 4px; }
+.set-card p { color: var(--muted); font-size: 14px; margin: 0 0 12px; line-height: 1.5; }
+.set-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 2px; border-top: 1px solid var(--line); font-size: 15px; }
+.set-row .g { display: flex; align-items: center; gap: 12px; }
+.set-row .g span:first-child { width: 22px; text-align: center; opacity: .85; }
+.switch { width: 46px; height: 28px; border-radius: 999px; background: rgba(255,255,255,.14); position: relative; transition: background .3s; flex: 0 0 auto; }
+.switch::after { content: ''; position: absolute; left: 3px; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.4); transition: transform .35s var(--spring); }
+.switch.on { background: linear-gradient(135deg, var(--mint), var(--sky)); }
+.switch.on::after { transform: translateX(18px); }

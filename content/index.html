@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="css/blackjack.css">
 <link rel="stylesheet" href="css/sets.css">
 </head>
-<body class="night">
+<body class="tod-night">
   <div class="sky" aria-hidden="true">
     <div class="aurora a1"></div><div class="aurora a2"></div><div class="aurora a3"></div>
     <canvas id="stars"></canvas>
@@ -34,6 +34,7 @@
     <div class="nav-glow" id="navGlow"></div>
   </nav>
   <button class="sound-toggle" id="soundToggle" title="Sound on/off">♪</button>
+  <button class="sound-toggle settings-btn" id="settingsBtn" title="Settings">⚙︎</button>
 
   <main>
     <section class="view active" id="view-home"></section>
@@ -44,6 +45,7 @@
     <section class="view" id="view-blackjack"></section>
     <section class="view" id="view-sets"></section>
     <section class="view" id="view-writing"></section>
+    <section class="view" id="view-settings"></section>
   </main>
 
   <div class="toast" id="toast"></div>
@@ -67,6 +69,7 @@
   <script src="js/crossword.js"></script>
   <script src="js/hive.js"></script>
   <script src="js/writing.js"></script>
+  <script src="js/settings.js"></script>
   <script src="js/updates.js"></script>
   <script src="js/main.js"></script>
 </body>
