@@ -112,26 +112,31 @@
     const notes = notesOf(date); if (!notes.includes(day)) notes.push(day); notes.sort((a, b) => noteNo(a) - noteNo(b));
     el.innerHTML = `
       <div class="wr">
+        <nav class="glass wr-rail" id="wrRail" aria-label="Writing tools">
+          <button class="wr-rb" id="wrCalBtn" title="Calendar">${I('calendar')}</button>
+          <div class="wr-timer" id="wrTimer"></div>
+          <div class="wr-music" id="wrMusic"></div>
+          <button class="wr-rb ${Sound.typeOn ? 'on' : ''}" id="wrKeys" title="Typing sounds">${I('keyboard')}</button>
+          <span class="wr-rsep"></span>
+          <button class="wr-rb" id="wrPages" title="Your pages">${I('book-open')}</button>
+          <button class="wr-rb" id="wrOpen" title="Show my writing folder">${I('folder')}</button>
+        </nav>
         <div class="glass wr-main ${full ? 'fullmoon' : ''}">
           <div class="wr-top">
             <div><div class="eyebrow">${isToday ? 'Today · ' : ''}${esc(Dates.nice(date, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }))}</div><h1>${full ? 'Full Moon' : 'Daily Writing'}</h1>
               ${notes.length > 1 ? `<div class="wr-notes">${notes.map((k) => `<button class="wr-note ${k === day ? 'on' : ''}" data-k="${k}">Note ${noteNo(k)}</button>`).join('')}</div>` : ''}</div>
-            <div class="wr-top-btns"><button class="btn ghost small wr-icon" id="wrCalBtn" title="Calendar" aria-label="Calendar">${I('calendar')}</button><button class="btn ghost small" id="wrNew" title="Save this note and start a fresh one">${I('plus')}Save &amp; new note</button><button class="btn ghost small wr-burn ${full ? 'glow' : ''}" id="wrBurn" title="Burn this page and delete it for good">${I('flame')}Burn</button><button class="btn ghost small" id="wrPromptBtn">${promptBtnLabel()}</button><button class="btn ghost small wr-fs" id="wrFs" title="Write in full screen"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full screen</button></div>
+            <div class="wr-top-btns"><button class="btn ghost small" id="wrNew" title="Save this note and start a fresh one">${I('plus')}Save &amp; new note</button><button class="btn ghost small wr-burn ${full ? 'glow' : ''}" id="wrBurn" title="Burn this page and delete it for good">${I('flame')}Burn</button><button class="btn ghost small" id="wrPromptBtn">${promptBtnLabel()}</button><button class="btn ghost small wr-fs" id="wrFs" title="Write in full screen"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full screen</button></div>
           </div>
           ${full ? ritualCard(isToday) : ''}
           <div id="wrPrompt"></div>
           <div class="zen-bar" id="zenBar"><div class="zen-count" id="zenCount"></div><button class="btn ghost small" id="zenExit">Leave full screen <kbd>esc</kbd></button></div>
           <textarea class="wr-text" id="wrText" spellcheck="true" placeholder="${full ? 'Write a message to the moon. What are you ready to let go of?' : 'Begin anywhere. Good or bad, it all counts. The only rule is to keep going…'}"></textarea>
           <div class="wr-foot"><span id="wrSaved">${api ? 'Saves by itself to Documents › Daily Writing' : 'Saves by itself'}</span>
-            <div class="wr-tools">
-              <div class="wr-timer" id="wrTimer"></div>
-              <button class="wr-pill ${Sound.typeOn ? 'on' : ''}" id="wrKeys" title="Soft typewriter sounds while you write"><span class="dot"></span>Typing sounds</button>
-              <div class="wr-music" id="wrMusic"></div>
-              <button class="wr-link" id="wrPages">Your pages</button><button class="wr-link" id="wrOpen">Show my writing folder</button>
-            </div></div>
+</div>
         </div>
         <div class="wr-side">
           <div class="glass wr-moon" id="wrMoon"><canvas id="wrMoonC"></canvas><div class="n" id="wrN"></div><div class="t" id="wrT"></div><div class="wr-bar"><div id="wrBar"></div></div></div>
+          ${stoneCard()}
         </div>
       </div>`;
     const ta = el.querySelector('#wrText');
@@ -156,6 +161,7 @@
     el.querySelector('#wrCalBtn').addEventListener('click', openCal);
     el.querySelectorAll('.wr-note').forEach((b) => b.addEventListener('click', async () => { if (b.dataset.k === day) return; await flush(); day = b.dataset.k; Sound.tap(); render(); }));
     if (full) bindRitual();
+    bindStoneCard();
     if (prompt && !prompt.hidden) showPrompt(false);
     paintCount(count(text), false);
     paintCal();
@@ -173,6 +179,25 @@
     day = d + '-' + n;
     Sound.chime(1); B.toast('Saved. Here’s a fresh page');
     await render();
+  }
+
+  // ---------- the stone she's holding, big and close while she writes ----------
+  function stoneCard() {
+    const x = window.Stones && Stones.held();
+    if (!x) return `<div class="glass wr-stonecard empty"><div class="eyebrow">Your stone</div><p>You’re not holding a stone today.</p><button class="btn ghost small" id="wrPickStone">Choose one</button></div>`;
+    return `<div class="glass wr-stonecard" style="--sc:${x.c[1]}"><div class="eyebrow">Your stone today</div>
+      <button class="wr-sc-pic" id="wrStonePic" title="Tap to hear it">${Stones.pic(x.id)}</button>
+      <h4>${esc(x.name)}</h4><div class="wr-sc-int">${esc(x.intention)}</div><p>“${esc(x.line)}”</p>
+      <button class="btn ghost small" id="wrStoneWrite">Write about it</button></div>`;
+  }
+  function bindStoneCard() {
+    const x = window.Stones && Stones.held();
+    const pk = el.querySelector('#wrPickStone');
+    if (pk) pk.addEventListener('click', () => { B.go('home'); setTimeout(() => { const s = document.getElementById('stoneSection'); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 300); });
+    const pic = el.querySelector('#wrStonePic');
+    if (pic && x) pic.addEventListener('click', () => { Sound.stoneTone(x.id, 330); pic.classList.remove('ring'); void pic.offsetWidth; pic.classList.add('ring'); });
+    const w = el.querySelector('#wrStoneWrite');
+    if (w && x) w.addEventListener('click', () => pickFrom('stone:' + x.id));
   }
 
   // ---------- full moon ritual ----------
@@ -287,6 +312,7 @@
     zen = true;
     zenHome = main.parentNode;
     document.body.appendChild(main);
+    const rail = el.querySelector('#wrRail'); if (rail) document.body.appendChild(rail);
     document.body.classList.add('zen');
     Sky.pause(true); // nothing moves behind the page while she writes
     paintZenCount();
@@ -306,6 +332,7 @@
     Sky.pause(false);
     { const t = document.querySelector('#wrText'); if (t) { paintedN = count(t.value); paintCount(paintedN, false); } }
     if (main && zenHome) zenHome.insertBefore(main, zenHome.firstChild);
+    const rail = document.querySelector('body > .wr-rail'); if (rail && zenHome) zenHome.insertBefore(rail, zenHome.firstChild);
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     const ta = main && main.querySelector('#wrText');
     if (ta) { ta.scrollTop = ta.scrollHeight; ta.focus(); }
@@ -601,10 +628,10 @@
     const box = document.querySelector('#wrTimer'); if (!box) return;
     const on = !!Timer.total;
     box.className = 'wr-timer' + (on ? ' on' : '') + (Timer.paused ? ' paused' : '');
-    box.innerHTML = `<button class="wr-tbtn" id="wrTBtn" title="${on ? 'Show or hide the time left' : 'Set a writing timer'}"><span class="ring"></span>${I('timer')}</button>
+    box.innerHTML = `<button class="wr-rb wr-tbtn" id="wrTBtn" title="${on ? 'Show or hide the time left' : 'Set a writing timer'}"><span class="ring"></span>${I('timer')}</button>
       ${Timer.menu ? `<div class="wr-tmenu"><div class="wr-tm-h">Write for…</div><div class="wr-tm-row">${[5, 10, 15, 20, 25, 45].map((m) => `<button data-min="${m}">${m}<small>min</small></button>`).join('')}</div>
         <div class="wr-tm-row2"><span class="wr-tm-c"><input type="number" min="1" max="180" placeholder="Custom" id="wrTCustom"><small>min</small><button id="wrTCGo" title="Start">${I('play')}</button></span><button class="wr-tm-free" id="wrTFree">No time limit</button></div></div>` : ''}
-      ${on && Timer.show ? `<span class="left"></span><button class="wr-tsm" id="wrTPause" title="${Timer.paused ? 'Keep going' : 'Pause'}">${I(Timer.paused ? 'play' : 'pause')}</button><button class="wr-tsm" id="wrTStop" title="Stop the timer">${I('square')}</button>` : ''}`;
+      ${on && Timer.show ? `<div class="wr-tchip"><span class="left"></span><button class="wr-tsm" id="wrTPause" title="${Timer.paused ? 'Keep going' : 'Pause'}">${I(Timer.paused ? 'play' : 'pause')}</button><button class="wr-tsm" id="wrTStop" title="Stop the timer">${I('square')}</button></div>` : ''}`;
     box.querySelector('#wrTBtn').addEventListener('click', () => {
       if (on) Timer.show = !Timer.show; else Timer.menu = !Timer.menu;
       Sound.tap(); paintTimer();
@@ -648,8 +675,7 @@
         ${L.list.length ? `<input type="range" class="wr-vol" data-vol="${id}" min="0" max="1" step="0.01" value="${L.vol}" title="Volume">` : ''}</div>
       ${L.list.length ? `<div class="mx-list"><button class="mx-opt ${!L.playing ? 'on' : ''}" data-pick="${id}" data-file="">Off</button>${L.list.map((t) => `<button class="mx-opt ${L.playing && L.cur === t.file ? 'on' : ''}" data-pick="${id}" data-file="${esc(t.file)}" title="${esc(t.note || t.title)}">${esc(t.title)}</button>`).join('')}</div>` : `<div class="mx-empty">${empty}</div>`}</div>`;
     box.className = 'wr-music' + (on ? ' on' : '');
-    box.innerHTML = `<button class="wr-pill ${on ? 'on' : ''}" id="wrMusicBtn" title="Music and frequencies to help you focus"><span class="dot"></span>Focus sound</button>
-      ${on && now.length ? `<span class="wr-track" title="${esc(now.join(' + '))}">${esc(now.join(' + '))}</span>` : ''}
+    box.innerHTML = `<button class="wr-rb ${on ? 'on' : ''}" id="wrMusicBtn" title="${on && now.length ? 'Playing: ' + esc(now.join(' + ')) : 'Focus music and frequencies'}">${I('music')}</button>
       ${mixOpen ? `<div class="wr-mix">${layer(Tracks, 'Writing music', 't', 'Songs are on their way in a little update.')}${layer(Freqs, 'Frequencies', 'f', 'Frequencies are on their way in a little update.')}</div>` : ''}`;
     box.querySelector('#wrMusicBtn').addEventListener('click', () => { mixOpen = !mixOpen; Sound.tap(); paintMusic(); });
     box.querySelectorAll('[data-pick]').forEach((b) => b.addEventListener('click', () => {
