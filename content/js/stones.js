@@ -154,13 +154,7 @@
         const pic = badge.querySelector('.sb-stone');
         pic.classList.remove('ring'); void pic.offsetWidth; pic.classList.add('ring');
       });
-      // resting on the stone lifts it up and lets it sing once; leaving lets it settle back
-      let dwell = 0, sang = false;
-      badge.addEventListener('mouseenter', () => {
-        clearTimeout(dwell);
-        dwell = setTimeout(() => { const x = held(); if (x && !sang) { sang = true; Sound.stoneTone(x.id, HZ[x.note] || 330); } }, 220);
-      });
-      badge.addEventListener('mouseleave', () => { clearTimeout(dwell); setTimeout(() => { if (!badge.matches(':hover')) sang = false; }, 400); });
+      // hovering only lifts it up (CSS); it sings only when she taps it
     }
     // already showing this stone: leave it be, so its glow keeps breathing without a restart
     if (!hidden && badge.dataset.id === s.id && badge.dataset.pic === String(!!HAS[s.id])) return;
