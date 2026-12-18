@@ -7,21 +7,33 @@
   transition: transform 0.45s var(--ease), box-shadow 0.3s, opacity 0.3s, filter 0.3s;
 }
 .pcard.red { color: #d64c74; }
-.pcard .pc { position: absolute; display: flex; flex-direction: column; align-items: center; line-height: 0.9; }
-.pcard .pc b { font-size: calc(var(--cw) * 0.26); font-weight: 600; }
-.pcard .pc i { font-style: normal; font-size: calc(var(--cw) * 0.19); font-family: var(--sans); }
-.pcard .tl { left: 8%; top: 6%; }
-.pcard .br { right: 8%; bottom: 6%; transform: rotate(180deg); }
-.pcard .pcenter { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: calc(var(--cw) * 0.5); font-family: var(--sans); opacity: 0.92; }
-.pcard .pface {
-  position: absolute; inset: 18% 20%; border-radius: calc(var(--cw) * 0.07);
-  background: linear-gradient(160deg, #0f3346, #134a55); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-  box-shadow: inset 0 0 0 1.5px rgba(230, 200, 130, 0.65);
-}
-.pcard .pface .emb { font-size: calc(var(--cw) * 0.36); color: #f3d89a; text-shadow: 0 0 12px rgba(243, 216, 154, 0.6); font-family: var(--sans); }
-.pcard .pface .fs { font-size: calc(var(--cw) * 0.17); font-family: var(--sans); }
-.pcard.red .pface .fs { color: #ff9ab6; }
-.pcard.blk .pface .fs { color: #9fe8d2; }
+.pcard svg.pip { display: block; fill: currentColor; }
+/* corner index: identical boxes in opposite corners, the lower one turned exactly 180 degrees */
+.pcard .pc { position: absolute; width: calc(var(--cw) * 0.2); display: flex; flex-direction: column; align-items: center; gap: calc(var(--cw) * 0.025); }
+.pcard .pc b { font-family: var(--sans); font-weight: 650; font-size: calc(var(--cw) * 0.2); line-height: 1; font-variant-numeric: lining-nums; letter-spacing: -0.02em; }
+.pcard .pc b.ten { font-size: calc(var(--cw) * 0.175); letter-spacing: -0.1em; margin-left: -0.1em; }
+.pcard .pc .ci { width: calc(var(--cw) * 0.13); height: calc(var(--cw) * 0.13); }
+.pcard .tl { left: calc(var(--cw) * 0.03); top: calc(var(--cw) * 0.06); }
+.pcard .br { right: calc(var(--cw) * 0.03); bottom: calc(var(--cw) * 0.06); transform: rotate(180deg); }
+/* number cards: pips on a centred grid, the lower half turned upside down like a real deck */
+.pcard .pips { position: absolute; left: 33%; right: 33%; top: 18.5%; bottom: 18.5%; }
+.pcard .pips .pip { position: absolute; width: calc(var(--cw) * 0.155); height: calc(var(--cw) * 0.155); transform: translate(-50%, -50%); }
+.pcard .pips .pip.flip { transform: translate(-50%, -50%) rotate(180deg); }
+.pcard .pace { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.pcard .pace .ace { width: calc(var(--cw) * 0.42); height: calc(var(--cw) * 0.42); filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.12)); }
+.pcard .pace::before { content: ''; position: absolute; width: calc(var(--cw) * 0.62); aspect-ratio: 1; border-radius: 50%; border: 1px solid currentColor; opacity: 0.18; }
+/* court cards: a framed night-sky panel that stays clear of the corner indexes */
+.pcard .pface { position: absolute; left: 25%; right: 25%; top: 11%; bottom: 11%; border-radius: calc(var(--cw) * 0.06); padding: calc(var(--cw) * 0.03);
+  background: linear-gradient(170deg, #134a58, #0c2c40); box-shadow: inset 0 0 0 1.2px rgba(230, 200, 130, 0.75); }
+.pcard .pf-in { position: relative; height: 100%; border-radius: calc(var(--cw) * 0.04); box-shadow: inset 0 0 0 1px rgba(230, 200, 130, 0.3);
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: calc(var(--cw) * 0.06) 0;
+  background: radial-gradient(circle at 50% 50%, rgba(243, 216, 154, 0.16), transparent 60%); }
+.pcard .pf-in .pip { width: calc(var(--cw) * 0.12); height: calc(var(--cw) * 0.12); }
+.pcard .pf-in .pf-bot { transform: rotate(180deg); }
+.pcard .pface .emb { display: flex; color: #f3d89a; filter: drop-shadow(0 0 6px rgba(243, 216, 154, 0.55)); }
+.pcard .pface .emb svg { width: calc(var(--cw) * 0.26); height: calc(var(--cw) * 0.26); }
+.pcard.red .pf-in .pip { color: #ff9ab6; }
+.pcard.blk .pf-in .pip { color: #9fe8d2; }
 .pcard.back { background: #0d2f40; }
 .pcard .pback {
   position: absolute; inset: 6%; border-radius: calc(var(--cw) * 0.07);
