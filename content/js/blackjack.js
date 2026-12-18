@@ -12,7 +12,8 @@
   // 2-6 are +1, 7-9 are 0, tens, pictures and aces are -1.
   const hilo = (c) => (c.r >= 2 && c.r <= 6 ? 1 : c.r >= 7 && c.r <= 9 ? 0 : -1);
   let running = 0, counted = new Set(), handsSinceQuiz = 0, lastTip = Store.get('bjTip', 0), coachNote = '';
-  let mode = Store.get('bjCoach', 'show'); // show | quiz | off
+  if (!Store.get('bjCoachV2')) { Store.set('bjCoachV2', 1); Store.set('bjCoach', 'off'); }
+  let mode = Store.get('bjCoach', 'off'); // show | quiz | off
   const quizStats = () => Store.get('bjQuiz', { asked: 0, right: 0 });
   const decksLeft = () => Math.max(0.5, Math.round((shoe.length / 52) * 2) / 2);
   const trueCount = () => Math.round((running / decksLeft()) * 10) / 10;
@@ -21,30 +22,34 @@
     for (const c of vis) if (!counted.has(c.id)) { counted.add(c.id); running += hilo(c); }
   }
   const TIPS = [
-    'Low cards (2 to 6) are +1. When they leave the deck, what’s left is better for you.',
-    'Tens, pictures and aces are −1. Seeing lots of them means the deck is getting worse for you.',
-    '7, 8 and 9 are neutral: they count as 0, so you can just ignore them.',
-    'The running count is the total of every card you’ve seen since the shuffle.',
-    'True count = running count ÷ decks left. It tells you how rich the deck really is.',
-    'When the true count is +2 or higher, card counters bet bigger. Try it here with pretend stars!',
-    'When the count is negative, keep your bet small and wait for better decks.',
-    'A trick: cancel pairs out. A 5 and a King together are +1 and −1, so they make 0.',
-    'Practice by flipping through a real deck and counting. A full deck always ends at 0.',
-    'Counting only helps if you also play basic strategy. Tap “Coach’s move” to learn it.',
-    'Always split Aces and 8s. Never split 10s or 5s.',
-    'Dealer showing 2 to 6 is weak. With 12 to 16, you can often stand and let them bust.',
-    'Double down on 11 against anything except an Ace. It’s one of the best moves in the game.',
-    'Real casinos use 6 to 8 decks, which is why the true count matters. This shoe has 6.',
-    'Counting is legal, but casinos may ask you to leave. Here, you can count all you like!',
+    'Hi-Lo in one line: 2 to 6 are +1, 7 to 9 are 0, tens, faces and aces are −1. That’s the whole system the MIT team used.',
+    'Count in pairs to go faster: a 5 and a King cancel to 0, so you can skip them both.',
+    'The running count is every card since the shuffle. The true count is that number divided by the decks left. Bet off the true count.',
+    'A high true count means lots of tens and aces are left: more blackjacks for you, more busts for the dealer.',
+    'In the movie 21 the team split roles. The spotter bets small and counts; when the table gets hot, they signal the Big Player to come in and bet big.',
+    'Spotter rule: keep your bet small and steady while the count is low. Patience is the whole job.',
+    'Practice drill: flip through a single deck, counting as fast as you can. If you finish at 0, you counted it right.',
+    'Never move your lips. Real counters keep the number in their head and talk normally at the table.',
+    'Counting is worth nothing without basic strategy. Learn the plays first, then the count tells you when to change them.',
+    'Always split Aces and 8s. Never split 10s or 5s. That one rule saves a lot of stars.',
+    'Dealer showing 2 to 6 is the bust zone. With 12 to 16, stand and let them take the risk.',
+    'Double on 11 against anything but an Ace. It’s one of the strongest plays in the game.',
+    'A “variable change” is when the count tells you to break basic strategy, like standing on 16 against a 10 when the count is positive.',
+    'Back-counting, or “wonging”: count a table without playing, and only sit down when the count turns good.',
+    'Six decks shuffle in slowly. The deeper into the shoe, the more the true count can be trusted.',
+    'Counting is legal, but casinos don’t love it. Here you can count all you like. The house is the moon.',
   ];
   function nextTip() { lastTip = (lastTip + 1) % TIPS.length; Store.set('bjTip', lastTip); return TIPS[lastTip]; }
+  const unit = () => Math.max(10, Math.round(bank / 40 / 5) * 5);
+  function betUnits() { const tc = trueCount(); return tc >= 5 ? 8 : tc >= 4 ? 6 : tc >= 3 ? 4 : tc >= 2 ? 2 : 1; }
   function betAdvice() {
-    const tc = trueCount();
-    if (tc >= 3) return 'True count is high: a counter would bet big now ✦';
-    if (tc >= 2) return 'Count is in your favor: a good time to raise your bet.';
-    if (tc <= -1) return 'Count is low: a counter would bet small this hand.';
-    return 'Count is about even: a normal bet is fine.';
+    const tc = trueCount(), u = betUnits(), amt = Math.min(bank, u * unit());
+    if (tc >= 3) return `True count ${fmt(tc)}. The table is hot: this is when the spotter signals the Big Player. Bet about ${amt} stars (${u} units).`;
+    if (tc >= 2) return `True count ${fmt(tc)}. The deck is leaning your way, so step your bet up to about ${amt} stars (${u} units).`;
+    if (tc <= -1) return `True count ${fmt(tc)}. The deck is cold. Bet the minimum, ${Math.min(bank, unit())} stars, like a patient spotter.`;
+    return `True count ${fmt(tc)}. About even, so keep a one-unit bet of ${Math.min(bank, unit())} stars.`;
   }
+  const fmt = (n) => (n > 0 ? '+' + n : String(n));
 
   // Basic strategy for 6 decks, dealer stands on 17, double after split allowed.
   function coachMove(h, up) {
@@ -79,6 +84,36 @@
     if (t === 9) return u >= 3 && u <= 6 ? dbl('Hit') : 'Hit';
     return 'Hit';
   }
+  // Count-based changes to basic strategy (the best-known "Illustrious 18" plays that fit this table).
+  function deviation(h, up) {
+    if (!h || h.cards.length < 2) return null;
+    const u = up.r === 1 ? 11 : Math.min(10, up.r), v = value(h.cards), tc = trueCount();
+    if (v.soft) return null;
+    const t = v.t, two = h.cards.length === 2, canDbl = two && bank >= h.bet;
+    const pair = two && Math.min(10, h.cards[0].r) === Math.min(10, h.cards[1].r);
+    if (pair && Math.min(10, h.cards[0].r) === 10 && canSplit()) {
+      if (u === 5 && tc >= 5) return { move: 'Split', rule: 'Split 10s against a 5 at true count +5 or more' };
+      if (u === 6 && tc >= 4) return { move: 'Split', rule: 'Split 10s against a 6 at true count +4 or more' };
+    }
+    if (t === 16 && u === 10 && tc >= 0) return { move: 'Stand', rule: '16 against a 10: stand once the true count is 0 or higher' };
+    if (t === 15 && u === 10 && tc >= 4) return { move: 'Stand', rule: '15 against a 10: stand at true count +4 or more' };
+    if (t === 12 && u === 3 && tc >= 2) return { move: 'Stand', rule: '12 against a 3: stand at true count +2 or more' };
+    if (t === 12 && u === 2 && tc >= 3) return { move: 'Stand', rule: '12 against a 2: stand at true count +3 or more' };
+    if (t === 12 && u === 4 && tc < 0) return { move: 'Hit', rule: '12 against a 4: hit when the true count drops below 0' };
+    if (t === 13 && u === 2 && tc < -1) return { move: 'Hit', rule: '13 against a 2: hit when the true count is below −1' };
+    if (canDbl && t === 11 && u === 11 && tc >= 1) return { move: 'Double', rule: '11 against an Ace: double at true count +1 or more' };
+    if (canDbl && t === 10 && u === 10 && tc >= 4) return { move: 'Double', rule: '10 against a 10: double at true count +4 or more' };
+    if (canDbl && t === 10 && u === 11 && tc >= 4) return { move: 'Double', rule: '10 against an Ace: double at true count +4 or more' };
+    if (canDbl && t === 9 && u === 2 && tc >= 1) return { move: 'Double', rule: '9 against a 2: double at true count +1 or more' };
+    if (canDbl && t === 9 && u === 7 && tc >= 3) return { move: 'Double', rule: '9 against a 7: double at true count +3 or more' };
+    return null;
+  }
+  function bestMove(h, up) { const d = deviation(h, up), b = coachMove(h, up); return d && d.move !== b ? { move: d.move, dev: d, basic: b } : { move: b }; }
+  function adviceFor(h, up) {
+    const m = bestMove(h, up);
+    if (m.dev) return `Variable change: ${m.move.toLowerCase()}. Basic strategy says ${m.basic.toLowerCase()}, but the count is ${fmt(trueCount())}. ${m.dev.rule}.`;
+    return `${m.move}. ${why(m.move, h, up)}`;
+  }
   function why(move, h, up) {
     const u = up.r === 1 ? 'an Ace' : Cards.RANK[up.r];
     const t = value(h.cards).t;
@@ -90,13 +125,13 @@
   }
   function judge(move) {
     if (mode === 'off' || !hands[active] || !dealer[0]) return;
-    const best = coachMove(hands[active], dealer[0]);
-    coachNote = best === move ? '' : `Coach would ${best.toLowerCase()} here. ${why(best, hands[active], dealer[0])}`;
+    const b = bestMove(hands[active], dealer[0]);
+    if (b.move === move) { coachNote = b.dev ? `Nice variable change. ${b.dev.rule}.` : ''; return; }
+    coachNote = b.dev ? `The count said ${b.move.toLowerCase()} here. ${b.dev.rule}.` : `Coach would ${b.move.toLowerCase()} here. ${why(b.move, hands[active], dealer[0])}`;
   }
   function showHint() {
     const h = hands[active]; if (!h || phase !== 'play') return;
-    const m = coachMove(h, dealer[0]);
-    coachNote = `Coach’s move: ${m}. ${why(m, h, dealer[0])}`; Sound.tap(); render();
+    coachNote = `Coach’s move: ${adviceFor(h, dealer[0])}`; Sound.tap(); render();
   }
   function maybeQuiz() {
     if (mode !== 'quiz') return;
@@ -130,7 +165,7 @@
   }
   const isBJ = (cards) => cards.length === 2 && value(cards).t === 21;
   function draw() {
-    if (shoe.length < 78) { shoe = Cards.deck(6); running = 0; counted = new Set(); if (dealer.length || hands.length) B.toast('Fresh shuffle · the count starts again at 0', 2200); }
+    if (shoe.length < 78) { shoe = Cards.deck(6); running = 0; counted = new Set(); if (dealer.length || hands.length) { B.toast('Fresh shuffle · the count starts again at 0', 2200); coachNote = mode === 'off' ? '' : 'New shoe. The count is back to 0, so a counter goes back to minimum bets and starts again.'; } }
     return shoe.pop();
   }
 
@@ -234,7 +269,7 @@
     const net = won - hands.reduce((a, h) => a + h.bet, 0);
     phase = 'done';
     msg = net > 0 ? `You won ${Math.round(net)} ✦` : net < 0 ? (d > 21 ? 'Dealer busts, but…' : 'The dealer takes this one') : 'Push · bet returned';
-    if (net > 0 && hands.some((h) => h.res === 'Blackjack!')) msg = 'Blackjack! ✦';
+    if (net > 0 && hands.some((h) => h.res === 'Blackjack!')) msg = 'Winner winner, chicken dinner ✦';
     sub = d > 21 ? 'Dealer busts' : `Dealer has ${d}`;
     if (net > 0) { Sound.chime(3); setTimeout(() => { const t = el.querySelector('.bj-bank .n'); if (t) B.burstAt(t, 14, 70); }, 100); }
     else if (net < 0) Sound.soft();
@@ -244,7 +279,7 @@
       B.modal(`<div class="big-ico">✦</div><h2>The universe provides</h2><p>Your stars ran out, so here are 500 more. No harm done.</p><div class="actions"><button class="btn" data-close>Thank you</button></div>`, { close: () => { bank += 500; Store.set('bjBank', bank); render(); } });
     }, 1200);
   }
-  function again() { if (busy) return; phase = 'bet'; dealer = []; hands = []; msg = 'Place your bet'; sub = ''; render(); }
+  function again() { if (busy) return; if (mode !== 'off') nextTip(); coachNote = ''; phase = 'bet'; dealer = []; hands = []; msg = 'Place your bet'; sub = ''; render(); }
 
   function addChip(n) { if (phase !== 'bet') return; if (bet + n > bank) { B.toast('That’s all your stars'); return; } bet += n; Sound.chip(); render(); }
   function clearBet() { if (phase !== 'bet') return; bet = 0; Sound.tap(); render(); }
@@ -262,7 +297,11 @@
       <div class="bj">
         <div class="game-head">
           <div><div class="eyebrow">${st.hands} hands played · ${st.wins} won · best ${st.best} ✦</div><h1>Blackjack</h1></div>
-          <div class="tools"><button class="bj-coachbtn ${mode === 'off' ? '' : 'on'}" id="bjCoachBtn" title="Counting coach ${mode === 'off' ? 'off' : 'on'}" aria-label="Counting coach" aria-pressed="${mode !== 'off'}">${I('graduation-cap')}</button></div>
+          <div class="tools"><div class="bj-coachwrap"><button class="bj-coachbtn ${mode === 'off' ? '' : 'on'}" id="bjCoachBtn" aria-label="Counting coach" aria-pressed="${mode !== 'off'}">${I('count')}</button>
+            <div class="bj-coachtip glass"><div class="eyebrow">Counting coach · ${mode === 'off' ? 'off' : 'on'}</div><h4>Learn to count cards</h4>
+              <p>The same Hi-Lo system the MIT team used in <i>21</i>. Every card gets a value: <b class="p">+1</b> for 2 to 6, <b>0</b> for 7 to 9, <b class="m">−1</b> for tens, faces and aces.</p>
+              <p>Keep a running total as cards come out. When it climbs, the deck is full of tens and aces, so you bet more. The coach shows the count, tells you the best play, and tells you when the count says to break the rules.</p>
+              <div class="foot">${mode === 'off' ? 'Click to turn it on' : 'Click to turn it off'}</div></div></div></div>
         </div>
         <div class="glass bj-table">
           <div class="bj-row">
@@ -304,13 +343,15 @@
     el.querySelectorAll('[data-chip]').forEach((b) => b.addEventListener('click', () => addChip(+b.dataset.chip)));
     on('#bjDeal', deal); on('#bjClear', clearBet); on('#bjHit', hit); on('#bjStand', stand); on('#bjDouble', double); on('#bjSplit', split); on('#bjAgain', again);
     on('#bjHint', showHint);
+    on('#bjBetIt', () => { if (phase !== 'bet') return; bet = Math.min(bank, betUnits() * unit()); Sound.chip(); render(); });
     on('#bjCoachBtn', () => { if (mode === 'off') setMode(Store.get('bjCoachLast', 'show')); else { Store.set('bjCoachLast', mode); setMode('off'); } });
     el.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
   }
   function coachPanel() {
     const fmt = (n) => (n > 0 ? '+' + n : String(n));
     const q = quizStats();
-    const tip = phase === 'bet' ? (mode === 'off' ? '' : betAdvice()) : '';
+    let tip = phase === 'bet' ? betAdvice() : '';
+    if (phase === 'play' && mode === 'show' && hands[active] && dealer[0]) tip = 'Coach says: ' + adviceFor(hands[active], dealer[0]);
     return `<div class="glass bj-coach">
       <div class="bj-modes"><span class="eyebrow">Counting coach</span>
         ${[['show', 'Show me'], ['quiz', 'Quiz me']].map(([m, l]) => `<button class="${mode === m ? 'on' : ''}" data-mode="${m}">${l}</button>`).join('')}
@@ -322,8 +363,9 @@
         <div><b>${mode === 'show' ? fmt(trueCount()) : '?'}</b><span>True count</span></div>
         ${q.asked ? `<div><b>${q.right}/${q.asked}</b><span>Quiz right</span></div>` : ''}
       </div>
-      <div class="bj-tip">${esc(coachNote || tip || TIPS[lastTip])}</div>
-      ${phase === 'play' ? '<button class="btn ghost small" id="bjHint">Coach’s move</button>' : ''}`}
+      <div class="bj-tip">${esc(coachNote || tip || TIPS[lastTip])}</div>${phase === 'bet' && !coachNote ? `<div class="bj-lesson">${esc(TIPS[lastTip])}</div>` : ''}
+      ${phase === 'play' && mode === 'quiz' ? '<button class="btn ghost small" id="bjHint">Coach’s move</button>' : ''}
+      ${phase === 'bet' && Math.min(bank, betUnits() * unit()) !== bet ? `<button class="btn ghost small" id="bjBetIt">Bet ${Math.min(bank, betUnits() * unit())}</button>` : ''}`}
     </div>`;
   }
   function help() {

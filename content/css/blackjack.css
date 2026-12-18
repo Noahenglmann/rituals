@@ -100,3 +100,14 @@
 .bj-coachbtn svg.i { width: 19px; height: 19px; }
 .bj-coachbtn:hover { color: var(--ink); background: var(--glass2); }
 .bj-coachbtn.on { color: #062430; border-color: transparent; background: linear-gradient(135deg, var(--mint2), var(--mint) 45%, var(--sky)); box-shadow: 0 0 18px rgba(143, 240, 200, 0.35); }
+/* coach: the hover card that explains it */
+.bj-coachwrap { position: relative; }
+.bj-coachtip { position: absolute; right: 0; top: calc(100% + 10px); width: 330px; padding: 16px 18px 14px; z-index: 20; text-align: left;
+  opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity 0.3s ease, transform 0.35s var(--ease); background: rgba(10, 32, 46, 0.97); }
+.bj-coachwrap:hover .bj-coachtip { opacity: 1; transform: none; transition-delay: 0.25s; }
+.bj-coachtip h4 { font: 500 22px var(--serif); margin: 4px 0 8px; }
+.bj-coachtip p { font-size: 13.5px; line-height: 1.55; color: var(--muted); margin: 0 0 8px; }
+.bj-coachtip b { color: var(--ink); } .bj-coachtip b.p { color: #8ff0c8; } .bj-coachtip b.m { color: #8cbcff; }
+.bj-coachtip .foot { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); margin-top: 6px; }
+.bj-lesson { grid-column: 1 / -1; font: italic 15.5px/1.5 var(--serif); color: var(--faint); border-top: 1px solid var(--line); padding-top: 8px; }
+.bj-coach #bjBetIt { grid-column: 1 / -1; justify-self: start; }

@@ -422,7 +422,6 @@ body.burn-focus .titlebar ~ * .nav-glow { opacity: 0; }
 .burn-intent .v { font: italic 30px var(--serif); color: var(--ink); margin-top: 6px; text-shadow: 0 0 24px rgba(255, 190, 120, 0.25); }
 .burn-again { position: fixed; z-index: 660; transform: translate(-50%, 10px); opacity: 0; pointer-events: none; transition: opacity 1.6s ease, transform 1.6s var(--ease); }
 .burn-again.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
-.lt-hint { color: rgba(58, 40, 26, 0.75); text-shadow: 0 1px 0 rgba(255, 245, 225, 0.5); }
 /* full screen: tonight's moon on the left, her stone large at the top right */
 body.zen > .stone-badge, body.zen > .zen-moon { visibility: visible; }
 .zen-moon { position: fixed; top: 50%; transform: translateY(-50%); z-index: 401; animation: zenMoonIn 2.4s var(--ease) both 0.3s; pointer-events: none; }
@@ -432,3 +431,8 @@ body.zen > .stone-badge, body.zen > .zen-moon { visibility: visible; }
 body.zen > .stone-badge { z-index: 402; top: 30px; right: 38px; height: 108px; opacity: 1; }
 body.zen > .stone-badge .sb-stone, body.zen > .stone-badge .stone-pic { width: 108px; height: 108px; }
 body.zen > .stone-badge:hover .sb-stone { transform: translateY(4px) scale(1.12); }
+.burn-nowords { display: block; margin: 10px auto 0; font: italic 16px var(--serif); color: var(--muted); padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); transition: color 0.25s, background 0.25s, border-color 0.25s; }
+.burn-nowords:hover { color: var(--ink); background: rgba(255, 170, 100, 0.08); border-color: rgba(255, 170, 100, 0.3); }
+.lighter.dragging { transition: opacity 1.3s ease, transform 0.3s ease; cursor: grabbing !important; }
+.lighter.dragging .lt-svg { transform: rotate(-6deg); }
+.lighter.over .lt-glow { opacity: calc(var(--fire) * 1.4); }

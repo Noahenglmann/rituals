@@ -149,7 +149,9 @@ void main() {
     // where it sits: in the middle of the page to start, the flame later reaching the page's lower edge
     const LW = 120 * S, LH = 200 * S;
     const place = (cx, wickY) => { el.style.left = (cx - WICK.x) + 'px'; el.style.top = (wickY - WICK.y) + 'px'; };
-    place(rect.left + rect.width / 2, rect.top + rect.height * 0.42);
+    // it rests to the right of the page
+    const restX = Math.min(innerWidth - LW / 2 - 20, rect.right + LW / 2 + 40);
+    place(restX, rect.top + rect.height * 0.42);
     const say = (t) => { hint.classList.remove('show'); setTimeout(() => { hint.textContent = t; if (t) hint.classList.add('show'); }, 220); };
 
     let I = 0, target = 0, sparks = [], raf = 0, t0 = performance.now(), dead = false, lastNow = t0;
@@ -208,7 +210,7 @@ void main() {
             setTimeout(() => { target = 1.25; setTimeout(() => { target = 1; }, 260); }, 90);
             state = 'lit'; say('');
             el.style.cursor = 'default';
-            setTimeout(() => resolve(), 900);
+            setTimeout(() => { busy = false; resolve(); }, 900);
           } else {
             Sound.lighterFlick(); burst(10 + (Math.random() * 14 | 0));
             if (Math.random() < 0.5) { target = 0.3; setTimeout(() => { target = 0; }, 120); }   // a flash that doesn't take
@@ -229,11 +231,46 @@ void main() {
       async touch() {
         await lit;
         if (dead || (alive && !alive())) return null;
-        const x = rect.width * (0.3 + Math.random() * 0.4), y = rect.height * 0.94;
-        el.classList.add('moving');
-        place(rect.left + x, rect.top + y + FLAME_H * 0.62);
-        await new Promise((r2) => setTimeout(r2, 1500));
-        return { x, y };
+        say('Drag the flame onto the page, or click to let it light itself');
+        const tipOff = { x: WICK.x, y: WICK.y - FLAME_H * 0.62 };      // the hot tip of the flame, within the lighter
+        return new Promise((resolve) => {
+          let drag = null;
+          const auto = async () => {
+            const x = rect.width * (0.3 + Math.random() * 0.4), y = rect.height * 0.94;
+            el.classList.add('moving'); say('');
+            place(rect.left + x, rect.top + y + FLAME_H * 0.62);
+            await new Promise((r2) => setTimeout(r2, 1500));
+            resolve({ x, y });
+          };
+          const down = (e) => {
+            if (e.button !== 0) return;
+            e.preventDefault();
+            const b = el.getBoundingClientRect();
+            drag = { sx: e.clientX, sy: e.clientY, ox: e.clientX - b.left, oy: e.clientY - b.top, moved: false };
+            el.setPointerCapture(e.pointerId);
+          };
+          const move = (e) => {
+            if (!drag) return;
+            if (!drag.moved && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 5) return;
+            if (!drag.moved) { drag.moved = true; el.classList.add('dragging'); say(''); }
+            el.style.left = (e.clientX - drag.ox) + 'px'; el.style.top = (e.clientY - drag.oy) + 'px';
+            const tx = e.clientX - drag.ox + tipOff.x, ty = e.clientY - drag.oy + tipOff.y;
+            el.classList.toggle('over', tx > rect.left && tx < rect.right && ty > rect.top && ty < rect.bottom);
+          };
+          const up = (e) => {
+            if (!drag) return;
+            const d = drag; drag = null; el.classList.remove('dragging');
+            if (!d.moved) { cleanup(); return auto(); }
+            const tx = e.clientX - d.ox + tipOff.x, ty = e.clientY - d.oy + tipOff.y;
+            if (tx > rect.left + 4 && tx < rect.right - 4 && ty > rect.top + 4 && ty < rect.bottom - 4) {
+              cleanup(); el.classList.remove('over');
+              setTimeout(() => resolve({ x: tx - rect.left, y: ty - rect.top }), 700);   // hold the flame there a moment
+            } else say('Bring the flame onto the page');
+          };
+          const cleanup = () => { el.removeEventListener('pointerdown', down); el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); };
+          el.addEventListener('pointerdown', down); el.addEventListener('pointermove', move); el.addEventListener('pointerup', up);
+          el.style.cursor = 'grab';
+        });
       },
       // after the page has caught: draw back, flip the lid shut, and fade away
       async away() {

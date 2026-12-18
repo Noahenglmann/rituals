@@ -405,13 +405,16 @@
     const when = date === Dates.today() ? 'this page' : `your page from ${Dates.nice(date, { month: 'long', day: 'numeric' })}`;
     const box = B.modal(`<div class="big-ico burn-ico">${I('flame')}</div><h2>${full ? 'Release it to the full moon?' : `Burn ${esc(when)}?`}</h2>
       <p>The words will burn away and the page will be deleted for good. Rituals won’t keep a copy anywhere, and it can’t be brought back.</p>
-      <label class="burn-lbl" for="burnWhy">What is your intention for burning it?</label>
-      <input class="burn-in" id="burnWhy" maxlength="120" placeholder="${full ? 'Tonight I’m letting go of…' : 'I’m letting go of…'}" autocomplete="off">
+      <label class="burn-lbl" for="burnWhy">I’m letting go of</label>
+      <input class="burn-in" id="burnWhy" maxlength="120" placeholder="…" autocomplete="off">
+      <button class="burn-nowords" id="burnNoWords">There’s no words</button>
       <div class="actions"><button class="btn ghost" data-close>Keep it</button><button class="btn burn-go" id="burnGo">${I('flame')} Yes, burn it</button></div>`);
     const inp = box.querySelector('#burnWhy');
     setTimeout(() => inp.focus(), 250);
-    const go = () => { if (burning) return; burning = true; const why = inp.value.trim(); B.closeModal(); if (document.activeElement) document.activeElement.blur(); setTimeout(() => burn(why), 350); };
+    let nowords = false;
+    const go = () => { if (burning) return; burning = true; const why = nowords ? '\u0000' : inp.value.trim(); B.closeModal(); if (document.activeElement) document.activeElement.blur(); setTimeout(() => burn(why), 350); };
     box.querySelector('#burnGo').addEventListener('click', go);
+    box.querySelector('#burnNoWords').addEventListener('click', () => { inp.value = ''; nowords = true; go(); });
     inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
   }
 
@@ -543,9 +546,11 @@
     document.body.classList.add('burn-focus');
     const r = ta.getBoundingClientRect();
     let intent = null;
-    if (why) {
+    const noWords = why === '\u0000';
+    if (noWords) why = '';
+    if (why || noWords) {
       intent = document.createElement('div'); intent.className = 'burn-intent';
-      intent.innerHTML = `<div class="k">Letting go of</div><div class="v">${esc(why)}</div>`;
+      intent.innerHTML = noWords ? `<div class="v">There’s no words</div>` : `<div class="k">I’m letting go of</div><div class="v">${esc(why)}</div>`;
       Object.assign(intent.style, { left: r.left + 'px', width: r.width + 'px', top: Math.max(14, r.top - 92) + 'px' });
       document.body.appendChild(intent); requestAnimationFrame(() => requestAnimationFrame(() => intent.classList.add('show')));
     }
