@@ -51,6 +51,7 @@
     const answer = answerFor(day);
     r.guesses.forEach((g, i) => paintRow(i, g, evaluate(g, answer), false));
     paintKeys();
+    if (!r.done) paintRow(r.guesses.length, cur, null, false);
     if (r.done) note(r.won ? `Solved in ${r.guesses.length} ✦` : `The word was <b>${answer}</b>`);
     el.querySelectorAll('.key').forEach((b) => b.addEventListener('click', () => press(b.dataset.k)));
     el.querySelector('#wdStats').addEventListener('click', showStats);
@@ -63,7 +64,10 @@
   function paintRow(i, word, res, animate) {
     const tiles = rowEl(i).querySelectorAll('.tile');
     tiles.forEach((t, j) => {
-      t.querySelector('.f').textContent = word[j] || '';
+      // letters she has already found in this spot show as faint hints until she types them
+      const ghost = !res && !word[j] ? known()[j] : '';
+      t.querySelector('.f').textContent = word[j] || ghost || '';
+      t.classList.toggle('ghost', !!ghost);
       t.querySelector('.b').textContent = word[j] || '';
       t.classList.toggle('filled', !!word[j]);
       if (res) {
@@ -71,6 +75,11 @@
         if (animate) setTimeout(go, j * 280); else { t.querySelector('.in').style.transition = 'none'; go(); }
       }
     });
+  }
+  function known() {
+    const r = rec(day), answer = answerFor(day), k = Array(5).fill('');
+    r.guesses.forEach((g) => evaluate(g, answer).forEach((s, j) => { if (s === 'correct') k[j] = g[j]; }));
+    return k;
   }
   function paintKeys() {
     const r = rec(day), answer = answerFor(day), best = {};
@@ -102,6 +111,7 @@
     cur = '';
     setTimeout(() => {
       busy = false; paintKeys();
+      if (!r.done) paintRow(r.guesses.length, cur, null, false);
       if (won) {
         rowEl(idx).classList.add('win');
         rowEl(idx).querySelectorAll('.tile').forEach((t, j) => (t.style.animationDelay = j * 0.08 + 's'));
@@ -143,7 +153,7 @@
       <div class="big-ico">✦</div>
       <h2>How to play</h2>
       <p>Guess the five-letter word in six tries. Type a word and press <b>Enter</b>.</p>
-      <p><span style="color:#7fe8bd">Green</span> means the letter is in the right spot.<br><span style="color:#8cbcff">Blue</span> means it’s in the word, but somewhere else.<br>Dim means it isn’t in the word.</p>
+      <p><span style="color:#6fdc8c">Green</span> means the letter is in the right spot.<br><span style="color:#f5cf4a">Yellow</span> means it’s in the word, but somewhere else.<br>Dim means it isn’t in the word. Letters you’ve already found show faintly in the next row as a reminder. You still type them in.</p>
       <p>There’s a new word every day. Tap an earlier day at the top to play one you missed.</p>
       <div class="actions"><button class="btn" data-close>Let’s play</button></div>`);
   }
