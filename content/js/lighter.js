@@ -77,7 +77,11 @@ void main() {
   float halo = exp(-length(vec2(x * 1.25, (y - 0.32 * H) * 0.8)) * 3.4) * 0.3 * I * smoothstep(-0.32, 0.06, y);
   c += vec3(1.0, 0.5, 0.16) * halo;
   c = vec3(1.0) - exp(-c * 1.5);      // gentle tone map, so the heart burns white without hard clipping
-  gl_FragColor = vec4(c * min(1.0, I * 1.2) * edge, 0.0);
+  c *= min(1.0, I * 1.2) * edge;
+  // a proper premultiplied pixel (alpha as bright as its brightest channel). Alpha 0 with colour worked on
+  // Apple Silicon but some Intel/AMD Macs drop such pixels, so the flame vanished there; the canvas adds
+  // itself onto what's behind with plus-lighter, so it still glows the same
+  gl_FragColor = vec4(c, clamp(max(c.r, max(c.g, c.b)), 0.0, 1.0));
 }`;
 
   function flameGL(canvas) {

@@ -431,6 +431,7 @@ body.zen .lt-peek { display: none; }
 /* warm light from the flame on the brass and leather */
 .lt-warm { -webkit-mask: url(../img/lighter/body.webp) 0 0 / 100% 100% no-repeat; background: radial-gradient(60% 45% at 52% 4%, rgba(255, 176, 90, 0.5), rgba(255, 140, 60, 0.12) 60%, transparent 85%); opacity: calc(var(--fire) * 0.8); }
 .lt-flame, .lt-sparks, .lt-glow { position: absolute; pointer-events: none; }
+.lt-flame { mix-blend-mode: plus-lighter; }
 .lt-glow { left: calc(var(--wx) - 170px); top: calc(var(--wy) - 230px); width: 340px; height: 340px; border-radius: 50%;
   background: radial-gradient(closest-side, rgba(255, 170, 80, 0.28), rgba(255, 120, 40, 0.08) 55%, transparent); opacity: calc(var(--fire) * 1); mix-blend-mode: screen; }
 .lt-hint { position: absolute; left: 50%; top: calc(100% + 14px); transform: translateX(-50%); white-space: nowrap; font: italic 19px var(--serif); color: var(--muted); opacity: 0; transition: opacity 0.6s ease; pointer-events: none; }
