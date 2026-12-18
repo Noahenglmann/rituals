@@ -204,6 +204,92 @@
     return u ? `<img class="moon-img ${cls}" src="${u}" width="${px}" height="${px}" alt="">` : '';
   }
 
+
+  // ---------- the real stars behind the moon ----------
+  // where the moon is among the stars (geocentric, good to a few tenths of a degree)
+  function radec(date = new Date()) {
+    const d = date.getTime() / 86400000 - 10957.5, r = (x) => x * RAD;
+    const Lp = 218.316 + 13.176396 * d, Mp = r(134.963 + 13.064993 * d), M = r(357.529 + 0.98560028 * d);
+    const D = r(297.85 + 12.190749 * d), F = r(93.272 + 13.22935 * d);
+    const lon = r(Lp + 6.289 * Math.sin(Mp) + 1.274 * Math.sin(2 * D - Mp) + 0.658 * Math.sin(2 * D) + 0.214 * Math.sin(2 * Mp) - 0.186 * Math.sin(M) - 0.114 * Math.sin(2 * F));
+    const lat = r(5.128 * Math.sin(F) + 0.281 * Math.sin(Mp + F) + 0.278 * Math.sin(Mp - F) + 0.173 * Math.sin(2 * D - F));
+    const e = r(23.439);
+    const ra = Math.atan2(Math.sin(lon) * Math.cos(e) - Math.tan(lat) * Math.sin(e), Math.cos(lon));
+    const dec = Math.asin(Math.sin(lat) * Math.cos(e) + Math.cos(lat) * Math.sin(e) * Math.sin(lon));
+    return { ra: ((ra / RAD) + 360) % 360, dec: dec / RAD };
+  }
+  let starsP = null;
+  function loadStars() {
+    if (window.STARS) return Promise.resolve();
+    return starsP || (starsP = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'js/stars-data.js'; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); }));
+  }
+  // which constellation the moon is in front of (the official IAU boundaries)
+  function constellationAt(ra, dec) {
+    for (const [id, polys] of Object.entries(window.CONST_BOUNDS || {})) {
+      for (const poly of polys) {
+        let inside = false;
+        for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+          const xi = ((poly[i][0] - ra + 540) % 360) - 180, yi = poly[i][1], xj = ((poly[j][0] - ra + 540) % 360) - 180, yj = poly[j][1];
+          if ((yi > dec) !== (yj > dec) && 0 < ((xj - xi) * (dec - yi)) / (yj - yi) + xi) inside = !inside;
+        }
+        if (inside) return id;
+      }
+    }
+    return null;
+  }
+  const starColour = (bv) => bv < 0 ? '170,191,255' : bv < 0.3 ? '202,215,255' : bv < 0.6 ? '248,247,255' : bv < 1 ? '255,244,234' : bv < 1.4 ? '255,214,170' : '255,200,130';
+  // the sky around the moon, north up and east to the left, as she'd see it; the moon is drawn far larger
+  // than life, so the field is wide (about 80 degrees across the screen) and the stars sit where they really are
+  function drawStars(cv, cx, cy, moonR, where, keepClear) {
+    const dpr = Math.min(2, window.devicePixelRatio || 1), W = innerWidth, H = innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    const g = cv.getContext('2d'); g.scale(dpr, dpr);
+    const scale = W / (80 * RAD), ra0 = where.ra * RAD, d0 = where.dec * RAD, sd0 = Math.sin(d0), cd0 = Math.cos(d0);
+    const proj = (ra, dec) => {
+      const a = ra * RAD - ra0, d = dec * RAD, cosc = sd0 * Math.sin(d) + cd0 * Math.cos(d) * Math.cos(a);
+      if (cosc < 0.15) return null;
+      const k = 2 / (1 + cosc);
+      return [cx - k * Math.cos(d) * Math.sin(a) * scale, cy - k * (cd0 * Math.sin(d) - sd0 * Math.cos(d) * Math.cos(a)) * scale];
+    };
+    const off = (p) => !p || p[0] < -40 || p[0] > W + 40 || p[1] < -40 || p[1] > H + 40;
+    const behind = (p) => Math.hypot(p[0] - cx, p[1] - cy) < moonR;
+    // the constellations' lines, very faint; the moon's own a little brighter
+    const own = constellationAt(where.ra, where.dec);
+    g.lineCap = 'round';
+    for (const [id, segs] of Object.entries(window.CONST_LINES)) {
+      g.strokeStyle = id === own ? 'rgba(170,215,255,0.26)' : 'rgba(150,190,240,0.09)'; g.lineWidth = id === own ? 1.1 : 0.8;
+      g.beginPath();
+      for (const seg of segs) for (let i = 1; i < seg.length; i++) {
+        const a = proj(seg[i - 1][0], seg[i - 1][1]), b = proj(seg[i][0], seg[i][1]);
+        if (!a || !b || (off(a) && off(b))) continue;
+        g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]);
+      }
+      g.stroke();
+    }
+    // the moon hides whatever is behind it
+    g.save(); g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.arc(cx, cy, moonR * 1.02, 0, 7); g.fill(); g.restore();
+    const S = window.STARS;
+    for (let i = 0; i < S.length; i += 4) {
+      const p = proj(S[i], S[i + 1]); if (off(p) || behind(p)) continue;
+      const m = S[i + 2], sz = 5.8 - m, r = 0.4 + 0.38 * sz, a = Math.min(1, 0.3 + 0.16 * sz), c = starColour(S[i + 3]);
+      if (m < 2.2) {
+        const gl = g.createRadialGradient(p[0], p[1], 0, p[0], p[1], r * 5);
+        gl.addColorStop(0, `rgba(${c},${0.22 * a})`); gl.addColorStop(1, `rgba(${c},0)`);
+        g.fillStyle = gl; g.beginPath(); g.arc(p[0], p[1], r * 5, 0, 7); g.fill();
+      }
+      g.fillStyle = `rgba(${c},${a})`; g.beginPath(); g.arc(p[0], p[1], r, 0, 7); g.fill();
+    }
+    // names, softly, so she can find them later
+    g.font = '500 11px ' + getComputedStyle(document.body).fontFamily; g.textAlign = 'center'; g.letterSpacing = '2px';
+    for (const [id, [name, ra, dec]] of Object.entries(window.CONST_NAMES)) {
+      const p = proj(ra, dec); if (off(p) || behind(p) || !CONST_LINES[id]) continue;
+      if (keepClear && p[0] > keepClear.left - 60 && p[0] < keepClear.right + 60 && p[1] > keepClear.top - 20 && p[1] < keepClear.bottom + 20) continue;
+      g.fillStyle = id === own ? 'rgba(200,230,255,0.55)' : 'rgba(170,200,240,0.22)';
+      g.fillText(name.toUpperCase(), p[0], p[1]);
+    }
+    return own && window.CONST_NAMES[own] ? CONST_NAMES[own][0] : null;
+  }
+
   // ---------- the moon up close ----------
   const fmtDay = (d) => d.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
   let view = null;
@@ -214,28 +300,32 @@
     const full = new Date(now.getTime() + m.toFull * 86400000), nw = new Date(now.getTime() + m.toNew * 86400000);
     view = document.createElement('div');
     view.className = 'moonview';
-    view.innerHTML = `<button class="mv-x" aria-label="Close">${window.I ? I('x') : '✕'}</button>
+    view.innerHTML = `<canvas class="mv-stars"></canvas><button class="mv-x" aria-label="Close">${window.I ? I('x') : '✕'}</button>
       <div class="mv-stage"><div class="mv-disc"><div class="mv-glow"></div><canvas class="mv-moon"></canvas><canvas class="mv-moon mv-hi"></canvas></div></div>
       <div class="mv-info">
         <div class="eyebrow">The moon right now</div>
         <h2>${m.name}</h2>
         <div class="mv-facts"><span><b>${Math.round(m.illum * 100)}%</b> lit</span><span><b>${m.age.toFixed(1)}</b> days old</span><span><b>${Math.round(g.km).toLocaleString()}</b> km away</span><span>Moon in <b>${m.sign}</b></span></div>
         <div class="mv-next">${m.name === 'Full Moon' ? 'Full tonight' : 'Next full moon · ' + fmtDay(full)}<br>Next new moon · ${fmtDay(nw)}</div>
-        <div class="mv-credit">NASA Lunar Reconnaissance Orbiter colour and laser-mapped relief, lit for this moment</div>
+        <div class="mv-true">This is tonight’s real moon. Its phase, its tilt and its slow wobble are worked out for this very minute and painted from NASA’s maps of its surface. <span class="mv-where">The stars around it are the real stars behind the moon right now.</span> Only its size is a dream: held at arm’s length, your little fingertip would cover it.</div>
+        <div class="mv-turn">${window.I ? I('refresh-cw') : ''}Drag the moon to turn it</div>
+        <div class="mv-credit">Moon: NASA Lunar Reconnaissance Orbiter colour and laser-mapped relief. Stars: Yale Bright Star Catalogue.</div>
       </div>`;
     document.body.appendChild(view);
+    document.body.classList.add('moon-open');
     const cv = view.querySelector('.mv-moon'), hi = view.querySelector('.mv-hi'), disc = view.querySelector('.mv-disc');
     const close = () => {
       if (!view) return;
       const v = view; view = null;
       v.classList.add('closing');
+      document.body.classList.remove('moon-open');
       document.removeEventListener('keydown', onKey);
       clearInterval(tick);
       setTimeout(() => { v.remove(); }, 450);
     };
     const onKey = (e) => { if (e.key === 'Escape') close(); };
     view.querySelector('.mv-x').addEventListener('click', close);
-    view.addEventListener('click', (e) => { if (e.target === view || e.target.classList.contains('mv-stage')) close(); });
+    view.addEventListener('click', (e) => { if (Date.now() - dragged < 300) return; if (e.target === view || e.target.classList.contains('mv-stage')) close(); });
     document.addEventListener('keydown', onKey);
     // the moon fills most of the height; never more than about 1800 pixels to paint
     const css = Math.round(innerWidth > 1100 ? Math.min(innerHeight * 0.84, innerWidth * 0.56) : Math.min(innerHeight * 0.6, innerWidth * 0.8));
@@ -261,6 +351,12 @@
     // it grows out of the little moon on the Today page, to its place in the middle of the screen
     const from = document.getElementById('homeMoon');
     const fr = from && from.getBoundingClientRect(), to = disc.getBoundingClientRect();
+    loadStars().then(() => {
+      if (!alive()) return;
+      const name = drawStars(view.querySelector('.mv-stars'), to.left + to.width / 2, to.top + to.height / 2, to.width / 2 * 0.98, radec(new Date()), view.querySelector('.mv-info').getBoundingClientRect());
+      if (name) view.querySelector('.mv-where').textContent = `The stars around it are the real stars behind the moon right now, in the constellation ${name}.`;
+      view.querySelector('.mv-stars').classList.add('in');
+    }).catch(() => {});
     if (fr && fr.width && to.width) {
       const k = fr.width / to.width;
       disc.animate([
@@ -270,6 +366,46 @@
       from.style.visibility = 'hidden';
       setTimeout(() => { from.style.visibility = ''; }, 950);
     }
+    // she can take hold of it and turn it; let go and it drifts back to how it hangs tonight
+    let dragged = 0;
+    (() => {
+      let start = null, dl = 0, db = 0, raf = 0, back = 0;
+      const DR = Math.min(NL, 480);
+      const paintTurn = () => {
+        raf = 0; if (!alive() || !small) return;
+        const t = new Date(), mm = Sky.moon(t), gg = geometry(t);
+        if (cv.width !== DR) cv.width = cv.height = DR;
+        cv.getContext('2d').putImageData(paint(small, DR, mm.phase, { l: gg.l + dl, b: Math.max(-80, Math.min(80, gg.b + db)), fill: 0.98 }), 0, 0);
+      };
+      const ask = () => { if (!raf) raf = requestAnimationFrame(paintTurn); };
+      disc.addEventListener('pointerdown', (e) => {
+        if (!small) return;
+        cancelAnimationFrame(back); start = { x: e.clientX, y: e.clientY, l: dl, b: db }; disc.setPointerCapture(e.pointerId);
+        disc.classList.add('turning'); hi.classList.remove('in');
+      });
+      disc.addEventListener('pointermove', (e) => {
+        if (!start) return;
+        dl = start.l - (e.clientX - start.x) * 0.3; db = start.b + (e.clientY - start.y) * 0.2;
+        if (Math.abs(e.clientX - start.x) + Math.abs(e.clientY - start.y) > 4) dragged = Date.now();
+        ask();
+      });
+      const release = () => {
+        if (!start) return; start = null;
+        dragged = Date.now();
+        // ease back the shortest way round
+        dl = ((dl % 360) + 540) % 360 - 180;
+        const l0 = dl, b0 = db, t0 = performance.now(), ms = 1400;
+        const step = (now) => {
+          if (!alive()) return;
+          const k = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - k, 3);
+          dl = l0 * (1 - e); db = b0 * (1 - e); paintTurn();
+          if (k < 1) back = requestAnimationFrame(step);
+          else { disc.classList.remove('turning'); cv.width = cv.height = NL; render(small); if (near) hi.classList.add('in'); }
+        };
+        back = requestAnimationFrame(step);
+      };
+      disc.addEventListener('pointerup', release); disc.addEventListener('pointercancel', release);
+    })();
     requestAnimationFrame(() => view && view.classList.add('show'));
     // the detailed maps wait until it has finished arriving, so the move is never interrupted
     setTimeout(() => { if (alive()) Promise.all([load('moon-near.jpg'), load('moon-near-n.jpg')]).then(([A, Nm]) => {

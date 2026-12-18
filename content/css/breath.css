@@ -20,7 +20,7 @@
   background: radial-gradient(55% 60% at 50% 44%, rgba(18, 52, 66, 0.86), rgba(3, 12, 20, 0.93) 72%); }
 .breathview.show { opacity: 1; }
 .breathview.closing { opacity: 0; transition-duration: 0.5s; }
-body.breathing .view.active, body.breathing .nav, body.breathing .stone-badge { visibility: hidden; transition: visibility 0s linear 0.7s; }
+body.breathing .view.active, body.breathing .nav, body.breathing .stone-badge, body.moon-open .view.active, body.moon-open .nav, body.moon-open .stone-badge { visibility: hidden; transition: visibility 0s linear 0.7s; }
 .br-stage { position: relative; width: min(40vh, 370px); height: min(40vh, 370px); display: flex; align-items: center; justify-content: center; margin-top: -40px; }
 .br-orb, .br-ring { position: absolute; inset: 0; border-radius: 50%; transform: scale(0.5); transition-property: transform; transition-timing-function: cubic-bezier(0.45, 0, 0.55, 1); will-change: transform; }
 .br-orb { background: radial-gradient(circle at 40% 35%, #f2fff9, var(--mint) 40%, #2f7fff 90%);

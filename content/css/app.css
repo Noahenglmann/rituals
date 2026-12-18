@@ -446,3 +446,12 @@ body.modal-on main, body.modal-on .nav, body.modal-on .stone-badge { filter: blu
 .modal .up-list { text-align: left; margin: 0 auto 18px; padding: 0 0 0 4px; max-width: 420px; list-style: none; color: var(--muted); line-height: 1.5; }
 .modal .up-list li { position: relative; padding-left: 20px; margin: 0 0 7px; }
 .modal .up-list li::before { content: ""; position: absolute; left: 3px; top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: var(--mint2, #8fe3c8); box-shadow: 0 0 8px rgba(143, 227, 200, 0.7); }
+/* the real stars behind the moon, and the words about what she's seeing */
+.mv-stars { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 1.6s ease 0.4s; }
+.mv-stars.in { opacity: 1; }
+.mv-disc { cursor: grab; touch-action: none; }
+.mv-disc.turning { cursor: grabbing; }
+.mv-true { margin-top: 22px; color: var(--muted); font-size: 13.5px; line-height: 1.7; }
+.mv-turn { margin-top: 14px; display: inline-flex; align-items: center; gap: 7px; color: var(--faint); font-size: 12px; letter-spacing: 0.04em; }
+.mv-turn svg { width: 13px; height: 13px; }
+.mv-credit { margin-top: 14px; }
