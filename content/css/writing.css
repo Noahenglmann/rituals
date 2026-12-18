@@ -579,3 +579,4 @@ textarea::spelling-error, input::spelling-error { text-decoration: underline wav
 .sheet-head .sh-b:hover { color: #7a3a2a; background: rgba(250, 238, 212, 0.9); }
 .sheet-head .sh-del:hover { color: #a0402e; }
 .head-measure { position: fixed !important; left: -4000px !important; top: 0 !important; visibility: hidden; display: block !important; height: auto; }
+#wrPromptBtn.gone { display: none !important; }

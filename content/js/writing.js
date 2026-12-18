@@ -589,7 +589,13 @@
     const p = (Store.get('prompts', {}))[day];
     return !p ? '✦ Give me a prompt' : p.hidden ? '✦ Show my prompt' : 'Change intention';
   }
-  function setPromptBtn() { const b = el.querySelector('#wrPromptBtn'); if (b) b.textContent = promptBtnLabel(); }
+  function setPromptBtn() {
+    const b = el.querySelector('#wrPromptBtn'); if (!b) return;
+    b.textContent = promptBtnLabel();
+    // once her intention is written at the top of the page, the pencil there changes it: no need for this button
+    const p = (Store.get('prompts', {}))[day];
+    b.classList.toggle('gone', !!p && !p.hidden);
+  }
   function onPromptBtn() {
     const all = Store.get('prompts', {}), p = all[day];
     if (p && p.hidden) { p.hidden = false; Store.set('prompts', all); Sound.tap(); showPrompt(); }
