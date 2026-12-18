@@ -171,25 +171,28 @@
   const PAGE_BREAK = '\n\f\n';
   const splitPages = (t) => (t || '').split(/\n?\f\n?/);
   let measurer = null;
-  function fits(text) {
+  const PAGE_H = 952, LINE = 34;
+  function fits(text, h = PAGE_H) {
     if (!measurer || !measurer.isConnected) {
       measurer = document.createElement('textarea');
       measurer.className = 'sheet-ta sheet-measure'; measurer.tabIndex = -1; measurer.setAttribute('aria-hidden', 'true');
       document.body.appendChild(measurer);
     }
+    measurer.style.height = h + 'px';
     measurer.value = text;
     return measurer.scrollHeight <= measurer.clientHeight + 1;
   }
   // a page is "full" once not even a few more words would fit
-  const nearlyFull = (t) => t.trim() && !fits(t + ' mmmmm mmmmm mmmmm');
+  const nearlyFull = (t, h) => t.trim() && !fits(t + ' mmmmm mmmmm mmmmm', h);
   // older, longer pages flow onto as many sheets as they need
-  function paginate(text) {
+  function paginate(text, firstH = PAGE_H) {
     const out = [];
     for (let chunk of splitPages(text)) {
       let guard = 0;
-      while (!fits(chunk) && guard++ < 40) {
+      while (!fits(chunk, out.length ? PAGE_H : firstH) && guard++ < 40) {
+        const h = out.length ? PAGE_H : firstH;
         let lo = 0, hi = chunk.length;
-        while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (fits(chunk.slice(0, mid))) lo = mid; else hi = mid - 1; }
+        while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (fits(chunk.slice(0, mid), h)) lo = mid; else hi = mid - 1; }
         let cut = Math.max(chunk.lastIndexOf(' ', lo), chunk.lastIndexOf('\n', lo));
         if (cut < lo * 0.6) cut = lo;
         out.push(chunk.slice(0, cut)); chunk = chunk.slice(cut).replace(/^[ \n]/, '');
@@ -200,52 +203,35 @@
   }
   // The line that writes itself onto a blank page when she sits down to it. A different one each time.
   const HINTS = [
-    'Begin anywhere. Good or bad, it all counts. The only rule is to keep going…',
-    'What is on your mind right now, this very minute?',
-    'Start with the weather inside you today.',
-    'Write the first thing you noticed when you woke up.',
-    'Something small that made you smile lately…',
-    'What are you carrying today that you could set down here?',
-    'Dear me,',
-    'Right now I feel…',
-    'Today I would like to remember…',
-    'If today had a colour, it would be…',
-    'Write it messy. Nobody is grading this.',
-    'Tell the page about someone you love.',
-    'What would you say to yourself a year ago?',
-    'Three things you are grateful for, however small.',
-    'What is asking for your attention?',
-    'Write about a sound you heard today.',
-    'What do you need more of this week? Less of?',
-    'Let your hand move. The words will follow.',
-    'Something you are proud of, quietly.',
-    'Describe the room you are sitting in.',
-    'What did your body tell you today?',
-    'A worry, written down, gets smaller. Try it.',
-    'What are you looking forward to?',
-    'Where did the day surprise you?',
-    'Write to the moon. She is a good listener.',
-    'Nothing is wrong here. Just begin.',
-    'What would make tomorrow feel kind?',
-    'Finish this sentence: lately I have been…',
-    'What is something you have been meaning to say?',
-    'A memory that has been visiting you…',
-    'Today in one honest sentence, then keep going.',
-    'What does your heart want you to know?',
-    'Pour it out. You can burn it later.',
-    'Who made today a little brighter?',
-    'If you could let one thing go tonight, what would it be?',
-    'Write about a place where you feel safe.',
-    'What is growing in you right now?',
-    'Be gentle with yourself. Begin.',
+    'Don’t think. Just write.',
+    'Write first. Edit later. Or never.',
+    'It doesn’t have to be good. It just has to be written.',
+    'Keep your hand moving. Don’t stop to fix anything.',
+    'No one will ever read this unless you want them to.',
+    'Spelling doesn’t count here. Neither does grammar.',
+    'If you get stuck, write “I don’t know what to write” until something comes.',
+    'Start in the middle of a thought. You don’t need a beginning.',
+    'Write the first thing that comes to mind, then the next.',
+    'Messy is welcome. Crossed out is welcome. Keep going.',
+    'Don’t reread yet. Just keep moving forward.',
+    'Set the inner critic down for a few minutes.',
+    'Write fast, faster than you can judge it.',
+    'There are no wrong words on this page.',
+    'Bad sentences are how the good ones get found. Keep going.',
+    'You can always burn it later. Write it anyway.',
+    'Follow the thought wherever it wanders.',
+    'Lists count. Fragments count. It all counts.',
+    'If your mind goes blank, describe the blank.',
+    'Write the way you’d talk to a friend.',
+    'Three hundred words. Quantity first, quality never required.',
+    'Let it be boring. Boring is often right before the good part.',
+    'Begin anywhere. Good or bad, it all counts. The only rule is to keep going.',
   ];
   const MOON_HINTS = [
-    'Write a message to the moon. What are you ready to let go of?',
-    'Under the full moon: what is finished now?',
-    'Tell the moon what you are releasing tonight.',
-    'What has this cycle taught you?',
-    'Name what no longer fits you. Let it go.',
-    'What are you thankful for, now that the moon is whole?',
+    'Don’t think. Just write it out, and let the moon take it.',
+    'It doesn’t have to make sense. Write it, then let it go.',
+    'Write everything you’re ready to release. Don’t stop to tidy it.',
+    'Keep your hand moving. You’ll burn it anyway.',
   ];
   let lastHint = -1;
   function hintLine(full) {
@@ -333,6 +319,50 @@
     });
   }
 
+  // Her prompt, written at the top of the first page like a heading. It writes itself in a word at a time,
+  // and a small delete mark appears beside it when she hovers there. The page's writing starts below it.
+  const curPrompt = () => { const p = (Store.get('prompts', {}))[day]; return p && !p.hidden ? p : null; };
+  // how many ruled lines the heading takes, measured once per prompt in the same handwriting
+  let headMeasure = null;
+  function headLines() {
+    const p = curPrompt(); if (!p) return 0;
+    if (!headMeasure) { headMeasure = document.createElement('div'); headMeasure.className = 'sheet-head head-measure'; document.body.appendChild(headMeasure); }
+    headMeasure.innerHTML = `<div class="sh-k">Today my intention is: ${esc(p.cat)}</div><div class="sh-q"></div>`;
+    headMeasure.querySelector('.sh-q').textContent = p.text;
+    return Math.max(2, Math.ceil((headMeasure.offsetHeight + 10) / LINE));
+  }
+  function paintHead(fresh) {
+    const box = el && el.querySelector('#wrText'); if (!box) return;
+    const head = box.querySelector('.sheet-head'), ta = box.querySelector('.sheet .front .sheet-ta');
+    if (!head || !ta) return;
+    const p = curPrompt(), n = headLines();
+    ta.style.top = (84 + n * LINE) + 'px'; ta.style.height = (PAGE_H - n * LINE) + 'px';
+    if (!p) { head.innerHTML = ''; head.classList.remove('on'); return; }
+    const st = stoneOf(p.cat);
+    const intent = st ? st.intention : p.cat;
+    let w = 0;
+    const kWords = `Today my intention is: ${intent.toLowerCase()}`.split(/(\s+)/).map((x) => (/^\s+$/.test(x) ? x : `<span style="animation-delay:${fresh ? 0.25 + (w++) * 0.13 : 0}s">${esc(x)}</span>`)).join('');
+    w += 2;
+    const words = p.text.split(/(\s+)/).map((x) => (/^\s+$/.test(x) ? x : `<span style="animation-delay:${fresh ? 0.35 + (w++) * 0.13 : 0}s">${esc(x)}</span>`)).join('');
+    head.innerHTML = `<div class="sh-k ${fresh ? 'fresh' : ''}">${kWords}</div><div class="sh-q ${fresh ? 'fresh' : ''}">${words}</div>
+      <div class="sh-acts"><button class="sh-b" data-a="new" title="Another prompt" aria-label="Another prompt">${I('refresh-cw')}</button><button class="sh-b sh-del" data-a="del" title="Remove the prompt" aria-label="Remove the prompt">${I('trash-2')}</button></div>`;
+    head.style.height = (n * LINE) + 'px';
+    head.classList.add('on');
+    head.querySelector('[data-a="new"]').addEventListener('click', () => pickFrom(p.cat));
+    head.querySelector('[data-a="del"]').addEventListener('click', () => {
+      head.classList.add('leaving');
+      Sound.soft();
+      setTimeout(() => {
+        const a = Store.get('prompts', {}); delete a[day]; Store.set('prompts', a);
+        head.classList.remove('leaving');
+        paintHead(false); setPromptBtn(); resave(); onInput();
+        ta.focus();
+      }, 650);
+    });
+    // a long page that no longer fits under the heading flows its end onto the next page
+    if (ta.scrollHeight > ta.clientHeight + 1) { const v = box.value; box.value = v; }
+  }
+
   // A sheet has two sides. She can turn it over whenever she likes and write on the back.
   // In the file the back follows the front after a vertical tab on its own line.
   const BACK_BREAK = '\n\v\n';
@@ -352,7 +382,7 @@
   function sheetEl(i, front, back, placeholder) {
     const d = document.createElement('div'); d.className = 'sheet';
     d.innerHTML = `<div class="sheet-card">
-      <div class="side front"><textarea class="sheet-ta" spellcheck="true" aria-label="Page ${i + 1}"></textarea><div class="sheet-no">${i + 1}</div></div>
+      <div class="side front">${i === 0 ? '<div class="sheet-head"></div>' : ''}<textarea class="sheet-ta" spellcheck="true" aria-label="Page ${i + 1}"></textarea><div class="sheet-no">${i + 1}</div></div>
       <div class="side back" inert><textarea class="sheet-ta" spellcheck="true" aria-label="Page ${i + 1}, back"></textarea><div class="sheet-no">${i + 1}, back</div></div>
     </div><button class="sheet-flip" title="Turn this page over">${I('page-turn')}<span>Turn over</span></button>`;
     const [fa, ba] = d.querySelectorAll('.sheet-ta');
@@ -393,13 +423,14 @@
     const last = () => { const a = sheets(); return a.length ? sideTa(a[a.length - 1]) : null; };
     const mount = (v) => {
       box.innerHTML = '';
-      const list = [];
+      const list = [], firstH = PAGE_H - headLines() * LINE;
       for (const chunk of splitPages(v)) {
         if (chunk.includes('\v')) { const [f, b] = chunk.split(/\n?\v\n?/); list.push([f, b || '']); }
-        else paginate(chunk).forEach((t) => list.push([t, null]));
+        else paginate(chunk, list.length ? PAGE_H : firstH).forEach((t) => list.push([t, null]));
       }
       if (!list.length) list.push(['', null]);
       list.forEach(([f, b], i) => box.appendChild(sheetEl(i, f, b, i === 0 ? placeholder : '')));
+      paintHead(false);
       fitSheets();
     };
     Object.defineProperties(box, {
@@ -431,7 +462,7 @@
     const canFlip = !!pg && !pg.classList.contains('flipped') && !pg.querySelector('.back .sheet-ta').value.trim();
     more.classList.toggle('can-flip', canFlip);
     more.querySelector('.wr-more-t').textContent = canFlip ? 'This side is full' : 'This page is full';
-    more.classList.toggle('show', !!t && !!nearlyFull(t.value));
+    more.classList.toggle('show', !!t && !!nearlyFull(t.value, t.clientHeight));
   }
   function pageFull(ta) {
     const box = el.querySelector('#wrText');
@@ -605,7 +636,7 @@
     const noInt = box.querySelector('#wrNoIntent');
     if (noInt) noInt.addEventListener('click', () => {
       const a = Store.get('prompts', {}); delete a[day]; Store.set('prompts', a);
-      resave(); Sound.soft(); box.innerHTML = ''; setPromptBtn(); el.querySelector('#wrPromptBtn').style.display = '';
+      resave(); Sound.soft(); box.innerHTML = ''; paintHead(false); setPromptBtn(); el.querySelector('#wrPromptBtn').style.display = '';
       el.querySelector('#wrText').focus();
     });
     box.querySelector('#wrPickClose').addEventListener('click', () => { Sound.tap(); if (cur && !cur.hidden) showPrompt(); else { box.innerHTML = ''; setPromptBtn(); } });
@@ -616,17 +647,12 @@
     const box = el.querySelector('#wrPrompt');
     const p = (Store.get('prompts', {}))[day];
     el.querySelector('#wrPromptBtn').style.display = '';
-    if (!p || p.hidden) { box.innerHTML = ''; setPromptBtn(); return; }
-    const st = stoneOf(p.cat);
-    const head = st ? `<span class="wr-pstone" style="--sc:${st.c[1]}">${Stones.pic(st.id)}</span> Your stone · ${esc(st.name)}` : `<span class="ic">${iconOf(p.cat)}</span> ${esc(p.cat)}`;
-    box.innerHTML = `<div class="wr-prompt ${fresh ? 'fresh' : ''}"><div class="eyebrow">${head}</div><div class="p">${esc(p.text)}</div>
-      <div class="row"><button class="wr-pi" id="wrAnother" title="Another prompt" aria-label="Another prompt">${I('refresh-cw')}</button><button class="wr-pi" id="wrHide" title="Hide the prompt" aria-label="Hide the prompt">${I('eye')}</button></div></div>`;
-    box.querySelector('#wrAnother').addEventListener('click', () => pickFrom(p.cat));
-    box.querySelector('#wrHide').addEventListener('click', () => {
-      const a = Store.get('prompts', {}); if (a[day]) { a[day].hidden = true; Store.set('prompts', a); }
-      Sound.tap(); box.innerHTML = ''; setPromptBtn(); el.querySelector('#wrText').focus();
-    });
+    if (!p || p.hidden) { box.innerHTML = ''; paintHead(false); setPromptBtn(); return; }
+    // the prompt lives on the page itself now, as its heading
+    box.innerHTML = '';
+    paintHead(!!fresh);
     setPromptBtn();
+    if (fresh) { const sc = scroller(), h = el.querySelector('#wrText .sheet'); if (sc && h) glide(sc, Math.max(0, sc.scrollTop + h.getBoundingClientRect().top - sc.getBoundingClientRect().top - 150), 900); }
   }
 
   // Full screen writing: just the words in the middle of the screen. The controls fade in when the mouse moves.
@@ -797,6 +823,16 @@
       g.fillStyle = 'rgba(120, 88, 48, 0.1)';
       for (let y = 32; y < ta.clientHeight; y += 34) g.fillRect(0, y, ta.clientWidth, 1);
       paintText(g, ta, ta.clientWidth, ta.clientHeight);
+      const hq = ta.parentElement.querySelector('.sheet-head.on .sh-q');
+      if (hq) {   // her prompt heading, in its own ink
+        const hk = hq.previousElementSibling, cs = getComputedStyle(hq), ck = getComputedStyle(hk);
+        g.save(); g.translate(hq.offsetLeft - ta.offsetLeft, hq.offsetTop - ta.offsetTop); g.shadowBlur = 0;
+        g.font = ck.font; g.fillStyle = ck.color; g.textBaseline = 'top'; g.fillText(hk.textContent, 0, hk.offsetTop - hq.offsetTop + (parseFloat(ck.lineHeight) - parseFloat(ck.fontSize)) / 2);
+        g.font = cs.font; g.fillStyle = cs.color;
+        const lh = parseFloat(cs.lineHeight); let line = '', y = (lh - parseFloat(cs.fontSize)) / 2;
+        for (const word of hq.textContent.split(/(\s+)/)) { if (g.measureText(line + word).width > hq.clientWidth && line.trim()) { g.fillText(line, 0, y); y += lh; line = word.trimStart(); } else line += word; }
+        g.fillText(line, 0, y); g.restore();
+      }
       g.shadowBlur = 0; g.font = "18px 'La Belle Aurore', cursive"; g.fillStyle = 'rgba(90, 66, 42, 0.45)'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
       g.fillText(ta.parentElement.querySelector('.sheet-no').textContent, LW / 2 - ta.offsetLeft, s.offsetHeight - ta.offsetTop - 32);
       g.restore();

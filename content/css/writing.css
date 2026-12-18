@@ -540,3 +540,20 @@ textarea::spelling-error, input::spelling-error { text-decoration: underline wav
 .burn-clone { position: fixed; z-index: 600; pointer-events: none; will-change: transform; }
 .burn-clone .bc-shadow { position: absolute; inset: 0; width: 100%; height: 100%; will-change: opacity; }
 .burn-clone .bc-face { position: absolute; }
+/* the page's heading: her intention, and under it her prompt, written in the same hand */
+.sheet-head { position: absolute; z-index: 1; left: 78px; top: 84px; width: 604px; pointer-events: none; transition: opacity 0.6s ease, filter 0.6s ease; }
+.sheet-head:not(.on) { display: none; }
+.sheet-head.on { pointer-events: auto; }
+.sheet-head.leaving { opacity: 0; filter: blur(4px); }
+.sheet-head .sh-k { font: 400 25px/34px 'La Belle Aurore', cursive; color: #3a2a1c; padding-right: 70px; }
+.sheet-head .sh-q { font: 400 21px/34px 'La Belle Aurore', cursive; color: rgba(70, 50, 32, 0.78); padding-right: 70px; }
+.sheet-head .sh-k span, .sheet-head .sh-q span { display: inline-block; }
+.sheet-head .fresh span { animation: hintIn 1.9s cubic-bezier(.3,.6,.25,1) both; }
+.sheet-head .sh-acts { position: absolute; right: -8px; top: 0; display: flex; gap: 4px; pointer-events: auto; }
+.sheet-head .sh-b { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; color: rgba(90, 62, 36, 0.75); background: rgba(250, 238, 212, 0.55);
+  border: 1px solid rgba(90, 66, 42, 0.2); opacity: 0; filter: blur(4px); transform: scale(0.85); transition: opacity 0.5s ease, filter 0.5s ease, transform 0.5s var(--ease), color 0.3s; }
+.sheet-head .sh-b svg.i { width: 15px; height: 15px; }
+.sheet-head:hover .sh-b { opacity: 1; filter: none; transform: none; }
+.sheet-head .sh-b:hover { color: #7a3a2a; background: rgba(250, 238, 212, 0.9); }
+.sheet-head .sh-del:hover { color: #a0402e; }
+.head-measure { position: fixed !important; left: -4000px !important; top: 0 !important; visibility: hidden; display: block !important; height: auto; }
