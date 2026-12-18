@@ -1,4 +1,4 @@
-.wr { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 58px minmax(0, 1fr) 270px; gap: 20px; }
+.wr { max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: 58px minmax(0, 1fr) 58px; gap: 20px; }
 .wr-main { padding: 28px 34px 22px; display: flex; flex-direction: column; min-width: 0; min-height: calc(100vh - 130px); }
 .wr-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 16px; margin-bottom: 14px; flex-wrap: wrap; }
 .wr-top > div:first-child { min-width: 0; }
@@ -240,7 +240,7 @@ body.zen:not(.zen-ui) .wr-main { cursor: none; }
 .wr-pstone { display: inline-flex; vertical-align: middle; margin-right: 4px; }
 .wr-pstone .stone-pic { width: 20px; height: 20px; }
 @media (max-width: 1100px) {
-  .wr { grid-template-columns: 58px minmax(0, 1fr) 240px; gap: 14px; }
+  .wr { grid-template-columns: 58px minmax(0, 1fr) 0; gap: 14px; }
   .wr-main { padding: 24px 24px 20px; }
 }
 
@@ -328,3 +328,12 @@ body.zen.zen-ui .wr-rail { opacity: 1; pointer-events: auto; transform: translat
 .wr-stonecard p { color: var(--muted); font-size: 13px; line-height: 1.5; margin: 10px 0 12px; font-style: italic; position: relative; }
 .wr-stonecard .btn { position: relative; }
 .wr-stonecard.empty p { font-style: normal; }
+
+/* word count in the footer, now that the side column is gone */
+.wr-count { display: inline-flex; align-items: center; gap: 10px; }
+.wr-count #wrN { font-family: var(--serif); font-size: 18px; color: var(--ink); }
+.wr-count #wrN small { font-family: var(--sans); font-size: 12px; color: var(--faint); margin-left: 2px; }
+.wr-count .wr-bar { width: 90px; height: 4px; margin: 0; border-radius: 4px; background: rgba(255, 255, 255, 0.08); overflow: hidden; display: block; }
+.wr-count .wr-bar span { display: block; height: 100%; width: 0; border-radius: 4px; background: linear-gradient(90deg, var(--sky), var(--mint)); transition: width 0.4s var(--ease); }
+.wr-count.full #wrN { color: var(--mint2); }
+.wr-foot #wrSaved { margin-left: auto; }

@@ -129,13 +129,10 @@
           <div id="wrPrompt"></div>
           <div class="zen-bar" id="zenBar"><div class="zen-count" id="zenCount"></div><button class="btn ghost small" id="zenExit">Leave full screen <kbd>esc</kbd></button></div>
           <textarea class="wr-text" id="wrText" spellcheck="true" placeholder="${full ? 'Write a message to the moon. What are you ready to let go of?' : 'Begin anywhere. Good or bad, it all counts. The only rule is to keep going…'}"></textarea>
-          <div class="wr-foot"><span id="wrSaved">${api ? 'Saves by itself to Documents › Daily Writing' : 'Saves by itself'}</span>
+          <div class="wr-foot"><span class="wr-count" id="wrCount"><span id="wrN"></span><span class="wr-bar"><span id="wrBar"></span></span></span><span id="wrSaved">${api ? 'Saves by itself to Documents › Daily Writing' : 'Saves by itself'}</span>
 </div>
         </div>
-        <div class="wr-side">
-          <div class="glass wr-moon" id="wrMoon"><canvas id="wrMoonC"></canvas><div class="n" id="wrN"></div><div class="t" id="wrT"></div><div class="wr-bar"><div id="wrBar"></div></div></div>
-          ${stoneCard()}
-        </div>
+        <div class="wr-spacer"></div>
       </div>`;
     const ta = el.querySelector('#wrText');
     ta.value = text;
@@ -153,7 +150,6 @@
     el.querySelector('#wrCalBtn').addEventListener('click', openCal);
     el.querySelectorAll('.wr-note').forEach((b) => b.addEventListener('click', async () => { if (b.dataset.k === day) return; await flush(); day = b.dataset.k; Sound.tap(); render(); }));
     if (full) bindRitual();
-    bindStoneCard();
     if (prompt && !prompt.hidden) showPrompt(false);
     paintCount(count(text), false);
     paintCal();
@@ -171,25 +167,6 @@
     day = d + '-' + n;
     Sound.chime(1); B.toast('Saved. Here’s a fresh page');
     await render();
-  }
-
-  // ---------- the stone she's holding, big and close while she writes ----------
-  function stoneCard() {
-    const x = window.Stones && Stones.held();
-    if (!x) return `<div class="glass wr-stonecard empty"><div class="eyebrow">Your stone</div><p>You’re not holding a stone today.</p><button class="btn ghost small" id="wrPickStone">Choose one</button></div>`;
-    return `<div class="glass wr-stonecard" style="--sc:${x.c[1]}"><div class="eyebrow">Your stone today</div>
-      <button class="wr-sc-pic" id="wrStonePic" title="Tap to hear it">${Stones.pic(x.id)}</button>
-      <h4>${esc(x.name)}</h4><div class="wr-sc-int">${esc(x.intention)}</div><p>“${esc(x.line)}”</p>
-      <button class="btn ghost small" id="wrStoneWrite">Write about it</button></div>`;
-  }
-  function bindStoneCard() {
-    const x = window.Stones && Stones.held();
-    const pk = el.querySelector('#wrPickStone');
-    if (pk) pk.addEventListener('click', () => { B.go('home'); setTimeout(() => { const s = document.getElementById('stoneSection'); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 300); });
-    const pic = el.querySelector('#wrStonePic');
-    if (pic && x) pic.addEventListener('click', () => { Sound.stoneTone(x.id, 330); pic.classList.remove('ring'); void pic.offsetWidth; pic.classList.add('ring'); });
-    const w = el.querySelector('#wrStoneWrite');
-    if (w && x) w.addEventListener('click', () => pickFrom('stone:' + x.id));
   }
 
   // ---------- full moon ritual ----------
@@ -701,16 +678,13 @@
     const date = dateOf(day), before = dayCounts()[date] || 0;
     const n = before - (counts[day] || 0) + mine;
     const k = Math.min(1, n / GOAL);
-    Sky.drawMoon(el.querySelector('#wrMoonC'), 0.02 + k * 0.48, 140);
-    el.querySelector('#wrN').innerHTML = `${n}<small> / ${GOAL}</small>`;
-    el.querySelector('#wrBar').style.width = k * 100 + '%';
-    const left = GOAL - n;
-    el.querySelector('#wrT').textContent = n === 0 ? 'A new moon. Let’s fill it.' : n < GOAL ? (left <= 50 ? `Almost full · ${left} to go` : `${left} words to a full moon`) : 'Full moon. You wrote today ✦';
-    el.querySelector('#wrMoon').classList.toggle('full', n >= GOAL);
+    document.querySelector('#wrN').innerHTML = `${n}<small> / ${GOAL} words</small>`;
+    document.querySelector('#wrBar').style.width = k * 100 + '%';
+    document.querySelector('#wrCount').classList.toggle('full', n >= GOAL);
     if (live && n >= GOAL && !celebrated[date] && before < GOAL) {
       celebrated[date] = true;
       Sound.bowl(262); setTimeout(() => Sound.sparkle(), 400);
-      B.burstAt(el.querySelector('#wrMoonC'), 34, 170);
+      B.burstAt(document.querySelector('#wrCount'), 30, 140);
       B.toast(isFullMoon(date) ? '300 words under a full moon. When you’re ready, burn the page to let it go' : '300 words. You did it, Bubsy ✦', 4200);
     }
   }
