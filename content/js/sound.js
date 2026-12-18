@@ -1,13 +1,12 @@
 /* Soft synthesized sounds: chimes, singing bowls, card taps. No audio files needed. */
 (function () {
-  let ac = null, master = null, typeBus = null, bus = null;
+  let ac = null, master = null;
   let on = B.Store.get('sound', true);
-  let vol = B.Store.get('soundVol', 0.8), typeVol = B.Store.get('typeVol', 0.8), typeOn = B.Store.get('writeSounds', true);
+  let vol = B.Store.get('soundVol', 0.8);
   function ctx() {
     if (!ac) {
       ac = new (window.AudioContext || window.webkitAudioContext)();
       master = ac.createGain(); master.gain.value = 0.7 * vol; master.connect(ac.destination);
-      typeBus = ac.createGain(); typeBus.gain.value = 0.7 * typeVol; typeBus.connect(ac.destination);
     }
     if (ac.state === 'suspended') ac.resume();
     return ac;
@@ -20,7 +19,7 @@
     g.gain.setValueAtTime(0, t);
     g.gain.linearRampToValueAtTime(vol, t + attack);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(g); g.connect(bus || master); o.start(t); o.stop(t + dur + 0.05);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.05);
   }
   function noise({ dur = 0.05, vol = 0.12, freq = 2500, q = 1, delay = 0, force = false } = {}) {
     if (!on && !force) return;
@@ -31,12 +30,12 @@
     const s = a.createBufferSource(); s.buffer = buf;
     const f = a.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = q;
     const g = a.createGain(); g.gain.value = vol;
-    s.connect(f); f.connect(g); g.connect(bus || master); s.start(t);
+    s.connect(f); f.connect(g); g.connect(master); s.start(t);
   }
   // Recorded sounds: content/sounds/<name>.mp3. Each one that exists replaces the built-in synth version.
   const BUF = {};
   const FILES = ['ui-tap', 'ui-soft', 'chime', 'sparkle', 'win', 'singing-bowl', 'key-tap', 'card-deal', 'card-flip', 'chip', 'peg',
-    'type-key-1', 'type-key-2', 'type-key-3', 'type-space', 'type-enter', 'type-backspace', 'burn', 'stone-hold',
+    'burn', 'stone-hold',
     'stone-clear-quartz', 'stone-rose-quartz', 'stone-amethyst', 'stone-citrine', 'stone-black-tourmaline', 'stone-green-aventurine',
     'stone-tigers-eye', 'stone-carnelian', 'stone-lapis-lazuli', 'stone-moonstone', 'stone-smoky-quartz', 'stone-hematite', 'stone-selenite',
     ...['clear-quartz', 'rose-quartz', 'amethyst', 'citrine', 'black-tourmaline', 'green-aventurine', 'tigers-eye', 'carnelian', 'lapis-lazuli', 'moonstone', 'smoky-quartz', 'hematite', 'selenite'].map((id) => 'stone-tone-' + id)];
@@ -53,7 +52,7 @@
     const b = BUF[name]; if (!b) return false;
     if (!on && !force) return true;
     const a = ctx(), src = a.createBufferSource(), g = a.createGain();
-    src.buffer = b; g.gain.value = v; src.connect(g); g.connect(bus || master); src.start();
+    src.buffer = b; g.gain.value = v; src.connect(g); g.connect(master); src.start();
     return true;
   }
   setTimeout(() => { try { loadSamples(); } catch {} }, 600);
@@ -61,13 +60,9 @@
   const Sound = {
     get on() { return on; },
     toggle() { on = !on; B.Store.set('sound', on); return on; },
-    // volume of the app's own sounds, and of the typewriter keys on the writing page (0..1)
+    // volume of the app's own sounds (0..1)
     get vol() { return vol; },
-    setVol(v) { vol = v; B.Store.set('soundVol', v); if (master) { master.gain.value = 0.7 * v; typeBus.gain.value = typeVol / Math.max(0.05, v); } },
-    get typeOn() { return typeOn; },
-    setTypeOn(b) { typeOn = !!b; B.Store.set('writeSounds', typeOn); document.dispatchEvent(new Event('sound:change')); },
-    get typeVol() { return typeVol; },
-    setTypeVol(v) { typeVol = v; B.Store.set('typeVol', v); if (typeBus) typeBus.gain.value = 0.7 * v; },
+    setVol(v) { vol = v; B.Store.set('soundVol', v); if (master) master.gain.value = 0.7 * v; },
     tap() { if (sample('ui-tap')) return; noise({ dur: 0.04, vol: 0.12, freq: 3200, q: 0.8 }); },
     key() { if (sample('key-tap')) return; noise({ dur: 0.03, vol: 0.06, freq: 4200, q: 1.2 }); },
     card() { if (sample('card-deal')) return; noise({ dur: 0.07, vol: 0.16, freq: 1800, q: 0.6 }); tone(180, { dur: 0.08, vol: 0.05 }); },
@@ -77,18 +72,6 @@
     sparkle() { if (sample('sparkle')) return; [0, 2, 4, 5, 7].forEach((p, i) => tone(PENT[p], { dur: 1.4, vol: 0.08, delay: i * 0.08 })); },
     win() { if (sample('win')) return; [0, 2, 4, 7, 5, 7].forEach((p, i) => { tone(PENT[p], { dur: 1.6, vol: 0.1, delay: i * 0.11 }); tone(PENT[p] / 2, { dur: 1.6, vol: 0.05, delay: i * 0.11 }); }); },
     soft() { if (sample('ui-soft')) return; tone(330, { dur: 0.25, vol: 0.07, type: 'triangle' }); tone(311, { dur: 0.3, vol: 0.05, delay: 0.08, type: 'triangle' }); },
-    // soft typewriter keys for the writing page. These have their own switch there,
-    // so they play even when the game sounds are off.
-    typeKey(kind = 'key') { ctx(); bus = typeBus; try { this._typeKey(kind); } finally { bus = null; } },
-    _typeKey(kind) {
-      const f = true, r = Math.random();
-      const file = kind === 'space' ? 'type-space' : kind === 'enter' ? 'type-enter' : kind === 'back' ? 'type-backspace' : 'type-key-' + (1 + Math.floor(r * 3));
-      if (sample(file, { force: true, vol: 0.8 }) || (kind === 'key' && sample('type-key-1', { force: true, vol: 0.8 }))) return;
-      if (kind === 'space') { noise({ dur: 0.06, vol: 0.07, freq: 900 + r * 200, q: 0.9, force: f }); tone(140, { dur: 0.05, vol: 0.03, force: f }); }
-      else if (kind === 'enter') { noise({ dur: 0.09, vol: 0.08, freq: 700, q: 0.7, force: f }); tone(1568, { dur: 0.9, vol: 0.018, delay: 0.05, force: f }); tone(2093, { dur: 0.7, vol: 0.01, delay: 0.05, force: f }); }
-      else if (kind === 'back') { noise({ dur: 0.035, vol: 0.05, freq: 1500, q: 1.4, force: f }); }
-      else { noise({ dur: 0.028, vol: 0.055, freq: 2400 + r * 1400, q: 1.1, force: f }); tone(190 + r * 40, { dur: 0.035, vol: 0.022, force: f }); }
-    },
     // a soft fire: a breathy whoosh and a few crackles. Plays even with game sounds off (she chose to burn).
     fire(ms = 3200) {
       if (sample('burn', { force: true })) return;

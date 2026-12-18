@@ -1,5 +1,5 @@
-/* The little sound panel under the music button (top right): the app's own sounds,
-   the typewriter keys, and the focus music and frequencies, all in one place. */
+/* The little sound panel under the music button (top right): the app's own sounds
+   and the focus music and frequencies, all in one place. */
 (function () {
   const btn = document.getElementById('soundToggle');
   const panel = document.createElement('div');
@@ -19,17 +19,11 @@
     panel.innerHTML = `
       <div class="sp-sec"><div class="sp-row"><span class="sp-t">App sounds</span><button class="switch ${Sound.on ? 'on' : ''}" id="spOn" aria-label="App sounds"></button></div>
         <div class="sp-row sp-sub ${Sound.on ? '' : 'dim'}"><span>Volume</span><input type="range" class="sp-vol" id="spVol" min="0" max="1" step="0.01" value="${Sound.vol}" aria-label="App sound volume"></div></div>
-      <div class="sp-sec"><div class="sp-row"><span class="sp-t">Typing sounds</span><button class="switch ${Sound.typeOn ? 'on' : ''}" id="spType" aria-label="Typing sounds"></button></div>
-        <div class="sp-row sp-sub ${Sound.typeOn ? '' : 'dim'}"><span>Volume</span><input type="range" class="sp-vol" id="spTypeVol" min="0" max="1" step="0.01" value="${Sound.typeVol}" aria-label="Typing volume"></div></div>
       ${layer(F.Tracks, 'Focus music', 't')}${layer(F.Freqs, 'Frequencies', 'f')}`;
     panel.querySelector('#spOn').addEventListener('click', () => { Sound.toggle(); paintBtn(); paint(); if (Sound.on) Sound.chime(2); });
-    panel.querySelector('#spType').addEventListener('click', () => { Sound.setTypeOn(!Sound.typeOn); paint(); if (Sound.typeOn) Sound.typeKey('enter'); });
     const v = panel.querySelector('#spVol');
     v.addEventListener('input', () => Sound.setVol(+v.value));
     v.addEventListener('change', () => Sound.tap());
-    const tv = panel.querySelector('#spTypeVol');
-    tv.addEventListener('input', () => Sound.setTypeVol(+tv.value));
-    tv.addEventListener('change', () => Sound.typeKey('key'));
     panel.querySelectorAll('[data-vol]').forEach((r) => r.addEventListener('input', () => (r.dataset.vol === 't' ? F.Tracks : F.Freqs).setVol(+r.value)));
     panel.querySelectorAll('[data-pick]').forEach((b) => b.addEventListener('click', () => {
       (b.dataset.pick === 't' ? F.Tracks : F.Freqs).pick(b.dataset.file || null);

@@ -42,7 +42,7 @@
   });
 
   let el, day = Dates.today(), counts = {}, month = Dates.today().slice(0, 7), saveTimer = null, lastText = '', celebrated = {};
-  let lastKey = 0;
+  
 
   // Focus sound: two layers she can mix. A music track (content/music, listed in window.MUSIC) and a
   // frequency drone (content/frequencies, listed in window.FREQUENCIES). Each fades in and out gently.
@@ -82,7 +82,6 @@
   // the sound panel (top right) and the Touch Bar share these
   window.Focus = { Tracks, Freqs };
   document.addEventListener('sound:change', () => {
-    const k = document.querySelector('#wrKeys'); if (k) k.classList.toggle('on', Sound.typeOn);
     if (typeof paintMusic === 'function') paintMusic();
   });
   const Music = {
@@ -116,7 +115,6 @@
           <button class="wr-rb" id="wrCalBtn" title="Calendar">${I('calendar')}</button>
           <div class="wr-timer" id="wrTimer"></div>
           <div class="wr-music" id="wrMusic"></div>
-          <button class="wr-rb ${Sound.typeOn ? 'on' : ''}" id="wrKeys" title="Typing sounds">${I('keyboard')}</button>
           <span class="wr-rsep"></span>
           <button class="wr-rb" id="wrPages" title="Your pages">${I('book-open')}</button>
           <button class="wr-rb" id="wrOpen" title="Show my writing folder">${I('folder')}</button>
@@ -142,12 +140,6 @@
     const ta = el.querySelector('#wrText');
     ta.value = text;
     ta.addEventListener('input', onInput);
-    ta.addEventListener('keydown', onKeySound);
-    el.querySelector('#wrKeys').addEventListener('click', (e) => {
-      Sound.setTypeOn(!Sound.typeOn);
-      if (Sound.typeOn) Sound.typeKey('enter');
-      document.querySelector('#wrText').focus();
-    });
     Music.onChange = paintMusic;
     paintMusic();
     el.querySelector('#wrPromptBtn').addEventListener('click', onPromptBtn);
@@ -649,21 +641,6 @@
     paintTimerFace();
   }
   document.addEventListener('click', (e) => { if (Timer.menu && e.target.isConnected && !e.target.closest('#wrTimer')) { Timer.menu = false; paintTimer(); } });
-
-  function onKeySound(e) {
-    if (!Sound.typeOn || e.metaKey || e.ctrlKey || e.altKey) return;
-    const k = e.key;
-    let kind;
-    if (k === ' ') kind = 'space';
-    else if (k === 'Enter') kind = 'enter';
-    else if (k === 'Backspace' || k === 'Delete') kind = 'back';
-    else if (k.length === 1) kind = 'key';
-    else return;
-    const now = performance.now();
-    if (now - lastKey < 28) return;
-    lastKey = now;
-    Sound.typeKey(kind);
-  }
 
   let mixOpen = false;
   function paintMusic() {
