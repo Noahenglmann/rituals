@@ -35,7 +35,7 @@
   // Recorded sounds: content/sounds/<name>.mp3. Each one that exists replaces the built-in synth version.
   const BUF = {};
   const FILES = ['ui-tap', 'ui-soft', 'chime', 'sparkle', 'win', 'singing-bowl', 'key-tap', 'card-deal', 'card-flip', 'chip', 'peg',
-    'burn', 'stone-hold', 'lighter-open', 'lighter-light', 'lighter-close', 'lighter-flick2', 'lighter-flick4', 'lighter-flick5', 'paper-magic', 'paper-rustle',
+    'burn', 'stone-hold', 'lighter-open', 'lighter-light', 'lighter-close', 'lighter-flick2', 'lighter-flick4', 'lighter-flick5', 'paper-magic', 'paper-rustle', 'moon-open',
     'stone-clear-quartz', 'stone-rose-quartz', 'stone-amethyst', 'stone-citrine', 'stone-black-tourmaline', 'stone-green-aventurine',
     'stone-tigers-eye', 'stone-carnelian', 'stone-lapis-lazuli', 'stone-moonstone', 'stone-smoky-quartz', 'stone-hematite', 'stone-selenite',
     ...['clear-quartz', 'rose-quartz', 'amethyst', 'citrine', 'black-tourmaline', 'green-aventurine', 'tigers-eye', 'carnelian', 'lapis-lazuli', 'moonstone', 'smoky-quartz', 'hematite', 'selenite'].map((id) => 'stone-tone-' + id)];
@@ -77,6 +77,7 @@
     lighterOpen() { if (!sample('lighter-open', { force: true })) tone(2600, { dur: 0.4, vol: 0.05, force: true }); },
     lighterFlick() { const k = ['lighter-flick2', 'lighter-flick4', 'lighter-flick5'][Math.floor(Math.random() * 3)]; if (!sample(k, { force: true, vol: 0.8 })) noise({ dur: 0.08, vol: 0.08, freq: 4000, q: 1, force: true }); },
     lighterLight() { if (!sample('lighter-light', { force: true })) noise({ dur: 0.6, vol: 0.06, freq: 500, q: 0.5, force: true }); },
+    moon() { if (!sample('moon-open', { vol: 0.9 })) { [0, 4, 7].forEach((p, i) => tone(PENT[p] / 2, { dur: 3, vol: 0.04, attack: 0.6, delay: i * 0.12 })); } },
     lighterClose() { sample('lighter-close', { force: true, vol: 0.8 }); },
     // a soft fire: a breathy whoosh and a few crackles. Plays even with game sounds off (she chose to burn).
     fire(ms = 3200) {

@@ -178,7 +178,7 @@
   let view = null;
   function open() {
     if (view) return;
-    if (window.Sound) Sound.soft && Sound.soft();
+    if (window.Sound) (Sound.moon || Sound.soft)();
     const now = new Date(), m = Sky.moon(now), g = geometry(now);
     const full = new Date(now.getTime() + m.toFull * 86400000), nw = new Date(now.getTime() + m.toNew * 86400000);
     view = document.createElement('div');
@@ -227,5 +227,19 @@
     const tick = setInterval(() => { if (view) { if (near) renderNear(); else render(small); } }, 600000);
   }
 
-  window.Moon = { ready, draw, url, img, open, geometry };
+  // a large still moon (full screen writing): painted once from the detailed maps, then the maps are let go,
+  // so nothing costs anything while she types
+  function still(cv, css) {
+    const dpr = Math.min(2, window.devicePixelRatio || 1), N = Math.min(1600, Math.round(css * dpr));
+    cv.style.width = cv.style.height = css + 'px'; cv.width = cv.height = N;
+    const t = new Date(), mm = Sky.moon(t), gg = geometry(t);
+    if (small) cv.getContext('2d').putImageData(paint(small, N, mm.phase, { l: gg.l, b: gg.b, fill: 0.98 }), 0, 0);
+    return Promise.all([load('moon-near.jpg'), load('moon-near-n.jpg')]).then(([A, Nm]) => {
+      if (!cv.isConnected) return;
+      cv.getContext('2d').putImageData(paintNear(A[0], Nm[0], N, Sky.moon(new Date()).phase), 0, 0);
+      cv.classList.add('sharp');
+    }).catch(() => {}).finally(() => { if (!view) { delete maps['moon-near.jpg']; delete maps['moon-near-n.jpg']; } });
+  }
+
+  window.Moon = { ready, draw, url, img, open, geometry, still };
 })();

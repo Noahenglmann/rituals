@@ -329,6 +329,16 @@
     const rail = el.querySelector('#wrRail'); if (rail) document.body.appendChild(rail);
     document.body.classList.add('zen');
     Sky.pause(true); // nothing moves behind the page while she writes
+    // tonight's moon in its full glory on the left, painted once
+    const room = (innerWidth - 760) / 2;
+    if (window.Moon && Moon.still && room > 200) {
+      const css = Math.round(Math.min(innerHeight * 0.66, room - 44, 760));
+      const zm = document.createElement('div'); zm.className = 'zen-moon';
+      zm.innerHTML = '<canvas></canvas>';
+      zm.style.left = Math.max(22, (room - css) / 2 - 10) + 'px';
+      document.body.appendChild(zm);
+      Moon.still(zm.querySelector('canvas'), css);
+    }
     paintZenCount();
     const ta = main.querySelector('#wrText');
     const fs = document.documentElement.requestFullscreen;
@@ -343,6 +353,7 @@
     clearTimeout(zenIdle);
     const main = document.querySelector('body > .wr-main');
     document.body.classList.remove('zen', 'zen-ui');
+    document.querySelectorAll('.zen-moon').forEach((z) => z.remove());
     Sky.pause(false);
     { const t = document.querySelector('#wrText'); if (t) { paintedN = count(t.value); paintCount(paintedN, false); } }
     if (main && zenHome) zenHome.insertBefore(main, zenHome.firstChild);
