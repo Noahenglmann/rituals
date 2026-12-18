@@ -231,7 +231,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; margin: 0; letter-spac
 .game-head .tools { display: flex; gap: 8px; }
 
 /* day picker strip shared by daily games */
-.days { display: flex; gap: 7px; overflow-x: auto; padding: 4px 4px 8px; scroll-behavior: smooth; }
+.days { display: flex; gap: 7px; overflow-x: auto; padding: 12px 14px 16px; margin: -8px -10px -8px; scroll-behavior: smooth; }
 .days::-webkit-scrollbar { height: 0; }
 .day {
   flex: 0 0 auto; width: 50px; padding: 6px 0 5px; border-radius: 16px; text-align: center;
@@ -241,7 +241,8 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; margin: 0; letter-spac
 .day .d2 { font-family: var(--serif); font-size: 20px; margin: 0; line-height: 1.1; }
 .day .d3 { font-size: 11px; height: 14px; color: var(--mint); }
 .day:hover { background: var(--glass2); }
-.day.sel { border-color: var(--mint); box-shadow: 0 0 0 1px var(--mint) inset, 0 0 22px -6px var(--mint); }
+/* one clean ring drawn as an outline (smooth corners on every screen), with a soft glow that has room to breathe */
+.day.sel { border-color: transparent; outline: 2px solid var(--mint); outline-offset: -2px; box-shadow: 0 0 20px -6px var(--mint); }
 .day.today .d1 { color: var(--mint2); }
 .day.locked { opacity: 0.35; cursor: not-allowed; }
 .day.lost .d3 { color: var(--rose); }
