@@ -88,6 +88,14 @@ ipcMain.on('touchbar', (e, p) => {
       items.push(new TouchBarButton({ label: 'Hold a stone', backgroundColor: '#123a48', click: () => send('stone') }));
     }
     items.push(new TouchBarSpacer({ size: 'large' }));
+    // this page's own controls
+    for (const a of p.actions || []) {
+      items.push(new TouchBarButton({
+        icon: img(a.png, 18), iconPosition: 'left', label: a.label, accessibilityLabel: a.label, enabled: a.enabled !== false,
+        backgroundColor: a.color || '#1b4b5a', click: () => send(a.id),
+      }));
+    }
+    if ((p.actions || []).length) items.push(new TouchBarSpacer({ size: 'flexible' }));
     for (const b of p.nav || []) {
       items.push(new TouchBarButton({
         icon: img(b.png, 18), iconPosition: 'left', label: b.label, accessibilityLabel: b.label,

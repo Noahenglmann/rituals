@@ -1,4 +1,4 @@
-/* Touch Bar: the stone she's holding on the left, and a themed button for each part of the app. */
+/* Touch Bar: the stone she's holding on the left, the controls for whatever page she's on, then a small button for each part of the app. */
 (function () {
   const tb = B.api && B.api.touchbar;
   if (!tb) return;
@@ -33,22 +33,54 @@
     const r = Math.round(((n >> 16) & 255) * f), g = Math.round(((n >> 8) & 255) * f), b = Math.round((n & 255) * f);
     return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
   }
+  // Each page's own controls. They press the real buttons on the page, so they always do exactly the same thing.
+  const WARM = '#8a3b1c', GO = '#1f7a62';
+  const ACTIONS = {
+    home: [['#breatheBtn', 'Breathe', 'waves']],
+    writing: [['#wrBurn', 'Burn', 'flame', WARM], ['#wrPromptBtn', null, 'sparkle'], ['#wrTBtn', 'Timer', 'timer'], ['#wrFs', 'Full screen', 'maximize-2'], ['#wrPages', 'Pages', 'pen-line']],
+    blackjack: [['#bjDeal', 'Deal', 'play', GO], ['#bjClear', 'Clear', 'x'], ['#bjHit', 'Hit', 'hand', GO], ['#bjStand', 'Stand', 'square'], ['#bjDouble', 'Double', 'coins'], ['#bjSplit', 'Split', 'arrow-left-right'], ['#bjAgain', 'Next hand', 'refresh-cw', GO], ['#bjHint', 'Tip', 'wand-sparkles']],
+    cribbage: [['#toCrib', 'Send to crib', 'check', GO], ['#again2', 'Play again', 'refresh-cw', GO]],
+    crossword: [['#cwCheck', 'Check', 'check'], ['#cwReveal', 'Reveal', 'wand-sparkles']],
+    hive: [['#hvShuf', 'Shuffle', 'shuffle'], ['#hvDel', 'Delete', 'delete'], ['#hvEnter', 'Enter', 'corner-down-left', GO]],
+    sets: [['#stEnd', 'End turn', 'arrow-right', GO]],
+  };
+  let current = []; // the elements behind the action buttons now showing
+  const visible = (b) => b && b.offsetParent !== null && getComputedStyle(b).visibility !== 'hidden';
+  function collectActions(view) {
+    // a pop-up is open: its buttons come first (like "Yes, burn it")
+    const back = document.getElementById('modalBack');
+    if (back && back.classList.contains('show')) {
+      const btns = [...document.querySelectorAll('#modal .actions .btn, #modal .sheet-opts .btn')].filter(visible).slice(0, 4);
+      return btns.map((b) => ({ el: b, label: b.textContent.trim().slice(0, 22), icon: /burn/i.test(b.textContent) ? 'flame' : null,
+        color: /burn/i.test(b.textContent) ? WARM : b.classList.contains('ghost') ? null : GO, enabled: !b.disabled }));
+    }
+    return (ACTIONS[view] || []).map(([sel, label, icon, color]) => { const b = document.querySelector(sel); return visible(b) ? { el: b, label: label || b.textContent.trim().slice(0, 22), icon, color, enabled: !b.disabled } : null; }).filter(Boolean);
+  }
   let last = '';
   async function push() {
     const active = (document.querySelector('.view.active') || {}).id || '';
     const view = active.replace('view-', '');
     const nav = [...document.querySelectorAll('#nav button[data-view]')].filter((b) => !b.classList.contains('hidden')).map((b) => b.dataset.view);
     const s = window.Stones ? Stones.held() : null;
-    const key = [view, nav.join(','), s ? s.id + Stones.hasPic(s.id) : ''].join('|');
+    const acts = collectActions(view);
+    const key = [view, nav.join(','), s ? s.id + Stones.hasPic(s.id) : '', acts.map((a) => a.label + a.enabled).join(',')].join('|');
     if (key === last) return;
     last = key;
     const LABEL = {};
     document.querySelectorAll('#nav button[data-view]').forEach((b) => { LABEL[b.dataset.view] = b.textContent.trim(); });
-    const items = await Promise.all(nav.map(async (id) => ({ id, label: id === view ? LABEL[id] : '', png: await iconPng(ICON[id] || 'sparkle') })));
+    const items = await Promise.all(nav.map(async (id) => ({ id, label: id === view && !acts.length ? LABEL[id] : '', png: await iconPng(ICON[id] || 'sparkle') })));
+    current = acts.map((a) => a.el);
+    const actions = await Promise.all(acts.map(async (a, i) => ({ id: 'act:' + i, label: a.label, color: a.color, enabled: a.enabled, png: a.icon ? await iconPng(a.icon) : null })));
     const stone = s ? { name: s.name, label: s.intention, color: shade(s.c[1]), png: await stonePng(s) } : null;
-    tb.set({ active: view, nav: items, stone });
+    tb.set({ active: view, nav: items, stone, actions });
   }
   tb.onClick((id) => {
+    if (id.startsWith('act:')) {
+      const b = current[+id.slice(4)];
+      if (b && b.isConnected && !b.disabled) b.click();
+      last = ''; setTimeout(push, 60); // show the new state straight away
+      return;
+    }
     if (id === 'stone') {
       const s = window.Stones && Stones.held();
       if (s) Stones.open(s.id);
