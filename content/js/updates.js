@@ -14,7 +14,7 @@
     const m = res.manifest;
     B.modal(`
       <div class="big-ico">✦</div>
-      <h2>Something new is here</h2>
+      <h2>Noah added new features</h2>
       <p>${m.notes ? B.esc(m.notes) : 'A little update for Rituals is ready.'}</p>
       <p style="font-size:13px">Your games, streaks and writing stay just as they are.</p>
       <div class="progress" id="upProg" style="display:none"><div></div></div>
