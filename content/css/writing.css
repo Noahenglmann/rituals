@@ -350,3 +350,12 @@ body.zen.zen-ui .wr-rail { opacity: 1; pointer-events: auto; transform: translat
 .wr-breath #wbGo { opacity: 0.7; transition: opacity 0.6s, box-shadow 0.6s; }
 .wr-breath #wbGo.ready { opacity: 1; box-shadow: 0 0 30px rgba(143, 240, 200, 0.45); }
 .wr-breath #wbGo svg.i { width: 16px; height: 16px; margin-right: 6px; vertical-align: -0.2em; }
+/* burn and full screen: just icons, in the page's top-right corner */
+.wr-corner { position: absolute; top: 18px; right: 20px; display: flex; gap: 8px; z-index: 3; }
+.wr-ci { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--muted);
+  border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); transition: color 0.25s, background 0.25s, border-color 0.25s, transform 0.25s; }
+.wr-ci:hover { color: var(--ink); background: var(--glass2); transform: translateY(-1px); }
+.wr-ci svg.i { width: 17px; height: 17px; margin: 0; }
+.wr-ci.wr-burn.glow { border-radius: 50%; }
+.wr-top { padding-right: 96px; }
+body.zen .wr-corner { display: none; }

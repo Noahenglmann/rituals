@@ -120,10 +120,11 @@
           <button class="wr-rb" id="wrOpen" title="Show my writing folder">${I('folder')}</button>
         </nav>
         <div class="glass wr-main ${full ? 'fullmoon' : ''}">
+          <div class="wr-corner"><button class="wr-ci wr-burn ${full ? 'glow' : ''}" id="wrBurn" title="Burn this page" aria-label="Burn this page">${I('flame')}</button><button class="wr-ci wr-fs" id="wrFs" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
           <div class="wr-top">
             <div><div class="eyebrow">${isToday ? 'Today · ' : ''}${esc(Dates.nice(date, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }))}</div><h1>${full ? 'Full Moon' : 'Daily Writing'}</h1>
               ${notes.length > 1 ? `<div class="wr-notes">${notes.map((k) => `<button class="wr-note ${k === day ? 'on' : ''}" data-k="${k}">Note ${noteNo(k)}</button>`).join('')}</div>` : ''}</div>
-            <div class="wr-top-btns"><button class="btn ghost small wr-breathe" id="wrBreathe" title="A minute of guided breathing, with your prompt in front of you">${I('waves')}Breathe first</button><button class="btn ghost small" id="wrNew" title="Save this note and start a fresh one">${I('plus')}Save &amp; new note</button><button class="btn ghost small wr-burn ${full ? 'glow' : ''}" id="wrBurn" title="Burn this page and delete it for good">${I('flame')}Burn</button><button class="btn ghost small" id="wrPromptBtn">${promptBtnLabel()}</button><button class="btn ghost small wr-fs" id="wrFs" title="Write in full screen"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full screen</button></div>
+            <div class="wr-top-btns"><button class="btn ghost small wr-breathe" id="wrBreathe" title="A minute of guided breathing, with your prompt in front of you">${I('waves')}Breathe first</button><button class="btn ghost small" id="wrNew" title="Save this note and start a fresh one">${I('plus')}Save &amp; new note</button><button class="btn ghost small" id="wrPromptBtn">${promptBtnLabel()}</button></div>
           </div>
           ${full ? ritualCard(isToday) : ''}
           <div id="wrPrompt"></div>
