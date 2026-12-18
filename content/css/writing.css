@@ -401,16 +401,15 @@ body.burn-focus .titlebar ~ * .nav-glow { opacity: 0; }
 .lighter.gone { opacity: 0; transform: translateY(30px); transition: opacity 1.2s ease, transform 1.2s ease; }
 .lt-art { position: absolute; inset: 0; transition: transform 0.4s var(--ease); }
 .lt-l { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; user-select: none; -webkit-user-drag: none; }
-.lt-shadow { transform: translateY(6px); }
+.lt-shadow { left: -30px; top: -30px; width: calc(100% + 60px); height: calc(100% + 60px); }
+.lt-lid { filter: drop-shadow(1px 5px 5px rgba(0, 0, 0, 0.3)); }
 .lighter.in:not(.open):hover .lt-art { transform: translateY(-4px); }
 /* the lid swings up and over on its hinge, with a little bounce at the end */
 .lt-lid { transform-origin: 6.8% 37.8%; transition: transform 0.56s cubic-bezier(.25,1.45,.45,1); will-change: transform; }
 .lighter.open .lt-lid { transform: rotate(-118deg); }
-.lt-wheel { transform-origin: 83.3% 23.4%; will-change: transform; }
-.lighter.strike .lt-wheel { animation: ltSpin 0.34s cubic-bezier(.15,.8,.3,1); }
+.lt-wheel { transform-origin: 83.3% 23.4%; will-change: transform; transition: transform 0.38s cubic-bezier(.12,.85,.3,1); }
 .lighter.strike .lt-art { animation: ltKick 0.22s ease-out; }
-@keyframes ltSpin { from { transform: rotate(0deg); } to { transform: rotate(-150deg); } }
-@keyframes ltKick { 0% { transform: none; } 35% { transform: translate(-1px, 2px) rotate(-1.2deg); } 100% { transform: none; } }
+@keyframes ltKick { 0% { transform: none; } 35% { transform: translate(-1px, 2px); } 100% { transform: none; } }
 /* the wick: fresh, lit (charring), a glowing ember as it goes out, burned on the next use */
 .lt-wick { opacity: 0; transition: opacity 0.5s ease; }
 .lighter[data-wick="fresh"] .w-fresh, .lighter[data-wick="burned"] .w-burned, .lighter[data-wick="lit"] .w-lit, .lighter[data-wick="ember"] .w-ember { opacity: 1; }
@@ -431,6 +430,7 @@ body.burn-focus .titlebar ~ * .nav-glow { opacity: 0; }
 .burn-intent.show { opacity: 1; transform: none; }
 .burn-intent .k { font: 600 11px var(--sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
 .burn-intent .v { font: italic 30px var(--serif); color: var(--ink); margin-top: 6px; text-shadow: 0 0 24px rgba(255, 190, 120, 0.25); }
+.burn-again svg.i { width: 16px; height: 16px; margin-right: 6px; vertical-align: -3px; }
 .burn-again { position: fixed; z-index: 660; transform: translate(-50%, 10px); opacity: 0; pointer-events: none; transition: opacity 1.6s ease, transform 1.6s var(--ease); }
 .burn-again.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
 /* full screen: tonight's moon on the left, her stone large at the top right */
@@ -445,27 +445,51 @@ body.zen > .stone-badge:hover .sb-stone { transform: translateY(4px) scale(1.12)
 .burn-nowords { display: block; margin: 10px auto 0; font: italic 16px var(--serif); color: var(--muted); padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); transition: color 0.25s, background 0.25s, border-color 0.25s; }
 .burn-nowords:hover { color: var(--ink); background: rgba(255, 170, 100, 0.08); border-color: rgba(255, 170, 100, 0.3); }
 .lighter.dragging { transition: opacity 1.3s ease, transform 0.3s ease; cursor: grabbing !important; }
-.lighter.dragging .lt-art { transform: rotate(-6deg); }
+.lighter.dragging .lt-art { transform: none; }
 .lighter.over .lt-glow { opacity: calc(var(--fire) * 1.4); }
 .wr-xs { display: flex; gap: 4px; align-items: center; }
 .wr-noint svg { width: 14px; height: 14px; }
 .wr-noint:hover { color: #f0a7b4; }
 /* ---------- Daily Page: sheets of parchment, written by hand ---------- */
 .wr-sheets { width: 760px; align-self: center; display: flex; flex-direction: column; align-items: center; gap: 38px; margin: 10px auto 6px; }
-.sheet { position: relative; width: 760px; height: 1100px; flex: none; }
+.sheet { position: relative; width: 760px; height: 1100px; flex: none; perspective: 3200px; }
 .sheet::before { content: ''; position: absolute; inset: 0; background: url(../img/parchment.webp) 0 0 / 100% 100% no-repeat;
   filter: brightness(0) blur(16px); opacity: 0.55; transform: translate(0, 18px) scale(0.985); will-change: transform; pointer-events: none; }
-.sheet::after { content: ''; position: absolute; inset: 0; background: url(../img/parchment.webp) 0 0 / 100% 100% no-repeat; pointer-events: none; }
+/* the two sides of the sheet: it turns over on its long edge, lifting a little as it goes */
+.sheet-card { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 1.1s cubic-bezier(.45,.05,.2,1); }
+.sheet.flipped .sheet-card { transform: rotateY(180deg); }
+.side { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.side::before { content: ''; position: absolute; inset: 0; background: url(../img/parchment.webp) 0 0 / 100% 100% no-repeat; pointer-events: none; }
+.side.back { transform: rotateY(180deg); }
+.side.back::before { transform: scaleX(-1); filter: brightness(0.96) saturate(0.92); }
+.sheet::before { transition: opacity 0.45s ease; }
+.sheet.turning::before { opacity: 0; }
+.sheet-flip { position: absolute; z-index: 3; right: 34px; bottom: 22px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px 6px 9px; border-radius: 999px;
+  border: 1px solid rgba(90, 66, 42, 0.22); background: rgba(250, 238, 212, 0.5); color: rgba(80, 58, 36, 0.7); font: 600 13px var(--sans, system-ui); opacity: 0.4;
+  transition: opacity 0.35s ease, background 0.35s ease, transform 0.35s var(--ease); }
+.sheet-flip svg.i { width: 15px; height: 15px; }
+.sheet:hover .sheet-flip { opacity: 0.85; }
+.sheet-flip:hover { opacity: 1; background: rgba(250, 238, 212, 0.85); transform: translateY(-1px); }
+.wr-more:not(.can-flip) #wrFlipPage { display: none; }
+body.burn-focus .sheet-flip { opacity: 0 !important; pointer-events: none; }
 .sheet-ta, .sheet-measure {
   position: absolute; z-index: 1; left: 78px; top: 84px; width: 604px; height: 952px; margin: 0; padding: 0; border: 0; outline: none; resize: none; overflow: hidden;
-  font: 500 26px/34px 'Caveat', cursive; letter-spacing: 0.1px; color: #2c2118; caret-color: #7a4d24; user-select: text;
+  font: 400 22px/34px 'La Belle Aurore', cursive; letter-spacing: 0.2px; color: #2c2118; caret-color: #7a4d24; user-select: text;
   background: repeating-linear-gradient(to bottom, transparent 0, transparent 32px, rgba(120, 88, 48, 0.1) 32px, rgba(120, 88, 48, 0.1) 33px, transparent 33px, transparent 34px);
   text-shadow: 0 0 0.6px rgba(44, 33, 24, 0.35);
 }
 .sheet-ta::placeholder { color: rgba(70, 52, 34, 0.4); }
+/* the line that writes itself in when she sits down to a blank page */
+.sheet-hint { position: absolute; z-index: 1; left: 78px; top: 84px; width: 604px; font: 400 22px/34px 'La Belle Aurore', cursive; letter-spacing: 0.2px;
+  color: rgba(70, 52, 34, 0.42); pointer-events: none; white-space: pre-wrap; transition: opacity 0.9s ease, filter 0.9s ease; }
+.sheet-hint.out { opacity: 0; filter: blur(3px); }
+.sheet-hint span { display: inline-block; opacity: 0; animation: hintIn 1.9s cubic-bezier(.3,.6,.25,1) both; }
+@keyframes hintIn { from { opacity: 0; filter: blur(7px); transform: translateY(3px); } 55% { opacity: 0.7; filter: blur(1.5px); } to { opacity: 1; filter: none; transform: none; } }
+.sheet.shadow-in::before { animation: shadowIn 1.2s ease both; }
+@keyframes shadowIn { from { opacity: 0; } }
 .sheet-ta::selection { background: rgba(176, 128, 60, 0.26); }
 .sheet-measure { position: fixed; left: -3000px; top: 0; visibility: hidden; pointer-events: none; }
-.sheet-no { position: absolute; z-index: 1; left: 0; right: 0; bottom: 26px; text-align: center; font: 500 21px 'Caveat', cursive; color: rgba(90, 66, 42, 0.45); pointer-events: none; }
+.sheet-no { position: absolute; z-index: 1; left: 0; right: 0; bottom: 26px; text-align: center; font: 400 18px 'La Belle Aurore', cursive; color: rgba(90, 66, 42, 0.45); pointer-events: none; }
 .sheet.arrive { animation: sheetIn 1.3s cubic-bezier(.2,.8,.2,1) both; }
 @keyframes sheetIn { from { opacity: 0; transform: translateY(46px) scale(0.97); } }
 .wr-more { display: flex; justify-content: center; align-items: center; gap: 10px; margin: 2px 0 16px; opacity: 0; transform: translateY(12px); pointer-events: none;

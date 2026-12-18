@@ -104,7 +104,7 @@
       return;
     }
     counts = await io.list();
-    try { await document.fonts.load('500 26px Caveat'); } catch {}
+    try { await document.fonts.load("22px 'La Belle Aurore'"); } catch {}
     const text = await io.read(day);
     lastText = text;
     const prompt = (Store.get('prompts', {}))[day];
@@ -131,17 +131,18 @@
           <div id="wrPrompt"></div>
           <div class="zen-bar" id="zenBar"><div class="zen-count" id="zenCount"></div><button class="btn ghost small" id="zenExit">Leave full screen <kbd>esc</kbd></button></div>
           <div class="wr-sheets" id="wrText"></div>
-          <div class="wr-more" id="wrMore"><span class="wr-more-t">This page is full</span><button class="wr-mb" id="wrAddPage">${I('plus')}Add a new page</button><button class="wr-mb wr-mb-burn" id="wrBurnB">${I('flame')}Burn</button></div>
+          <div class="wr-more" id="wrMore"><span class="wr-more-t">This page is full</span><button class="wr-mb wr-mb-flip" id="wrFlipPage">${I('page-turn')}Turn the page over</button><button class="wr-mb" id="wrAddPage">${I('plus')}Add a new page</button><button class="wr-mb wr-mb-burn" id="wrBurnB">${I('flame')}Burn</button></div>
           <div class="wr-foot"><span class="wr-count" id="wrCount"><span id="wrN"></span><span class="wr-bar"><span id="wrBar"></span></span></span><span id="wrSaved"></span><button class="wr-newbtn" id="wrNew" title="Save this entry and start a fresh one" aria-label="New entry">${I('plus')}New</button>
 </div>
         </div>
         <div class="wr-spacer"></div>
       </div>`;
     const ta = el.querySelector('#wrText');
-    setupSheets(ta, full ? 'Write a message to the moon. What are you ready to let go of?' : 'Begin anywhere. Good or bad, it all counts. The only rule is to keep going…');
+    setupSheets(ta, hintLine(full));
     ta.value = text;
     ta.addEventListener('input', onInput);
     el.querySelector('#wrAddPage').addEventListener('click', addPage);
+    el.querySelector('#wrFlipPage').addEventListener('click', () => { const p = ta.lastPage(); if (p) flip(p); });
     el.querySelector('#wrBurnB').addEventListener('click', askBurn);
     paintMore();
     Music.onChange = paintMusic;
@@ -165,7 +166,7 @@
   }
 
   // ---------- the pages: sheets of parchment she writes on by hand ----------
-  // Each sheet holds about 330 words. A full sheet takes no more; she adds the next page herself.
+  // Each sheet holds about 300 words. A full sheet takes no more; she adds the next page herself.
   // In the file the pages are kept apart by a form feed on its own line.
   const PAGE_BREAK = '\n\f\n';
   const splitPages = (t) => (t || '').split(/\n?\f\n?/);
@@ -197,11 +198,91 @@
     }
     return out.length ? out : [''];
   }
-  function sheetEl(i, text, placeholder) {
-    const d = document.createElement('div'); d.className = 'sheet';
-    d.innerHTML = `<textarea class="sheet-ta" spellcheck="true" aria-label="Page ${i + 1}"></textarea><div class="sheet-no">${i + 1}</div>`;
-    const ta = d.firstChild; ta.value = text; if (placeholder) ta.placeholder = placeholder;
-    let good = text, sel = [0, 0];
+  // The line that writes itself onto a blank page when she sits down to it. A different one each time.
+  const HINTS = [
+    'Begin anywhere. Good or bad, it all counts. The only rule is to keep going…',
+    'What is on your mind right now, this very minute?',
+    'Start with the weather inside you today.',
+    'Write the first thing you noticed when you woke up.',
+    'Something small that made you smile lately…',
+    'What are you carrying today that you could set down here?',
+    'Dear me,',
+    'Right now I feel…',
+    'Today I would like to remember…',
+    'If today had a colour, it would be…',
+    'Write it messy. Nobody is grading this.',
+    'Tell the page about someone you love.',
+    'What would you say to yourself a year ago?',
+    'Three things you are grateful for, however small.',
+    'What is asking for your attention?',
+    'Write about a sound you heard today.',
+    'What do you need more of this week? Less of?',
+    'Let your hand move. The words will follow.',
+    'Something you are proud of, quietly.',
+    'Describe the room you are sitting in.',
+    'What did your body tell you today?',
+    'A worry, written down, gets smaller. Try it.',
+    'What are you looking forward to?',
+    'Where did the day surprise you?',
+    'Write to the moon. She is a good listener.',
+    'Nothing is wrong here. Just begin.',
+    'What would make tomorrow feel kind?',
+    'Finish this sentence: lately I have been…',
+    'What is something you have been meaning to say?',
+    'A memory that has been visiting you…',
+    'Today in one honest sentence, then keep going.',
+    'What does your heart want you to know?',
+    'Pour it out. You can burn it later.',
+    'Who made today a little brighter?',
+    'If you could let one thing go tonight, what would it be?',
+    'Write about a place where you feel safe.',
+    'What is growing in you right now?',
+    'Be gentle with yourself. Begin.',
+  ];
+  const MOON_HINTS = [
+    'Write a message to the moon. What are you ready to let go of?',
+    'Under the full moon: what is finished now?',
+    'Tell the moon what you are releasing tonight.',
+    'What has this cycle taught you?',
+    'Name what no longer fits you. Let it go.',
+    'What are you thankful for, now that the moon is whole?',
+  ];
+  let lastHint = -1;
+  function hintLine(full) {
+    const list = full ? MOON_HINTS : HINTS;
+    let i = Math.floor(Math.random() * list.length);
+    if (list.length > 1 && i === lastHint) i = (i + 1) % list.length;
+    lastHint = i;
+    return list[i];
+  }
+  // When she clicks into a blank page the line isn't there at first. After a breath it appears,
+  // a word at a time, as if the page has noticed she could use a nudge.
+  function magicHint(ta, getText) {
+    const h = document.createElement('div'); h.className = 'sheet-hint'; h.setAttribute('aria-hidden', 'true');
+    ta.after(h);
+    let shown = false, timer = 0;
+    const hide = () => { clearTimeout(timer); if (!shown) return; shown = false; h.classList.add('out'); };
+    const show = () => {
+      if (shown || ta.value) return;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (ta.value || document.activeElement !== ta) return;
+        shown = true;
+        h.classList.remove('out');
+        h.innerHTML = getText().split(/(\s+)/).map((w, i) => (/^\s+$/.test(w) ? w : `<span style="animation-delay:${(i / 2) * 0.17}s">${esc(w)}</span>`)).join('');
+      }, 1100);
+    };
+    ta.addEventListener('focus', show);
+    ta.addEventListener('blur', hide);
+    ta.addEventListener('input', () => { if (ta.value) hide(); else { shown = false; show(); } });
+    return { refresh() { if (shown) { shown = false; h.innerHTML = ''; show(); } } };
+  }
+
+  // A sheet has two sides. She can turn it over whenever she likes and write on the back.
+  // In the file the back follows the front after a vertical tab on its own line.
+  const BACK_BREAK = '\n\v\n';
+  function guard(ta) {
+    let good = ta.value, sel = [0, 0];
     ta.addEventListener('beforeinput', () => { good = ta.value; sel = [ta.selectionStart, ta.selectionEnd]; });
     ta.addEventListener('input', (e) => {
       if (ta.scrollHeight > ta.clientHeight + 1) {      // it would run off the page: keep the page as it was
@@ -212,25 +293,72 @@
       }
       good = ta.value;
     });
+  }
+  function sheetEl(i, front, back, placeholder) {
+    const d = document.createElement('div'); d.className = 'sheet';
+    d.innerHTML = `<div class="sheet-card">
+      <div class="side front"><textarea class="sheet-ta" spellcheck="true" aria-label="Page ${i + 1}"></textarea><div class="sheet-no">${i + 1}</div></div>
+      <div class="side back" inert><textarea class="sheet-ta" spellcheck="true" aria-label="Page ${i + 1}, back"></textarea><div class="sheet-no">${i + 1}, back</div></div>
+    </div><button class="sheet-flip" title="Turn this page over">${I('page-turn')}<span>Turn over</span></button>`;
+    const [fa, ba] = d.querySelectorAll('.sheet-ta');
+    fa.value = front || ''; ba.value = back || '';
+    if (placeholder) d.hint = magicHint(fa, () => d.hintText || placeholder);
+    d.hasBack = back != null;
+    guard(fa); guard(ba);
+    d.querySelector('.sheet-flip').addEventListener('click', () => flip(d));
     return d;
+  }
+  const sideTa = (s) => s.querySelector(s.classList.contains('flipped') ? '.back .sheet-ta' : '.front .sheet-ta');
+  const sheetText = (s) => { const [f, b] = s.querySelectorAll('.sheet-ta'); return s.hasBack || b.value ? f.value + BACK_BREAK + b.value : f.value; };
+  const sheetHasWords = (s) => [...s.querySelectorAll('.sheet-ta')].some((t) => t.value.trim());
+  // turn the page over, with the paper's weight: it lifts, rolls over its long edge and settles
+  function flip(s, focus = true) {
+    if (s.flipping) return;
+    s.flipping = true;
+    const toBack = !s.classList.contains('flipped');
+    if (toBack) s.hasBack = true;
+    s.classList.add('turning');                 // its shadow lifts away while it turns, and settles back after
+    s.classList.toggle('flipped', toBack);
+    s.querySelector('.front').inert = toBack; s.querySelector('.back').inert = !toBack;
+    s.querySelector('.sheet-flip span').textContent = toBack ? 'Front side' : 'Turn over';
+    Sound.paperRustle();
+    if (el) { const m = el.querySelector('#wrMore'); if (m) m.classList.remove('show'); }
+    setTimeout(() => {
+      s.flipping = false;
+      s.classList.remove('turning');
+      paintMore();
+      onInput();
+      if (focus) { const t = sideTa(s); t.focus({ preventScroll: true }); t.setSelectionRange(t.value.length, t.value.length); }
+    }, 1150);
   }
   // #wrText is the stack of sheets. It reads and writes like one text box, so the rest of the page
   // (saving, counting, burning) treats all her pages as one piece of writing.
   function setupSheets(box, placeholder) {
-    const tas = () => [...box.querySelectorAll('.sheet-ta')];
-    const last = () => { const a = tas(); return a[a.length - 1]; };
-    const mount = (v) => { box.innerHTML = ''; paginate(v).forEach((t, i) => box.appendChild(sheetEl(i, t, i === 0 ? placeholder : ''))); fitSheets(); };
+    const sheets = () => [...box.querySelectorAll('.sheet')];
+    const last = () => { const a = sheets(); return a.length ? sideTa(a[a.length - 1]) : null; };
+    const mount = (v) => {
+      box.innerHTML = '';
+      const list = [];
+      for (const chunk of splitPages(v)) {
+        if (chunk.includes('\v')) { const [f, b] = chunk.split(/\n?\v\n?/); list.push([f, b || '']); }
+        else paginate(chunk).forEach((t) => list.push([t, null]));
+      }
+      if (!list.length) list.push(['', null]);
+      list.forEach(([f, b], i) => box.appendChild(sheetEl(i, f, b, i === 0 ? placeholder : '')));
+      fitSheets();
+    };
     Object.defineProperties(box, {
-      value: { configurable: true, get: () => tas().map((t) => t.value).join(PAGE_BREAK), set: mount },
+      value: { configurable: true, get: () => sheets().map(sheetText).join(PAGE_BREAK), set: mount },
       selectionStart: { configurable: true, get: () => 0, set() {} },
       selectionEnd: { configurable: true, get: () => 0, set() { box.focus(); } },
       scrollTop: { configurable: true, get: () => 0, set() {} },
       scrollHeight: { configurable: true, get: () => 0 },
-      placeholder: { configurable: true, get: () => placeholder, set(v) { placeholder = v; const f = tas()[0]; if (f) f.placeholder = v; } },
+      placeholder: { configurable: true, get: () => placeholder, set(v) { placeholder = v; const f = box.querySelector('.sheet'); if (f) { f.hintText = v; if (f.hint) f.hint.refresh(); } } },
     });
     box.focus = (o) => { const t = last(); if (t) { t.focus({ preventScroll: true }); t.setSelectionRange(t.value.length, t.value.length); } };
     box.setSelectionRange = () => box.focus();
     box.lastSheet = last;
+    box.lastPage = () => { const a = sheets(); return a[a.length - 1]; };
   }
   // the sheets keep their proportions and shrink to fit a narrow window
   function fitSheets() {
@@ -243,13 +371,23 @@
   // the last page is full: offer the next page, and the burn
   function paintMore() {
     const box = el && el.querySelector('#wrText'), more = el && el.querySelector('#wrMore'); if (!box || !more) return;
-    const t = box.lastSheet && box.lastSheet();
+    const t = box.lastSheet && box.lastSheet(), pg = box.lastPage && box.lastPage();
+    // the front is full and the back is still clean: offer to turn it over first
+    const canFlip = !!pg && !pg.classList.contains('flipped') && !pg.querySelector('.back .sheet-ta').value.trim();
+    more.classList.toggle('can-flip', canFlip);
+    more.querySelector('.wr-more-t').textContent = canFlip ? 'This side is full' : 'This page is full';
     more.classList.toggle('show', !!t && !!nearlyFull(t.value));
   }
   function pageFull(ta) {
     const box = el.querySelector('#wrText');
-    if (ta === box.lastSheet()) { paintMore(); const b = el.querySelector('#wrAddPage'); if (b) { b.classList.remove('nudge'); void b.offsetWidth; b.classList.add('nudge'); } }
-    else B.toast('This page is full');
+    if (ta === box.lastSheet()) {
+      paintMore();
+      const b = el.querySelector(el.querySelector('#wrMore').classList.contains('can-flip') ? '#wrFlipPage' : '#wrAddPage');
+      if (b) { b.classList.remove('nudge'); void b.offsetWidth; b.classList.add('nudge'); }
+    } else {
+      const s = ta.closest('.sheet');
+      B.toast(s && !s.classList.contains('flipped') && !s.querySelector('.back .sheet-ta').value.trim() ? 'This side is full. You can turn the page over' : 'This page is full');
+    }
     Sound.soft();
   }
   // smooth, eased scrolling for the moves the app makes itself
@@ -269,7 +407,7 @@
     const box = el.querySelector('#wrText'); if (!box) return;
     const t = box.lastSheet(); if (t && !t.value.trim()) { t.focus(); return; }
     const n = box.querySelectorAll('.sheet').length;
-    const s = sheetEl(n, '');
+    const s = sheetEl(n, '', null);
     s.classList.add('arrive');
     box.appendChild(s);
     el.querySelector('#wrMore').classList.remove('show');
@@ -277,7 +415,7 @@
     onInput();
     const sc = scroller(), sr = s.getBoundingClientRect(), hr = sc.getBoundingClientRect();
     await glide(sc, sc.scrollTop + (sr.top - hr.top) - 60, 1400);
-    s.querySelector('.sheet-ta').focus({ preventScroll: true });
+    s.querySelector('.front .sheet-ta').focus({ preventScroll: true });
   }
 
   // ---------- several notes in a day ----------
@@ -507,25 +645,36 @@
   // ---------- Burn a page ----------
   // Works for any saved day: today's page, or one she reopens from the calendar or "Your pages".
   let burning = false;
-  // After a burn the blank page comes back slowly, like light moving across it from left to right (about 8 s).
-  // If she starts typing before it has finished, it simply hurries to finish so her words are never hidden.
-  function revealPage(ta) {
-    const M = 'linear-gradient(90deg, #000 0%, #000 42%, transparent 58%, transparent 100%)';
-    Object.assign(ta.style, { webkitMaskImage: M, webkitMaskSize: '260% 100%', webkitMaskRepeat: 'no-repeat', webkitMaskPosition: '100% 0' });
-    ta.style.visibility = '';
-    ta.focus();
-    document.body.classList.remove('burn-focus');
-    const an = ta.animate([{ webkitMaskPosition: '100% 0', opacity: 0.2 }, { webkitMaskPosition: '0% 0', opacity: 1 }], { duration: 8000, easing: 'cubic-bezier(.35,.1,.3,1)', fill: 'forwards' });
-    const hurry = () => {
-      off();
-      const left = (an.effect.getComputedTiming().duration || 8000) - (an.currentTime || 0);
-      if (left > 700) an.updatePlaybackRate(left / 700);
+  // After a burn she asks for a new page, and it forms out of the air the way the page once
+  // turned into paper: a sheet of parchment spreading from the middle, settling onto the desk.
+  async function newPageIn(ta) {
+    const sc = scroller(); if (sc) sc.scrollTop = 0;
+    ta.value = '';
+    const s = ta.querySelector('.sheet');
+    const r = s.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+    const W = Math.round(r.width), H = Math.round(r.height);
+    const finish = () => {
+      ta.style.visibility = '';
+      s.classList.add('shadow-in');
+      document.body.classList.remove('burn-focus');
+      burning = false;
+      ta.focus();
     };
-    const off = () => { ta.removeEventListener('keydown', hurry); ta.removeEventListener('input', hurry); };
-    ta.addEventListener('keydown', hurry); ta.addEventListener('input', hurry);
-    an.onfinish = () => { off(); an.cancel(); ['webkitMaskImage', 'webkitMaskSize', 'webkitMaskRepeat', 'webkitMaskPosition'].forEach((k) => { ta.style[k] = ''; }); };
+    if (window.BurnGL && W > 0) {
+      const paper = paintSheets([s], [{ x: 0, y: 0 }], W, H, W, H, dpr);
+      const glass = document.createElement('canvas'); glass.width = glass.height = 2;
+      const pre = BurnGL.prepare({ rect: { left: r.left, top: r.top, width: W, height: H, right: r.left + W, bottom: r.top + H }, paper, glass, dpr });
+      if (pre) {
+        Sound.paperRustle();
+        await pre.paperIn(2400, { settle: false });
+        finish();
+        requestAnimationFrame(() => requestAnimationFrame(() => pre.dispose()));
+        return;
+      }
+    }
+    finish();
   }
-  function askBurn() {
+    function askBurn() {
     if (burning) return;
     const ta = document.querySelector('#wrText');
     if (!ta.value.trim()) { B.toast('There’s nothing on this page to burn yet'); Sound.soft(); return; }
@@ -581,7 +730,7 @@
     const c = document.createElement('canvas'); c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
     const g = c.getContext('2d'); g.scale(dpr, dpr);
     sheets.forEach((s, i) => {
-      const ta = s.querySelector('.sheet-ta'), LW = s.offsetWidth, k = pw / LW;
+      const ta = sideTa(s), LW = s.offsetWidth, k = pw / LW;
       g.save(); g.translate(spots[i].x, spots[i].y);
       if (PARCH.complete && PARCH.naturalWidth) g.drawImage(PARCH, 0, 0, pw, ph);
       else { g.fillStyle = '#efe2c4'; g.fillRect(0, 0, pw, ph); }
@@ -590,8 +739,8 @@
       g.fillStyle = 'rgba(120, 88, 48, 0.1)';
       for (let y = 32; y < ta.clientHeight; y += 34) g.fillRect(0, y, ta.clientWidth, 1);
       paintText(g, ta, ta.clientWidth, ta.clientHeight);
-      g.shadowBlur = 0; g.font = "500 21px Caveat, cursive"; g.fillStyle = 'rgba(90, 66, 42, 0.45)'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
-      g.fillText(String(i + 1), LW / 2 - ta.offsetLeft, s.offsetHeight - ta.offsetTop - 32);
+      g.shadowBlur = 0; g.font = "18px 'La Belle Aurore', cursive"; g.fillStyle = 'rgba(90, 66, 42, 0.45)'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+      g.fillText(ta.parentElement.querySelector('.sheet-no').textContent, LW / 2 - ta.offsetLeft, s.offsetHeight - ta.offsetTop - 32);
       g.restore();
     });
     return c;
@@ -600,10 +749,9 @@
     const ta = document.querySelector('#wrText');
     const main = document.querySelector('.wr-main');
     clearTimeout(saveTimer); saveTimer = null;
-    document.body.classList.add('burn-focus');
     const sheetsAll = [...ta.querySelectorAll('.sheet')];
     // the pages that have words on them (a blank page she just added is left out)
-    const sheets = sheetsAll.filter((s, i) => i === 0 || s.querySelector('.sheet-ta').value.trim());
+    const sheets = sheetsAll.filter((s, i) => i === 0 || sheetHasWords(s));
     sheetsAll.forEach((s) => { if (!sheets.includes(s)) s.style.visibility = 'hidden'; });
     let intent = null;
     const noWords = why === '\u0000';
@@ -630,7 +778,7 @@
       intent = document.createElement('div'); intent.className = 'burn-intent';
       intent.innerHTML = `<div class="k">I’m letting go of</div><div class="v">${esc(why)}</div>`;
       Object.assign(intent.style, { left: r.left + 'px', width: r.width + 'px', top: Math.max(14, r.top - 92) + 'px' });
-      document.body.appendChild(intent); requestAnimationFrame(() => requestAnimationFrame(() => intent.classList.add('show')));
+      document.body.appendChild(intent);
     }
     const W = gw, H = gh, dpr = Math.min(2, devicePixelRatio || 1);
     // the same pages, painted for the fire: parchment, and her words in ink
@@ -638,6 +786,13 @@
     // the GPU page: set up now (hidden), so it is ready the moment the zoom settles
     const pre = window.BurnGL ? BurnGL.prepare({ rect: r, paper, dpr }) : null;
     if (pre) { pre.canvas.style.transition = 'none'; pre.canvas.style.opacity = '0'; }
+    // All the heavy lifting is done before anything moves, so the zoom has the machine to itself.
+    // The pages get their own layers now, the rest of the page fades away, and only then the camera pulls back.
+    sheets.forEach((s) => { s.style.willChange = 'transform'; });
+    document.body.classList.add('burn-focus');
+    await new Promise((r2) => requestAnimationFrame(() => requestAnimationFrame(r2)));
+    await new Promise((r2) => setTimeout(r2, 120));
+    if (intent) intent.classList.add('show');
     const cv = document.createElement('canvas');
     cv.className = 'burn-canvas'; cv.width = W * dpr; cv.height = H * dpr;
     Object.assign(cv.style, { left: r.left + 'px', top: r.top + 'px', width: W + 'px', height: H + 'px' });
@@ -658,6 +813,7 @@
     if (pre) pre.canvas.style.opacity = '1'; else { document.body.appendChild(cv); cx.drawImage(paper, 0, 0); }
     ta.style.visibility = 'hidden';
     anims.forEach((a) => a.cancel());
+    sheets.forEach((s) => { s.style.willChange = ''; });
     ta.value = ''; lastText = ''; delete counts[burned];
     if (pre) requestAnimationFrame(() => { pre.canvas.style.transition = ''; });
     await new Promise((r2) => setTimeout(r2, 450));
@@ -765,29 +921,27 @@
     if (ash) ash.scatter(r, 40);
     const after = document.createElement('div');
     after.className = 'burn-after';
-    Object.assign(after.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
+    Object.assign(after.style, { left: '0px', top: r.top + 'px', width: '100vw', height: r.height + 'px' });   // centred in the window
     after.innerHTML = `<div class="t"><span class="burn-wisp"></span>Released.</div>`;
     document.body.appendChild(after);
     Sound.bowl(196);
     setTimeout(() => { after.classList.add('out'); if (intent) intent.classList.remove('show'); }, 4200);
     // the ash stays in the air for her to play with; she brings the page back when she is ready
     const again = document.createElement('button');
-    again.className = 'btn ghost burn-again'; again.textContent = 'Begin again';
-    Object.assign(again.style, { left: (r.left + r.width / 2) + 'px', top: Math.min(innerHeight - 70, r.bottom - 30) + 'px' });
+    again.className = 'btn ghost burn-again'; again.innerHTML = `${I('plus')}New page`;
+    Object.assign(again.style, { left: '50vw', top: Math.min(innerHeight - 70, r.bottom - 30) + 'px' });
     document.body.appendChild(again);
     setTimeout(() => again.classList.add('show'), 2600);
     let resumed = false;
-    const resume = (e) => {
+    const resume = () => {
       if (resumed) return; resumed = true;
-      if (e && e.type === 'keydown' && (e.metaKey || e.ctrlKey || e.key === 'Escape' || e.key === 'Tab')) { resumed = false; return; }
-      removeEventListener('keydown', resume, true);
       again.classList.remove('show'); setTimeout(() => again.remove(), 900);
       after.remove(); if (intent) setTimeout(() => intent.remove(), 1200);
       if (ash) ash.fadeOut();
-      burning = false; revealPage(ta);
+      ta.placeholder = hintLine(false);
+      newPageIn(ta);
     };
     again.addEventListener('click', () => resume());
-    setTimeout(() => { if (!resumed) addEventListener('keydown', resume, true); }, 1200);
     paintCount(0, false); paintCal();
     { const sv = document.querySelector('#wrSaved'); sv.textContent = 'Page burned. Nothing was kept.'; sv.classList.add('show'); }
   }

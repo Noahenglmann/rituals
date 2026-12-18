@@ -30,7 +30,7 @@
   B.go = go;
   B.current = () => current;
 
-  nav.querySelectorAll('button[data-view]').forEach((b) => b.addEventListener('click', () => { if (b.dataset.view !== 'writing') Sound.tap(); go(b.dataset.view); }));
+  nav.querySelectorAll('button[data-view]').forEach((b) => b.addEventListener('click', () => { Sound.nav(b.dataset.view); go(b.dataset.view); }));
   // games she has switched off in Settings stay out of the top bar
   B.applyNav = () => {
     const hidden = B.Store.get('hiddenGames', []);

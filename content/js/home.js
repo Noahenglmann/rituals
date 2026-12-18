@@ -123,7 +123,7 @@
     Sky.drawMoon(hm, m.phase, 150);
     hm.title = 'See the moon up close';
     hm.addEventListener('click', () => window.Moon && Moon.open());
-    el.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => { Sound.tap(); B.go(b.dataset.go); }));
+    el.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => { Sound.nav(b.dataset.go); B.go(b.dataset.go); }));
     el.querySelector('#breatheBtn').addEventListener('click', breathe);
     if (window.Stones) { Stones.bind(); Stones.paintBadge(); }
   }

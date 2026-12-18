@@ -314,11 +314,13 @@ void main(){
     const dispose = () => { if (disposed) return; disposed = true; cancelAnimationFrame(pump); const ext = gl.getExtension('WEBGL_lose_context'); cv.remove(); if (ext) ext.loseContext(); };
 
     // the glass page becomes the sheet of paper, settling as if laid on a table
-    function paperIn(ms = 1500) {
+    // settle: false lands it square, exactly where the page it becomes sits
+    function paperIn(ms = 1500, o = {}) {
+      const settle = o.settle !== false;
       cv.animate([
         { transform: 'perspective(1400px) rotateX(0deg) scale(1)', offset: 0 },
         { transform: 'perspective(1400px) rotateX(7deg) translateY(-6px) scale(0.985)', offset: 0.45 },
-        { transform: 'perspective(1400px) rotateX(0deg) rotate(-0.6deg) scale(0.99)', offset: 1 },
+        { transform: settle ? 'perspective(1400px) rotateX(0deg) rotate(-0.6deg) scale(0.99)' : 'perspective(1400px) rotateX(0deg) scale(1)', offset: 1 },
       ], { duration: ms + 200, easing: 'cubic-bezier(.3,.7,.2,1)', fill: 'forwards' });
       return new Promise((res) => {
         let t0 = 0;

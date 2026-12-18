@@ -18,26 +18,31 @@
   <img class="lt-l lt-body" src="${IMG}body.webp" alt="">
   <div class="lt-l lt-warm"></div>
   <img class="lt-l lt-wheel" src="${IMG}wheel.webp" alt="">
+  <img class="lt-l lt-fork" src="${IMG}fork.webp" alt="">
   <img class="lt-l lt-lid" src="${IMG}lid.webp" alt="">
 </div>`;
   // decode the layers early so the lighter never pops in half drawn
   let preloaded = false;
   function preload() {
     if (preloaded) return; preloaded = true;
-    ['shadow', 'wick-fresh', 'wick-burned', 'wick-lit', 'wick-ember', 'body', 'wheel', 'lid'].forEach((n) => { const i = new Image(); i.src = IMG + n + '.webp'; if (i.decode) i.decode().catch(() => {}); });
+    ['shadow', 'wick-fresh', 'wick-burned', 'wick-lit', 'wick-ember', 'body', 'wheel', 'fork', 'lid'].forEach((n) => { const i = new Image(); i.src = IMG + n + '.webp'; if (i.decode) i.decode().catch(() => {}); });
   }
 
   // A lighter flame: a teardrop of glowing soot, white-gold in the heart and orange at its skin, a thin blue
   // ring of burning gas at the root, a darker cone of unburnt gas just over the wick, and a tip that tears
   // and flickers in the air. All noise, no images, so it never repeats.
   const FLAME_FS = `precision mediump float;
-uniform vec2 uRes; uniform float uT, uI;
+uniform vec2 uRes, uIn; uniform float uT, uI;
 float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float n(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
   return mix(mix(h(i), h(i + vec2(1.0, 0.0)), f.x), mix(h(i + vec2(0.0, 1.0)), h(i + vec2(1.0, 1.0)), f.x), f.y); }
 float fbm(vec2 p) { return n(p) * 0.55 + n(p * 2.07 + 13.1) * 0.28 + n(p * 4.3 + 31.7) * 0.17; }
 void main() {
-  vec2 uv = gl_FragCoord.xy / uRes;
+  // the flame is drawn in a box over the wick; the canvas is larger, so the tip and the glow fade out
+  // well before its edges and never get clipped
+  vec2 U = gl_FragCoord.xy / uRes;
+  vec2 uv = vec2((gl_FragCoord.x - (uRes.x - uIn.x) * 0.5) / uIn.x, gl_FragCoord.y / uIn.y);
+  float edge = smoothstep(0.0, 0.18, U.x) * smoothstep(1.0, 0.82, U.x) * smoothstep(1.0, 0.78, U.y);
   float x = (uv.x - 0.5) * 2.0;
   float y = (uv.y - 0.06) / 0.9;
   float I = max(uI, 0.0), t = uT;
@@ -71,7 +76,7 @@ void main() {
   float halo = exp(-length(vec2(x * 1.25, (y - 0.32 * H) * 0.8)) * 3.4) * 0.3 * I;
   c += vec3(1.0, 0.5, 0.16) * halo;
   c = vec3(1.0) - exp(-c * 1.5);      // gentle tone map, so the heart burns white without hard clipping
-  gl_FragColor = vec4(c * min(1.0, I * 1.2), 0.0);
+  gl_FragColor = vec4(c * min(1.0, I * 1.2) * edge, 0.0);
 }`;
 
   function flameGL(canvas) {
@@ -85,10 +90,10 @@ void main() {
     gl.useProgram(pr);
     const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const a = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-    const uRes = gl.getUniformLocation(pr, 'uRes'), uT = gl.getUniformLocation(pr, 'uT'), uI = gl.getUniformLocation(pr, 'uI');
+    const uRes = gl.getUniformLocation(pr, 'uRes'), uIn = gl.getUniformLocation(pr, 'uIn'), uT = gl.getUniformLocation(pr, 'uT'), uI = gl.getUniformLocation(pr, 'uI');
     return {
       draw(t, I) { gl.viewport(0, 0, canvas.width, canvas.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-        gl.uniform2f(uRes, canvas.width, canvas.height); gl.uniform1f(uT, t); gl.uniform1f(uI, I); gl.drawArrays(gl.TRIANGLES, 0, 3); },
+        gl.uniform2f(uRes, canvas.width, canvas.height); gl.uniform2f(uIn, canvas.width / BOX_X, canvas.height / BOX_Y); gl.uniform1f(uT, t); gl.uniform1f(uI, I); gl.drawArrays(gl.TRIANGLES, 0, 3); },
       dispose() { const e = gl.getExtension('WEBGL_lose_context'); if (e) e.loseContext(); },
     };
   }
@@ -99,6 +104,7 @@ void main() {
   const WICK = { x: 353 * K, y: 33 * K };  // top of the wick
   const WHEEL = { x: 566 * K, y: 210 * K };
   const FLAME_W = Math.round(64 * S), FLAME_H = Math.round(108 * S);
+  const BOX_X = 2.2, BOX_Y = 1.6;          // the flame canvas is this much bigger than the flame's box
 
   // rect: the page on screen. Resolves with where the flame touched the page (page coordinates).
   function run({ rect, alive }) {
@@ -113,8 +119,9 @@ void main() {
     document.body.appendChild(el);
     const flameCv = el.querySelector('.lt-flame'), sparkCv = el.querySelector('.lt-sparks'), hint = el.querySelector('.lt-hint');
     const dpr = Math.min(2, devicePixelRatio || 1);
-    flameCv.width = FLAME_W * dpr; flameCv.height = FLAME_H * dpr;
-    Object.assign(flameCv.style, { width: FLAME_W + 'px', height: FLAME_H + 'px', left: (WICK.x - FLAME_W / 2) + 'px', top: (WICK.y - FLAME_H * 0.93) + 'px' });
+    const FCW = Math.round(FLAME_W * BOX_X), FCH = Math.round(FLAME_H * BOX_Y);
+    flameCv.width = FCW * dpr; flameCv.height = FCH * dpr;
+    Object.assign(flameCv.style, { width: FCW + 'px', height: FCH + 'px', left: (WICK.x - FCW / 2) + 'px', top: (WICK.y + FLAME_H * 0.07 - FCH) + 'px' });
     const SP = 240; sparkCv.width = SP * dpr; sparkCv.height = SP * dpr;
     Object.assign(sparkCv.style, { width: SP + 'px', height: SP + 'px', left: (WHEEL.x - 20 - SP / 2) + 'px', top: (WHEEL.y - 22 - SP / 2) + 'px' });
     const flame = flameGL(flameCv);
@@ -164,7 +171,8 @@ void main() {
 
     // how many strikes it takes to catch: 1 to 4, usually 2 or 3
     const r = Math.random(), needed = r < 0.18 ? 1 : r < 0.55 ? 2 : r < 0.85 ? 3 : 4;
-    let state = 'closed', strikes = 0, busy = false;
+    let state = 'closed', strikes = 0, busy = false, wheelAng = 0;
+    const wheel = el.querySelector('.lt-wheel');
 
     const lit = new Promise((resolve) => {
       const click = () => {
@@ -178,6 +186,8 @@ void main() {
         } else if (state === 'open') {
           busy = true; strikes++;
           el.classList.remove('strike'); void el.offsetWidth; el.classList.add('strike');
+          wheelAng -= 150 + Math.random() * 70;              // the wheel turns on and stays where her thumb left it
+          wheel.style.transform = `rotate(${wheelAng}deg)`;
           if (strikes >= needed) {
             Sound.lighterLight(); burst(26);
             setTimeout(() => { target = 1.25; setTimeout(() => { target = 1; }, 260); }, 90);

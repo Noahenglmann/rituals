@@ -34,7 +34,7 @@
   }
   // Recorded sounds: content/sounds/<name>.mp3. Each one that exists replaces the built-in synth version.
   const BUF = {};
-  const FILES = ['ui-tap', 'ui-soft', 'chime', 'sparkle', 'win', 'singing-bowl', 'key-1', 'key-2', 'key-3', 'key-4', 'key-5', 'pen-stroke', 'card-deal', 'card-flip', 'chip', 'peg',
+  const FILES = ['ui-tap', 'nav-wordle', 'nav-blackjack', 'nav-cribbage', 'ui-soft', 'chime', 'sparkle', 'win', 'singing-bowl', 'key-1', 'key-2', 'key-3', 'key-4', 'key-5', 'pen-stroke', 'card-deal', 'card-flip', 'chip', 'peg',
     'burn', 'stone-hold', 'lighter-open', 'lighter-light', 'lighter-close', 'lighter-flick2', 'lighter-flick4', 'lighter-flick5', 'paper-magic', 'paper-rustle', 'moon-open',
     'stone-clear-quartz', 'stone-rose-quartz', 'stone-amethyst', 'stone-citrine', 'stone-black-tourmaline', 'stone-green-aventurine',
     'stone-tigers-eye', 'stone-carnelian', 'stone-lapis-lazuli', 'stone-moonstone', 'stone-smoky-quartz', 'stone-hematite', 'stone-selenite',
@@ -65,6 +65,13 @@
     get vol() { return vol; },
     setVol(v) { vol = v; B.Store.set('soundVol', v); if (master) master.gain.value = 0.7 * v; },
     tap() { if (sample('ui-tap')) return; noise({ dur: 0.04, vol: 0.12, freq: 3200, q: 0.8 }); },
+    // opening a game has its own sound: a card laid on the table, a peg pressed into the board
+    nav(view) {
+      const f = { wordle: 'nav-wordle', blackjack: 'nav-blackjack', cribbage: 'nav-cribbage' }[view];
+      if (view === 'writing') return;
+      if (f && sample(f)) return;
+      this.tap();
+    },
     // typing in the word games: soft kalimba notes on a pentatonic scale, wandering by a step or two so it never repeats
     key() {
       kNote = Math.max(1, Math.min(5, kNote + [-2, -1, 1, 1, 2][Math.floor(Math.random() * 5)]));
