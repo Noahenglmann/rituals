@@ -203,6 +203,7 @@
   }
   // The line that writes itself onto a blank page when she sits down to it. A different one each time.
   const HINTS = [
+    'Don’t edit while you write.',
     'Don’t think. Just write.',
     'Write first. Edit later. Or never.',
     'It doesn’t have to be good. It just has to be written.',
@@ -387,7 +388,7 @@
   function ear(say) {
     const n = say.length;
     const letters = [...say].map((c, k) => `<span style="--k:${n - 1 - k}">${c === ' ' ? '&nbsp;' : esc(c)}</span>`).join('');
-    return `<button class="dog-ear" title="${esc(say)}" aria-label="${esc(say)}"><span class="de-flap"><span class="de-paper"></span></span></button><div class="de-say" aria-hidden="true">${letters}</div>`;
+    return `<button class="dog-ear" title="${esc(say)}" aria-label="${esc(say)}"><span class="de-flap"><span class="de-paper"><span class="de-img"></span></span></span></button><div class="de-say" aria-hidden="true">${letters}</div>`;
   }
   function sheetEl(i, front, back, placeholder) {
     const d = document.createElement('div'); d.className = 'sheet';
@@ -689,13 +690,12 @@
     const rail = el.querySelector('#wrRail'); if (rail) document.body.appendChild(rail);
     document.body.classList.add('zen');
     Sky.pause(true); // nothing moves behind the page while she writes
-    // tonight's moon in its full glory on the left, painted once
+    // tonight's moon, small and quiet in the top left corner; it comes into full colour when the mouse finds it
     const room = (innerWidth - 760) / 2;
-    if (window.Moon && Moon.still && room > 200) {
-      const css = Math.round(Math.min(innerHeight * 0.66, room - 44, 760));
+    if (window.Moon && Moon.still && room > 150) {
+      const css = Math.round(Math.min(150, room - 40));
       const zm = document.createElement('div'); zm.className = 'zen-moon';
       zm.innerHTML = '<canvas></canvas>';
-      zm.style.left = Math.max(22, (room - css) / 2 - 10) + 'px';
       document.body.appendChild(zm);
       Moon.still(zm.querySelector('canvas'), css);
     }
@@ -866,6 +866,9 @@
     if (noWords) why = '';
     // Zoom out until every page fits on the screen, side by side when there are several,
     // leaving room above for her intention and to the right for the lighter.
+    // the little folded corners smooth themselves out first, so the pages go to the fire whole
+    document.body.classList.add('unfolding');
+    await new Promise((r2) => setTimeout(r2, 520));
     const sr = sheets.map((s) => s.getBoundingClientRect());
     const w0 = sr[0].width, h0 = sr[0].height, n = sheets.length, gap = 26;
     const top = why ? 128 : 56, bot = 44, left = 48, right = Math.min(300, innerWidth * 0.24);
@@ -915,6 +918,7 @@
     });
     ta.style.visibility = 'hidden';
     document.body.classList.add('burn-focus');
+    document.body.classList.remove('unfolding');
     await new Promise((r2) => requestAnimationFrame(() => requestAnimationFrame(r2)));
     await new Promise((r2) => setTimeout(r2, 120));
     if (intent) intent.classList.add('show');
