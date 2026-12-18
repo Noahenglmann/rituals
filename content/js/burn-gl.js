@@ -92,6 +92,31 @@ void main() {
   gl_FragColor = vec4(outc, outa);
 }`;
 
+  // The glass page turning into paper: a warm light sweeps out from the middle, the glass gives way
+  // to the sheet behind it. One pass on the GPU, so it is smooth even on Intel graphics.
+  const PIN_FS = `precision mediump float;
+uniform sampler2D uGlass, uPaper, uNoise;
+uniform vec2 uRes; uniform vec4 uRect; uniform float uK, uScale;
+varying vec2 vPx;
+float nz(vec2 p) { return texture2D(uNoise, p * 0.00390625).r; }
+void main() {
+  vec2 px = vPx / uScale;
+  vec2 lp = px - uRect.xy, uv = lp / uRect.zw;
+  if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) { gl_FragColor = vec4(0.0); return; }
+  vec2 o = uRect.zw * vec2(0.5, 0.42);
+  float far = length(vec2(max(o.x, uRect.z - o.x), max(o.y, uRect.w - o.y)) * vec2(1.0, 1.15));
+  float thr = length((lp - o) * vec2(1.0, 1.15)) / far * 0.8 + (nz(lp / 90.0 + 11.0) * 0.6 + nz(lp / 40.0 + 37.0) * 0.4) * 0.22;
+  float k = uK, t = -0.06 + 1.2 * (k * k * (3.0 - 2.0 * k));
+  float d = thr - t;
+  float pa = 1.0 - smoothstep(0.0, 0.04, d);
+  float s = max(0.0, 1.0 - abs(d - 0.005) / 0.055); s = d > -0.05 && d < 0.06 ? s * s : 0.0;
+  vec4 g = texture2D(uGlass, uv); g.rgb *= g.a; g *= max(0.0, 1.0 - k * 1.3);
+  vec4 p = texture2D(uPaper, uv); p.rgb *= p.a; p *= pa;
+  vec4 c = p + g * (1.0 - p.a);
+  c.rgb += vec3(1.0, 0.84, 0.63) * s * 0.37 * max(p.a, 0.4);
+  gl_FragColor = c;
+}`;
+
   const PVS = `attribute vec4 aP; attribute vec2 aL; uniform vec2 uRes; uniform float uScale; varying vec2 vL; varying float vK;
 void main(){ vec2 q = aP.xy * uScale / uRes; gl_Position = vec4(q.x * 2.0 - 1.0, 1.0 - q.y * 2.0, 0.0, 1.0); gl_PointSize = aP.z * uScale; vL = aL; vK = aP.w; }`;
   const PFS = `precision mediump float; varying vec2 vL; varying float vK;
@@ -126,14 +151,41 @@ void main(){
   }
 
   // When each spot of the page catches (0 first, 1 last), plus where the paper is.
-  function burnMap(W, H, paper, rand, fbm, ignite) {
+  // The slow part (the noise that makes the front wander) does not depend on where she lights it,
+  // so it is worked out in small slices while she opens the lighter; lighting it is then instant.
+  function burnField(W, H, paper, rand, fbm) {
     const C = 3, fw = Math.ceil(W / C), fh = Math.ceil(H / C);
-    // the paper's own shape (its deckled edge), sampled down to the map's size
     const mc = document.createElement('canvas'); mc.width = fw; mc.height = fh;
-    const mx = mc.getContext('2d'); mx.drawImage(paper, 0, 0, fw, fh);
+    const mx = mc.getContext('2d', { willReadFrequently: true }); mx.drawImage(paper, 0, 0, fw, fh);
     const alpha = mx.getImageData(0, 0, fw, fh).data;
+    const S = Math.max(W, H);
+    const warp = 0.06 + rand() * 0.1, sc = 2.2 + rand() * 2.5, finger = 0.12 + rand() * 0.14;
+    const ox = rand() * 200, oy = rand() * 200;
+    const QX = new Float32Array(fw * fh), QY = new Float32Array(fw * fh), N = new Float32Array(fw * fh);
+    let j = 0;
+    const f = { C, fw, fh, S, alpha, QX, QY, N, done: false };
+    // works for about `ms` and returns true when everything is ready
+    f.work = (ms) => {
+      const end = performance.now() + ms;
+      while (j < fh) {
+        for (let i = 0; i < fw; i++) {
+          const x = i * C, y = j * C, u = x / S, v = y / S, k = j * fw + i;
+          QX[k] = x + (fbm(u * sc + ox, v * sc + oy) - 0.5) * warp * S * 2;
+          QY[k] = y + (fbm(u * sc + oy + 31, v * sc + ox + 17) - 0.5) * warp * S * 2;
+          N[k] = (fbm(u * 9 + ox, v * 9 + oy) - 0.5) * finger + (fbm(u * 30, v * 30) - 0.5) * 0.03;
+        }
+        j++;
+        if (performance.now() > end) break;
+      }
+      return (f.done = j >= fh);
+    };
+    return f;
+  }
+  function burnMap(W, H, fld, rand, ignite) {
+    while (!fld.work(1e9));
+    const { C, fw, fh, S, alpha, QX, QY, N } = fld;
     // where it catches: one to three spots, usually low down or at an edge, a little apart in time
-    const S = Math.max(W, H), pts = [];
+    const pts = [];
     const nIgn = ignite ? (rand() < 0.25 ? 2 : 1) : 1 + Math.floor(rand() * rand() * 3.2);
     if (ignite) pts.push({ x: ignite.x, y: ignite.y, delay: 0 });
     for (let i = pts.length; i < nIgn; i++) {
@@ -145,24 +197,20 @@ void main(){
       else { x = 0.25 + rand() * 0.5; y = 0.3 + rand() * 0.5; }                         // a spark lands in the middle
       pts.push({ x: x * W, y: y * H, delay: i === 0 ? 0 : (ignite ? 0.3 : 0.12) + rand() * 0.25 });
     }
-    const warp = 0.06 + rand() * 0.1, sc = 2.2 + rand() * 2.5, finger = 0.12 + rand() * 0.14;
-    const upFast = 0.6 + rand() * 0.15, ox = rand() * 200, oy = rand() * 200;
+    const upFast = 0.6 + rand() * 0.15;
     const F = new Float32Array(fw * fh);
     let max = 0, min = 1e9;
-    for (let j = 0; j < fh; j++) for (let i = 0; i < fw; i++) {
-      const x = i * C, y = j * C, u = x / S, v = y / S;
-      // bend space with noise so the front wanders and sends out fingers
-      const qx = x + (fbm(u * sc + ox, v * sc + oy) - 0.5) * warp * S * 2;
-      const qy = y + (fbm(u * sc + oy + 31, v * sc + ox + 17) - 0.5) * warp * S * 2;
+    for (let k = 0; k < F.length; k++) {
+      const qx = QX[k], qy = QY[k];
       let best = 1e9;
       for (const p of pts) {
         const dy = qy - p.y, dx = qx - p.x;
         const dd = Math.hypot(dx, dy * (dy < 0 ? upFast : 1.35)) / S + p.delay;   // fire climbs faster than it falls
         if (dd < best) best = dd;
       }
-      const f = best + (fbm(u * 9 + ox, v * 9 + oy) - 0.5) * finger + (fbm(u * 30, v * 30) - 0.5) * 0.03;
-      F[j * fw + i] = f;
-      if (alpha[(j * fw + i) * 4 + 3] > 20) { if (f < min) min = f; }
+      const f = best + N[k];
+      F[k] = f;
+      if (alpha[k * 4 + 3] > 20 && f < min) min = f;
     }
     // scale so the last few percent of the page catch together at 1 (no long wait for one stubborn corner)
     { const v = []; for (let k = 0; k < F.length; k += 7) if (alpha[k * 4 + 3] > 20) v.push(F[k]); v.sort((a, b) => a - b); max = v[Math.floor(v.length * 0.985)] || 1; }
@@ -178,139 +226,206 @@ void main(){
     return pr;
   }
 
-  // opts: rect (page rect on screen), paper (canvas, device px), dpr, light (element whose opacity follows the fire),
-  // alive() -> false to stop early, transform (css transform to match the paper), duration (ms of spreading fire)
-  function run(opts) {
+  // prepare(opts) sets up the page's GPU canvas ahead of time: shaders compiled and warmed, textures
+  // uploaded, the slow part of the burn map worked out in slices. It then shows the glass page turning
+  // into paper (paperIn), and start() lights it without a hitch.
+  // opts: rect (page rect on screen), paper (canvas, device px), dpr.
+  // start opts: light (element whose opacity follows the fire), alive() -> false to stop early,
+  // ignite {x, y} (where she lit it), ash (an ashField), duration (ms of spreading fire)
+  function prepare(opts) {
     const { rect, paper } = opts;
     const W = Math.round(rect.width), H = Math.round(rect.height);
     const PAD = { l: 60, r: 60, t: 170, b: 30 };
     const CW = W + PAD.l + PAD.r, CH = H + PAD.t + PAD.b;
     const cv = document.createElement('canvas');
     cv.className = 'burn-canvas';
-    Object.assign(cv.style, { left: (rect.left - PAD.l) + 'px', top: (rect.top - PAD.t) + 'px', width: CW + 'px', height: CH + 'px' });
-    if (opts.transform) { cv.style.transform = opts.transform; cv.style.transformOrigin = `${PAD.l + W / 2}px ${PAD.t + H / 2}px`; }
+    Object.assign(cv.style, { left: (rect.left - PAD.l) + 'px', top: (rect.top - PAD.t) + 'px', width: CW + 'px', height: CH + 'px', transformOrigin: `${PAD.l + W / 2}px ${PAD.t + H / 2}px` });
+    if (opts.transform) cv.style.transform = opts.transform;
     const gl = cv.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false, powerPreference: 'default' });
     if (!gl) return null;
-    let scale = Math.min(opts.dpr || 1, 1.5, Math.sqrt(1.4e6 / (CW * CH)));
+    // keep the frame well inside 16 ms on Intel graphics: about a million pixels at most
+    let scale = Math.min(opts.dpr || 1, 1.5, Math.sqrt(1.1e6 / (CW * CH)));
     const size = () => { cv.width = Math.round(CW * scale); cv.height = Math.round(CH * scale); gl.viewport(0, 0, cv.width, cv.height); };
-    let prog, pprog;
-    try { prog = compile(gl, VS, FS); pprog = compile(gl, PVS, PFS); } catch (e) { console.warn('burn shader', e); return null; }
+    let prog, pprog, iprog;
+    try { prog = compile(gl, VS, FS); pprog = compile(gl, PVS, PFS); iprog = compile(gl, VS, PIN_FS); } catch (e) { console.warn('burn shader', e); return null; }
     size();
 
     const seed = (Math.random() * 4294967295) >>> 0, rand = rng(seed);
     const { P, fbm } = vnoise(rand);
-    const map = burnMap(W, H, paper, rand, fbm, opts.ignite);
+    const fld = burnField(W, H, paper, rand, fbm);
 
     const tex = (unit, filter, wrap) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filter); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filter);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wrap); return t; };
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
     // 0: the paper
     tex(0, gl.LINEAR, gl.CLAMP_TO_EDGE);
-    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, paper);
-    // 1: the burn map (float when the GPU allows it, otherwise 8-bit)
-    tex(1, gl.LINEAR, gl.CLAMP_TO_EDGE);
+    // 1: the burn map (float when the GPU allows it, otherwise 8-bit). Until it is lit: nothing burns.
+    const fieldTex = tex(1, gl.LINEAR, gl.CLAMP_TO_EDGE);
     const fl = gl.getExtension('OES_texture_float') && gl.getExtension('OES_texture_float_linear');
-    if (fl) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, map.fw, map.fh, 0, gl.RGBA, gl.FLOAT, map.R);
-    else { const b = new Uint8Array(map.R.length); for (let i = 0; i < b.length; i++) b[i] = Math.round(map.R[i] * 255); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, map.fw, map.fh, 0, gl.RGBA, gl.UNSIGNED_BYTE, b); }
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([255, 255, 0, 255]));
     // 2: tiling noise
     tex(2, gl.LINEAR, gl.REPEAT);
     { const b = new Uint8Array(256 * 256 * 4); for (let i = 0; i < P.length; i++) b[i * 4] = b[i * 4 + 1] = b[i * 4 + 2] = Math.round(P[i] * 255);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 256, 256, 0, gl.RGBA, gl.UNSIGNED_BYTE, b); }
+    // 3: the glass page, for the turn into paper
+    const glassTex = tex(3, gl.LINEAR, gl.CLAMP_TO_EDGE);
+    if (opts.glass) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, opts.glass);
 
     const quad = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, quad);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const U = {}; ['uPaper', 'uField', 'uNoise', 'uRes', 'uRect', 'uT', 'uTime', 'uChar', 'uWind', 'uScale'].forEach((n) => { U[n] = gl.getUniformLocation(prog, n); });
+    const IU = {}; ['uGlass', 'uPaper', 'uNoise', 'uRes', 'uRect', 'uK', 'uScale'].forEach((n) => { IU[n] = gl.getUniformLocation(iprog, n); });
     const PU = { uRes: gl.getUniformLocation(pprog, 'uRes'), uScale: gl.getUniformLocation(pprog, 'uScale') };
-    const aPos = gl.getAttribLocation(prog, 'p'), aP = gl.getAttribLocation(pprog, 'aP'), aL = gl.getAttribLocation(pprog, 'aL');
+    const aPos = gl.getAttribLocation(prog, 'p'), aIPos = gl.getAttribLocation(iprog, 'p'), aP = gl.getAttribLocation(pprog, 'aP'), aL = gl.getAttribLocation(pprog, 'aL');
     const MAXP = 700, pdata = new Float32Array(MAXP * 6), pbuf = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, pbuf); gl.bufferData(gl.ARRAY_BUFFER, pdata.byteLength, gl.DYNAMIC_DRAW);
-
     const wind = (rand() - 0.5) * 0.5, charW = 0.09 + rand() * 0.05;
-    const SPREAD = opts.duration || 25500, TAIL = 1800;
-    document.body.appendChild(cv);
 
-    const parts = [];
-    const cellF = (i) => map.R[i * 4], cellM = (i) => map.R[i * 4 + 1];
-    const nCells = map.fw * map.fh;
-    let t0 = 0, endAt = 0, last = 0, slow = 0, frames = 0, stopped = false;
-    return {
-      canvas: cv,
-      done: new Promise((res) => {
-        const frame = (now) => {
-          if (stopped) return res(false);
-          if (opts.alive && !opts.alive()) { stopped = true; return res(false); }
-          if (!t0) { t0 = now; last = now; }
-          const s = now - t0, dt = Math.min(0.05, (now - last) / 1000); last = now;
-          // keep it smooth: if frames run long, draw at a lower resolution
-          frames++; if (frames > 20) { if (dt > 0.024) slow++; else slow = Math.max(0, slow - 1); if (slow > 12 && scale > 0.7) { scale *= 0.8; size(); slow = 0; } }
-          const u = s / SPREAD;
-          const T = -0.012 + 1.22 * (0.45 * u + 0.55 * u * u);      // slow to catch, then it takes hold
-          // sparks from the burning edge, ash from char breaking away
-          let onEdge = 0;
-          for (let k = 0; k < 90; k++) {
-            const i = (Math.random() * nCells) | 0; if (cellM(i) < 0.5) continue;
-            const d = cellF(i) - T;
-            const x = (i % map.fw) * map.C + PAD.l, y = ((i / map.fw) | 0) * map.C + PAD.t;
-            if (Math.abs(d) < 0.012) {
-              onEdge++;
-              if (parts.length < MAXP && Math.random() < 0.35) parts.push({ x, y, vx: (Math.random() - 0.5) * 30 + wind * 60, vy: -(20 + Math.random() * 60), life: 1, dec: 0.35 + Math.random() * 0.6, sz: 2 + Math.random() * 2.6, k: 0, rot: 0, w: 0 });
-            } else if (d < -charW * 0.85 && d > -charW * 1.05 && Math.random() < (opts.ash ? 0.14 : 0.09)) {
-              const vx = (Math.random() - 0.5) * 14 + wind * 30, vy = -(8 + Math.random() * 26);
-              if (opts.ash) opts.ash.add(rect.left - PAD.l + x, rect.top - PAD.t + y, vx, vy);
-              else if (parts.length < MAXP) parts.push({ x, y, vx, vy, life: 1, dec: 0.18 + Math.random() * 0.25, sz: 4 + Math.random() * 7, k: 1, rot: Math.random() * 6.28, w: (Math.random() - 0.5) * 4 });
-            }
-          }
-          let n = 0;
-          for (let i = parts.length - 1; i >= 0; i--) {
-            const p = parts[i];
-            p.life -= p.dec * dt; if (p.life <= 0 || p.y < -20) { parts.splice(i, 1); continue; }
-            const tw = Math.sin(now / 260 + p.x * 0.05) * (p.k ? 10 : 22);
-            p.vy -= (p.k ? 6 : 34) * dt; p.vx += (tw + wind * 20) * dt;
-            if (p.k) p.vy += Math.max(0, 1 - p.life * 1.6) * 30 * dt;   // old ash starts to fall
-            p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.w * dt;
-          }
-          // ash first (normal blend), sparks on top (light)
-          const ordered = parts.slice().sort((a, b) => b.k - a.k);
-          for (const p of ordered) { const o = n * 6; pdata[o] = p.x; pdata[o + 1] = p.y; pdata[o + 2] = p.sz * (p.k ? 1 : 0.6 + p.life * 0.6); pdata[o + 3] = p.k; pdata[o + 4] = p.life; pdata[o + 5] = p.rot; n++; }
-          const nAsh = parts.filter((p) => p.k).length;
-
-          gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-          gl.useProgram(prog); gl.disable(gl.BLEND);
-          gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.enableVertexAttribArray(aPos); gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
-          gl.uniform1i(U.uPaper, 0); gl.uniform1i(U.uField, 1); gl.uniform1i(U.uNoise, 2);
-          gl.uniform2f(U.uRes, cv.width, cv.height); gl.uniform4f(U.uRect, PAD.l, PAD.t, W, H);
-          gl.uniform1f(U.uT, T); gl.uniform1f(U.uTime, s / 1000); gl.uniform1f(U.uChar, charW); gl.uniform1f(U.uWind, wind); gl.uniform1f(U.uScale, cv.width / CW);
-          gl.drawArrays(gl.TRIANGLES, 0, 3);
-          gl.disableVertexAttribArray(aPos);
-          if (n) {
-            gl.useProgram(pprog); gl.enable(gl.BLEND);
-            gl.bindBuffer(gl.ARRAY_BUFFER, pbuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, pdata.subarray(0, n * 6));
-            gl.enableVertexAttribArray(aP); gl.vertexAttribPointer(aP, 4, gl.FLOAT, false, 24, 0);
-            gl.enableVertexAttribArray(aL); gl.vertexAttribPointer(aL, 2, gl.FLOAT, false, 24, 16);
-            gl.uniform2f(PU.uRes, cv.width, cv.height); gl.uniform1f(PU.uScale, cv.width / CW);
-            gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-            if (nAsh) gl.drawArrays(gl.POINTS, 0, nAsh);
-            gl.blendFunc(gl.ONE, gl.ONE);
-            if (n > nAsh) gl.drawArrays(gl.POINTS, nAsh, n - nAsh);
-            gl.disableVertexAttribArray(aP); gl.disableVertexAttribArray(aL);
-          }
-          if (opts.light) opts.light.style.opacity = Math.min(1, onEdge / 9) * (0.75 + Math.random() * 0.25);
-          if (T > 1 + charW * 1.45 + 0.04 && !endAt) endAt = s;
-          if (!endAt || s < endAt + TAIL) requestAnimationFrame(frame); else res(true);
-        };
-        requestAnimationFrame(frame);
-      }),
-      stop() { stopped = true; },
-      dispose() { const ext = gl.getExtension('WEBGL_lose_context'); cv.remove(); if (ext) ext.loseContext(); },
+    const drawIn = (k) => {
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.useProgram(iprog); gl.disable(gl.BLEND);
+      gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.enableVertexAttribArray(aIPos); gl.vertexAttribPointer(aIPos, 2, gl.FLOAT, false, 0, 0);
+      gl.uniform1i(IU.uGlass, 3); gl.uniform1i(IU.uPaper, 0); gl.uniform1i(IU.uNoise, 2);
+      gl.uniform2f(IU.uRes, cv.width, cv.height); gl.uniform4f(IU.uRect, PAD.l, PAD.t, W, H);
+      gl.uniform1f(IU.uK, k); gl.uniform1f(IU.uScale, cv.width / CW);
+      gl.drawArrays(gl.TRIANGLES, 0, 3); gl.disableVertexAttribArray(aIPos);
     };
+    const drawBurn = (T, time) => {
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.useProgram(prog); gl.disable(gl.BLEND);
+      gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.enableVertexAttribArray(aPos); gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+      gl.uniform1i(U.uPaper, 0); gl.uniform1i(U.uField, 1); gl.uniform1i(U.uNoise, 2);
+      gl.uniform2f(U.uRes, cv.width, cv.height); gl.uniform4f(U.uRect, PAD.l, PAD.t, W, H);
+      gl.uniform1f(U.uT, T); gl.uniform1f(U.uTime, time); gl.uniform1f(U.uChar, charW); gl.uniform1f(U.uWind, wind); gl.uniform1f(U.uScale, cv.width / CW);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.disableVertexAttribArray(aPos);
+    };
+    // warm the burn shader now (drivers finish compiling on first use), then show the glass page
+    drawBurn(-1, 0); drawIn(0);
+    document.body.appendChild(cv);
+    // the noise for the burn map, a few milliseconds each frame
+    let pump = 0;
+    const work = () => { if (!fld.work(4)) pump = requestAnimationFrame(work); };
+    pump = requestAnimationFrame(work);
+
+    let disposed = false;
+    const dispose = () => { if (disposed) return; disposed = true; cancelAnimationFrame(pump); const ext = gl.getExtension('WEBGL_lose_context'); cv.remove(); if (ext) ext.loseContext(); };
+
+    // the glass page becomes the sheet of paper, settling as if laid on a table
+    function paperIn(ms = 1500) {
+      cv.animate([
+        { transform: 'perspective(1400px) rotateX(0deg) scale(1)', offset: 0 },
+        { transform: 'perspective(1400px) rotateX(7deg) translateY(-6px) scale(0.985)', offset: 0.45 },
+        { transform: 'perspective(1400px) rotateX(0deg) rotate(-0.6deg) scale(0.99)', offset: 1 },
+      ], { duration: ms + 200, easing: 'cubic-bezier(.3,.7,.2,1)', fill: 'forwards' });
+      return new Promise((res) => {
+        let t0 = 0;
+        const step = (now) => {
+          if (disposed) return res();
+          if (!t0) t0 = now;
+          const k = Math.min(1, (now - t0) / ms);
+          drawIn(k);
+          if (k < 1) requestAnimationFrame(step);
+          else { gl.deleteTexture(glassTex); res(); }
+        };
+        requestAnimationFrame(step);
+      });
+    }
+
+    function start(o = {}) {
+      const map = burnMap(W, H, fld, rand, o.ignite);
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, fieldTex);
+      if (fl) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, map.fw, map.fh, 0, gl.RGBA, gl.FLOAT, map.R);
+      else { const b = new Uint8Array(map.R.length); for (let i = 0; i < b.length; i++) b[i] = Math.round(map.R[i] * 255); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, map.fw, map.fh, 0, gl.RGBA, gl.UNSIGNED_BYTE, b); }
+      const SPREAD = o.duration || 25500, TAIL = 1800;
+      const parts = [];
+      const cellF = (i) => map.R[i * 4], cellM = (i) => map.R[i * 4 + 1];
+      const nCells = map.fw * map.fh;
+      let t0 = 0, endAt = 0, last = 0, frames = 0, stopped = false;
+      const recent = [];
+      return {
+        canvas: cv,
+        done: new Promise((res) => {
+          const frame = (now) => {
+            if (stopped || disposed) return res(false);
+            if (o.alive && !o.alive()) { stopped = true; return res(false); }
+            if (!t0) { t0 = now; last = now; }
+            const s = now - t0, dt = Math.min(0.05, (now - last) / 1000); last = now;
+            // keep it smooth: when frames start to miss 60 fps, draw at a lower resolution
+            frames++;
+            if (frames > 10) {
+              recent.push(dt > 0.0205 ? 1 : 0); if (recent.length > 40) recent.shift();
+              if (recent.length >= 20 && recent.reduce((a, b) => a + b, 0) > 6 && scale > 0.6) { scale *= 0.85; size(); recent.length = 0; }
+            }
+            const u = s / SPREAD;
+            const T = -0.012 + 1.22 * (0.45 * u + 0.55 * u * u);      // slow to catch, then it takes hold
+            // sparks from the burning edge, ash from char breaking away
+            let onEdge = 0;
+            for (let k = 0; k < 90; k++) {
+              const i = (Math.random() * nCells) | 0; if (cellM(i) < 0.5) continue;
+              const d = cellF(i) - T;
+              const x = (i % map.fw) * map.C + PAD.l, y = ((i / map.fw) | 0) * map.C + PAD.t;
+              if (Math.abs(d) < 0.012) {
+                onEdge++;
+                if (parts.length < MAXP && Math.random() < 0.35) parts.push({ x, y, vx: (Math.random() - 0.5) * 30 + wind * 60, vy: -(20 + Math.random() * 60), life: 1, dec: 0.35 + Math.random() * 0.6, sz: 2 + Math.random() * 2.6, k: 0, rot: 0, w: 0 });
+              } else if (d < -charW * 0.85 && d > -charW * 1.05 && Math.random() < (o.ash ? 0.14 : 0.09)) {
+                const vx = (Math.random() - 0.5) * 14 + wind * 30, vy = -(8 + Math.random() * 26);
+                if (o.ash) o.ash.add(rect.left - PAD.l + x, rect.top - PAD.t + y, vx, vy);
+                else if (parts.length < MAXP) parts.push({ x, y, vx, vy, life: 1, dec: 0.18 + Math.random() * 0.25, sz: 4 + Math.random() * 7, k: 1, rot: Math.random() * 6.28, w: (Math.random() - 0.5) * 4 });
+              }
+            }
+            let n = 0, nAsh = 0;
+            for (let i = parts.length - 1; i >= 0; i--) {
+              const p = parts[i];
+              p.life -= p.dec * dt; if (p.life <= 0 || p.y < -20) { parts.splice(i, 1); continue; }
+              const tw = Math.sin(now / 260 + p.x * 0.05) * (p.k ? 10 : 22);
+              p.vy -= (p.k ? 6 : 34) * dt; p.vx += (tw + wind * 20) * dt;
+              if (p.k) p.vy += Math.max(0, 1 - p.life * 1.6) * 30 * dt;   // old ash starts to fall
+              p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.w * dt;
+              if (p.k) nAsh++;
+            }
+            // ash first (normal blend), sparks on top (light)
+            for (let pass = 1; pass >= 0; pass--) for (const p of parts) if (p.k === pass) {
+              const q = n * 6; pdata[q] = p.x; pdata[q + 1] = p.y; pdata[q + 2] = p.sz * (p.k ? 1 : 0.6 + p.life * 0.6); pdata[q + 3] = p.k; pdata[q + 4] = p.life; pdata[q + 5] = p.rot; n++;
+            }
+            drawBurn(T, s / 1000);
+            if (n) {
+              gl.useProgram(pprog); gl.enable(gl.BLEND);
+              gl.bindBuffer(gl.ARRAY_BUFFER, pbuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, pdata.subarray(0, n * 6));
+              gl.enableVertexAttribArray(aP); gl.vertexAttribPointer(aP, 4, gl.FLOAT, false, 24, 0);
+              gl.enableVertexAttribArray(aL); gl.vertexAttribPointer(aL, 2, gl.FLOAT, false, 24, 16);
+              gl.uniform2f(PU.uRes, cv.width, cv.height); gl.uniform1f(PU.uScale, cv.width / CW);
+              gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+              if (nAsh) gl.drawArrays(gl.POINTS, 0, nAsh);
+              gl.blendFunc(gl.ONE, gl.ONE);
+              if (n > nAsh) gl.drawArrays(gl.POINTS, nAsh, n - nAsh);
+              gl.disableVertexAttribArray(aP); gl.disableVertexAttribArray(aL);
+            }
+            if (o.light) o.light.style.opacity = (Math.min(1, onEdge / 9) * (0.75 + Math.random() * 0.25)).toFixed(2);
+            if (T > 1 + charW * 1.45 + 0.04 && !endAt) endAt = s;
+            if (!endAt || s < endAt + TAIL) requestAnimationFrame(frame); else res(true);
+          };
+          requestAnimationFrame(frame);
+        }),
+        stop() { stopped = true; },
+        dispose,
+      };
+    }
+    return { canvas: cv, paperIn, start, dispose };
+  }
+  // all in one, for a page that is already paper
+  function run(opts) {
+    const pr = prepare(opts); if (!pr) return null;
+    return pr.start(opts);
   }
 
   // Ash that stays in the air after the burn. It drifts on its own, and moving the mouse through it
   // blows it around. Drawn with plain 2D canvas: a few hundred small flakes is light work.
   function ashField() {
     const cv = document.createElement('canvas'); cv.className = 'ash-field';
-    const dpr = Math.min(2, devicePixelRatio || 1);
+    const dpr = Math.min(1.5, devicePixelRatio || 1);   // small dark flakes: no need for full retina
     let W = 0, H = 0;
     const size = () => { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px'; };
     size(); addEventListener('resize', size);
@@ -336,6 +451,7 @@ void main(){
       const dt = Math.min(0.05, (now - last) / 1000); last = now;
       if (now - lastMove > 60) { mvx *= 0.85; mvy *= 0.85; }
       if (fading) fade = Math.max(0, fade - dt / 3.5);
+      if (!flakes.length && !fading) { raf = requestAnimationFrame(step); return; }
       cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H);
       const t = now / 1000, R = 150;
       for (const f of flakes) {
@@ -385,5 +501,5 @@ void main(){
     return api;
   }
 
-  window.BurnGL = { run, ashField };
+  window.BurnGL = { prepare, run, ashField };
 })();

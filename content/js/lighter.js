@@ -1,80 +1,31 @@
-// The lighter for the burn ritual: a brushed-chrome flip-top lighter with "Bubsy" engraved on it.
+// The lighter for the burn ritual: a deep green and brass flip-top lighter with "Bubsy" on it.
 // She clicks it to flip the lid open, then clicks to strike the wheel. It takes a few tries to catch
 // (a different number each time). The flame is drawn live on the graphics chip, so it never loops.
 // Once lit, it carries its flame to the bottom of the page and sets it alight there.
 (function () {
   'use strict';
 
-  const SVG = `
-<svg class="lt-svg" viewBox="0 0 120 200" width="120" height="200" aria-hidden="true">
-  <defs>
-    <linearGradient id="ltChrome" x1="0" x2="1" y1="0" y2="0">
-      <stop offset="0" stop-color="#5b6166"/><stop offset="0.07" stop-color="#a9afb4"/><stop offset="0.17" stop-color="#eef1f3"/>
-      <stop offset="0.27" stop-color="#c3c8cc"/><stop offset="0.42" stop-color="#8d9398"/><stop offset="0.58" stop-color="#dfe3e6"/>
-      <stop offset="0.7" stop-color="#f7f9fa"/><stop offset="0.8" stop-color="#a2a8ad"/><stop offset="0.93" stop-color="#6d7378"/><stop offset="1" stop-color="#4a4f53"/>
-    </linearGradient>
-    <linearGradient id="ltInsert" x1="0" x2="1" y1="0" y2="0">
-      <stop offset="0" stop-color="#4c5156"/><stop offset="0.2" stop-color="#b7bcc0"/><stop offset="0.45" stop-color="#7c8287"/>
-      <stop offset="0.7" stop-color="#d2d6d9"/><stop offset="1" stop-color="#4f5459"/>
-    </linearGradient>
-    <linearGradient id="ltShade" x1="0" x2="0" y1="0" y2="1">
-      <stop offset="0" stop-color="#fff" stop-opacity="0.35"/><stop offset="0.12" stop-color="#fff" stop-opacity="0"/>
-      <stop offset="0.85" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.35"/>
-    </linearGradient>
-    <linearGradient id="ltWarm" x1="0" x2="0" y1="0" y2="1">
-      <stop offset="0" stop-color="#ffb25a" stop-opacity="0.55"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/>
-    </linearGradient>
-    <filter id="ltBrush" x="0" y="0" width="1" height="1">
-      <feTurbulence type="fractalNoise" baseFrequency="0.9 0.012" numOctaves="2" seed="7" result="t"/>
-      <feColorMatrix in="t" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.22 0" result="w"/>
-      <feComposite in="w" in2="SourceGraphic" operator="in" result="wb"/>
-      <feBlend in="SourceGraphic" in2="wb" mode="screen"/>
-    </filter>
-    <clipPath id="ltWheelClip"><rect x="82" y="47" width="11" height="15" rx="2"/></clipPath>
-  </defs>
-  <ellipse cx="60" cy="194" rx="44" ry="5" fill="#000" opacity="0.35"/>
-  <!-- the chimney insert, seen once the lid is open -->
-  <g class="lt-insert">
-    <rect x="30" y="44" width="50" height="40" rx="2" fill="url(#ltInsert)"/>
-    <g fill="#16181a" opacity="0.9">
-      <circle cx="37" cy="55" r="2.6"/><circle cx="46" cy="55" r="2.6"/><circle cx="64" cy="55" r="2.6"/><circle cx="73" cy="55" r="2.6"/>
-      <circle cx="37" cy="64" r="2.6"/><circle cx="46" cy="64" r="2.6"/><circle cx="64" cy="64" r="2.6"/><circle cx="73" cy="64" r="2.6"/>
-      <circle cx="37" cy="73" r="2.6"/><circle cx="46" cy="73" r="2.6"/><circle cx="64" cy="73" r="2.6"/><circle cx="73" cy="73" r="2.6"/>
-    </g>
-    <rect x="30" y="44" width="50" height="40" rx="2" fill="url(#ltShade)"/>
-    <rect x="53" y="38" width="5" height="8" rx="2" fill="#3a2f27"/><rect x="53.6" y="38" width="3.6" height="3" rx="1.5" fill="#1d1712"/>
-    <rect x="80" y="44" width="15" height="22" rx="2" fill="url(#ltInsert)"/>
-    <g clip-path="url(#ltWheelClip)"><rect x="82" y="40" width="11" height="40" fill="#3b3f43"/>
-      <g class="lt-teeth" stroke="#c9ced2" stroke-width="0.9" opacity="0.8">
-        <path d="M82 41h11M82 44h11M82 47h11M82 50h11M82 53h11M82 56h11M82 59h11M82 62h11M82 65h11M82 68h11M82 71h11M82 74h11"/>
-      </g></g>
-    <rect x="82" y="47" width="11" height="15" rx="2" fill="url(#ltShade)"/>
-    <circle cx="87.5" cy="54.5" r="1.4" fill="#e8ecee"/>
-  </g>
-  <!-- the case -->
-  <g class="lt-body">
-    <rect x="22" y="84" width="76" height="106" rx="9" fill="url(#ltChrome)" filter="url(#ltBrush)"/>
-    <rect x="22" y="84" width="76" height="106" rx="9" fill="url(#ltShade)"/>
-    <rect x="22.5" y="84.5" width="75" height="105" rx="8.5" fill="none" stroke="#fff" stroke-opacity="0.25"/>
-    <path d="M26 86h68" stroke="#2b2f33" stroke-width="1.2" opacity="0.7"/>
-    <g class="lt-engrave">
-      <path d="M44 117 q16 -6 32 0" fill="none" stroke="#fff" stroke-opacity="0.55" stroke-width="0.7" transform="translate(0 0.7)"/>
-      <path d="M44 117 q16 -6 32 0" fill="none" stroke="#33383c" stroke-opacity="0.7" stroke-width="0.7"/>
-      <text x="60" y="145" text-anchor="middle" class="lt-name lt-name-hi">Bubsy</text>
-      <text x="60" y="144.3" text-anchor="middle" class="lt-name">Bubsy</text>
-      <g transform="translate(60 162)"><path d="M-3 0a3.4 3.4 0 1 0 3.2 -4.6a2.7 2.7 0 1 1 -3.2 4.6z" fill="#2f3438" opacity="0.65"/></g>
-    </g>
-    <rect class="lt-warm" x="22" y="84" width="76" height="60" rx="9" fill="url(#ltWarm)" opacity="0"/>
-  </g>
-  <!-- the lid, hinged at the right -->
-  <g class="lt-lid">
-    <path d="M22 84 V49 a9 9 0 0 1 9 -9 H89 a9 9 0 0 1 9 9 V84 Z" fill="url(#ltChrome)" filter="url(#ltBrush)"/>
-    <path d="M22 84 V49 a9 9 0 0 1 9 -9 H89 a9 9 0 0 1 9 9 V84 Z" fill="url(#ltShade)"/>
-    <path d="M22.5 84 V49 a8.5 8.5 0 0 1 8.5 -8.5 H89 a8.5 8.5 0 0 1 8.5 8.5 V84" fill="none" stroke="#fff" stroke-opacity="0.3"/>
-    <path d="M24 82.6h72" stroke="#1f2326" stroke-width="1.4" opacity="0.8"/>
-    <rect x="96" y="70" width="4" height="16" rx="1.5" fill="#8d9398"/>
-  </g>
-</svg>`;
+  // The lighter is drawn from painted layers (all cut from one 680 x 900 frame, so they line up):
+  // a soft shadow, the wick in its four states, the case with its chimney, the flint wheel, and the lid.
+  const IMG = 'img/lighter/';
+  const ART = `
+<div class="lt-art" aria-hidden="true">
+  <img class="lt-l lt-shadow" src="${IMG}shadow.webp" alt="">
+  <img class="lt-l lt-wick w-fresh" src="${IMG}wick-fresh.webp" alt="">
+  <img class="lt-l lt-wick w-burned" src="${IMG}wick-burned.webp" alt="">
+  <img class="lt-l lt-wick w-lit" src="${IMG}wick-lit.webp" alt="">
+  <img class="lt-l lt-wick w-ember" src="${IMG}wick-ember.webp" alt="">
+  <img class="lt-l lt-body" src="${IMG}body.webp" alt="">
+  <div class="lt-l lt-warm"></div>
+  <img class="lt-l lt-wheel" src="${IMG}wheel.webp" alt="">
+  <img class="lt-l lt-lid" src="${IMG}lid.webp" alt="">
+</div>`;
+  // decode the layers early so the lighter never pops in half drawn
+  let preloaded = false;
+  function preload() {
+    if (preloaded) return; preloaded = true;
+    ['shadow', 'wick-fresh', 'wick-burned', 'wick-lit', 'wick-ember', 'body', 'wheel', 'lid'].forEach((n) => { const i = new Image(); i.src = IMG + n + '.webp'; if (i.decode) i.decode().catch(() => {}); });
+  }
 
   // A lighter flame: a teardrop of glowing soot, white-gold in the heart and orange at its skin, a thin blue
   // ring of burning gas at the root, a darker cone of unburnt gas just over the wick, and a tip that tears
@@ -142,28 +93,34 @@ void main() {
     };
   }
 
-  const S = 1.4;            // drawn size of the lighter
-  const WICK = { x: 55.5 * S, y: 40 * S };
+  const S = 1.55;                          // flame size
+  const K = 0.3;                           // css px per pixel of the painted frame
+  const LW = 680 * K, LH = 900 * K;
+  const WICK = { x: 353 * K, y: 33 * K };  // top of the wick
+  const WHEEL = { x: 566 * K, y: 210 * K };
   const FLAME_W = Math.round(64 * S), FLAME_H = Math.round(108 * S);
 
   // rect: the page on screen. Resolves with where the flame touched the page (page coordinates).
   function run({ rect, alive }) {
     const el = document.createElement('div');
     el.className = 'lighter';
-    el.innerHTML = SVG + `<canvas class="lt-flame"></canvas><canvas class="lt-sparks"></canvas><div class="lt-glow"></div><div class="lt-hint"></div>`;
+    el.innerHTML = ART + `<canvas class="lt-flame"></canvas><canvas class="lt-sparks"></canvas><div class="lt-glow"></div><div class="lt-hint"></div>`;
+    preload();
     el.style.setProperty('--s', S);
+    el.style.width = LW + 'px'; el.style.height = LH + 'px';
+    el.style.setProperty('--wx', WICK.x + 'px'); el.style.setProperty('--wy', WICK.y + 'px');
+    el.dataset.wick = Store().get('wickUsed', false) ? 'burned' : 'fresh';
     document.body.appendChild(el);
     const flameCv = el.querySelector('.lt-flame'), sparkCv = el.querySelector('.lt-sparks'), hint = el.querySelector('.lt-hint');
     const dpr = Math.min(2, devicePixelRatio || 1);
     flameCv.width = FLAME_W * dpr; flameCv.height = FLAME_H * dpr;
     Object.assign(flameCv.style, { width: FLAME_W + 'px', height: FLAME_H + 'px', left: (WICK.x - FLAME_W / 2) + 'px', top: (WICK.y - FLAME_H * 0.93) + 'px' });
     const SP = 240; sparkCv.width = SP * dpr; sparkCv.height = SP * dpr;
-    Object.assign(sparkCv.style, { width: SP + 'px', height: SP + 'px', left: (87 * S - SP / 2) + 'px', top: (48 * S - SP / 2) + 'px' });
+    Object.assign(sparkCv.style, { width: SP + 'px', height: SP + 'px', left: (WHEEL.x - 20 - SP / 2) + 'px', top: (WHEEL.y - 22 - SP / 2) + 'px' });
     const flame = flameGL(flameCv);
     const sx = sparkCv.getContext('2d'); sx.scale(dpr, dpr);
 
     // where it sits: in the middle of the page to start, the flame later reaching the page's lower edge
-    const LW = 120 * S, LH = 200 * S;
     const place = (cx, wickY) => { el.style.left = (cx - WICK.x) + 'px'; el.style.top = (wickY - WICK.y) + 'px'; };
     // it rests to the right of the page
     const restX = Math.min(innerWidth - LW / 2 - 20, rect.right + LW / 2 + 40);
@@ -224,7 +181,7 @@ void main() {
           if (strikes >= needed) {
             Sound.lighterLight(); burst(26);
             setTimeout(() => { target = 1.25; setTimeout(() => { target = 1; }, 260); }, 90);
-            state = 'lit'; say('');
+            state = 'lit'; say(''); setTimeout(() => { el.dataset.wick = 'lit'; }, 90); Store().set('wickUsed', true);
             el.style.cursor = 'default';
             setTimeout(() => { busy = false; resolve(); }, 900);
           } else {
@@ -292,8 +249,12 @@ void main() {
       async away() {
         el.classList.add('leaving');
         el.style.top = (parseFloat(el.style.top) + 70) + 'px';
-        await new Promise((r2) => setTimeout(r2, 1400));
-        Sound.lighterClose(); el.classList.remove('open'); target = 0; I = 0;
+        await new Promise((r2) => setTimeout(r2, 1200));
+        target = 0;                                      // the flame dies down and the wick glows a moment
+        await new Promise((r2) => setTimeout(r2, 260));
+        el.dataset.wick = 'ember';
+        await new Promise((r2) => setTimeout(r2, 520));
+        Sound.lighterClose(); el.classList.remove('open'); I = 0;
         await new Promise((r2) => setTimeout(r2, 500));
         el.classList.add('gone');
         await new Promise((r2) => setTimeout(r2, 1300));
@@ -303,5 +264,6 @@ void main() {
     };
   }
 
-  window.Lighter = { run };
+  const Store = () => (window.B && B.Store) || { get: (k, d) => d, set() {} };
+  window.Lighter = { run, preload };
 })();

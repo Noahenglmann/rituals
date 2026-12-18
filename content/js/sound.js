@@ -34,7 +34,7 @@
   }
   // Recorded sounds: content/sounds/<name>.mp3. Each one that exists replaces the built-in synth version.
   const BUF = {};
-  const FILES = ['ui-tap', 'ui-soft', 'chime', 'sparkle', 'win', 'singing-bowl', 'key-tap', 'card-deal', 'card-flip', 'chip', 'peg',
+  const FILES = ['ui-tap', 'ui-soft', 'chime', 'sparkle', 'win', 'singing-bowl', 'key-1', 'key-2', 'key-3', 'key-4', 'key-5', 'pen-stroke', 'card-deal', 'card-flip', 'chip', 'peg',
     'burn', 'stone-hold', 'lighter-open', 'lighter-light', 'lighter-close', 'lighter-flick2', 'lighter-flick4', 'lighter-flick5', 'paper-magic', 'paper-rustle', 'moon-open',
     'stone-clear-quartz', 'stone-rose-quartz', 'stone-amethyst', 'stone-citrine', 'stone-black-tourmaline', 'stone-green-aventurine',
     'stone-tigers-eye', 'stone-carnelian', 'stone-lapis-lazuli', 'stone-moonstone', 'stone-smoky-quartz', 'stone-hematite', 'stone-selenite',
@@ -56,6 +56,7 @@
     return { src, g, a };
   }
   setTimeout(() => { try { loadSamples(); } catch {} }, 600);
+  let kNote = 3, kLast = 0;
   const PENT = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.5];
   const Sound = {
     get on() { return on; },
@@ -64,7 +65,15 @@
     get vol() { return vol; },
     setVol(v) { vol = v; B.Store.set('soundVol', v); if (master) master.gain.value = 0.7 * v; },
     tap() { if (sample('ui-tap')) return; noise({ dur: 0.04, vol: 0.12, freq: 3200, q: 0.8 }); },
-    key() { if (sample('key-tap')) return; noise({ dur: 0.03, vol: 0.06, freq: 4200, q: 1.2 }); },
+    // typing in the word games: soft kalimba notes on a pentatonic scale, wandering by a step or two so it never repeats
+    key() {
+      kNote = Math.max(1, Math.min(5, kNote + [-2, -1, 1, 1, 2][Math.floor(Math.random() * 5)]));
+      if (kNote === kLast && kNote < 5) kNote++;
+      kLast = kNote;
+      if (sample('key-' + kNote, { vol: 0.42 })) return; tone(PENT[kNote + 1], { dur: 0.5, vol: 0.04, type: 'triangle' });
+    },
+    // opening Daily Writing: a pen moving across paper
+    pen() { sample('pen-stroke', { vol: 0.8 }); },
     card() { if (sample('card-deal')) return; noise({ dur: 0.07, vol: 0.16, freq: 1800, q: 0.6 }); tone(180, { dur: 0.08, vol: 0.05 }); },
     flip(i = 0) { if (sample('card-flip')) return; tone(PENT[i % PENT.length], { dur: 0.35, vol: 0.07, delay: 0, type: 'triangle' }); noise({ dur: 0.03, vol: 0.05, freq: 5000 }); },
     peg() { if (sample('peg')) return; tone(1400, { dur: 0.09, vol: 0.06, type: 'triangle' }); noise({ dur: 0.04, vol: 0.1, freq: 900, q: 2 }); },

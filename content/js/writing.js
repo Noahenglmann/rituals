@@ -279,7 +279,7 @@
     const box = el.querySelector('#wrPrompt');
     const cur = (Store.get('prompts', {}))[day];
     box.innerHTML = `<div class="wr-intent"><div class="wr-intent-head"><div><div class="eyebrow">Set an intention</div><div class="q">What would you like to write about today?</div></div>
-      <button class="wr-x" id="wrPickClose" title="Close">✕</button></div>
+      <div class="wr-xs">${cur ? `<button class="wr-x wr-noint" id="wrNoIntent" title="No intention" aria-label="No intention">${I('trash-2')}</button>` : ''}<button class="wr-x" id="wrPickClose" title="Close">✕</button></div></div>
       ${stoneRow(cur)}
       <div class="wr-intent-grid">${intentions().map((it, n) => `<button class="wr-int ${cur && cur.cat === it.name ? 'on' : ''}" data-cat="${esc(it.name)}" style="--d:${n * 22}ms"><span class="ic">${it.icon}</span><span class="nm">${esc(it.name)}</span><span class="bl">${esc(it.blurb)}</span></button>`).join('')}</div></div>`;
     box.querySelectorAll('[data-cat]').forEach((b) => b.addEventListener('click', () => { if (b.dataset.cat.startsWith('stone:') && window.Sound) { const x = stoneOf(b.dataset.cat); if (x) Sound.stoneTone(x.id, 330); } pickFrom(b.dataset.cat); }));
@@ -287,6 +287,12 @@
       const h = Stones.held(); if (!h) return;
       Sound.stoneTone(h.id, 330); pickFrom('stone:' + h.id, stoneList(h)[+b.dataset.sp]);
     }));
+    const noInt = box.querySelector('#wrNoIntent');
+    if (noInt) noInt.addEventListener('click', () => {
+      const a = Store.get('prompts', {}); delete a[day]; Store.set('prompts', a);
+      resave(); Sound.soft(); box.innerHTML = ''; setPromptBtn(); el.querySelector('#wrPromptBtn').style.display = '';
+      el.querySelector('#wrText').focus();
+    });
     box.querySelector('#wrPickClose').addEventListener('click', () => { Sound.tap(); if (cur && !cur.hidden) showPrompt(); else { box.innerHTML = ''; setPromptBtn(); } });
     el.querySelector('#wrPromptBtn').style.display = 'none';
     Sound.tap();
@@ -548,9 +554,9 @@
     let intent = null;
     const noWords = why === '\u0000';
     if (noWords) why = '';
-    if (why || noWords) {
+    if (why) {
       intent = document.createElement('div'); intent.className = 'burn-intent';
-      intent.innerHTML = noWords ? `<div class="v">There’s no words</div>` : `<div class="k">I’m letting go of</div><div class="v">${esc(why)}</div>`;
+      intent.innerHTML = `<div class="k">I’m letting go of</div><div class="v">${esc(why)}</div>`;
       Object.assign(intent.style, { left: r.left + 'px', width: r.width + 'px', top: Math.max(14, r.top - 92) + 'px' });
       document.body.appendChild(intent); requestAnimationFrame(() => requestAnimationFrame(() => intent.classList.add('show')));
     }
@@ -564,12 +570,13 @@
     paintText(sx, ta, W, H);
     const glassSrc = src;
     const paper = makePaper(ta, W, H, dpr);
+    // the GPU page: set up now, so turning to paper and burning are both smooth
+    const pre = window.BurnGL ? BurnGL.prepare({ rect: r, paper, glass: glassSrc, dpr }) : null;
     const cv = document.createElement('canvas');
     cv.className = 'burn-canvas'; cv.width = W * dpr; cv.height = H * dpr;
     Object.assign(cv.style, { left: r.left + 'px', top: r.top + 'px', width: W + 'px', height: H + 'px' });
-    document.body.appendChild(cv);
     const cx = cv.getContext('2d');
-    cx.drawImage(src, 0, 0);
+    if (!pre) { document.body.appendChild(cv); cx.drawImage(src, 0, 0); }
     ta.style.visibility = 'hidden';
     const glow = document.createElement('div'); glow.className = 'burn-light'; main.appendChild(glow);
     // delete straight away, so nothing is left even if the app is closed mid-burn
@@ -578,7 +585,7 @@
     ta.value = ''; lastText = ''; delete counts[burned];
     // first it becomes a real sheet of paper, then it burns
     Sound.paperMagic();
-    await becomePaper(cv, glassSrc, paper, W, H, dpr);
+    if (pre) await pre.paperIn(1500); else await becomePaper(cv, glassSrc, paper, W, H, dpr);
     await new Promise((r2) => setTimeout(r2, 350));
     const srcPaper = paper;
     const alive = () => document.body.contains(main);
@@ -587,12 +594,12 @@
     if (window.Lighter) {
       lighter = Lighter.run({ rect: r, alive });
       ignite = await lighter.touch();
-      if (!alive()) { lighter.dispose(); cv.remove(); glow.remove(); if (intent) intent.remove(); burning = false; document.body.classList.remove('burn-focus'); return; }
+      if (!alive()) { lighter.dispose(); cv.remove(); if (pre) pre.dispose(); glow.remove(); if (intent) intent.remove(); burning = false; document.body.classList.remove('burn-focus'); return; }
       setTimeout(() => lighter.away(), 1100);
     }
     const stopFire = Sound.fire(30000);
     const ash = window.BurnGL ? BurnGL.ashField() : null;
-    const gl = window.BurnGL && BurnGL.run({ rect: r, paper: srcPaper, dpr, light: glow, alive, ignite, ash, transform: getComputedStyle(cv).transform !== 'none' ? 'perspective(1400px) rotate(-0.6deg) scale(0.99)' : '' });
+    const gl = pre ? pre.start({ light: glow, alive, ignite, ash }) : null;
     if (gl) {
       cv.remove();
       const ok = await gl.done;
