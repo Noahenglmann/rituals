@@ -19,7 +19,11 @@
     return res;
   }
 
-  let day = Dates.today(), cur = '', busy = false, el;
+  let day = Dates.today(), cur = '', busy = false, el, calOpen = false;
+  // the calendar pops over the board; a click anywhere else or Escape closes it
+  const setCal = (open) => { calOpen = open; if (!el) return; const w = el.querySelector('#wdCalWrap'), b = el.querySelector('#wdCalBtn'); if (w) w.classList.toggle('open', open); if (b) b.classList.toggle('on', open); };
+  document.addEventListener('pointerdown', (e) => { if (calOpen && !e.target.closest('#wdCalWrap, #wdCalBtn')) setCal(false); }, true);
+  document.addEventListener('keydown', (e) => { if (calOpen && e.key === 'Escape') { e.stopPropagation(); setCal(false); } }, true);
   const PRAISE = ['Written in the stars!', 'Magnificent', 'Radiant', 'Splendid', 'Lovely', 'Phew, just in time'];
   const ROWS = ['QWERTYUIOP', 'ASDFGHJKL', '⏎ZXCVBNM⌫'];
 
@@ -31,8 +35,9 @@
       <div class="wordle">
         <div class="game-head">
           <div><div class="eyebrow">No. ${n} · ${esc(Dates.nice(day))}</div><h1>Daily Word</h1></div>
-          <div class="tools"><button class="btn ghost small" id="wdStats">Stats</button></div>
+          <div class="tools"><button class="btn ghost small ${calOpen ? 'on' : ''}" id="wdCalBtn">${I('calendar')} Calendar</button><button class="btn ghost small" id="wdStats">Stats</button></div>
         </div>
+        <div class="mp-wrap ${calOpen ? 'open' : ''}" id="wdCalWrap"><div class="mp-in"><div class="glass mp-box" id="wdCal"></div></div></div>
         <div class="days" id="wdDays"></div>
         <div class="wd-board" id="wdBoard">
           ${Array.from({ length: 6 }, (_, i) => `<div class="wd-row" data-r="${i}">${Array.from({ length: 5 }, () => '<div class="tile"><div class="in"><div class="f"></div><div class="b"></div></div></div>').join('')}</div>`).join('')}
@@ -47,6 +52,16 @@
       start: START, selected: day,
       statusOf: (k) => { const x = all()[k]; if (!x || !x.guesses.length) return null; if (!x.done) return { mark: '•' }; return x.won ? { mark: '✦' } : { mark: '○', cls: 'lost' }; },
       onPick: (k) => { day = k; cur = ''; render(); },
+    });
+    // the month calendar, behind the Calendar button
+    B.monthPick(el.querySelector('#wdCal'), {
+      start: START, selected: day,
+      statusOf: (k) => { const x = all()[k]; if (!x || !x.guesses.length) return null; if (!x.done) return { cls: 'started' }; return x.won ? { cls: 'won', n: x.guesses.length } : { cls: 'lost' }; },
+      onPick: (k) => { calOpen = false; day = k; cur = ''; render(); },
+    });
+    el.querySelector('#wdCalBtn').addEventListener('click', (e) => {
+      setCal(!calOpen);
+      Sound.tap();
     });
     // fill in previous guesses
     const answer = answerFor(day);
@@ -172,7 +187,7 @@
     return { text: 'Today’s word is waiting', extra: s ? `${s} day streak` : '' };
   }
 
-  B.views.wordle = { render, onShow() { if (Dates.diff(day, Dates.today()) > 0) day = Dates.today(); render(); }, onKey, status, _answerFor: answerFor,
+  B.views.wordle = { render, onShow() { calOpen = false; if (Dates.diff(day, Dates.today()) > 0) day = Dates.today(); render(); }, onKey, status, _answerFor: answerFor,
     // today's colours only (never the letters), for the little preview on Today
     previewRows() { const r = rec(Dates.today()), a = answerFor(Dates.today()); return r.guesses.map((g) => evaluate(g, a)); } };
 })();

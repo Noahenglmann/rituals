@@ -135,3 +135,43 @@ B.dayStrip = function (el, { start, selected, statusOf, onPick, future = 30 }) {
     requestAnimationFrame(() => { el.style.scrollBehavior = ''; });
   });
 };
+
+/* A month of days for a daily game, laid out as a calendar: past days playable, future days locked.
+   statusOf(k) -> { cls: 'won' | 'lost' | 'started', n } or null */
+B.monthPick = function (el, { start, selected, statusOf, onPick }) {
+  const { Dates, esc } = B;
+  const today = Dates.today();
+  let month = (selected || today).slice(0, 7);
+  const firstMonth = start.slice(0, 7), lastMonth = today.slice(0, 7);
+  function paint(dir) {
+    const [y, mo] = month.split('-').map(Number);
+    const lead = new Date(y, mo - 1, 1).getDay(), days = new Date(y, mo, 0).getDate();
+    let cells = ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((w) => `<div class="mp-w">${w}</div>`).join('');
+    for (let i = 0; i < lead; i++) cells += '<div></div>';
+    let won = 0, played = 0;
+    for (let n = 1; n <= days; n++) {
+      const k = `${month}-${String(n).padStart(2, '0')}`;
+      const locked = Dates.diff(k, today) > 0, before = Dates.diff(k, start) < 0;
+      const st = locked || before ? null : statusOf(k);
+      if (st) { played++; if (st.cls === 'won') won++; }
+      cells += `<button class="mp-d ${st ? st.cls : ''} ${locked ? 'locked' : ''} ${before ? 'before' : ''} ${k === today ? 'today' : ''} ${k === selected ? 'sel' : ''}" data-k="${k}" style="--i:${n}"
+        ${before ? 'disabled' : ''} title="${locked ? 'Opens ' + esc(Dates.nice(k)) : esc(Dates.nice(k))}"><span class="mp-n">${n}</span>${st && st.n ? `<span class="mp-g">${st.n}/6</span>` : st && st.cls === 'lost' ? '<span class="mp-g">X</span>' : ''}</button>`;
+    }
+    const title = Dates.parse(`${month}-01`).toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+    el.innerHTML = `<div class="mp-head"><button class="mp-arr prev" ${month <= firstMonth ? 'disabled' : ''} aria-label="Previous month">${window.I ? I('arrow-right') : '‹'}</button>
+      <div class="mp-title">${esc(title)}<span>${played ? `${won} solved of ${played} played` : 'Nothing played yet this month'}</span></div>
+      <button class="mp-arr next" ${month >= lastMonth ? 'disabled' : ''} aria-label="Next month">${window.I ? I('arrow-right') : '›'}</button></div>
+      <div class="mp-grid ${dir ? 'slide' + (dir > 0 ? 'L' : 'R') : 'fresh'}">${cells}</div>`;
+    el.querySelectorAll('.mp-arr').forEach((b) => b.addEventListener('click', () => {
+      const d = b.classList.contains('next') ? 1 : -1, dt = new Date(y, mo - 1 + d, 1);
+      month = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`;
+      if (window.Sound) Sound.tap(); paint(d);
+    }));
+    el.querySelectorAll('.mp-d:not([disabled])').forEach((b) => b.addEventListener('click', () => {
+      const k = b.dataset.k;
+      if (Dates.diff(k, today) > 0) { const n = Dates.diff(k, today); B.toast(n === 1 ? 'This one opens tomorrow' : `This one opens in ${n} days`); if (window.Sound) Sound.soft(); return; }
+      if (window.Sound) Sound.tap(); onPick(k);
+    }));
+  }
+  paint(0);
+};
