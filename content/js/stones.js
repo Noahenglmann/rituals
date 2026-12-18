@@ -154,13 +154,20 @@
         const pic = badge.querySelector('.sb-stone');
         pic.classList.remove('ring'); void pic.offsetWidth; pic.classList.add('ring');
       });
+      // resting on the stone lifts it up and lets it sing once; leaving lets it settle back
+      let dwell = 0, sang = false;
+      badge.addEventListener('mouseenter', () => {
+        clearTimeout(dwell);
+        dwell = setTimeout(() => { const x = held(); if (x && !sang) { sang = true; Sound.stoneTone(x.id, HZ[x.note] || 330); } }, 220);
+      });
+      badge.addEventListener('mouseleave', () => { clearTimeout(dwell); setTimeout(() => { if (!badge.matches(':hover')) sang = false; }, 400); });
     }
     badge.className = 'stone-badge' + (hidden ? ' waiting' : '');
     badge.style.setProperty('--sc', s.c[1]);
     badge.innerHTML = `<button class="sb-stone" aria-label="${B.esc(s.name)}">${pic(s)}</button>
-      <div class="sb-card glass"><div class="eyebrow">${B.esc(s.intention)}</div><h4>${B.esc(s.name)}</h4>
+      <div class="sb-card glass"><div class="sb-halo"></div><div class="eyebrow">${B.esc(s.intention)}</div><h4>${B.esc(s.name)}</h4>
         <p class="sb-line">“${B.esc(s.line)}”</p><p>${B.esc(s.use)}</p>
-        <div class="sb-foot"><span>Tap the stone to hear its tone</span><button class="sb-more">Read more</button></div></div>`;
+        <div class="sb-foot"><span>Tap the stone to hear it again</span><button class="sb-more">Read more</button></div></div>`;
     if (hidden) setTimeout(() => badge.classList.remove('waiting'), 1550);
   }
 
