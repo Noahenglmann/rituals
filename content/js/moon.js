@@ -1,6 +1,6 @@
 /* The real moon. NASA's Lunar Reconnaissance Orbiter colour map (public domain, NASA SVS 4720)
    wrapped onto a sphere and lit for the actual phase, with a soft terminator and a little earthshine.
-   A small 1024px map loads with the app for every little moon; the 4K map loads only when she opens
+   A small 1024px map loads with the app for every little moon; the detailed near-side maps load only when she opens
    the moon up close, and is let go again when she closes it. */
 (function () {
   const RAD = Math.PI / 180;
@@ -24,7 +24,7 @@
             const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(src, 0, 0, w, h);
             levels.push({ w, h, d: g.getImageData(0, 0, w, h).data });
             src = c;
-            if (w <= 128) break;
+            if (w <= 128 || name.startsWith('moon-near')) break; // the close-up maps need only full size
             w >>= 1; h >>= 1;
           }
           if (bm.close) bm.close();
@@ -103,6 +103,51 @@
     return out;
   }
 
+  /* The close-up: a near-side disc baked from NASA's 16K colour map, plus a relief map from the
+     LOLA laser altimeter (also NASA SVS 4720), so craters cast real light and shade along the terminator. */
+  function paintNear(A, Nm, N, phase, fill = 0.98) {
+    const S = A.w, ad = A.d, nd = Nm.d;
+    const R = (N / 2) * fill, cx = N / 2, cy = N / 2;
+    const out = new ImageData(N, N), o = out.data;
+    const a = phase * 2 * Math.PI, sx = Math.sin(a), sz = -Math.cos(a);
+    const illum = (1 - Math.cos(a)) / 2;
+    const earth = 0.03 + 0.07 * (1 - illum) * (1 - illum);
+    const soft = 0.03;
+    const x0 = Math.max(0, Math.floor(cx - R - 1)), x1 = Math.min(N, Math.ceil(cx + R + 1));
+    for (let y = x0; y < x1; y++) {
+      const ny = (cy - (y + 0.5)) / R;
+      const fy = Math.min(S - 1.001, Math.max(0, ((1 - ny) / 2) * S - 0.5));
+      const iy = Math.floor(fy), ty = fy - iy, ra = iy * S * 4, rb = Math.min(S - 1, iy + 1) * S * 4;
+      for (let x = x0; x < x1; x++) {
+        const nx = (x + 0.5 - cx) / R, rr = nx * nx + ny * ny;
+        if (rr > 1 + 2.5 / R) continue;
+        const cov = Math.min(1, Math.max(0, (1 - Math.sqrt(rr)) * R + 0.5));
+        const nz = Math.sqrt(Math.max(0, 1 - rr));
+        const fx = Math.min(S - 1.001, Math.max(0, ((nx + 1) / 2) * S - 0.5));
+        const ix = Math.floor(fx), tx = fx - ix;
+        const p00 = ra + ix * 4, p10 = p00 + 4, p01 = rb + ix * 4, p11 = p01 + 4;
+        const w00 = (1 - tx) * (1 - ty), w10 = tx * (1 - ty), w01 = (1 - tx) * ty, w11 = tx * ty;
+        // the ground's own tilt, from the relief map
+        const gx = (nd[p00] * w00 + nd[p10] * w10 + nd[p01] * w01 + nd[p11] * w11) / 127.5 - 1;
+        const gy = (nd[p00 + 1] * w00 + nd[p10 + 1] * w10 + nd[p01 + 1] * w01 + nd[p11 + 1] * w11) / 127.5 - 1;
+        const gz = (nd[p00 + 2] * w00 + nd[p10 + 2] * w10 + nd[p01 + 2] * w01 + nd[p11 + 2] * w11) / 127.5 - 1;
+        const mu0 = gx * sx + gz * sz;            // sunlight on the actual slope
+        const ms = nx * sx + nz * sz;             // sunlight on the smooth sphere, for the terminator
+        const lit = ms <= -soft ? 0 : ms >= soft ? 1 : (ms + soft) / (2 * soft);
+        const ls = mu0 > 0 ? (2 * mu0) / (mu0 + nz + 0.02) : 0;
+        const sun = lit * lit * (3 - 2 * lit) * Math.min(1.1, ls);
+        const k = sun * 1.12 + earth * (1 - Math.min(1, sun * 4));
+        const kr = k * (1 - 0.15 * earth / (k + 0.001)), kb = k * (1 + 0.22 * earth / (k + 0.001));
+        const i = (y * N + x) * 4;
+        o[i] = Math.min(255, (ad[p00] * w00 + ad[p10] * w10 + ad[p01] * w01 + ad[p11] * w11) * kr);
+        o[i + 1] = Math.min(255, (ad[p00 + 1] * w00 + ad[p10 + 1] * w10 + ad[p01 + 1] * w01 + ad[p11 + 1] * w11) * k);
+        o[i + 2] = Math.min(255, (ad[p00 + 2] * w00 + ad[p10 + 2] * w10 + ad[p01 + 2] * w01 + ad[p11 + 2] * w11) * kb);
+        o[i + 3] = cov * 255;
+      }
+    }
+    return out;
+  }
+
   let small = null;
   const ready = load('moon-1k.jpg').then((lv) => { small = lv; document.dispatchEvent(new Event('moon:ready')); return lv; });
   ready.catch(() => {});
@@ -145,7 +190,7 @@
         <h2>${m.name}</h2>
         <div class="mv-facts"><span><b>${Math.round(m.illum * 100)}%</b> lit</span><span><b>${m.age.toFixed(1)}</b> days old</span><span><b>${Math.round(g.km).toLocaleString()}</b> km away</span><span>Moon in <b>${m.sign}</b></span></div>
         <div class="mv-next">${m.name === 'Full Moon' ? 'Full tonight' : 'Next full moon · ' + fmtDay(full)}<br>Next new moon · ${fmtDay(nw)}</div>
-        <div class="mv-credit">NASA Lunar Reconnaissance Orbiter imagery, lit for this moment</div>
+        <div class="mv-credit">NASA Lunar Reconnaissance Orbiter colour and laser-mapped relief, lit for this moment</div>
       </div>`;
     document.body.appendChild(view);
     const cv = view.querySelector('.mv-moon');
@@ -155,7 +200,7 @@
       v.classList.remove('show');
       document.removeEventListener('keydown', onKey);
       clearInterval(tick);
-      setTimeout(() => { v.remove(); delete maps['moon-4k.jpg']; }, 450); // let the big map go
+      setTimeout(() => { v.remove(); delete maps['moon-near.jpg']; delete maps['moon-near-n.jpg']; }, 450); // let the big maps go
     };
     const onKey = (e) => { if (e.key === 'Escape') close(); };
     view.querySelector('.mv-x').addEventListener('click', close);
@@ -170,12 +215,16 @@
       const t = new Date(), mm = Sky.moon(t), gg = geometry(t);
       cv.getContext('2d').putImageData(paint(levels, N, mm.phase, { l: gg.l, b: gg.b, fill: 0.98 }), 0, 0);
     };
+    let near = null;
+    const renderNear = () => { const mm = Sky.moon(new Date()); cv.getContext('2d').putImageData(paintNear(near[0], near[1], N, mm.phase), 0, 0); };
     if (small) render(small); // straight away from the small map...
     requestAnimationFrame(() => view && view.classList.add('show'));
-    let big = null;
-    setTimeout(() => load('moon-4k.jpg').then((lv) => { big = lv; if (view && view.contains(cv)) { render(lv); cv.classList.add('sharp'); } }).catch(() => {}), 380); // ...then sharpen with the 4K map
+    setTimeout(() => Promise.all([load('moon-near.jpg'), load('moon-near-n.jpg')]).then(([A, Nm]) => {
+      near = [A[0], Nm[0]];
+      if (view && view.contains(cv)) { renderNear(); cv.classList.add('sharp'); }
+    }).catch(() => {}), 380); // ...then the detailed close-up maps
     // it keeps moving: repaint every ten minutes while she's looking
-    const tick = setInterval(() => { if (view) render(big || small); }, 600000);
+    const tick = setInterval(() => { if (view) { if (near) renderNear(); else render(small); } }, 600000);
   }
 
   window.Moon = { ready, draw, url, img, open, geometry };
