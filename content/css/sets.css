@@ -86,3 +86,10 @@
 .sheet-opts { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
 .sheet-opts .btn { justify-content: center; }
 .modal:has(.pay-grid) { width: min(640px, 92vw); }
+
+/* plays she can still take back this turn */
+.sc.pend { cursor: pointer; box-shadow: 0 0 0 2px color-mix(in srgb, var(--mint) 70%, transparent), 0 0 18px -4px var(--mint); }
+.sc.pend:hover { transform: translateY(-3px); }
+.st-pend { border-top: 1px solid var(--line); padding-top: 10px; }
+.st-pend-h { font-size: 11.5px; color: var(--muted); margin-bottom: 8px; }
+.st-pend-row { display: flex; flex-wrap: wrap; gap: 6px; }

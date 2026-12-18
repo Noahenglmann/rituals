@@ -8,6 +8,7 @@
   const ico = (name) => `<div class="sc-glyph">${I(name)}</div>`;
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   let el, g = null, logLines = [], waiting = null, seen = new Set(), busy = false;
+  let pending = []; // bank and property plays this turn that she can still take back
   const stats = () => Store.get('setsStats', { wins: 0, games: 0 });
 
   // ---------- cards ----------
@@ -139,7 +140,7 @@
   }
   async function endMyTurn() {
     if (!g || busy || !g.cur.human || g.over) return;
-    busy = true;
+    busy = true; pending = [];
     await g.endTurn();
     busy = false;
     beginTurn();
@@ -151,6 +152,13 @@
     const p = g.cur, card = p.hand.find((c) => c.id === id);
     if (!card) return;
     const opts = g.options(p, card);
+    // money and properties go straight down: one click, no questions. Click them again to take them back.
+    if (card.k === 'money' || card.k === 'prop') { doOption(card, opts[0]); return; }
+    if (card.k === 'wild') {
+      const color = opts.length === 1 ? opts[0].color : await pickColor(opts.map((o) => o.color), 'Add this wild to which set?');
+      if (color) doOption(card, { type: 'prop', color });
+      return;
+    }
     if (card.k === 'action' && card.a === 'shield' && opts.length === 1) { sheet(card, opts, 'Not Today is saved for when someone plays a card against you. You can also bank it.'); return; }
     if (card.k === 'action' && card.a === 'eclipse') { sheet(card, opts, 'Play Eclipse together with a rent card to double it. Pick the rent card first.'); return; }
     sheet(card, opts);
@@ -172,8 +180,9 @@
   }
   async function doOption(card, o) {
     const p = g.cur;
-    if (o.type === 'bank') { g.bankCard(p, card); Sound.card(); return; }
-    if (o.type === 'prop') { g.playProp(p, card, o.color); Sound.card(); return; }
+    if (o.type === 'bank') { g.bankCard(p, card); pending.push(card); Sound.card(); render(); return; }
+    if (o.type === 'prop') { g.playProp(p, card, o.color); pending.push(card); Sound.card(); render(); return; }
+    pending = []; // an action changes the table, so what came before it is settled
     if (o.type === 'build') {
       const color = o.colors.length === 1 ? o.colors[0] : await pickColor(o.colors, 'Build on which set?');
       if (!color) return;
@@ -246,8 +255,16 @@
       document.getElementById('cfN').onclick = () => { B.closeModal(); resolve(false); };
     });
   }
+  function takeBack(id) {
+    if (!g || busy || !g.cur.human || g.over) return;
+    const card = pending.find((c) => c.id === id);
+    if (!card || !g.undoPlay(g.players[0], card)) return;
+    pending = pending.filter((c) => c !== card);
+    Sound.flip(1); render();
+  }
   async function clickTableWild(id) {
     if (!g || busy || !g.cur.human) return;
+    if (pending.some((c) => c.id === id)) return takeBack(id);
     const p = g.players[0], card = G.tableCards(p).find((c) => c.id === id);
     if (!card || card.k !== 'wild') return;
     const colors = (card.cs === 'any' ? Object.keys(COLORS) : card.cs).filter((c) => c !== card.as);
@@ -263,7 +280,7 @@
       const s = p.sets[color], C = COLORS[color], full = G.isComplete(p, color);
       if (small) return `<div class="st-mini ${full ? 'full' : ''}" title="${esc(C.name)}: ${s.cards.length} of ${C.size}"><span style="background:${C.hex}"></span>${s.cards.length}/${C.size}${s.obs ? ' ⌂' : ''}${s.temple ? '⛩' : ''}</div>`;
       return `<div class="st-set ${full ? 'full' : ''}"><div class="st-head"><span style="background:${C.hex}"></span>${esc(C.name)} · ${Math.min(s.cards.length, C.size)}/${C.size}${full ? ' ★' : ''}<b>rent ${G.rentFor(p, color)}</b></div>
-        <div class="st-stack">${s.cards.map((c) => cardHTML(c, { small: true, cls: c.k === 'wild' ? 'wildt' : '' })).join('')}${s.obs ? cardHTML(s.obs, { small: true }) : ''}${s.temple ? cardHTML(s.temple, { small: true }) : ''}</div></div>`;
+        <div class="st-stack">${s.cards.map((c) => cardHTML(c, { small: true, cls: (c.k === 'wild' ? 'wildt ' : '') + (pending.includes(c) ? 'pend' : '') })).join('')}${s.obs ? cardHTML(s.obs, { small: true }) : ''}${s.temple ? cardHTML(s.temple, { small: true }) : ''}</div></div>`;
     }).join('');
   }
   function render() {
@@ -304,6 +321,7 @@
         <div class="glass st-side">
           <div class="eyebrow">Plays this turn</div>
           <div class="st-plays">${[0, 1, 2].map((i) => `<span class="${myTurn && i < g.plays ? 'used' : ''} ${myTurn ? '' : 'off'}"></span>`).join('')}</div>
+          ${myTurn && pending.length ? `<div class="st-pend"><div class="st-pend-h">Played this turn · click to take back</div><div class="st-pend-row">${pending.map((c) => cardHTML(c, { small: true, cls: 'pend' })).join('')}</div></div>` : ''}
           <button class="btn" id="stEnd" ${myTurn && !busy ? '' : 'disabled'}>End turn</button>
           <div class="cb-log st-log">${logLines.map((l) => `<div class="${l.me ? 'me' : ''}">${l.text}</div>`).join('')}</div>
         </div>
@@ -315,6 +333,7 @@
       c.addEventListener('mouseenter', () => Sound.key());
     });
     el.querySelectorAll('.st-mine .sc.wildt').forEach((c) => c.addEventListener('click', () => clickTableWild(c.dataset.id)));
+    el.querySelectorAll('.st-mine .sc.pend:not(.wildt), .st-pend .sc').forEach((c) => c.addEventListener('click', () => takeBack(c.dataset.id)));
     el.querySelector('#stEnd').addEventListener('click', endMyTurn);
     el.querySelector('#stHelp').addEventListener('click', help);
     el.querySelector('#stQuit').addEventListener('click', () => {

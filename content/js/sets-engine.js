@@ -162,6 +162,16 @@
       this.log(`<b>${p.name}</b> adds ${card.k === 'wild' ? 'a wild' : esc(card.name)} to ${COLORS[colorOf(card)].name}`, p);
       this.changed(); this.checkWin();
     }
+    // take back a bank or property play made earlier this turn (until End turn)
+    undoPlay(p, card) {
+      if (p !== this.cur || this.over) return false;
+      const bi = p.bank.indexOf(card);
+      if (bi >= 0) p.bank.splice(bi, 1);
+      else if (!removeFromTable(p, card)) return false;
+      p.hand.push(card); this.plays = Math.max(0, this.plays - 1);
+      this.log(`<b>${p.name}</b> takes back ${card.k === 'wild' ? 'a wild' : card.k === 'prop' ? esc(card.name) : 'a card'}`, p); this.changed();
+      return true;
+    }
     moveWild(p, card, color) {
       if (p !== this.cur || card.k !== 'wild') return;
       removeFromTable(p, card); placeProp(p, card, color); this.changed(); this.checkWin();
