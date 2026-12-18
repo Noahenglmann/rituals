@@ -162,6 +162,9 @@
       });
       badge.addEventListener('mouseleave', () => { clearTimeout(dwell); setTimeout(() => { if (!badge.matches(':hover')) sang = false; }, 400); });
     }
+    // already showing this stone: leave it be, so its glow keeps breathing without a restart
+    if (!hidden && badge.dataset.id === s.id && badge.dataset.pic === String(!!HAS[s.id])) return;
+    badge.dataset.id = s.id; badge.dataset.pic = String(!!HAS[s.id]);
     badge.className = 'stone-badge' + (hidden ? ' waiting' : '');
     badge.style.setProperty('--sc', s.c[1]);
     badge.innerHTML = `<button class="sb-stone" aria-label="${B.esc(s.name)}">${pic(s)}</button>

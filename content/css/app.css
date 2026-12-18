@@ -147,6 +147,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; margin: 0; letter-spac
   display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.35s var(--ease);
 }
 .modal-back.show { opacity: 1; pointer-events: auto; }
+.modal:has(.pg-wrap) { width: min(680px, 90vw); }
 .modal {
   width: min(460px, 90vw); max-height: 86vh; overflow: auto; padding: 34px 34px 28px; text-align: center;
   background: linear-gradient(170deg, #0f3a4c, #0a2233); border: 1px solid var(--line2); border-radius: 30px;

@@ -90,7 +90,7 @@
               <div class="wr-timer" id="wrTimer"></div>
               <button class="wr-pill ${keysOn ? 'on' : ''}" id="wrKeys" title="Soft typewriter sounds while you write"><span class="dot"></span>Typing sounds</button>
               <div class="wr-music" id="wrMusic"></div>
-              <button class="wr-link" id="wrOpen">Show my writing folder</button>
+              <button class="wr-link" id="wrPages">Your pages</button><button class="wr-link" id="wrOpen">Show my writing folder</button>
             </div></div>
         </div>
         <div class="wr-side">
@@ -116,6 +116,7 @@
     paintTimer();
     el.querySelector('#zenExit').addEventListener('click', exitZen);
     el.querySelector('#wrOpen').addEventListener('click', () => io.open(day));
+    el.querySelector('#wrPages').addEventListener('click', openPages);
     if (prompt && !prompt.hidden) showPrompt(false);
     paintCount(count(text), false);
     paintCal();
@@ -228,11 +229,13 @@
   document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && zen) exitZen(); });
 
   // ---------- Burn a page ----------
+  // Works for any saved day: today's page, or one she reopens from the calendar or "Your pages".
   function askBurn() {
     const ta = document.querySelector('#wrText');
     if (!ta.value.trim()) { B.toast('There’s nothing on this page to burn yet'); Sound.soft(); return; }
-    const box = B.modal(`<div class="big-ico burn-ico">${I('flame')}</div><h2>Burn this page?</h2>
-      <p>The words will burn away and this page will be deleted for good. Rituals won’t keep a copy anywhere, and it can’t be brought back.</p>
+    const when = day === Dates.today() ? 'this page' : `your page from ${Dates.nice(day, { month: 'long', day: 'numeric' })}`;
+    const box = B.modal(`<div class="big-ico burn-ico">${I('flame')}</div><h2>Burn ${esc(when)}?</h2>
+      <p>The words will burn away and the page will be deleted for good. Rituals won’t keep a copy anywhere, and it can’t be brought back.</p>
       <label class="burn-lbl" for="burnWhy">What is your intention for burning it?</label>
       <input class="burn-in" id="burnWhy" maxlength="120" placeholder="I’m letting go of…" autocomplete="off">
       <div class="actions"><button class="btn ghost" data-close>Keep it</button><button class="btn burn-go" id="burnGo">${I('flame')} Yes, burn it</button></div>`);
@@ -242,55 +245,170 @@
     box.querySelector('#burnGo').addEventListener('click', go);
     inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
   }
+
+  // A little value noise, so the flame front is ragged like real paper.
+  function noise2(seed) {
+    const R = (x, y) => { const n = Math.sin(x * 127.1 + y * 311.7 + seed * 74.7) * 43758.5453; return n - Math.floor(n); };
+    const sm = (t) => t * t * (3 - 2 * t);
+    const v = (x, y) => { const xi = Math.floor(x), yi = Math.floor(y), xf = sm(x - xi), yf = sm(y - yi);
+      const a = R(xi, yi), b = R(xi + 1, yi), c = R(xi, yi + 1), d = R(xi + 1, yi + 1);
+      return a + (b - a) * xf + (c - a) * yf + (a - b - c + d) * xf * yf; };
+    return (x, y) => v(x, y) * 0.6 + v(x * 2.3, y * 2.3) * 0.28 + v(x * 5.1, y * 5.1) * 0.12;
+  }
+  // Lays the text out on a canvas the same way the textarea shows it.
+  function paintText(cx, ta, w, h) {
+    const cs = getComputedStyle(ta);
+    const pl = parseFloat(cs.paddingLeft), pr = parseFloat(cs.paddingRight), pt = parseFloat(cs.paddingTop);
+    const lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.6;
+    cx.font = cs.font; cx.fillStyle = cs.color; cx.textBaseline = 'top';
+    const maxW = w - pl - pr;
+    let y = pt - ta.scrollTop + (lh - parseFloat(cs.fontSize)) / 2;
+    for (const para of ta.value.split('\n')) {
+      let line = '';
+      for (const word of para.split(/(\s+)/)) {
+        if (cx.measureText(line + word).width > maxW && line.trim()) { cx.fillText(line, pl, y); y += lh; line = word.trimStart(); }
+        else line += word;
+      }
+      cx.fillText(line, pl, y); y += lh;
+      if (y > h + lh) break;
+    }
+  }
   async function burn(why) {
     const ta = document.querySelector('#wrText');
+    const main = document.querySelector('.wr-main');
     clearTimeout(saveTimer); saveTimer = null;
-    const r = ta.getBoundingClientRect(), cs = getComputedStyle(ta);
-    const paper = document.createElement('div');
-    paper.className = 'burn-paper';
-    Object.assign(paper.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', font: cs.font, lineHeight: cs.lineHeight, padding: cs.padding, color: cs.color });
-    paper.textContent = ta.value;
-    const edge = document.createElement('div'); edge.className = 'burn-edge'; paper.appendChild(edge);
-    document.body.appendChild(paper);
-    paper.scrollTop = ta.scrollTop;
+    const r = ta.getBoundingClientRect();
+    const W = Math.round(r.width), H = Math.round(r.height), dpr = Math.min(2, devicePixelRatio || 1);
+    // the page: its words on a faint sheet of paper
+    const src = document.createElement('canvas'); src.width = W * dpr; src.height = H * dpr;
+    const sx = src.getContext('2d'); sx.scale(dpr, dpr);
+    const sheet = sx.createLinearGradient(0, 0, 0, H);
+    sheet.addColorStop(0, 'rgba(255,246,230,0.035)'); sheet.addColorStop(1, 'rgba(255,240,220,0.06)');
+    sx.fillStyle = sheet; sx.fillRect(0, 0, W, H);
+    paintText(sx, ta, W, H);
+    const cv = document.createElement('canvas');
+    cv.className = 'burn-canvas'; cv.width = W * dpr; cv.height = H * dpr;
+    Object.assign(cv.style, { left: r.left + 'px', top: r.top + 'px', width: W + 'px', height: H + 'px' });
+    document.body.appendChild(cv);
+    const cx = cv.getContext('2d');
+    cx.drawImage(src, 0, 0);
     ta.style.visibility = 'hidden';
+    const glow = document.createElement('div'); glow.className = 'burn-light'; main.appendChild(glow);
     // delete straight away, so nothing is left even if the app is closed mid-burn
-    await io.burn(day);
-    ta.value = ''; lastText = ''; counts[day] = 0;
-    Sound.fire(3400);
-    const T = 3400, t0 = performance.now();
-    const embers = setInterval(() => {
-      const p = Math.min(1, (performance.now() - t0) / T), y = r.top + r.height * (1 - p);
-      for (let i = 0; i < 3; i++) {
-        const e = document.createElement('span');
-        e.className = Math.random() < 0.25 ? 'burn-smoke' : 'burn-ember';
-        e.style.left = r.left + Math.random() * r.width + 'px'; e.style.top = y + 'px';
-        e.style.setProperty('--dx', (Math.random() * 80 - 40) + 'px'); e.style.setProperty('--dy', -(80 + Math.random() * 160) + 'px');
-        e.style.animationDuration = 0.9 + Math.random() * 1.4 + 's';
-        document.body.appendChild(e); setTimeout(() => e.remove(), 2600);
-      }
-    }, 45);
+    const burned = day;
+    await io.burn(burned);
+    ta.value = ''; lastText = ''; delete counts[burned];
+    Sound.fire(4300);
+
+    // Each little cell of the page catches fire at its own moment: nearer the spark first, with ragged noise.
+    const C = 4, cw = Math.ceil(W / C), ch = Math.ceil(H / C);
+    const n = noise2(Math.random() * 100);
+    const ix = W * (0.3 + Math.random() * 0.4), iy = H * 0.98;
+    const far = Math.max(Math.hypot(ix, iy), Math.hypot(W - ix, iy));
+    const thr = new Float32Array(cw * ch);
+    for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) {
+      const px = x * C, py = y * C;
+      thr[y * cw + x] = (Math.hypot((px - ix) * 0.8, py - iy) / far) * 0.78 + n(px / 70, py / 70) * 0.3;
+    }
+    const mask = document.createElement('canvas'); mask.width = cw; mask.height = ch;
+    const mx = mask.getContext('2d'), md = mx.createImageData(cw, ch);
+    const fire = document.createElement('canvas'); fire.width = cw; fire.height = ch;
+    const fx = fire.getContext('2d'), fd = fx.createImageData(cw, ch);
+    fire.className = 'burn-glow';
+    Object.assign(fire.style, { left: r.left + 'px', top: r.top + 'px', width: W + 'px', height: H + 'px' });
+    document.body.appendChild(fire);
+    const T = 4300, t0 = performance.now(), EDGE = 0.03, CHAR = 0.1;
+    const sparks = []; let lastNow = t0;
     await new Promise((res) => {
       const step = (now) => {
-        const p = Math.min(1, (now - t0) / T), e = 1 - Math.pow(1 - p, 1.6);
-        paper.style.setProperty('--p', (e * 118 - 10).toFixed(2) + '%');
-        if (p < 1) requestAnimationFrame(step); else res();
+        const k = Math.min(1, (now - t0) / T);
+        const t = -0.05 + 1.25 * (k * k * (3 - 2 * k) * 0.55 + k * 0.45); // slow catch, then it takes hold
+        const dt = Math.min(3, (now - lastNow) / 16.7); lastNow = now; // move by time, not by frame count
+        const edgeCells = [];
+        for (let i = 0; i < thr.length; i++) {
+          const d = thr[i] - t, o = i * 4;
+          // what is left of the paper
+          md.data[o + 3] = d <= 0 ? 0 : d >= 0.02 ? 255 : Math.round(d / 0.02 * 255); // soft, so the edge scales up smooth
+          // charring and the glowing edge just ahead of it
+          if (d < 0) { fd.data[o + 3] = 0; }
+          else if (d < EDGE) {
+            const g = 1 - d / EDGE;
+            fd.data[o] = 255; fd.data[o + 1] = 150 + 90 * g; fd.data[o + 2] = 60 + 80 * g; fd.data[o + 3] = 255;
+            if (Math.random() < 0.012) edgeCells.push(i);
+          } else if (d < CHAR) {
+            const c = 1 - (d - EDGE) / (CHAR - EDGE);
+            fd.data[o] = 46; fd.data[o + 1] = 22; fd.data[o + 2] = 12; fd.data[o + 3] = Math.round(190 * c);
+          } else if (d < CHAR + 0.08) {
+            const c = 1 - (d - CHAR) / 0.08; // a warm scorch creeping ahead
+            fd.data[o] = 120; fd.data[o + 1] = 60; fd.data[o + 2] = 20; fd.data[o + 3] = Math.round(70 * c);
+          } else fd.data[o + 3] = 0;
+        }
+        mx.putImageData(md, 0, 0); fx.putImageData(fd, 0, 0);
+        cx.setTransform(1, 0, 0, 1, 0, 0);
+        cx.clearRect(0, 0, cv.width, cv.height);
+        cx.globalCompositeOperation = 'source-over'; cx.drawImage(src, 0, 0);
+        cx.imageSmoothingEnabled = true;
+        cx.globalCompositeOperation = 'destination-in'; cx.drawImage(mask, 0, 0, cv.width, cv.height);
+        cx.globalCompositeOperation = 'source-atop'; cx.drawImage(fire, 0, 0, cv.width, cv.height);
+        cx.globalCompositeOperation = 'source-over';
+        // embers lift off the edge; flakes of ash drift up and turn
+        for (const i of edgeCells.slice(0, Math.ceil(6 * dt))) {
+          const ash = Math.random() < 0.35;
+          sparks.push({ x: (i % cw) * C, y: Math.floor(i / cw) * C, vx: (Math.random() - 0.5) * 0.8, vy: -(0.6 + Math.random() * 1.6), life: 1, ash, r: ash ? 2 + Math.random() * 3 : 1 + Math.random() * 1.4, a: Math.random() * 6 });
+        }
+        cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const p = sparks[i];
+          p.x += (p.vx + Math.sin(now / 300 + p.a) * 0.4) * dt; p.y += p.vy * dt; p.vy *= Math.pow(0.995, dt); p.life -= (p.ash ? 0.012 : 0.02) * dt; p.a += 0.08 * dt;
+          if (p.life <= 0 || p.y < -20) { sparks.splice(i, 1); continue; }
+          if (p.ash) {
+            cx.save(); cx.translate(p.x, p.y); cx.rotate(p.a); cx.globalAlpha = p.life * 0.7;
+            cx.fillStyle = '#2b2522'; cx.fillRect(-p.r, -p.r * 0.6, p.r * 2, p.r * 1.2);
+            cx.fillStyle = 'rgba(255,140,60,0.6)'; cx.fillRect(-p.r, p.r * 0.4, p.r * 2, 0.8); cx.restore();
+          } else {
+            cx.globalAlpha = p.life; cx.fillStyle = '#ffd08a'; cx.shadowColor = 'rgba(255,140,50,0.9)'; cx.shadowBlur = 8;
+            cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.283); cx.fill(); cx.shadowBlur = 0;
+          }
+        }
+        cx.globalAlpha = 1;
+        glow.style.opacity = Math.min(1, k * 3) * (1 - Math.max(0, k - 0.8) * 5) * (0.75 + Math.random() * 0.25);
+        const kk = (now - t0) / T; // unclamped: lets the last embers drift, but never longer than ~1.5 s
+        if (kk < 1 || (sparks.length && kk < 1.35)) requestAnimationFrame(step); else res();
       };
       requestAnimationFrame(step);
     });
-    clearInterval(embers);
-    paper.classList.add('gone');
-    setTimeout(() => paper.remove(), 900);
+    cv.classList.add('gone'); fire.classList.add('gone'); glow.remove();
+    setTimeout(() => { cv.remove(); fire.remove(); }, 900);
     const after = document.createElement('div');
     after.className = 'burn-after';
     Object.assign(after.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
-    after.innerHTML = `<div class="t">Released.</div>${why ? `<div class="w">${esc(why)}</div>` : ''}`;
+    after.innerHTML = `<div class="burn-wisp"></div><div class="t">Released.</div>${why ? `<div class="w">${esc(why)}</div>` : ''}`;
     document.body.appendChild(after);
     Sound.bowl(196);
     setTimeout(() => after.classList.add('out'), 3600);
     setTimeout(() => { after.remove(); ta.style.visibility = ''; ta.focus(); }, 4600);
     paintCount(0, false); paintCal();
     document.querySelector('#wrSaved').textContent = 'Page burned. Nothing was kept.';
+  }
+
+  // ---------- Your pages: every saved day, to reread or burn ----------
+  async function openPages() {
+    await flush();
+    counts = await io.list();
+    const days = Object.keys(counts).filter((k) => counts[k] > 0).sort().reverse();
+    const firstLine = async (k) => { const t = (await io.read(k)).trim().replace(/\s+/g, ' '); return t.length > 90 ? t.slice(0, 90) + '…' : t; };
+    const rows = await Promise.all(days.map(async (k) => `<div class="pg-row ${k === day ? 'cur' : ''}" data-k="${k}">
+        <div class="pg-d"><b>${esc(Dates.nice(k, { month: 'short', day: 'numeric' }))}</b><span>${esc(Dates.nice(k, { weekday: 'short' }))}</span></div>
+        <div class="pg-t"><p>${esc(await firstLine(k))}</p><span>${counts[k]} words${counts[k] >= GOAL ? ' · full moon' : ''}</span></div>
+        <button class="btn ghost small pg-open">Open</button><button class="pg-burn" title="Burn this page">${I('flame')}</button></div>`));
+    const box = B.modal(`<div class="pg-wrap"><h2>Your pages</h2><p class="pg-sub">${days.length ? 'Every page you’ve kept. Open one to reread it, or burn it to let it go.' : 'Nothing saved yet. Your pages will gather here.'}</p>
+      <div class="pg-list">${rows.join('')}</div><div class="actions"><button class="btn ghost" data-close>Close</button></div></div>`);
+    box.querySelectorAll('.pg-row').forEach((row) => {
+      const k = row.dataset.k;
+      const open = async () => { B.closeModal(); day = k; month = k.slice(0, 7); Sound.tap(); await render(); };
+      row.querySelector('.pg-open').addEventListener('click', open);
+      row.querySelector('.pg-burn').addEventListener('click', async () => { await open(); setTimeout(askBurn, 450); });
+    });
   }
 
   // ---------- Writing timer (hidden until she taps the icon) ----------
