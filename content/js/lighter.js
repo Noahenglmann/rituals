@@ -76,35 +76,51 @@
   </g>
 </svg>`;
 
+  // A lighter flame: a teardrop of glowing soot, white-gold in the heart and orange at its skin, a thin blue
+  // ring of burning gas at the root, a darker cone of unburnt gas just over the wick, and a tip that tears
+  // and flickers in the air. All noise, no images, so it never repeats.
   const FLAME_FS = `precision mediump float;
 uniform vec2 uRes; uniform float uT, uI;
 float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float n(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
   return mix(mix(h(i), h(i + vec2(1.0, 0.0)), f.x), mix(h(i + vec2(0.0, 1.0)), h(i + vec2(1.0, 1.0)), f.x), f.y); }
+float fbm(vec2 p) { return n(p) * 0.55 + n(p * 2.07 + 13.1) * 0.28 + n(p * 4.3 + 31.7) * 0.17; }
 void main() {
   vec2 uv = gl_FragCoord.xy / uRes;
   float x = (uv.x - 0.5) * 2.0;
-  float y = (uv.y - 0.07) / 0.86;
-  float I = uI, t = uT;
-  float flick = 0.9 + 0.1 * n(vec2(t * 7.0, 7.0)) + 0.05 * sin(t * 23.0);
-  float yy = y / max(0.06, I * flick);
-  float sway = (n(vec2(t * 1.1, 0.0)) - 0.5) * 0.5 + (n(vec2(t * 3.7, 3.0)) - 0.5) * 0.18;
-  x -= sway * yy * yy;
-  x += (n(vec2(yy * 3.5 - t * 6.5, 1.0)) - 0.5) * 0.22 * yy * yy;
-  float Y = clamp(yy, 0.0, 1.0);
-  float w = 0.6 * pow(Y, 0.42) * pow(1.0 - Y, 0.75) + 0.012;
-  float d = abs(x) / w;
-  float inside = step(0.0, yy) * smoothstep(1.0, 0.9, yy);
-  float body = smoothstep(1.0, 0.45, d) * inside;
-  float core = smoothstep(0.7, 0.0, d) * smoothstep(0.72, 0.1, yy) * smoothstep(0.0, 0.1, yy);
-  float blue = smoothstep(1.15, 0.2, d) * smoothstep(0.24, 0.03, yy) * smoothstep(-0.04, 0.03, yy);
-  vec3 col = mix(vec3(0.95, 0.32, 0.05), vec3(1.0, 0.64, 0.2), smoothstep(0.85, 0.2, yy)) * body;
-  col = mix(col, vec3(1.0, 0.9, 0.62), core * 0.9);
-  col += vec3(0.6, 0.7, 0.8) * core * core * 0.35;
-  col = mix(col, vec3(0.12, 0.25, 0.95) * 0.9, blue * (1.0 - core * 0.6) * 0.8);
-  float halo = exp(-length(vec2(x * 1.4, (yy - 0.35) * 1.0)) * 3.0) * 0.28 * step(-0.1, yy);
-  col += vec3(1.0, 0.45, 0.12) * halo;
-  gl_FragColor = vec4(col * I, 0.0);
+  float y = (uv.y - 0.06) / 0.9;
+  float I = max(uI, 0.0), t = uT;
+  // breathing height, a slow sway and quick licks that grow toward the top
+  float H = max(0.05, I) * (0.93 + 0.07 * n(vec2(t * 5.3, 1.7)) + 0.03 * sin(t * 17.0));
+  float yy = y / H;
+  float Y = clamp(yy, 0.0, 1.2);
+  float sway = (n(vec2(t * 0.9, 4.0)) - 0.5) * 0.55 + (n(vec2(t * 2.9, 8.0)) - 0.5) * 0.22;
+  float lick = (fbm(vec2(Y * 3.2 - t * 6.5, x * 1.5 + t * 0.7)) - 0.5);
+  float qx = x - sway * Y * Y * 0.8 - lick * 0.26 * pow(Y, 1.7);
+  // teardrop: round at the root, drawn to a point
+  float w = 0.62 * pow(clamp(Y + 0.03, 0.0, 1.0), 0.42) * pow(clamp(1.0 - Y, 0.0, 1.0), 0.62) + 0.004;
+  float d = abs(qx) / w;
+  float inside = smoothstep(1.0, 0.72, d) * smoothstep(-0.02, 0.02, yy);
+  // the tip tears into tongues that come and go
+  float tear = fbm(vec2(qx * 5.0, Y * 3.0 - t * 7.5));
+  inside *= smoothstep(0.0, 0.35, (1.0 - Y) * 1.6 + tear * 0.9 - 0.25);
+  // temperature: hottest low in the middle, cooling to orange at the skin and red-orange at the top
+  float core = smoothstep(0.85, 0.0, d) * smoothstep(0.08, 0.3, Y) * smoothstep(0.92, 0.35, Y);
+  vec3 col = mix(vec3(1.0, 0.38, 0.06), vec3(1.0, 0.66, 0.22), smoothstep(0.95, 0.2, Y));
+  col = mix(col, vec3(1.0, 0.86, 0.55), core);
+  col = mix(col, vec3(1.0, 0.97, 0.88), core * core * 0.7);
+  float lum = inside * (0.65 + 0.55 * core) * (0.85 + 0.3 * fbm(vec2(qx * 3.0, Y * 2.0 - t * 4.0)));
+  // the darker cone of gas that hasn't caught yet, right over the wick
+  lum *= 1.0 - 0.55 * smoothstep(0.55, 0.0, d) * smoothstep(0.26, 0.04, Y);
+  // the blue root
+  float rr = length(vec2(qx / 0.5, (yy - 0.05) / 0.11));
+  float blue = smoothstep(1.2, 0.6, rr) * smoothstep(0.2, 0.8, rr) * smoothstep(0.2, 0.0, yy) * smoothstep(-0.05, 0.02, yy);
+  vec3 c = col * lum * 1.5 + vec3(0.16, 0.3, 1.0) * blue * 0.45;
+  // a soft glow in the air around it
+  float halo = exp(-length(vec2(x * 1.25, (y - 0.32 * H) * 0.8)) * 3.4) * 0.3 * I;
+  c += vec3(1.0, 0.5, 0.16) * halo;
+  c = vec3(1.0) - exp(-c * 1.5);      // gentle tone map, so the heart burns white without hard clipping
+  gl_FragColor = vec4(c * min(1.0, I * 1.2), 0.0);
 }`;
 
   function flameGL(canvas) {
@@ -128,7 +144,7 @@ void main() {
 
   const S = 1.4;            // drawn size of the lighter
   const WICK = { x: 55.5 * S, y: 40 * S };
-  const FLAME_W = Math.round(52 * S), FLAME_H = Math.round(112 * S);
+  const FLAME_W = Math.round(64 * S), FLAME_H = Math.round(108 * S);
 
   // rect: the page on screen. Resolves with where the flame touched the page (page coordinates).
   function run({ rect, alive }) {
