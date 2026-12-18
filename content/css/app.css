@@ -248,3 +248,14 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; margin: 0; letter-spac
 .switch::after { content: ''; position: absolute; left: 3px; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.4); transition: transform .35s var(--spring); }
 .switch.on { background: linear-gradient(135deg, var(--mint), var(--sky)); }
 .switch.on::after { transform: translateX(18px); }
+/* Lucide icons */
+svg.i { width: 1em; height: 1em; display: inline-block; vertical-align: -0.14em; flex: none; overflow: visible; }
+svg.i-sparkle { width: 0.72em; height: 0.72em; vertical-align: -0.02em; }
+.ico svg.i-sparkle, .glyph svg.i-sparkle, .big-ico svg.i-sparkle, .emb svg.i-sparkle { width: 1em; height: 1em; vertical-align: -0.14em; }
+.day.locked .d3 { color: #fff; }
+.day .d3 svg.i { width: 11px; height: 11px; }
+.nav button .ico svg.i { vertical-align: -0.18em; }
+.sound-toggle svg.i { width: 17px; height: 17px; vertical-align: middle; }
+.modal .big-ico svg.i { stroke-width: 1.5; }
+/* No browser focus rings: on clipped shapes (like the honeycomb hexes) they show as stray lines. */
+button, button:focus, button:focus-visible, [tabindex]:focus { outline: none; }

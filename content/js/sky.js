@@ -66,7 +66,7 @@
   const SYNODIC = 29.530588853;
   const NEW_MOON = Date.UTC(2000, 0, 6, 18, 14) / 86400000;
   const SIGNS = ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'];
-  const SIGN_GLYPH = ['♈︎', '♉︎', '♊︎', '♋︎', '♌︎', '♍︎', '♎︎', '♏︎', '♐︎', '♑︎', '♒︎', '♓︎'];
+  const SIGN_GLYPH = ['', '', '', '', '', '', '', '', '', '', '', ''];
   function moon(date = new Date()) {
     const days = date.getTime() / 86400000;
     const age = (((days - NEW_MOON) % SYNODIC) + SYNODIC) % SYNODIC;

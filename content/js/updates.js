@@ -15,7 +15,7 @@
     B.modal(`
       <div class="big-ico">✦</div>
       <h2>Something new is here</h2>
-      <p>${m.notes ? B.esc(m.notes) : 'A little update for Bubsy Daily is ready.'}</p>
+      <p>${m.notes ? B.esc(m.notes) : 'A little update for Rituals is ready.'}</p>
       <p style="font-size:13px">Your games, streaks and writing stay just as they are.</p>
       <div class="progress" id="upProg" style="display:none"><div></div></div>
       <div class="actions" id="upActs"><button class="btn" id="upYes">Update now</button><button class="btn ghost" id="upNo">Maybe later</button></div>`, { dismiss: false });
@@ -27,7 +27,7 @@
       api.update.onProgress((p) => { prog.firstElementChild.style.width = Math.round(p * 100) + '%'; });
       try {
         const r = await api.update.install(m);
-        document.getElementById('upActs').innerHTML = `<div style="color:var(--mint2)">${r.type === 'app' ? 'All set. Bubsy Daily will close and open again by itself.' : 'All set ✦'}</div>`;
+        document.getElementById('upActs').innerHTML = `<div style="color:var(--mint2)">${r.type === 'app' ? 'All set. Rituals will close and open again by itself.' : 'All set ✦'}</div>`;
       } catch (e) {
         document.getElementById('upActs').innerHTML = `<div style="color:var(--muted)">That didn’t work this time, but nothing is lost. It will try again later.</div><button class="btn ghost" data-close>OK</button>`;
         asking = false; snoozedUntil = Date.now() + 3600 * 1000;

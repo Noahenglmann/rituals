@@ -266,22 +266,23 @@
         </div>
         <div class="glass bj-table">
           <div class="bj-row">
-            <div class="bj-cards">${dealer.map((c, i) => `<div class="bjc ${fresh === 'd' && i === dealer.length - 1 ? 'deal-in' : ''}">${Cards.html(c, { back: i === 1 && holeHidden })}${badge(c, i === 1 && holeHidden)}</div>`).join('')}</div>
+            <div class="bj-cards">${dealer.length ? '' : '<div class="bj-ghost"></div><div class="bj-ghost"></div>'}${dealer.map((c, i) => `<div class="bjc ${fresh === 'd' && i === dealer.length - 1 ? 'deal-in' : ''}">${Cards.html(c, { back: i === 1 && holeHidden })}${badge(c, i === 1 && holeHidden)}</div>`).join('')}</div>
             ${dealer.length ? `<div class="bj-total ${holeHidden ? '' : totalCls(dealer)}">Dealer · ${holeHidden ? dv : showTotal(dealer)}</div>` : '<div class="bj-sub">Dealer stands on 17</div>'}
           </div>
-          <div class="bj-center"><div class="bj-msg">${esc(msg)}</div><div class="bj-sub">${esc(sub)}</div></div>
+          <div class="bj-center"><div class="bj-msg ${phase === 'done' ? (/won|Blackjack/.test(msg) ? 'win' : /Push/.test(msg) ? 'push' : 'lose') : ''}">${esc(msg)}</div><div class="bj-sub">${esc(sub)}</div></div>
           <div class="bj-hands">
             ${hands.length ? hands.map((h, i) => `<div class="bj-hand ${phase === 'play' && i === active && hands.length > 1 ? 'active' : ''}">
               <div class="bj-cards">${h.cards.map((c, j) => `<div class="bjc ${fresh === 'p' && i === active && j === h.cards.length - 1 ? 'deal-in' : ''}">${Cards.html(c)}${badge(c)}</div>`).join('')}</div>
-              <div class="bj-total ${totalCls(h.cards)}">${showTotal(h.cards)}${h.bet !== bet || hands.length > 1 ? ` · bet ${h.bet}` : ''}</div>
+              <div class="bj-total ${totalCls(h.cards)}">${hands.length > 1 ? 'Hand ' + (i + 1) : 'You'} · ${showTotal(h.cards)}${h.bet !== bet || hands.length > 1 ? ` · bet ${h.bet}` : ''}</div>
               <div class="res ${/Win|Black/.test(h.res) ? 'win' : 'lose'}">${phase === 'done' || h.res === 'Bust' ? esc(h.res) : ''}</div>
-            </div>`).join('') : '<div class="bj-cards"></div>'}
+            </div>`).join('') : '<div class="bj-hand"><div class="bj-cards"><div class="bj-ghost"></div><div class="bj-ghost"></div></div><div class="bj-sub">Your hand</div></div>'}
           </div>
           <div class="bj-controls">
             <div class="bj-bank"><div class="n">${Math.round(bank)} ✦</div><div class="t">Your stars</div></div>
             <div class="bj-actions">
               ${phase === 'bet' ? `
                 <div class="chips">${[10, 25, 50, 100].map((n) => `<button class="chip c${n}" data-chip="${n}" ${bet + n > bank ? 'disabled' : ''}>${n}</button>`).join('')}</div>
+                <div class="bj-betbtns"><button class="btn ghost" id="bjClear" ${bet ? '' : 'disabled'}>Clear</button><button class="btn" id="bjDeal" ${bet > 0 && bet <= bank ? '' : 'disabled'}>Deal</button></div>
               ` : ''}
               ${phase === 'play' ? `
                 <button class="btn" id="bjHit">Hit</button>
@@ -293,7 +294,7 @@
             </div>
             <div class="bet-spot">
               <div class="bet-ring ${bet ? 'has' : ''}">${phase === 'bet' ? bet : hands.reduce((a, h) => a + h.bet, 0)}</div>
-              ${phase === 'bet' ? `<div style="display:flex;gap:6px"><button class="btn small ghost" id="bjClear">Clear</button><button class="btn small" id="bjDeal" ${bet > 0 && bet <= bank ? '' : 'disabled'}>Deal</button></div>` : '<div class="t">Bet</div>'}
+              <div class="t">Your bet</div>
             </div>
           </div>
         </div>

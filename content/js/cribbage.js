@@ -250,7 +250,7 @@
       </defs>
       <text x="20" y="30" class="lbl">Bubsy</text><text x="20" y="66" class="score-me" id="scMe">${S.scores.me}</text>
       <text x="20" y="92" class="lbl">The Moon</text><text x="20" y="126" class="score-ai" id="scAi">${S.scores.ai}</text>
-      <text x="${f[0] - 8}" y="${f[1] + 9}" style="font-size:24px;fill:#f3d89a;filter:url(#glowMe)">✦</text>
+      <g transform="translate(${f[0] - 11} ${f[1] - 11}) scale(0.92)" style="fill:#f3d89a;filter:url(#glowMe)"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/></g>
       ${h}
       <circle class="peg-me peg-back" id="pegMeB" r="4.2" cx="${meB[0]}" cy="${meB[1]}"/>
       <circle class="peg-ai peg-back" id="pegAiB" r="4.2" cx="${aiB[0]}" cy="${aiB[1]}"/>

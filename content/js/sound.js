@@ -53,6 +53,23 @@
       else if (kind === 'back') { noise({ dur: 0.035, vol: 0.05, freq: 1500, q: 1.4, force: f }); }
       else { noise({ dur: 0.028, vol: 0.055, freq: 2400 + r * 1400, q: 1.1, force: f }); tone(190 + r * 40, { dur: 0.035, vol: 0.022, force: f }); }
     },
+    // a soft fire: a breathy whoosh and a few crackles. Plays even with game sounds off (she chose to burn).
+    fire(ms = 3200) {
+      noise({ dur: 1.6, vol: 0.05, freq: 380, q: 0.4, force: true });
+      const n = Math.round(ms / 70);
+      for (let i = 0; i < n; i++) if (Math.random() < 0.55) noise({ dur: 0.012 + Math.random() * 0.025, vol: 0.03 + Math.random() * 0.06, freq: 900 + Math.random() * 2600, q: 1.5, delay: i * 0.07 + Math.random() * 0.05, force: true });
+    },
+    // timer finished: a slow music-box phrase that eases in rather than starting loud
+    jingle() {
+      const notes = [[0, 0], [2, 0.45], [4, 0.9], [7, 1.35], [5, 2.0], [4, 2.45], [2, 2.9], [4, 3.6]];
+      notes.forEach(([n, t], i) => {
+        const v = 0.025 + 0.06 * Math.min(1, i / 4);
+        tone(PENT[n % PENT.length], { dur: 2.6, vol: v, attack: 0.08, delay: t, type: 'sine', force: true });
+        tone(PENT[n % PENT.length] * 2, { dur: 1.4, vol: v * 0.25, attack: 0.05, delay: t, force: true });
+      });
+      tone(PENT[0] / 2, { dur: 6, vol: 0.05, attack: 2.5, delay: 0.2, force: true });
+    },
+    bell() { tone(523.25, { dur: 3, vol: 0.08, force: true }); tone(784, { dur: 2.4, vol: 0.05, delay: 0.25, force: true }); tone(1046.5, { dur: 2, vol: 0.03, delay: 0.5, force: true }); },
     bowl(f = 220) {
       // singing bowl: a few inharmonic partials with a long, slow fade
       tone(f, { dur: 6, vol: 0.12, attack: 0.02 });

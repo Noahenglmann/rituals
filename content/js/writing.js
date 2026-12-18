@@ -10,10 +10,10 @@
     read: async (k) => JSON.parse(localStorage.getItem('dw') || '{}')[k] || '',
     write: async (k, t) => { const o = JSON.parse(localStorage.getItem('dw') || '{}'); o[k] = t; localStorage.setItem('dw', JSON.stringify(o)); return true; },
     open: async () => B.toast('Your writing lives in Documents → Daily Writing'),
+    burn: async (k) => { const o = JSON.parse(localStorage.getItem('dw') || '{}'); delete o[k]; localStorage.setItem('dw', JSON.stringify(o)); return true; },
   };
 
   let el, day = Dates.today(), counts = {}, month = Dates.today().slice(0, 7), saveTimer = null, lastText = '', celebrated = {};
-  let cat = Store.get('promptCat', 'Journal');
   let keysOn = Store.get('writeSounds', true), lastKey = 0;
 
   // Focus music: MP3s in content/music, listed in music/tracks.js. Fades in and out gently.
@@ -63,6 +63,7 @@
       get count() { return list().length; },
       get title() { const l = list(); return l.length ? (l[((i % l.length) + l.length) % l.length].title || '') : ''; },
       get vol() { return vol; },
+      duck(level, ms) { if (!playing) return; fadeTo(vol * level, 2500, () => setTimeout(() => { if (playing) fadeTo(vol, 4000); }, ms)); },
       setVol(v) { vol = v; Store.set('musicVol', v); if (playing && !fadeT) audio.volume = v; },
       set onChange(f) { onChange = f; },
     };
@@ -80,12 +81,14 @@
         <div class="glass wr-main">
           <div class="wr-top">
             <div><div class="eyebrow">${isToday ? 'Today · ' : ''}${esc(Dates.nice(day, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }))}</div><h1>300 Words</h1></div>
-            <button class="btn ghost small" id="wrPromptBtn">${prompt ? 'Change prompt' : '✦ Give me a prompt'}</button>
+            <div class="wr-top-btns"><button class="btn ghost small wr-burn" id="wrBurn" title="Burn this page and delete it for good">${I('flame')}Burn</button><button class="btn ghost small" id="wrPromptBtn">${promptBtnLabel()}</button><button class="btn ghost small wr-fs" id="wrFs" title="Write in full screen"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full screen</button></div>
           </div>
           <div id="wrPrompt"></div>
+          <div class="zen-bar" id="zenBar"><div class="zen-count" id="zenCount"></div><button class="btn ghost small" id="zenExit">Leave full screen <kbd>esc</kbd></button></div>
           <textarea class="wr-text" id="wrText" spellcheck="true" placeholder="Begin anywhere. Good or bad, it all counts. The only rule is to keep going…"></textarea>
           <div class="wr-foot"><span id="wrSaved">${api ? 'Saves by itself to Documents › Daily Writing' : 'Saves by itself'}</span>
             <div class="wr-tools">
+              <div class="wr-timer" id="wrTimer"></div>
               <button class="wr-pill ${keysOn ? 'on' : ''}" id="wrKeys" title="Soft typewriter sounds while you write"><span class="dot"></span>Typing sounds</button>
               <div class="wr-music" id="wrMusic"></div>
               <button class="wr-link" id="wrOpen">Show my writing folder</button>
@@ -104,38 +107,307 @@
       keysOn = !keysOn; Store.set('writeSounds', keysOn);
       e.currentTarget.classList.toggle('on', keysOn);
       if (keysOn) Sound.typeKey('enter');
-      el.querySelector('#wrText').focus();
+      document.querySelector('#wrText').focus();
     });
     Music.onChange = paintMusic;
     paintMusic();
-    el.querySelector('#wrPromptBtn').addEventListener('click', () => showPrompt(true));
+    el.querySelector('#wrPromptBtn').addEventListener('click', onPromptBtn);
+    el.querySelector('#wrFs').addEventListener('click', enterZen);
+    el.querySelector('#wrBurn').addEventListener('click', askBurn);
+    paintTimer();
+    el.querySelector('#zenExit').addEventListener('click', exitZen);
     el.querySelector('#wrOpen').addEventListener('click', () => io.open(day));
-    if (prompt) showPrompt(false);
+    if (prompt && !prompt.hidden) showPrompt(false);
     paintCount(count(text), false);
     paintCal();
     if (isToday) setTimeout(() => { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }, 350);
   }
 
-  function showPrompt(pickNew) {
-    const all = Store.get('prompts', {});
-    let p = all[day];
-    if (pickNew || !p) {
-      const list = PROMPTS[cat];
-      let next = list[Math.floor(Math.random() * list.length)];
-      if (list.length > 1) while (p && next === p.text) next = list[Math.floor(Math.random() * list.length)];
-      p = { cat, text: next };
-      all[day] = p; Store.set('prompts', all);
-      Sound.chime(2);
-    }
-    const box = el.querySelector('#wrPrompt');
-    box.innerHTML = `<div class="wr-prompt"><div class="eyebrow">${esc(p.cat)} prompt</div><div class="p">${esc(p.text)}</div>
-      <div class="row">${Object.keys(PROMPTS).map((c) => `<button class="chip-cat ${c === cat ? 'on' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}
-      <span style="flex:1"></span><button class="btn ghost small" id="wrAnother">Another one</button><button class="btn ghost small" id="wrHide">Hide</button></div></div>`;
-    box.querySelectorAll('[data-cat]').forEach((b) => b.addEventListener('click', () => { cat = b.dataset.cat; Store.set('promptCat', cat); showPrompt(true); }));
-    box.querySelector('#wrAnother').addEventListener('click', () => showPrompt(true));
-    box.querySelector('#wrHide').addEventListener('click', () => { const a = Store.get('prompts', {}); delete a[day]; Store.set('prompts', a); box.innerHTML = ''; el.querySelector('#wrPromptBtn').textContent = '✦ Give me a prompt'; });
-    el.querySelector('#wrPromptBtn').textContent = 'Change prompt';
+  // Prompts: she picks an intention first, then gets one prompt for it.
+  const intentions = () => window.INTENTIONS || Object.keys(PROMPTS).map((name) => ({ name, icon: '✦', blurb: '' }));
+  const iconOf = (name) => (intentions().find((i) => i.name === name) || { icon: '✦' }).icon;
+  function promptBtnLabel() {
+    const p = (Store.get('prompts', {}))[day];
+    return !p ? '✦ Give me a prompt' : p.hidden ? '✦ Show my prompt' : 'Change intention';
   }
+  function setPromptBtn() { const b = el.querySelector('#wrPromptBtn'); if (b) b.textContent = promptBtnLabel(); }
+  function onPromptBtn() {
+    const all = Store.get('prompts', {}), p = all[day];
+    if (p && p.hidden) { p.hidden = false; Store.set('prompts', all); Sound.tap(); showPrompt(); }
+    else showPicker();
+  }
+  function pickFrom(cat) {
+    const list = PROMPTS[cat] || PROMPTS[Object.keys(PROMPTS)[0]];
+    const seen = Store.get('promptSeen', []);
+    let pool = list.filter((t) => !seen.includes(t));
+    if (!pool.length) pool = list;
+    const cur = (Store.get('prompts', {}))[day];
+    if (pool.length > 1 && cur) pool = pool.filter((t) => t !== cur.text);
+    const text = pool[Math.floor(Math.random() * pool.length)];
+    seen.push(text); Store.set('promptSeen', seen.slice(-240));
+    const all = Store.get('prompts', {});
+    all[day] = { cat, text }; Store.set('prompts', all);
+    Sound.chime(2);
+    showPrompt(true);
+  }
+  function showPicker() {
+    const box = el.querySelector('#wrPrompt');
+    const cur = (Store.get('prompts', {}))[day];
+    box.innerHTML = `<div class="wr-intent"><div class="wr-intent-head"><div><div class="eyebrow">Set an intention</div><div class="q">What would you like to write about today?</div></div>
+      <button class="wr-x" id="wrPickClose" title="Close">✕</button></div>
+      <div class="wr-intent-grid">${intentions().map((it, n) => `<button class="wr-int ${cur && cur.cat === it.name ? 'on' : ''}" data-cat="${esc(it.name)}" style="--d:${n * 22}ms"><span class="ic">${it.icon}</span><span class="nm">${esc(it.name)}</span><span class="bl">${esc(it.blurb)}</span></button>`).join('')}</div></div>`;
+    box.querySelectorAll('[data-cat]').forEach((b) => b.addEventListener('click', () => pickFrom(b.dataset.cat)));
+    box.querySelector('#wrPickClose').addEventListener('click', () => { Sound.tap(); if (cur && !cur.hidden) showPrompt(); else { box.innerHTML = ''; setPromptBtn(); } });
+    el.querySelector('#wrPromptBtn').style.visibility = 'hidden';
+    Sound.tap();
+  }
+  function showPrompt(fresh) {
+    const box = el.querySelector('#wrPrompt');
+    const p = (Store.get('prompts', {}))[day];
+    el.querySelector('#wrPromptBtn').style.visibility = '';
+    if (!p || p.hidden) { box.innerHTML = ''; setPromptBtn(); return; }
+    box.innerHTML = `<div class="wr-prompt ${fresh ? 'fresh' : ''}"><div class="eyebrow"><span class="ic">${iconOf(p.cat)}</span> ${esc(p.cat)}</div><div class="p">${esc(p.text)}</div>
+      <div class="row"><button class="btn ghost small" id="wrAnother">↻ Another one</button><button class="btn ghost small" id="wrHide">Hide</button></div></div>`;
+    box.querySelector('#wrAnother').addEventListener('click', () => pickFrom(p.cat));
+    box.querySelector('#wrHide').addEventListener('click', () => {
+      const a = Store.get('prompts', {}); if (a[day]) { a[day].hidden = true; Store.set('prompts', a); }
+      Sound.tap(); box.innerHTML = ''; setPromptBtn(); el.querySelector('#wrText').focus();
+    });
+    setPromptBtn();
+  }
+
+  // Full screen writing: just the words in the middle of the screen. The controls fade in when the mouse moves.
+  let zen = false, zenHome = null, zenIdle = null;
+  function zenWake() {
+    if (!zen) return;
+    document.body.classList.add('zen-ui');
+    clearTimeout(zenIdle);
+    zenIdle = setTimeout(() => document.body.classList.remove('zen-ui'), 2200);
+  }
+  function zenScroll() {
+    const ta = document.querySelector('#wrText');
+    if (zen && ta.selectionStart >= ta.value.length - 1) ta.scrollTop = ta.scrollHeight;
+  }
+  function enterZen() {
+    if (zen) return;
+    const main = el.querySelector('.wr-main');
+    zen = true;
+    zenHome = main.parentNode;
+    document.body.appendChild(main);
+    document.body.classList.add('zen');
+    paintZenCount();
+    const ta = main.querySelector('#wrText');
+    const fs = document.documentElement.requestFullscreen;
+    if (fs) document.documentElement.requestFullscreen().catch(() => {});
+    setTimeout(() => { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); ta.scrollTop = ta.scrollHeight; }, 120);
+    Sound.soft();
+    zenWake();
+  }
+  function exitZen() {
+    if (!zen) return;
+    zen = false;
+    clearTimeout(zenIdle);
+    const main = document.querySelector('body > .wr-main');
+    document.body.classList.remove('zen', 'zen-ui');
+    if (main && zenHome) zenHome.insertBefore(main, zenHome.firstChild);
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    const ta = main && main.querySelector('#wrText');
+    if (ta) { ta.scrollTop = ta.scrollHeight; ta.focus(); }
+  }
+  function paintZenCount() {
+    const ta = document.querySelector('#wrText'), z = document.querySelector('#zenCount');
+    if (!ta || !z) return;
+    const n = count(ta.value);
+    z.innerHTML = n >= GOAL ? `${n} words <span>· full moon ✦</span>` : `${n} <span>/ ${GOAL} words</span>`;
+  }
+  document.addEventListener('mousemove', zenWake);
+  document.addEventListener('keydown', (e) => {
+    if (!zen) return;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); exitZen(); return; }
+    clearTimeout(zenIdle); document.body.classList.remove('zen-ui');
+  }, true);
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && zen) exitZen(); });
+
+  // ---------- Burn a page ----------
+  function askBurn() {
+    const ta = document.querySelector('#wrText');
+    if (!ta.value.trim()) { B.toast('There’s nothing on this page to burn yet'); Sound.soft(); return; }
+    const box = B.modal(`<div class="big-ico burn-ico">${I('flame')}</div><h2>Burn this page?</h2>
+      <p>The words will burn away and this page will be deleted for good. Rituals won’t keep a copy anywhere, and it can’t be brought back.</p>
+      <label class="burn-lbl" for="burnWhy">What is your intention for burning it?</label>
+      <input class="burn-in" id="burnWhy" maxlength="120" placeholder="I’m letting go of…" autocomplete="off">
+      <div class="actions"><button class="btn ghost" data-close>Keep it</button><button class="btn burn-go" id="burnGo">${I('flame')} Yes, burn it</button></div>`);
+    const inp = box.querySelector('#burnWhy');
+    setTimeout(() => inp.focus(), 250);
+    const go = () => { const why = inp.value.trim(); B.closeModal(); setTimeout(() => burn(why), 350); };
+    box.querySelector('#burnGo').addEventListener('click', go);
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
+  }
+  async function burn(why) {
+    const ta = document.querySelector('#wrText');
+    clearTimeout(saveTimer); saveTimer = null;
+    const r = ta.getBoundingClientRect(), cs = getComputedStyle(ta);
+    const paper = document.createElement('div');
+    paper.className = 'burn-paper';
+    Object.assign(paper.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', font: cs.font, lineHeight: cs.lineHeight, padding: cs.padding, color: cs.color });
+    paper.textContent = ta.value;
+    const edge = document.createElement('div'); edge.className = 'burn-edge'; paper.appendChild(edge);
+    document.body.appendChild(paper);
+    paper.scrollTop = ta.scrollTop;
+    ta.style.visibility = 'hidden';
+    // delete straight away, so nothing is left even if the app is closed mid-burn
+    await io.burn(day);
+    ta.value = ''; lastText = ''; counts[day] = 0;
+    Sound.fire(3400);
+    const T = 3400, t0 = performance.now();
+    const embers = setInterval(() => {
+      const p = Math.min(1, (performance.now() - t0) / T), y = r.top + r.height * (1 - p);
+      for (let i = 0; i < 3; i++) {
+        const e = document.createElement('span');
+        e.className = Math.random() < 0.25 ? 'burn-smoke' : 'burn-ember';
+        e.style.left = r.left + Math.random() * r.width + 'px'; e.style.top = y + 'px';
+        e.style.setProperty('--dx', (Math.random() * 80 - 40) + 'px'); e.style.setProperty('--dy', -(80 + Math.random() * 160) + 'px');
+        e.style.animationDuration = 0.9 + Math.random() * 1.4 + 's';
+        document.body.appendChild(e); setTimeout(() => e.remove(), 2600);
+      }
+    }, 45);
+    await new Promise((res) => {
+      const step = (now) => {
+        const p = Math.min(1, (now - t0) / T), e = 1 - Math.pow(1 - p, 1.6);
+        paper.style.setProperty('--p', (e * 118 - 10).toFixed(2) + '%');
+        if (p < 1) requestAnimationFrame(step); else res();
+      };
+      requestAnimationFrame(step);
+    });
+    clearInterval(embers);
+    paper.classList.add('gone');
+    setTimeout(() => paper.remove(), 900);
+    const after = document.createElement('div');
+    after.className = 'burn-after';
+    Object.assign(after.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
+    after.innerHTML = `<div class="t">Released.</div>${why ? `<div class="w">${esc(why)}</div>` : ''}`;
+    document.body.appendChild(after);
+    Sound.bowl(196);
+    setTimeout(() => after.classList.add('out'), 3600);
+    setTimeout(() => { after.remove(); ta.style.visibility = ''; ta.focus(); }, 4600);
+    paintCount(0, false); paintCal();
+    document.querySelector('#wrSaved').textContent = 'Page burned. Nothing was kept.';
+  }
+
+  // ---------- Writing timer (hidden until she taps the icon) ----------
+  const Timer = { end: 0, total: 0, left: 0, paused: false, show: false, menu: false, iv: null };
+  const fmtT = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+  function timerLeft() { return Timer.paused ? Timer.left : Math.max(0, Timer.end - Date.now()); }
+  function startTimer(min) {
+    Timer.total = min * 60000; Timer.end = Date.now() + Timer.total; Timer.paused = false; Timer.menu = false; Timer.show = false;
+    clearInterval(Timer.iv); Timer.iv = setInterval(tickTimer, 500);
+    Sound.chime(1); B.toast(`${min} minute timer set. Tap the timer icon to peek.`);
+    paintTimer();
+  }
+  function stopTimer() { clearInterval(Timer.iv); Timer.iv = null; Timer.total = 0; Timer.menu = false; Timer.show = false; paintTimer(); }
+  function tickTimer() {
+    if (!Timer.total) return;
+    if (!Timer.paused && timerLeft() <= 0) { const m = Math.round(Timer.total / 60000); stopTimer(); timerDone(m); return; }
+    paintTimerFace();
+  }
+  // The end of a timer eases in: the sound fades up, the card drifts in slowly, focus music dips and comes back.
+  // Timer sound: sounds/timer-buildup.mp3 plays once (fading up), then sounds/timer-loop.mp3 repeats
+  // until she answers the card. Without the files, a soft built-in chime stands in.
+  const Alarm = { ac: null, nodes: [], els: [], iv: null, on: false };
+  function loadBuffer(ac, url) {
+    return new Promise((res, rej) => {
+      const x = new XMLHttpRequest(); x.open('GET', url); x.responseType = 'arraybuffer';
+      x.onload = () => (x.response && x.response.byteLength ? ac.decodeAudioData(x.response, res, rej) : rej());
+      x.onerror = rej; x.send();
+    });
+  }
+  async function playDoneSound() {
+    stopDoneSound();
+    Alarm.on = true;
+    try {
+      const ac = Alarm.ac || (Alarm.ac = new (window.AudioContext || window.webkitAudioContext)());
+      if (ac.state === 'suspended') await ac.resume();
+      const [up, loop] = await Promise.all([loadBuffer(ac, 'sounds/timer-buildup.mp3'), loadBuffer(ac, 'sounds/timer-loop.mp3')]);
+      if (!Alarm.on) return;
+      const g = ac.createGain(); g.connect(ac.destination);
+      const t = ac.currentTime + 0.05;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.8, t + Math.min(4, up.duration));
+      const s1 = ac.createBufferSource(); s1.buffer = up; s1.connect(g); s1.start(t);
+      const s2 = ac.createBufferSource(); s2.buffer = loop; s2.loop = true; s2.connect(g); s2.start(t + up.duration);
+      Alarm.nodes = [s1, s2, g];
+    } catch (e) {
+      // no sound files yet: a gentle music-box phrase, repeated softly every so often
+      Sound.jingle();
+      Alarm.iv = setInterval(() => { if (Alarm.on) Sound.jingle(); }, 9000);
+    }
+  }
+  function stopDoneSound() {
+    Alarm.on = false;
+    clearInterval(Alarm.iv); Alarm.iv = null;
+    const [s1, s2, g] = Alarm.nodes;
+    if (g && Alarm.ac) {
+      const t = Alarm.ac.currentTime;
+      g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.2);
+      setTimeout(() => { try { s1.stop(); s2.stop(); } catch {} }, 1400);
+    }
+    Alarm.nodes = [];
+  }
+  function timerDone(mins) {
+    if (Music.playing) Music.duck(0.3, 9000);
+    playDoneSound();
+    document.querySelectorAll('.timer-done').forEach((x) => x.remove());
+    const card = document.createElement('div');
+    card.className = 'timer-done';
+    card.innerHTML = `<div class="td-ico">${I('moon-star')}</div>
+      <div class="td-body"><div class="td-t">Your ${mins} minute${mins === 1 ? '' : 's'} ${mins === 1 ? 'is' : 'are'} up</div>
+      <div class="td-s">Lovely work. If the words are still flowing, keep going. Would you like another timer?</div>
+      <div class="td-opts">${[5, 10, 15, 25].map((m) => `<button data-min="${m}">${m} min</button>`).join('')}
+        <span class="td-custom"><input type="number" min="1" max="180" placeholder="Custom" id="tdCustom"><button id="tdGo" title="Start">${I('play')}</button></span>
+        <button class="td-free" data-free>No time limit</button></div></div>
+      <button class="td-x" title="Close">${I('x')}</button>`;
+    (document.querySelector('body > .wr-main') ? document.body : document.querySelector('#view-writing') || document.body).appendChild(card);
+    const wm = document.querySelector('.wr-main');
+    if (wm) { const r = wm.getBoundingClientRect(); card.style.left = r.left + r.width / 2 + 'px'; card.style.width = Math.min(580, r.width - 40) + 'px'; card.style.bottom = Math.max(30, innerHeight - r.bottom + 76) + 'px'; }
+    requestAnimationFrame(() => requestAnimationFrame(() => card.classList.add('in')));
+    const close = () => { stopDoneSound(); card.classList.remove('in'); card.classList.add('out'); setTimeout(() => card.remove(), 1200); const ta = document.querySelector('#wrText'); if (ta) ta.focus(); };
+    card.querySelectorAll('[data-min]').forEach((b) => b.addEventListener('click', () => { close(); startTimer(+b.dataset.min); }));
+    const custom = () => { const v = Math.round(+card.querySelector('#tdCustom').value); if (v >= 1 && v <= 180) { close(); startTimer(v); } else B.toast('Pick between 1 and 180 minutes'); };
+    card.querySelector('#tdGo').addEventListener('click', custom);
+    card.querySelector('#tdCustom').addEventListener('keydown', (e) => { if (e.key === 'Enter') custom(); });
+    card.querySelector('[data-free]').addEventListener('click', () => { close(); B.toast('No timer. Write for as long as you like.'); });
+    card.querySelector('.td-x').addEventListener('click', close);
+  }
+  function paintTimerFace() {
+    const box = document.querySelector('#wrTimer'); if (!box || !Timer.total) return;
+    const k = 1 - timerLeft() / Timer.total;
+    const ring = box.querySelector('.ring'); if (ring) ring.style.setProperty('--k', k.toFixed(4));
+    const t = box.querySelector('.left'); if (t) t.textContent = fmtT(timerLeft()) + ' left';
+  }
+  function paintTimer() {
+    const box = document.querySelector('#wrTimer'); if (!box) return;
+    const on = !!Timer.total;
+    box.className = 'wr-timer' + (on ? ' on' : '') + (Timer.paused ? ' paused' : '');
+    box.innerHTML = `<button class="wr-tbtn" id="wrTBtn" title="${on ? 'Show or hide the time left' : 'Set a writing timer'}"><span class="ring"></span>${I('timer')}</button>
+      ${Timer.menu ? `<div class="wr-tmenu"><div class="wr-tm-h">Write for…</div><div class="wr-tm-row">${[5, 10, 15, 20, 25, 45].map((m) => `<button data-min="${m}">${m}<small>min</small></button>`).join('')}</div>
+        <div class="wr-tm-row2"><span class="wr-tm-c"><input type="number" min="1" max="180" placeholder="Custom" id="wrTCustom"><small>min</small><button id="wrTCGo" title="Start">${I('play')}</button></span><button class="wr-tm-free" id="wrTFree">No time limit</button></div></div>` : ''}
+      ${on && Timer.show ? `<span class="left"></span><button class="wr-tsm" id="wrTPause" title="${Timer.paused ? 'Keep going' : 'Pause'}">${I(Timer.paused ? 'play' : 'pause')}</button><button class="wr-tsm" id="wrTStop" title="Stop the timer">${I('square')}</button>` : ''}`;
+    box.querySelector('#wrTBtn').addEventListener('click', () => {
+      if (on) Timer.show = !Timer.show; else Timer.menu = !Timer.menu;
+      Sound.tap(); paintTimer();
+    });
+    box.querySelectorAll('[data-min]').forEach((b) => b.addEventListener('click', () => startTimer(+b.dataset.min)));
+    const cGo = () => { const v = Math.round(+box.querySelector('#wrTCustom').value); if (v >= 1 && v <= 180) startTimer(v); else B.toast('Pick between 1 and 180 minutes'); };
+    const cb = box.querySelector('#wrTCGo'); if (cb) { cb.addEventListener('click', cGo); box.querySelector('#wrTCustom').addEventListener('keydown', (e) => { if (e.key === 'Enter') cGo(); }); }
+    const fr = box.querySelector('#wrTFree'); if (fr) fr.addEventListener('click', () => { Timer.menu = false; paintTimer(); B.toast('No timer. Write for as long as you like.'); });
+    const pz = box.querySelector('#wrTPause');
+    if (pz) pz.addEventListener('click', () => {
+      if (Timer.paused) { Timer.end = Date.now() + Timer.left; Timer.paused = false; } else { Timer.left = timerLeft(); Timer.paused = true; }
+      paintTimer();
+    });
+    const st = box.querySelector('#wrTStop'); if (st) st.addEventListener('click', () => { stopTimer(); Sound.soft(); });
+    paintTimerFace();
+  }
+  document.addEventListener('click', (e) => { if (Timer.menu && e.target.isConnected && !e.target.closest('#wrTimer')) { Timer.menu = false; paintTimer(); } });
 
   function onKeySound(e) {
     if (!keysOn || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -153,7 +425,7 @@
   }
 
   function paintMusic() {
-    const box = el && el.querySelector('#wrMusic');
+    const box = document.querySelector('#wrMusic');
     if (!box) return;
     const on = Music.playing;
     box.className = 'wr-music' + (on ? ' on' : '');
@@ -174,13 +446,14 @@
     const t = e.target.value;
     const n = count(t);
     paintCount(n, true);
+    if (zen) { paintZenCount(); zenScroll(); }
     clearTimeout(saveTimer);
-    el.querySelector('#wrSaved').textContent = 'Saving…';
+    document.querySelector('#wrSaved').textContent = 'Saving…';
     saveTimer = setTimeout(async () => {
       await io.write(day, t);
       lastText = t;
       counts[day] = n;
-      const s = el && el.querySelector('#wrSaved'); if (s) s.textContent = api ? 'Saved to Documents › Daily Writing ✓' : 'Saved ✓';
+      const s = document.querySelector('#wrSaved'); if (s) s.textContent = api ? 'Saved to Documents › Daily Writing ✓' : 'Saved ✓';
       paintCal();
     }, 600);
   }
@@ -230,7 +503,7 @@
   async function flush() {
     if (!saveTimer) return;
     clearTimeout(saveTimer); saveTimer = null;
-    const ta = el && el.querySelector('#wrText');
+    const ta = document.querySelector('#wrText');
     if (ta && ta.value !== lastText) { await io.write(day, ta.value); counts[day] = count(ta.value); lastText = ta.value; }
   }
   window.addEventListener('beforeunload', () => { flush(); });
@@ -250,7 +523,7 @@
       if (Dates.diff(day, Dates.today()) !== 0 && !lastText) day = Dates.today(); month = day.slice(0, 7); render();
       if (Store.get('focusMusic', false) && !Music.playing) Music.start();
     },
-    onHide() { if (Music.playing) Music.stop(600); return flush(); },
+    onHide() { exitZen(); if (Music.playing) Music.stop(600); return flush(); },
     status,
   };
 })();

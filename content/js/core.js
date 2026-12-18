@@ -95,7 +95,7 @@
 })();
 
 /* A row of day buttons for the daily games: past days playable, future days locked. */
-B.dayStrip = function (el, { start, selected, statusOf, onPick, future = 3 }) {
+B.dayStrip = function (el, { start, selected, statusOf, onPick, future = 30 }) {
   const { Dates, esc } = B;
   const today = Dates.today();
   const first = Dates.diff(today, start) > 60 ? Dates.add(today, -60) : start;
@@ -111,11 +111,16 @@ B.dayStrip = function (el, { start, selected, statusOf, onPick, future = 3 }) {
     const k = b.dataset.k;
     if (Dates.diff(k, today) > 0) {
       const n = Dates.diff(k, today);
-      B.toast(n === 1 ? 'This one opens tomorrow ✦' : `This one opens in ${n} days ✦`);
+      B.toast(n === 1 ? 'This one opens tomorrow' : `This one opens in ${n} days`);
       Sound.soft(); return;
     }
     Sound.tap(); onPick(k);
   }));
   const sel = el.querySelector('.sel') || el.querySelector('.today');
-  if (sel) requestAnimationFrame(() => { el.scrollLeft = sel.offsetLeft - el.clientWidth / 2 + sel.clientWidth / 2; });
+  // the chosen day sits at the far left: earlier days are a scroll away, the days ahead are in view
+  if (sel) requestAnimationFrame(() => {
+    el.style.scrollBehavior = 'auto';
+    el.scrollLeft += sel.getBoundingClientRect().left - el.getBoundingClientRect().left - 4;
+    requestAnimationFrame(() => { el.style.scrollBehavior = ''; });
+  });
 };

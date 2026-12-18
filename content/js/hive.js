@@ -37,7 +37,7 @@
             <div class="hv-comb" id="hvComb"></div>
             <div class="hv-btns">
               <button class="btn ghost" id="hvDel">Delete</button>
-              <button class="btn ghost" id="hvShuf" title="Shuffle">↻</button>
+              <button class="hv-shuf" id="hvShuf" title="Shuffle the letters" aria-label="Shuffle the letters"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12a7.5 7.5 0 0 1-12.9 5.2"/><path d="M4.5 12a7.5 7.5 0 0 1 12.9-5.2"/><path d="M17.6 2.9v3.9h-3.9"/><path d="M6.4 21.1v-3.9h3.9"/></svg></button>
               <button class="btn" id="hvEnter">Enter</button>
             </div>
           </div>
@@ -111,7 +111,7 @@
     B.modal(`<div class="big-ico">⬡</div><h2>Honeycomb</h2>
       <p>Make words with the seven letters. Every word has to use the <b style="color:var(--mint2)">green center letter</b> and be at least four letters long. Letters can be used more than once.</p>
       <p>Four-letter words are 1 point, longer words get a point per letter, and a word using all seven letters is a pangram worth 7 extra.</p>
-      <p>Type on your keyboard or click the letters. ↻ shuffles them.</p>
+      <p>Type on your keyboard or click the letters. The round button in the middle shuffles them.</p>
       <div class="actions"><button class="btn" data-close>Let’s play</button></div>`);
   }
   function onKey(e) {

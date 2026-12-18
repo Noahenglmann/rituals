@@ -59,3 +59,38 @@
 .bet-ring { width: 78px; height: 78px; border-radius: 50%; border: 1.5px dashed rgba(255, 255, 255, 0.25); display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 26px; transition: all 0.3s; }
 .bet-ring.has { border-style: solid; border-color: var(--mint); box-shadow: 0 0 26px -6px var(--mint); }
 .bet-spot .t { font-size: 11px; letter-spacing: 0.18em; color: var(--faint); text-transform: uppercase; }
+
+/* ---- polish pass ---- */
+.bj .game-head { margin-bottom: 10px; }
+.bj-table { min-height: 0; height: clamp(430px, calc(100vh - 300px), 560px); padding: 20px 28px 18px; }
+.bj-cards { min-height: 112px; gap: 0; }
+.bj-cards .pcard { --cw: 78px; }
+.bj-cards .bjc { margin-left: -22px; transition: margin 0.4s var(--ease); }
+.bj-cards .bjc:first-child { margin-left: 0; }
+.bj-cards .bjc:nth-child(n + 2) .pcard { box-shadow: -6px 0 14px -6px rgba(0, 0, 0, 0.45); }
+.bj-ghost { width: 78px; height: 109px; border-radius: 10px; border: 1.5px dashed rgba(255, 255, 255, 0.13); margin: 0 5px; background: rgba(255, 255, 255, 0.015); }
+.bj-row { gap: 8px; }
+.bj-hand { gap: 8px; padding: 6px 12px 4px; }
+.bj-hand .res { font-size: 18px; min-height: 22px; }
+.bj-hands .bj-sub { margin-top: 0; }
+.bj-total { font-size: 13px; letter-spacing: 0.02em; }
+.bj-msg { font-size: 25px; transition: color 0.4s; }
+.bj-msg.win { color: var(--mint2); text-shadow: 0 0 24px rgba(143, 240, 200, 0.45); }
+.bj-msg.lose { color: var(--muted); }
+.bj-msg svg.i-sparkle, .bj-bank svg.i-sparkle, .bj .eyebrow svg.i-sparkle { width: 0.55em; height: 0.55em; color: #f3d89a; vertical-align: 0.1em; margin-left: 0.12em; }
+.bj-controls { display: grid; grid-template-columns: 170px 1fr 170px; align-items: center; margin-top: 8px; }
+.bj-bank .n { font-size: 32px; line-height: 1; }
+.bj-bank .t { margin-top: 4px; }
+.bj-actions { align-items: center; gap: 10px; }
+.bj-betbtns { display: flex; gap: 8px; margin-left: 8px; padding-left: 18px; border-left: 1px solid var(--line); }
+.bj-betbtns .btn[disabled] { opacity: 0.35; pointer-events: none; }
+.chip { width: 54px; height: 54px; }
+.bet-spot { justify-self: end; }
+.bet-ring { width: 70px; height: 70px; font-size: 24px; }
+.bj-coach { margin-top: 12px; padding: 14px 22px; grid-template-columns: auto auto 1fr; gap: 8px 26px; }
+.bj-modes { grid-column: 1 / -1; }
+.bj-stats b { font-size: 26px; }
+.bj-coach .bj-tip { grid-column: 2 / -1; }
+.bj-table { height: auto; min-height: clamp(400px, calc(100vh - 330px), 540px); }
+.bj-hands .bj-hand:only-child .res { display: none; }
+.bet-ring { width: 64px; height: 64px; font-size: 22px; }

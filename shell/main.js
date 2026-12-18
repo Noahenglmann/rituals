@@ -1,4 +1,4 @@
-// Bubsy Daily: the Mac app shell.
+// Rituals: the Mac app shell.
 // It shows the web content (games, writing) and keeps it up to date from GitHub.
 const { app, BrowserWindow, ipcMain, shell, Menu, nativeTheme } = require('electron');
 const path = require('path');
@@ -6,7 +6,14 @@ const fs = require('fs');
 const os = require('os');
 const updater = require('./updater');
 
-app.setName('Bubsy Daily');
+app.setName('Rituals');
+// The app used to be called Bubsy Daily: carry its saved games and settings over once.
+try {
+  const appData = app.getPath('appData');
+  const oldDir = path.join(appData, 'Bubsy Daily'), newDir = path.join(appData, 'Rituals');
+  if (fs.existsSync(oldDir) && !fs.existsSync(path.join(newDir, 'bubsy-data.json'))) fs.cpSync(oldDir, newDir, { recursive: true });
+} catch {}
+app.setPath('userData', path.join(app.getPath('appData'), 'Rituals'));
 nativeTheme.themeSource = 'dark';
 
 const BUNDLED_CONTENT = path.join(__dirname, '..', 'content');
@@ -35,7 +42,7 @@ function activeContentDir() {
 function createWindow() {
   win = new BrowserWindow({
     width: 1200, height: 820, minWidth: 980, minHeight: 700,
-    title: 'Bubsy Daily',
+    title: 'Rituals',
     titleBarStyle: 'hiddenInset',
     trafficLightPosition: { x: 18, y: 18 },
     backgroundColor: '#0b0a1f',
@@ -108,6 +115,16 @@ ipcMain.handle('writing:write', (e, date, text) => {
   fs.renameSync(file + '.tmp', file);
   return true;
 });
+// Burn: remove the day's page for good (straight delete, not the Trash).
+ipcMain.handle('writing:burn', (e, date) => {
+  if (!DATE_RE.test(date)) return false;
+  const file = path.join(ensureWritingDir(), date + '.txt');
+  try {
+    if (fs.existsSync(file)) { const n = fs.statSync(file).size; fs.writeFileSync(file, Buffer.alloc(n, 32)); fs.rmSync(file, { force: true }); }
+    fs.rmSync(file + '.tmp', { force: true });
+    return true;
+  } catch { return false; }
+});
 ipcMain.handle('writing:open', (e, date) => {
   const dir = ensureWritingDir();
   if (date && DATE_RE.test(date) && fs.existsSync(path.join(dir, date + '.txt'))) shell.showItemInFolder(path.join(dir, date + '.txt'));
@@ -138,7 +155,7 @@ ipcMain.handle('app:info', () => ({
   writingDir: WRITING_DIR(),
 }));
 function currentAppBundle() {
-  // .../Bubsy Daily.app/Contents/MacOS/Bubsy Daily  ->  .../Bubsy Daily.app
+  // .../Rituals.app/Contents/MacOS/Rituals  ->  .../Rituals.app
   const exe = app.getPath('exe');
   const i = exe.indexOf('.app/');
   return i > 0 ? exe.slice(0, i + 4) : null;
@@ -151,12 +168,12 @@ if (!app.requestSingleInstanceLock()) {
   app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
   app.whenReady().then(() => {
     Menu.setApplicationMenu(Menu.buildFromTemplate([
-      { label: 'Bubsy Daily', submenu: [{ role: 'about' }, { type: 'separator' }, { role: 'hide' }, { role: 'hideOthers' }, { type: 'separator' }, { role: 'quit' }] },
+      { label: 'Rituals', submenu: [{ role: 'about' }, { type: 'separator' }, { role: 'hide' }, { role: 'hideOthers' }, { type: 'separator' }, { role: 'quit' }] },
       { label: 'Edit', submenu: [{ role: 'undo' }, { role: 'redo' }, { type: 'separator' }, { role: 'cut' }, { role: 'copy' }, { role: 'paste' }, { role: 'selectAll' }] },
       { label: 'View', submenu: [{ role: 'togglefullscreen' }, { role: 'resetZoom' }, { role: 'zoomIn' }, { role: 'zoomOut' }] },
       { label: 'Window', submenu: [{ role: 'minimize' }, { role: 'zoom' }, { role: 'close' }] },
     ]));
-    app.setAboutPanelOptions({ applicationName: 'Bubsy Daily', applicationVersion: app.getVersion(), credits: 'Made with love, for Bubsy.' });
+    app.setAboutPanelOptions({ applicationName: 'Rituals', applicationVersion: app.getVersion(), credits: 'Made with love, for Bubsy.' });
     createWindow();
   });
   app.on('activate', () => { if (!win) createWindow(); });

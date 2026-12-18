@@ -53,7 +53,7 @@
           <div class="greet">
             <div class="eyebrow">${esc(Dates.nice(today, { weekday: 'long' }))}</div>
             <h1>${greeting()},<br><em>Bubsy</em></h1>
-            <div class="date">${esc(Dates.nice(today, { month: 'long', day: 'numeric', year: 'numeric' }))} · Sun in ${s.sign} ${s.glyph}</div>
+            <div class="date">${esc(Dates.nice(today, { month: 'long', day: 'numeric', year: 'numeric' }))} · Sun in ${s.sign}</div>
             <div class="principle">
               <div class="eyebrow">Reiki thought for today</div>
               <p>${esc(principle)}</p>

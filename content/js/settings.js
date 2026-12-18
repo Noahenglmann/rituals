@@ -21,7 +21,7 @@
         </div>
         ${info ? `<div class="glass set-card">
           <h3>About</h3>
-          <p>Bubsy Daily ${esc(info.contentVersion || '')} · made with love.<br>Your writing is saved in Documents › Daily Writing.</p>
+          <p>Rituals ${esc(info.contentVersion || '')} · made with love.<br>Your writing is saved in Documents › Daily Writing.</p>
           <button class="btn ghost small" id="setFolder">Show my writing folder</button>
         </div>` : ''}
       </div>`;

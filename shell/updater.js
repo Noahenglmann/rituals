@@ -1,9 +1,9 @@
-// Checks GitHub Releases for a newer Bubsy Daily and installs it when she says yes.
+// Checks GitHub Releases for a newer Rituals and installs it when she says yes.
 //
 // Every release carries three files:
 //   manifest.json            { version, minShell, notes }
 //   content.zip              the games and writing app (swapped in place, no restart)
-//   Bubsy-Daily-mac-x64.zip / -arm64.zip  the whole Mac app (only when minShell goes up)
+//   Rituals-mac-x64.zip / -arm64.zip  the whole Mac app (only when minShell goes up)
 const { net } = require('electron');
 const fs = require('fs');
 const path = require('path');
@@ -72,7 +72,7 @@ async function install(m, { shellVersion, userData, appBundle, onProgress }) {
   // Big update: replace the whole app, then reopen it.
   if (!appBundle) throw new Error('Could not find the app to update.');
   const zip = path.join(tmp, 'app.zip');
-  await download(`${base()}/Bubsy-Daily-mac-${process.arch === "arm64" ? "arm64" : "x64"}.zip`, zip, onProgress);
+  await download(`${base()}/Rituals-mac-${process.arch === "arm64" ? "arm64" : "x64"}.zip`, zip, onProgress);
   const unz = path.join(tmp, 'new');
   fs.mkdirSync(unz);
   execFileSync('/usr/bin/ditto', ['-x', '-k', zip, unz]);
