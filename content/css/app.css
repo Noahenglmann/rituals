@@ -304,3 +304,42 @@ button, button:focus, button:focus-visible, [tabindex]:focus { outline: none; }
 .sp-opt { padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); font-size: 12px; font-weight: 600; transition: all 0.25s; }
 .sp-opt:hover { color: var(--ink); background: var(--glass2); }
 .sp-opt.on { color: var(--mint2); border-color: rgba(143, 240, 200, 0.45); background: rgba(143, 240, 200, 0.12); }
+
+/* sound and settings live in the top bar now, after a thin line past the games */
+.nav .nav-sep { flex: 0 0 1px; align-self: stretch; margin: 6px 6px; background: var(--line); }
+.nav .nav-ico { padding: 8px 10px; color: var(--muted); }
+.nav .nav-ico svg.i { width: 16px; height: 16px; vertical-align: middle; }
+.nav .nav-ico.on { color: #062430; background: linear-gradient(135deg, var(--mint2), var(--mint) 45%, var(--sky)); }
+.nav .nav-ico.off { opacity: 0.45; }
+/* Today is home, not a game: a serif label and a warm sunlit glow, set apart by a line */
+.nav .nav-home { font-family: var(--serif); font-size: 16px; font-weight: 600; font-style: italic; letter-spacing: 0.01em; padding: 6px 14px 6px 12px; }
+.nav .nav-home .ico { color: #ffd98a; opacity: 1; filter: drop-shadow(0 0 6px rgba(255, 217, 138, 0.55)); }
+.nav .nav-home.active .ico { color: #6b4a00; filter: none; }
+.nav .nav-home.active ~ .nav-glow { background: linear-gradient(135deg, #fff1c4, #ffd98a 40%, var(--mint2)); box-shadow: 0 0 26px rgba(255, 217, 138, 0.5); }
+@media (max-width: 1000px) { .nav .nav-home .ico { display: inline; } }
+/* a tab she has finished (or played) today fills in softly */
+.nav button[data-view].done:not(.active) { color: var(--ink); background: linear-gradient(135deg, rgba(143, 240, 200, 0.2), rgba(120, 200, 255, 0.16)); box-shadow: inset 0 0 0 1px rgba(143, 240, 200, 0.32); }
+.nav button[data-view].done:not(.active) .ico { color: var(--mint2); }
+/* the moon on Today opens up close */
+.moon-card canvas { cursor: zoom-in; transition: transform 0.6s var(--ease), filter 0.6s var(--ease); }
+.moon-card canvas:hover { transform: scale(1.05); filter: drop-shadow(0 0 40px rgba(200, 235, 255, 0.55)); }
+.moonview { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; gap: 4vw; padding: 40px 5vw;
+  background: radial-gradient(60% 70% at 40% 50%, rgba(20, 44, 64, 0.96), rgba(2, 8, 14, 0.985) 70%); -webkit-app-region: no-drag;
+  opacity: 0; transition: opacity 0.45s var(--ease); }
+.moonview.show { opacity: 1; }
+.mv-stage { display: flex; align-items: center; justify-content: center; }
+.mv-moon { display: block; transform: scale(0.94); transition: transform 1.1s var(--ease), filter 0.8s; filter: drop-shadow(0 0 60px rgba(190, 220, 255, 0.18)) blur(0.4px); }
+.moonview.show .mv-moon { transform: none; }
+.mv-moon.sharp { filter: drop-shadow(0 0 60px rgba(190, 220, 255, 0.18)); }
+.mv-info { max-width: 300px; transform: translateY(10px); opacity: 0; transition: all 0.8s var(--ease) 0.25s; }
+.moonview.show .mv-info { transform: none; opacity: 1; }
+.mv-info h2 { font-size: 46px; font-weight: 400; margin: 8px 0 18px; }
+.mv-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; color: var(--muted); font-size: 14px; }
+.mv-facts b { color: var(--ink); font-weight: 600; font-size: 17px; display: block; }
+.mv-next { margin-top: 22px; color: var(--muted); font-size: 14px; line-height: 1.8; }
+.mv-credit { margin-top: 26px; color: var(--faint); font-size: 11.5px; line-height: 1.5; }
+.mv-x { position: fixed; top: 18px; right: 22px; width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  color: var(--ink); background: rgba(255, 255, 255, 0.08); border: 1px solid var(--line); transition: background 0.25s, transform 0.25s; z-index: 2; }
+.mv-x:hover { background: rgba(255, 255, 255, 0.16); transform: scale(1.06); }
+.mv-x svg { width: 20px; height: 20px; }
+@media (max-width: 1100px) { .moonview { flex-direction: column; gap: 18px; } .mv-info { text-align: center; } .mv-facts { grid-template-columns: repeat(4, auto); justify-content: center; } }

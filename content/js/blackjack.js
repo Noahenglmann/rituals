@@ -216,7 +216,7 @@
 
   function settle() {
     const d = value(dealer).t, dBJ = isBJ(dealer);
-    const st = stats();
+    const st = stats(); B.played('blackjack');
     let won = 0, anyWin = false, anyLose = false;
     for (const h of hands) {
       const p = value(h.cards).t, pBJ = isBJ(h.cards) && !h.split;

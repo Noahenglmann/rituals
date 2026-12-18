@@ -91,7 +91,14 @@
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  window.B = { api, Store, Dates, toast, modal, closeModal, burst, burstAt, streak, esc, views: {} };
+  // which games she has played today, so the top bar can fill in their tabs
+  function played(id) {
+    const m = Store.get('playedOn', {}); if (m[id] === Dates.today()) return;
+    m[id] = Dates.today(); Store.set('playedOn', m);
+    document.dispatchEvent(new CustomEvent('played', { detail: id }));
+  }
+  const playedToday = (id) => Store.get('playedOn', {})[id] === Dates.today();
+  window.B = { api, Store, Dates, toast, modal, closeModal, burst, burstAt, streak, esc, played, playedToday, views: {} };
 })();
 
 /* A row of day buttons for the daily games: past days playable, future days locked. */

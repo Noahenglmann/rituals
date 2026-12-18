@@ -123,7 +123,7 @@
           <div class="wr-top">
             <div><div class="eyebrow">${isToday ? 'Today · ' : ''}${esc(Dates.nice(date, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }))}</div><h1>${full ? 'Full Moon' : 'Daily Writing'}</h1>
               ${notes.length > 1 ? `<div class="wr-notes">${notes.map((k) => `<button class="wr-note ${k === day ? 'on' : ''}" data-k="${k}">Note ${noteNo(k)}</button>`).join('')}</div>` : ''}</div>
-            <div class="wr-top-btns"><button class="btn ghost small" id="wrNew" title="Save this note and start a fresh one">${I('plus')}Save &amp; new note</button><button class="btn ghost small wr-burn ${full ? 'glow' : ''}" id="wrBurn" title="Burn this page and delete it for good">${I('flame')}Burn</button><button class="btn ghost small" id="wrPromptBtn">${promptBtnLabel()}</button><button class="btn ghost small wr-fs" id="wrFs" title="Write in full screen"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full screen</button></div>
+            <div class="wr-top-btns"><button class="btn ghost small wr-breathe" id="wrBreathe" title="A minute of guided breathing, with your prompt in front of you">${I('waves')}Breathe first</button><button class="btn ghost small" id="wrNew" title="Save this note and start a fresh one">${I('plus')}Save &amp; new note</button><button class="btn ghost small wr-burn ${full ? 'glow' : ''}" id="wrBurn" title="Burn this page and delete it for good">${I('flame')}Burn</button><button class="btn ghost small" id="wrPromptBtn">${promptBtnLabel()}</button><button class="btn ghost small wr-fs" id="wrFs" title="Write in full screen"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full screen</button></div>
           </div>
           ${full ? ritualCard(isToday) : ''}
           <div id="wrPrompt"></div>
@@ -140,6 +140,7 @@
     Music.onChange = paintMusic;
     paintMusic();
     el.querySelector('#wrPromptBtn').addEventListener('click', onPromptBtn);
+    el.querySelector('#wrBreathe').addEventListener('click', breatheFirst);
     el.querySelector('#wrFs').addEventListener('click', enterZen);
     el.querySelector('#wrBurn').addEventListener('click', askBurn);
     paintTimer();
@@ -171,7 +172,7 @@
 
   // ---------- full moon ritual ----------
   function ritualCard(tonight) {
-    return `<div class="wr-ritual"><div class="wr-ritual-moon"></div><div class="wr-ritual-body">
+    return `<div class="wr-ritual"><div class="wr-ritual-moon">${window.Moon ? Moon.img(0.5, 64) : ''}</div><div class="wr-ritual-body">
       <div class="eyebrow">Full moon ritual</div>
       <div class="q">${tonight ? 'Tonight the moon is full. It’s a night for letting go.' : 'This was a full moon night, a night for letting go.'}</div>
       <ol><li>Take a minute to breathe and settle.</li><li>Write what you’re ready to release.</li><li>When you’re done, burn the page and let the moon take it.</li></ol>
@@ -179,8 +180,45 @@
   }
   function bindRitual() {
     const b = el.querySelector('#ritBreathe'), p = el.querySelector('#ritPrompt');
-    if (b) b.addEventListener('click', () => { const h = B.views.home; if (h && h.breathe) h.breathe(); });
+    if (b) b.addEventListener('click', breatheFirst);
     if (p) p.addEventListener('click', () => pickFrom('Let go'));
+  }
+
+  // A short guided breath before she starts, with her prompt in front of her the whole time.
+  function breatheFirst() {
+    const p = (Store.get('prompts', {}))[day], st = p && stoneOf(p.cat), full = isFullMoon(dateOf(day));
+    const head = st ? `Your stone · ${esc(st.name)}` : p ? esc(p.cat) : full ? 'Full moon' : 'Before you begin';
+    const line = p && !p.hidden ? esc(p.text) : full ? 'What are you ready to let go of?' : 'No prompt today. Let your mind settle, then write whatever comes.';
+    let timer = 0, n = 0;
+    const box = B.modal(`
+      <div class="breath-wrap wr-breath">
+        <div class="wb-prompt"><div class="eyebrow">${head}</div><div class="wb-p">${line}</div></div>
+        <div class="breath-orb" id="wbOrb"></div>
+        <div class="breath-text" id="wbTxt">Settle in…</div>
+        <div class="wb-left" id="wbLeft">Four slow breaths</div>
+        <div class="row"><button class="btn" id="wbGo">${I('pen-line')}Begin writing</button></div>
+      </div>`, { close: () => clearTimeout(timer) });
+    Sound.soft();
+    const orb = box.querySelector('#wbOrb'), txt = box.querySelector('#wbTxt'), left = box.querySelector('#wbLeft'), go = box.querySelector('#wbGo');
+    const steps = [['Breathe in…', 1, 4000], ['Hold…', 1, 2000], ['Breathe out…', 0.55, 6000]];
+    const BREATHS = 4;
+    function step() {
+      if (!document.getElementById('modalBack').classList.contains('show')) return;
+      if (n >= BREATHS * 3) {
+        txt.textContent = 'Now, begin.'; left.textContent = 'Keep the prompt in mind and let the words come.';
+        orb.style.transform = 'scale(0.8)'; go.classList.add('ready'); Sound.chime && Sound.chime(1); return;
+      }
+      const [label, scale, ms] = steps[n % 3];
+      txt.textContent = label; orb.style.transitionDuration = ms + 'ms'; orb.style.transform = `scale(${scale})`;
+      if (n % 3 === 0) { Sound.bowl(196); left.textContent = `Breath ${n / 3 + 1} of ${BREATHS}`; }
+      n++;
+      timer = setTimeout(step, ms);
+    }
+    timer = setTimeout(step, 1200);
+    go.addEventListener('click', () => {
+      B.closeModal(); Sound.tap();
+      const t = el.querySelector('#wrText'); if (t) { t.focus(); t.selectionStart = t.selectionEnd = t.value.length; }
+    });
   }
 
   // Prompts: she picks an intention first, then gets one prompt for it.
@@ -689,8 +727,10 @@
     }
   }
 
+  const fmMoon = (px) => `<span class="fm-moon">${window.Moon ? Moon.img(0.5, px) : ''}</span>`;
   // a tiny moon in its real phase for each day of the calendar
   function moonSvg(phase, r = 7) {
+    if (window.Moon) { const im = Moon.img(phase, 2 * r + 2, 'cm'); if (im) return im; }
     const c = r + 1, k = Math.cos(phase * 2 * Math.PI), rx = Math.abs(k) * r, gib = k < 0;
     const lit = `M${c} ${c - r} A${r} ${r} 0 0 1 ${c} ${c + r} A${rx.toFixed(2)} ${r} 0 0 ${gib ? 1 : 0} ${c} ${c - r}Z`;
     const flip = phase > 0.5 ? ` transform="translate(${2 * c} 0) scale(-1 1)"` : '';
@@ -718,14 +758,14 @@
       const mo = Sky.moon(new Date(k + 'T21:00:00'));
       const tip = (fm ? 'Full moon · a night to write to the moon and burn it' : mo.name) + (n ? ` · ${n} words` : '');
       cells += `<div class="c ${n >= GOAL ? 'done' : n > 0 ? 'some' : ''} ${k === today ? 'today' : ''} ${k === dateOf(day) ? 'sel' : ''} ${fm ? 'fm' : ''} ${fut ? 'future' : 'can'}" data-k="${k}" title="${esc(tip)}">
-        <span class="d">${d}</span>${fm ? `<span class="fm-moon"></span>` : moonSvg(mo.phase)}</div>`;
+        <span class="d">${d}</span>${fm ? fmMoon(16) : moonSvg(mo.phase)}</div>`;
     }
     const streak = B.streak((k) => (dc[k] || 0) >= GOAL);
     const monthWords = Object.entries(dc).filter(([k]) => k.startsWith(month)).reduce((a, [, n]) => a + n, 0);
     const daysDone = Object.values(dc).filter((n) => n >= GOAL).length;
     box.innerHTML = `<div class="head"><button id="calPrev" aria-label="Previous month">‹</button><h3>${first.toLocaleDateString(undefined, { month: 'long', year: 'numeric' })}</h3><button id="calNext" aria-label="Next month">›</button></div>
       <div class="cal">${cells}</div>
-      <div class="cal-legend"><span class="fm-moon"></span> Full moon: write a message to the moon, then burn it</div>
+      <div class="cal-legend">${fmMoon(16)} Full moon: write a message to the moon, then burn it</div>
       <div class="wr-stats"><div>${streak}<span>Day streak</span></div><div>${daysDone}<span>Days at 300</span></div><div>${monthWords.toLocaleString()}<span>Words this month</span></div></div>`;
     box.querySelector('#calPrev').addEventListener('click', () => { const d = new Date(y, m - 2, 1); month = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; Sound.tap(); paintCal(); });
     box.querySelector('#calNext').addEventListener('click', () => { const d = new Date(y, m, 1); month = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; Sound.tap(); paintCal(); });

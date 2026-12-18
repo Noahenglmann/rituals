@@ -54,7 +54,7 @@
     log(text, p) { logLines.unshift({ text, me: p && p.human }); logLines = logLines.slice(0, 30); },
     changed() { render(); },
     won(p) {
-      const st = stats(); st.games++; if (p.human) st.wins++; Store.set('setsStats', st);
+      B.played('sets'); const st = stats(); st.games++; if (p.human) st.wins++; Store.set('setsStats', st);
       setTimeout(() => {
         if (p.human) { Sound.win(); B.burst(innerWidth / 2, innerHeight / 2, 44, 280); } else Sound.soft();
         B.modal(`<div class="big-ico">${p.human ? '✦' : '☾'}</div><h2>${p.human ? 'You did it!' : esc(p.name) + ' wins'}</h2>

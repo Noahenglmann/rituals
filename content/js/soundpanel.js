@@ -33,7 +33,8 @@
     }));
   }
   function paintBtn() { btn.classList.toggle('off', !Sound.on); btn.classList.toggle('on', open); }
-  function setOpen(b) { open = b; if (open) paint(); panel.classList.toggle('show', open); paintBtn(); }
+  function place() { const r = btn.getBoundingClientRect(); panel.style.top = Math.round(r.bottom + 10) + 'px'; panel.style.right = Math.max(14, Math.round(innerWidth - r.right - 120)) + 'px'; }
+  function setOpen(b) { open = b; if (open) { paint(); place(); } panel.classList.toggle('show', open); paintBtn(); }
   btn.title = 'Sound';
   btn.addEventListener('click', (e) => { e.stopPropagation(); Sound.tap(); setOpen(!open); });
   document.addEventListener('click', (e) => { if (open && e.target.isConnected && !e.target.closest('#soundPanel')) setOpen(false); });

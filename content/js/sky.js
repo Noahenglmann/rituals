@@ -105,6 +105,7 @@
 
   // ---------- draw a moon ----------
   function drawMoon(canvas, phase, size = 150) {
+    if (window.Moon && Moon.draw(canvas, phase, size)) return; // the real NASA moon, once its map is loaded
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     canvas.width = size * dpr; canvas.height = size * dpr;
     const c = canvas.getContext('2d');
@@ -219,6 +220,7 @@
   }
   // a small moon (and sun) drawn into the sky, where they really are
   let moonSprite = null, spritePhase = -1;
+  document.addEventListener('moon:ready', () => { moonSprite = null; });
   function skyMoon(phase) {
     if (moonSprite && Math.abs(spritePhase - phase) < 0.002) return moonSprite;
     const c = document.createElement('canvas');

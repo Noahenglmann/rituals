@@ -185,7 +185,7 @@
   }
 
   function finish(winner) {
-    S.phase = 'over'; S.winner = winner;
+    S.phase = 'over'; S.winner = winner; B.played('cribbage');
     const loser = other(winner);
     const skunk = S.scores[loser] < 91;
     const st = stats();

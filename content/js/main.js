@@ -16,7 +16,7 @@
     const prev = B.views[current];
     if (prev && prev.onHide && current !== view) prev.onHide();
     current = view;
-    nav.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b.dataset.view === view));
+    nav.querySelectorAll('button[data-view]').forEach((b) => b.classList.toggle('active', b.dataset.view === view));
     document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === 'view-' + view));
     placeGlow();
     glow.style.opacity = view === 'settings' ? '0' : '1';
@@ -24,17 +24,28 @@
     const v = B.views[view];
     if (v && v.onShow) v.onShow();
     B.Store.set('lastView', view);
+    B.paintDone();
   }
   B.go = go;
   B.current = () => current;
 
-  nav.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { Sound.tap(); go(b.dataset.view); }));
+  nav.querySelectorAll('button[data-view]').forEach((b) => b.addEventListener('click', () => { Sound.tap(); go(b.dataset.view); }));
   // games she has switched off in Settings stay out of the top bar
   B.applyNav = () => {
     const hidden = B.Store.get('hiddenGames', []);
-    nav.querySelectorAll('button').forEach((b) => b.classList.toggle('hidden', hidden.includes(b.dataset.view)));
+    nav.querySelectorAll('button[data-view]').forEach((b) => b.classList.toggle('hidden', hidden.includes(b.dataset.view)));
     placeGlow();
   };
+  // a tab fills in once she's done (or played) that one today
+  B.paintDone = () => {
+    nav.querySelectorAll('button[data-view]').forEach((b) => {
+      const v = B.views[b.dataset.view]; if (b.dataset.view === 'home') return;
+      let done = B.playedToday(b.dataset.view);
+      try { if (!done && v && v.status) done = !!v.status().done; } catch (e) {}
+      b.classList.toggle('done', done);
+    });
+  };
+  document.addEventListener('played', () => B.paintDone());
   B.applyNav();
   const sb = document.getElementById('settingsBtn');
   sb.addEventListener('click', () => { Sound.tap(); go(current === 'settings' ? 'home' : 'settings'); });
@@ -53,7 +64,10 @@
   setInterval(() => {
     const t = B.Dates.today();
     if (t !== lastDay) { lastDay = t; const v = B.views[current]; if (v && v.onShow) v.onShow(); }
+    B.paintDone();
   }, 30000);
+  let doneT = 0;
+  document.addEventListener('click', () => { clearTimeout(doneT); doneT = setTimeout(B.paintDone, 600); });
 
   // Start on Today each time the app opens: the simplest place to begin.
   document.fonts.ready.then(() => { go('home'); });

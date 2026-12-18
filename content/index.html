@@ -24,7 +24,8 @@
   <div class="titlebar"></div>
 
   <nav class="nav" id="nav">
-    <button data-view="home" class="active"><span class="ico">☼</span><span>Today</span></button>
+    <button data-view="home" class="active nav-home"><span class="ico">☼</span><span>Today</span></button>
+    <span class="nav-sep" aria-hidden="true"></span>
     <button data-view="wordle"><span class="ico">✦</span><span>Word</span></button>
     <button data-view="crossword"><span class="ico">✚</span><span>Crossword</span></button>
     <button data-view="hive"><span class="ico">⬡</span><span>Honeycomb</span></button>
@@ -32,10 +33,11 @@
     <button data-view="blackjack"><span class="ico">♠</span><span>Blackjack</span></button>
     <button data-view="sets"><span class="ico">✶</span><span>Constellations</span></button>
     <button data-view="writing"><span class="ico">✎</span><span>Daily Writing</span></button>
+    <span class="nav-sep" aria-hidden="true"></span>
+    <button class="nav-ico" id="soundToggle" title="Sound and music">♪</button>
+    <button class="nav-ico" id="settingsBtn" title="Settings">⚙︎</button>
     <div class="nav-glow" id="navGlow"></div>
   </nav>
-  <button class="sound-toggle" id="soundToggle" title="Sound on/off">♪</button>
-  <button class="sound-toggle settings-btn" id="settingsBtn" title="Settings">⚙︎</button>
 
   <main>
     <section class="view active" id="view-home"></section>
@@ -60,6 +62,7 @@
   <script src="js/core.js"></script>
   <script src="js/icons.js"></script>
   <script src="js/sky.js"></script>
+  <script src="js/moon.js"></script>
   <script src="js/sound.js"></script>
   <script src="js/stones.js"></script>
   <script src="js/home.js"></script>

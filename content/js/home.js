@@ -94,11 +94,17 @@
           }).join('')}
         </div>
       </div>`;
-    Sky.drawMoon(el.querySelector('#homeMoon'), m.phase, 150);
+    const hm = el.querySelector('#homeMoon');
+    Sky.drawMoon(hm, m.phase, 150);
+    hm.title = 'See the moon up close';
+    hm.addEventListener('click', () => window.Moon && Moon.open());
     el.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => { Sound.tap(); B.go(b.dataset.go); }));
     el.querySelector('#breatheBtn').addEventListener('click', breathe);
     if (window.Stones) { Stones.bind(); Stones.paintBadge(); }
   }
+
+  // the real moon arrives a moment after the app opens: swap it in
+  document.addEventListener('moon:ready', () => { const c = document.getElementById('homeMoon'); if (c) Sky.drawMoon(c, Sky.moon(new Date()).phase, 150); });
 
   function breathe() {
     const box = B.modal(`
