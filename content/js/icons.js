@@ -22,7 +22,7 @@
   function fixText(node) {
     const t = node.nodeValue;
     RE.lastIndex = 0;
-    if (!RE.test(t)) return;
+    if (!node.parentNode || !RE.test(t)) return;
     for (let p = node.parentNode; p && p !== document.body; p = p.parentNode) if (SKIP[p.nodeName] || p.namespaceURI === 'http://www.w3.org/2000/svg') return;
     const span = document.createElement('span');
     span.className = 'ig';

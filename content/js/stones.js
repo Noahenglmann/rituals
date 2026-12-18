@@ -143,11 +143,24 @@
     let badge = document.getElementById('stoneBadge');
     const s = held();
     if (!s) { if (badge) badge.remove(); return; }
-    if (!badge) { badge = document.createElement('button'); badge.id = 'stoneBadge'; document.body.appendChild(badge); badge.addEventListener('click', () => { const x = held(); if (x) detail(x); }); }
+    if (!badge) {
+      badge = document.createElement('div'); badge.id = 'stoneBadge'; document.body.appendChild(badge);
+      // tapping the stone sounds its own tone; hovering shows a little card about it
+      badge.addEventListener('click', (e) => {
+        const x = held(); if (!x) return;
+        if (e.target.closest('.sb-more')) { detail(x); return; }
+        if (!e.target.closest('.sb-stone')) return;
+        Sound.stoneTone(x.id, HZ[x.note] || 330);
+        const pic = badge.querySelector('.sb-stone');
+        pic.classList.remove('ring'); void pic.offsetWidth; pic.classList.add('ring');
+      });
+    }
     badge.className = 'stone-badge' + (hidden ? ' waiting' : '');
     badge.style.setProperty('--sc', s.c[1]);
-    badge.title = `${s.name} · ${s.line}`;
-    badge.innerHTML = `<span class="sb-label"><b>${B.esc(s.intention)}</b><span>${B.esc(s.name)}</span></span>${pic(s)}`;
+    badge.innerHTML = `<button class="sb-stone" aria-label="${B.esc(s.name)}">${pic(s)}</button>
+      <div class="sb-card glass"><div class="eyebrow">${B.esc(s.intention)}</div><h4>${B.esc(s.name)}</h4>
+        <p class="sb-line">“${B.esc(s.line)}”</p><p>${B.esc(s.use)}</p>
+        <div class="sb-foot"><span>Tap the stone to hear its tone</span><button class="sb-more">Read more</button></div></div>`;
     if (hidden) setTimeout(() => badge.classList.remove('waiting'), 1550);
   }
 

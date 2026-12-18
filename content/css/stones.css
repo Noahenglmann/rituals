@@ -45,10 +45,19 @@
 .stone-badge.waiting .stone-pic { opacity: 0; }
 .stone-badge.arrive .stone-pic { animation: stoneArrive 1.3s var(--ease); }
 @keyframes stoneArrive { 0% { transform: scale(1.35); filter: drop-shadow(0 0 30px var(--sc)); } 100% { transform: none; } }
-.sb-label { position: absolute; top: 46px; right: -6px; display: flex; flex-direction: column; align-items: flex-end; line-height: 1.15; opacity: 0; transform: translateY(-6px); transition: all 0.35s var(--ease); pointer-events: none; white-space: nowrap;
-  background: rgba(8, 24, 36, 0.9); border: 1px solid var(--line); padding: 5px 11px; border-radius: 12px; }
-.sb-label b { font-size: 12.5px; color: var(--ink); font-weight: 600; }
-.sb-label span { font-size: 11px; color: var(--muted); }
-.stone-badge:hover .sb-label { opacity: 1; transform: none; }
+.sb-stone { width: 38px; height: 38px; padding: 0; border-radius: 50%; }
+.sb-stone.ring .stone-pic { animation: stoneRing 1.6s var(--ease); }
+@keyframes stoneRing { 0% { transform: scale(1); } 15% { transform: scale(1.18); filter: drop-shadow(0 0 18px var(--sc)); } 100% { transform: none; } }
+.sb-card { position: absolute; top: 50px; right: -10px; width: 280px; padding: 14px 16px 12px; border-radius: 18px; text-align: left; line-height: 1.4;
+  background: rgba(8, 24, 36, 0.94); opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity 0.3s var(--ease), transform 0.3s var(--ease); }
+.sb-card::before { content: ''; position: absolute; left: 0; right: 0; top: -14px; height: 14px; } /* keeps the hover alive between stone and card */
+.stone-badge:hover .sb-card { opacity: 1; transform: none; pointer-events: auto; transition-delay: 0.12s; }
+.sb-card .eyebrow { color: var(--sc); }
+.sb-card h4 { margin: 2px 0 6px; font-family: var(--serif); font-weight: 400; font-size: 20px; }
+.sb-card p { margin: 0 0 8px; font-size: 12.5px; color: var(--muted); }
+.sb-card .sb-line { font-style: italic; color: var(--ink); font-size: 13px; }
+.sb-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; font-size: 11px; color: var(--muted); }
+.sb-more { font-size: 11.5px; font-weight: 600; color: var(--ink); padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line2); }
+.sb-more:hover { background: rgba(255, 255, 255, 0.08); }
 @media (max-width: 1130px) { .stone-badge { top: 60px; right: 18px; } }
 body.zen .stone-badge { opacity: 0.25; }

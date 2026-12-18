@@ -28,8 +28,14 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
     const t = now / 1000;
+    const A = window.Sky && Sky.ambient;
+    if (A && A.moon) drawBodies();
+    const vis = A ? A.starVis : 1, newMoon = A && A.moon ? 1 - A.moon.illum : 0.5;
     for (const s of stars) {
-      const tw = 0.55 + 0.45 * Math.sin(t * s.s + s.t);
+      // faint stars disappear first as the sky brightens or the moon is full
+      const sv = s.r > 1.2 ? Math.min(1, vis * 1.3) : vis * (0.75 + 0.35 * newMoon);
+      if (sv < 0.04) continue;
+      const tw = (0.55 + 0.45 * Math.sin(t * s.s + s.t)) * Math.min(1, sv);
       const x = s.x - mx * 10 * s.z, y = s.y - my * 8 * s.z;
       ctx.fillStyle = `rgba(${s.c},${(s.a * tw).toFixed(3)})`;
       ctx.beginPath(); ctx.arc(x, y, s.r, 0, 6.283); ctx.fill();
@@ -39,7 +45,10 @@
       }
     }
     if (now > nextShoot) {
-      nextShoot = now + 7000 + Math.random() * 12000;
+      // more shooting stars on dark nights, almost none by day
+      const dark = A ? A.night * (0.6 + 0.4 * newMoon) : 1;
+      nextShoot = now + (5000 + Math.random() * 10000) / Math.max(0.15, dark) ;
+      if (A && A.day > 0.7) return;
       const fromLeft = Math.random() < 0.5;
       shooters.push({ x: fromLeft ? Math.random() * W * 0.5 : W * 0.5 + Math.random() * W * 0.5, y: Math.random() * H * 0.4, vx: (fromLeft ? 1 : -1) * (9 + Math.random() * 5), vy: 3 + Math.random() * 3, life: 1 });
     }
@@ -53,14 +62,6 @@
     }
   }
   resize(); requestAnimationFrame(frame);
-
-  // time-of-day tint
-  function tint() {
-    const h = new Date().getHours();
-    document.body.classList.remove('tod-dawn', 'tod-day', 'tod-dusk', 'tod-night');
-    document.body.classList.add('tod-' + (h >= 5 && h < 10 ? 'dawn' : h >= 10 && h < 17 ? 'day' : h >= 17 && h < 21 ? 'dusk' : 'night'));
-  }
-  tint(); setInterval(tint, 60000);
 
   // ---------- astronomy ----------
   const SYNODIC = 29.530588853;
@@ -130,5 +131,128 @@
     c.beginPath(); c.arc(cx, cy, r, 0, 6.283); c.stroke();
   }
 
-  window.Sky = { moon, sunSign, drawMoon };
+
+  // ---------- living sky: follows the real time of day and the real moon ----------
+  // The sun's height is worked out from the date and clock (assuming a mid-northern latitude and that the
+  // time zone is centred on her longitude), so sunrise and sunset drift with the seasons like the real ones.
+  let clock = () => new Date();
+  const LAT = 47 * Math.PI / 180;
+  function sunPos(date) {
+    const start = new Date(date.getFullYear(), 0, 0);
+    const doy = (date - start) / 86400000;
+    const dec = -23.44 * Math.cos((2 * Math.PI / 365) * (doy + 10)) * Math.PI / 180;
+    // solar noon falls at 12:00 standard time (13:00 when clocks go forward)
+    const jan = new Date(date.getFullYear(), 0, 1).getTimezoneOffset(), dst = (jan - date.getTimezoneOffset()) / 60;
+    const hours = date.getHours() + date.getMinutes() / 60 - dst;
+    const ha = (hours - 12) * 15 * Math.PI / 180;
+    const alt = Math.asin(Math.sin(LAT) * Math.sin(dec) + Math.cos(LAT) * Math.cos(dec) * Math.cos(ha));
+    return { alt: alt * 180 / Math.PI, ha, dec, rising: hours < 12 };
+  }
+  function moonPos(date, m) {
+    // the moon trails the sun by its age: about 50 minutes later each day
+    const s = sunPos(date);
+    const ha = s.ha - m.phase * 2 * Math.PI;
+    const d2 = s.dec * Math.cos(m.phase * 2 * Math.PI);
+    const alt = Math.asin(Math.sin(LAT) * Math.sin(d2) + Math.cos(LAT) * Math.cos(d2) * Math.cos(ha));
+    return { alt: alt * 180 / Math.PI, ha: ((ha + Math.PI * 3) % (Math.PI * 2)) - Math.PI };
+  }
+  const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  const smooth = (e0, e1, x) => { const t = clamp((x - e0) / (e1 - e0)); return t * t * (3 - 2 * t); };
+  const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+  const css = (c) => `rgb(${c[0]},${c[1]},${c[2]})`;
+  // palettes: [deep, mid, top glow]
+  const PAL = {
+    night: ['#041019', '#0a2236', '#0d3a44'].map(hex),
+    dawn: ['#07121f', '#1a2747', '#3d4f70'].map(hex),
+    day: ['#082232', '#0f3f55', '#1b6878'].map(hex),
+    dusk: ['#070f1f', '#1d1c40', '#47355c'].map(hex),
+  };
+  const ambient = { sunAlt: -30, day: 0, twilight: 0, night: 1, rising: true, moon: null, moonAlt: -10, moonHa: 0, starVis: 1 };
+  let lastTod = '';
+  function updateAmbient() {
+    const now = clock();
+    const s = sunPos(now), m = moon(now), mp = moonPos(now, m);
+    const day = smooth(-2, 12, s.alt);                 // full daylight once the sun is well up
+    const night = 1 - smooth(-14, -4, s.alt);           // proper dark below about -12°
+    const twilight = clamp(1 - day - night);            // the glowing in-between
+    const warm = twilight * (1 - smooth(6, 14, s.alt)); // dawn/dusk colour strongest around sunrise/sunset
+    const edge = s.rising ? PAL.dawn : PAL.dusk;
+    const cols = [0, 1, 2].map((i) => {
+      let c = PAL.night[i];
+      c = mix(c, edge[i], clamp(twilight * 1.2));
+      c = mix(c, PAL.day[i], day);
+      return c;
+    });
+    const moonUp = smooth(-2, 8, mp.alt);
+    // moonlight washes out the faintest stars; a new moon makes the sky its darkest
+    const moonlight = m.illum * moonUp * (1 - day);
+    const starVis = clamp((night + twilight * 0.55) * (1 - 0.3 * moonlight) + day * 0.08, 0.06, 1);
+    Object.assign(ambient, { sunAlt: s.alt, day, twilight, night, warm, rising: s.rising, moon: m, moonAlt: mp.alt, moonHa: mp.ha, moonUp, moonlight, starVis });
+    const r = document.documentElement.style;
+    r.setProperty('--bg0', css(cols[0])); r.setProperty('--bg1', css(cols[1])); r.setProperty('--bg2', css(cols[2]));
+    // horizon glow: rose-peach at dawn, amber-violet at dusk, a pale aqua haze by day
+    const hz = s.rising ? [255, 170, 150] : [255, 160, 110];
+    const hzA = warm * 0.32 + day * 0.07;
+    const hzC = day > warm ? mix(hz, [150, 230, 230], day) : hz;
+    r.setProperty('--horizon', `rgba(${hzC[0]},${hzC[1]},${hzC[2]},${hzA.toFixed(3)})`);
+    r.setProperty('--aurora', (0.6 + night * 0.4 - day * 0.2 + (1 - m.illum) * night * 0.15).toFixed(3));
+    r.setProperty('--moonlight', moonlight.toFixed(3));
+    // glass picks up a little silver under a bright moon, and a little warmth at golden hour
+    r.setProperty('--line', `rgba(${mix([255, 255, 255], [255, 226, 190], warm * 0.6).join(',')},${(0.12 + moonlight * 0.05 + warm * 0.03).toFixed(3)})`);
+    const b = document.body.classList;
+    const tod = day > 0.6 ? 'day' : night > 0.6 ? 'night' : s.rising ? 'dawn' : 'dusk';
+    ['tod-dawn', 'tod-day', 'tod-dusk', 'tod-night'].forEach((c) => b.toggle(c, c === 'tod-' + tod));
+    b.toggle('moon-new', m.illum < 0.05); b.toggle('moon-full', m.illum > 0.95);
+    b.toggle('moon-waxing', m.phase < 0.5); b.toggle('moon-waning', m.phase >= 0.5);
+    moonSprite = null; // redraw the sky moon with today's phase
+    if (tod !== lastTod) { lastTod = tod; document.dispatchEvent(new CustomEvent('sky:tod', { detail: tod })); }
+  }
+  // a small moon (and sun) drawn into the sky, where they really are
+  let moonSprite = null, spritePhase = -1;
+  function skyMoon(phase) {
+    if (moonSprite && Math.abs(spritePhase - phase) < 0.002) return moonSprite;
+    const c = document.createElement('canvas');
+    drawMoon(c, phase, 56);
+    moonSprite = c; spritePhase = phase;
+    return c;
+  }
+  function bodyXY(ha, alt) {
+    // east (rising) on the left, west on the right; higher in the sky = nearer the top
+    const x = W * (0.5 + ha / (Math.PI * 1.15));
+    const y = H * (0.62 - clamp(alt / 70, -0.1, 1) * 0.54);
+    return [x, y];
+  }
+  function drawBodies() {
+    const a = ambient;
+    // sun: a soft warm glow by day, sinking orange near the horizon
+    if (a.sunAlt > -6) {
+      const s = sunPos(clock());
+      const [x, y] = bodyXY(s.ha, a.sunAlt);
+      const vis = smooth(-6, 2, a.sunAlt) * 0.5;
+      const low = 1 - smooth(0, 20, a.sunAlt);
+      const col = mix([255, 244, 214], [255, 170, 110], low);
+      const g = ctx.createRadialGradient(x, y, 0, x, y, 260);
+      g.addColorStop(0, `rgba(${col.join(',')},${(vis * 0.55).toFixed(3)})`);
+      g.addColorStop(0.12, `rgba(${col.join(',')},${(vis * 0.22).toFixed(3)})`);
+      g.addColorStop(1, `rgba(${col.join(',')},0)`);
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 260, 0, 6.283); ctx.fill();
+    }
+    // moon: its real phase, glowing in proportion to how full it is
+    if (a.moon && a.moonUp > 0.01) {
+      const [x, y] = bodyXY(a.moonHa, a.moonAlt);
+      const vis = a.moonUp * (0.35 + 0.5 * (1 - a.day));
+      const glowR = 90 + a.moon.illum * 180;
+      const g = ctx.createRadialGradient(x, y, 0, x, y, glowR);
+      g.addColorStop(0, `rgba(210,235,255,${(0.22 * a.moon.illum * vis).toFixed(3)})`);
+      g.addColorStop(1, 'rgba(210,235,255,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, glowR, 0, 6.283); ctx.fill();
+      ctx.globalAlpha = vis * 0.6;
+      ctx.drawImage(skyMoon(a.moon.phase), x - 28, y - 28, 56, 56);
+      ctx.globalAlpha = 1;
+    }
+  }
+  setTimeout(updateAmbient, 0); setInterval(updateAmbient, 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) updateAmbient(); });
+  window.Sky = { moon, sunSign, drawMoon, ambient, now: () => clock(), preview(d) { clock = d ? () => new Date(d) : () => new Date(); updateAmbient(); } };
 })();

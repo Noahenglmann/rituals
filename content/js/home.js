@@ -28,13 +28,16 @@
   ];
 
   function greeting() {
-    const h = new Date().getHours();
+    const h = (Sky.now ? Sky.now() : new Date()).getHours();
     if (h < 5) return 'Hello, night owl';
     if (h < 12) return 'Good morning';
     if (h < 17) return 'Good afternoon';
     if (h < 21) return 'Good evening';
     return 'Good night';
   }
+
+  // the greeting follows the clock, even if the app stays open all day
+  document.addEventListener('sky:tod', () => { const g = document.getElementById('greetWord'); if (g) g.textContent = greeting(); });
 
   function render() {
     const el = document.getElementById('view-home');
@@ -52,7 +55,7 @@
         <div class="hero">
           <div class="greet">
             <div class="eyebrow">${esc(Dates.nice(today, { weekday: 'long' }))}</div>
-            <h1>${greeting()},<br><em>Bubsy</em></h1>
+            <h1><span id="greetWord">${greeting()}</span>,<br><em>Bubsy</em></h1>
             <div class="date">${esc(Dates.nice(today, { month: 'long', day: 'numeric', year: 'numeric' }))} · Sun in ${s.sign}</div>
             <div class="principle">
               <div class="eyebrow">Reiki thought for today</div>
@@ -62,7 +65,7 @@
           <div class="glass moon-card">
             <canvas id="homeMoon"></canvas>
             <div>
-              <div class="eyebrow">Tonight’s moon</div>
+              <div class="eyebrow">${Sky.ambient && Sky.ambient.moonUp > 0.5 ? 'In the sky right now' : 'Tonight’s moon'}</div>
               <h3>${m.name}</h3>
               <div class="meta">
                 <b>${Math.round(m.illum * 100)}%</b> lit · Moon in <b>${m.sign}</b> ${m.signGlyph}<br>

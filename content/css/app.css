@@ -39,18 +39,30 @@ body {
 button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
 input, textarea { font: inherit; color: inherit; }
 
-/* time-of-day sky tints */
-body.tod-dawn { --bg2: #1f4a5a; --bg1: #0e2a40; }
-body.tod-day { --bg2: #145160; --bg1: #0b2d45; }
-body.tod-dusk { --bg2: #123c52; --bg1: #0a1f38; }
+/* living sky: sky.js sets --bg0/1/2, --horizon, --aurora, --moonlight and --line from the real sun and moon.
+   Registering them lets the browser glide between values instead of jumping. */
+@property --bg0 { syntax: '<color>'; inherits: true; initial-value: #041019; }
+@property --bg1 { syntax: '<color>'; inherits: true; initial-value: #0a2236; }
+@property --bg2 { syntax: '<color>'; inherits: true; initial-value: #0d3a44; }
+@property --horizon { syntax: '<color>'; inherits: true; initial-value: rgba(0, 0, 0, 0); }
+@property --aurora { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --moonlight { syntax: '<number>'; inherits: true; initial-value: 0; }
+body { transition: --bg0 6s ease, --bg1 6s ease, --bg2 6s ease, --horizon 6s ease, --aurora 6s ease, --moonlight 6s ease; }
 
 /* ---------- sky ---------- */
 .sky { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
 #stars { position: absolute; inset: 0; width: 100%; height: 100%; }
-.aurora { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.45; mix-blend-mode: screen; }
+/* a soft glow along the bottom edge: rose at dawn, amber at dusk, faint aqua by day, nothing at night */
+.sky::after { content: ''; position: absolute; left: -10%; right: -10%; bottom: -30vh; height: 75vh;
+  background: radial-gradient(60% 55% at 50% 100%, var(--horizon) 0%, transparent 72%); }
+/* moonlight: a faint silver veil from the side the moon is on (east while waxing, west while waning) */
+.sky::before { content: ''; position: absolute; inset: 0; opacity: calc(var(--moonlight) * 0.9);
+  background: radial-gradient(70% 60% at 82% 8%, rgba(205, 228, 255, 0.10), transparent 70%); }
+body.moon-waning .sky::before { background: radial-gradient(70% 60% at 18% 8%, rgba(205, 228, 255, 0.10), transparent 70%); }
+.aurora { position: absolute; border-radius: 50%; filter: blur(90px); opacity: calc(0.45 * var(--aurora)); mix-blend-mode: screen; }
 .a1 { width: 60vw; height: 50vh; left: -10vw; top: -12vh; background: radial-gradient(circle, #1fae86 0%, transparent 70%); animation: drift1 38s ease-in-out infinite alternate; }
-.a2 { width: 55vw; height: 55vh; right: -15vw; top: 20vh; background: radial-gradient(circle, #2f7fff 0%, transparent 70%); opacity: 0.28; animation: drift2 46s ease-in-out infinite alternate; }
-.a3 { width: 50vw; height: 40vh; left: 20vw; bottom: -20vh; background: radial-gradient(circle, #2bc4c9 0%, transparent 70%); opacity: 0.3; animation: drift3 52s ease-in-out infinite alternate; }
+.a2 { width: 55vw; height: 55vh; right: -15vw; top: 20vh; background: radial-gradient(circle, #2f7fff 0%, transparent 70%); opacity: calc(0.28 * var(--aurora)); animation: drift2 46s ease-in-out infinite alternate; }
+.a3 { width: 50vw; height: 40vh; left: 20vw; bottom: -20vh; background: radial-gradient(circle, #2bc4c9 0%, transparent 70%); opacity: calc(0.3 * var(--aurora)); animation: drift3 52s ease-in-out infinite alternate; }
 @keyframes drift1 { to { transform: translate(14vw, 8vh) scale(1.15); } }
 @keyframes drift2 { to { transform: translate(-12vw, -10vh) scale(0.9); } }
 @keyframes drift3 { to { transform: translate(-10vw, -6vh) scale(1.2); } }

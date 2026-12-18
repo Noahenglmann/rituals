@@ -36,7 +36,8 @@
   const FILES = ['ui-tap', 'ui-soft', 'chime', 'sparkle', 'win', 'singing-bowl', 'key-tap', 'card-deal', 'card-flip', 'chip', 'peg',
     'type-key-1', 'type-key-2', 'type-key-3', 'type-space', 'type-enter', 'type-backspace', 'burn', 'stone-hold',
     'stone-clear-quartz', 'stone-rose-quartz', 'stone-amethyst', 'stone-citrine', 'stone-black-tourmaline', 'stone-green-aventurine',
-    'stone-tigers-eye', 'stone-carnelian', 'stone-lapis-lazuli', 'stone-moonstone', 'stone-smoky-quartz', 'stone-hematite', 'stone-selenite'];
+    'stone-tigers-eye', 'stone-carnelian', 'stone-lapis-lazuli', 'stone-moonstone', 'stone-smoky-quartz', 'stone-hematite', 'stone-selenite',
+    ...['clear-quartz', 'rose-quartz', 'amethyst', 'citrine', 'black-tourmaline', 'green-aventurine', 'tigers-eye', 'carnelian', 'lapis-lazuli', 'moonstone', 'smoky-quartz', 'hematite', 'selenite'].map((id) => 'stone-tone-' + id)];
   function loadSamples() {
     const a = ctx();
     FILES.forEach((f) => {
@@ -105,6 +106,13 @@
       tone(hz * 2.71, { dur: 2.6, vol: 0.03, attack: 0.03, detune: 4, force: true });
       tone(hz * 1.003, { dur: 4, vol: 0.06, attack: 0.03, force: true });
       [0, 2, 4, 7].forEach((p, i) => tone(PENT[p] * 2, { dur: 1.4, vol: 0.035, delay: 0.3 + i * 0.1, force: true }));
+    },
+    // tapping the stone she holds: its own short tone, or until the recording arrives, a small bowl on its chakra note
+    stoneTone(id, hz) {
+      if (sample('stone-tone-' + id, { force: true })) return;
+      tone(hz, { dur: 3, vol: 0.08, attack: 0.01, force: true });
+      tone(hz * 2.71, { dur: 1.8, vol: 0.025, attack: 0.01, detune: 4, force: true });
+      tone(hz * 1.004, { dur: 3, vol: 0.05, attack: 0.01, force: true });
     },
     stone() { if (sample('stone-hold', { force: true })) return; [0, 2, 4, 7].forEach((p, i) => tone(PENT[p] * 2, { dur: 1.6, vol: 0.05, delay: 0.25 + i * 0.09, force: true })); noise({ dur: 0.9, vol: 0.04, freq: 1800, q: 0.5, force: true }); },
     bowl(f = 220) {
