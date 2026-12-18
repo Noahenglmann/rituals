@@ -125,9 +125,10 @@ body.zen:not(.zen-ui) .wr-main { cursor: none; }
 .burn-light { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; z-index: 1;
   background: radial-gradient(80% 70% at 50% 100%, rgba(255, 140, 60, 0.22), rgba(255, 100, 40, 0.06) 55%, transparent 80%); mix-blend-mode: screen; }
 .wr-main { position: relative; }
-.burn-wisp { position: absolute; left: 50%; top: 50%; width: 220px; height: 220px; margin: -150px 0 0 -110px; border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 210, 160, 0.18), transparent 65%); filter: blur(10px); animation: wisp 4s ease-out forwards; }
-@keyframes wisp { 0% { transform: translateY(40px) scale(0.6); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-80px) scale(1.4); opacity: 0; } }
+.burn-after .t { position: relative; }
+.burn-wisp { position: absolute; left: 50%; top: 50%; width: 300px; height: 140px; margin: -70px 0 0 -150px; border-radius: 50%; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 210, 160, 0.2), transparent); filter: blur(8px); animation: wisp 4s ease-out forwards; }
+@keyframes wisp { 0% { transform: scale(0.6); opacity: 0; } 30% { opacity: 1; } 100% { transform: scale(1.3); opacity: 0; } }
 /* your pages */
 .pg-wrap { text-align: left; }
 .pg-wrap h2 { text-align: center; }

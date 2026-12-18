@@ -130,7 +130,7 @@
           <div id="wrPrompt"></div>
           <div class="zen-bar" id="zenBar"><div class="zen-count" id="zenCount"></div><button class="btn ghost small" id="zenExit">Leave full screen <kbd>esc</kbd></button></div>
           <textarea class="wr-text" id="wrText" spellcheck="true" placeholder="${full ? 'Write a message to the moon. What are you ready to let go of?' : 'Begin anywhere. Good or bad, it all counts. The only rule is to keep going…'}"></textarea>
-          <div class="wr-foot"><span class="wr-count" id="wrCount"><span id="wrN"></span><span class="wr-bar"><span id="wrBar"></span></span></span><span id="wrSaved"></span><button class="wr-newbtn" id="wrNew" title="Save this note and start a new one" aria-label="New note">${I('plus')}Note</button>
+          <div class="wr-foot"><span class="wr-count" id="wrCount"><span id="wrN"></span><span class="wr-bar"><span id="wrBar"></span></span></span><span id="wrSaved"></span><button class="wr-newbtn" id="wrNew" title="Save this note and start a new one" aria-label="New note">${I('plus')}New</button>
 </div>
         </div>
         <div class="wr-spacer"></div>
@@ -367,7 +367,9 @@
 
   // ---------- Burn a page ----------
   // Works for any saved day: today's page, or one she reopens from the calendar or "Your pages".
+  let burning = false;
   function askBurn() {
+    if (burning) return;
     const ta = document.querySelector('#wrText');
     if (!ta.value.trim()) { B.toast('There’s nothing on this page to burn yet'); Sound.soft(); return; }
     const date = dateOf(day), full = isFullMoon(date);
@@ -379,7 +381,7 @@
       <div class="actions"><button class="btn ghost" data-close>Keep it</button><button class="btn burn-go" id="burnGo">${I('flame')} Yes, burn it</button></div>`);
     const inp = box.querySelector('#burnWhy');
     setTimeout(() => inp.focus(), 250);
-    const go = () => { const why = inp.value.trim(); B.closeModal(); setTimeout(() => burn(why), 350); };
+    const go = () => { if (burning) return; burning = true; const why = inp.value.trim(); B.closeModal(); if (document.activeElement) document.activeElement.blur(); setTimeout(() => burn(why), 350); };
     box.querySelector('#burnGo').addEventListener('click', go);
     inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
   }
@@ -394,11 +396,11 @@
     return (x, y) => v(x, y) * 0.6 + v(x * 2.3, y * 2.3) * 0.28 + v(x * 5.1, y * 5.1) * 0.12;
   }
   // Lays the text out on a canvas the same way the textarea shows it.
-  function paintText(cx, ta, w, h) {
+  function paintText(cx, ta, w, h, ink) {
     const cs = getComputedStyle(ta);
     const pl = parseFloat(cs.paddingLeft), pr = parseFloat(cs.paddingRight), pt = parseFloat(cs.paddingTop);
     const lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.6;
-    cx.font = cs.font; cx.fillStyle = cs.color; cx.textBaseline = 'top';
+    cx.font = cs.font; cx.fillStyle = ink || cs.color; cx.textBaseline = 'top';
     const maxW = w - pl - pr;
     let y = pt - ta.scrollTop + (lh - parseFloat(cs.fontSize)) / 2;
     for (const para of ta.value.split('\n')) {
@@ -410,6 +412,100 @@
       cx.fillText(line, pl, y); y += lh;
       if (y > h + lh) break;
     }
+  }
+  // A real sheet of paper, drawn once: warm cream, soft mottling, grain, a few fibres, a deckled edge,
+  // aged edges, and her words in dark ink where they sat on the screen.
+  function makePaper(ta, W, H, dpr) {
+    const c = document.createElement('canvas'); c.width = W * dpr; c.height = H * dpr;
+    const g = c.getContext('2d'); g.scale(dpr, dpr);
+    const m = 8, pw = W - m * 2, ph = H - m * 2, n = noise2(Math.random() * 50);
+    const outline = () => {
+      g.beginPath();
+      const e = (a, b) => (n(a, b) - 0.5) * 3.2;
+      let first = true; const to = (x, y) => { if (first) { g.moveTo(x, y); first = false; } else g.lineTo(x, y); };
+      for (let x = 0; x <= pw; x += 5) to(m + x, m + e(x / 30, 0.5));
+      for (let y = 0; y <= ph; y += 5) to(m + pw + e(7.5, y / 30), m + y);
+      for (let x = pw; x >= 0; x -= 5) to(m + x, m + ph + e(x / 30, 11.5));
+      for (let y = ph; y >= 0; y -= 5) to(m + e(17.5, y / 30), m + y);
+      g.closePath();
+    };
+    outline();
+    g.save(); g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 26; g.shadowOffsetY = 12;
+    const base = g.createLinearGradient(0, m, 0, m + ph); base.addColorStop(0, '#f7f0e1'); base.addColorStop(1, '#ebdec6');
+    g.fillStyle = base; g.fill(); g.restore();
+    g.save(); outline(); g.clip();
+    // soft mottling, painted small and stretched so it stays smooth
+    const lw = Math.max(2, Math.ceil(pw / 10)), lh = Math.max(2, Math.ceil(ph / 10));
+    const lc = document.createElement('canvas'); lc.width = lw; lc.height = lh;
+    const lx = lc.getContext('2d'), ld = lx.createImageData(lw, lh);
+    for (let y = 0; y < lh; y++) for (let x = 0; x < lw; x++) {
+      const v = n(x / 7 + 3, y / 7 + 3), o = (y * lw + x) * 4;
+      ld.data[o] = 150; ld.data[o + 1] = 112; ld.data[o + 2] = 60; ld.data[o + 3] = Math.max(0, Math.min(255, (v - 0.35) * 90));
+    }
+    lx.putImageData(ld, 0, 0); g.imageSmoothingEnabled = true; g.drawImage(lc, m, m, pw, ph);
+    // fine grain
+    const t = document.createElement('canvas'); t.width = t.height = 128;
+    const tx = t.getContext('2d'), td = tx.createImageData(128, 128);
+    for (let i = 0; i < td.data.length; i += 4) { const d = Math.random() < 0.5; td.data[i] = d ? 90 : 255; td.data[i + 1] = d ? 70 : 255; td.data[i + 2] = d ? 40 : 250; td.data[i + 3] = Math.random() * 18; }
+    tx.putImageData(td, 0, 0); g.fillStyle = g.createPattern(t, 'repeat'); g.fillRect(m, m, pw, ph);
+    // fibres
+    g.lineWidth = 0.6;
+    for (let i = 0, k = (pw * ph) / 1800; i < k; i++) {
+      const x = m + Math.random() * pw, y = m + Math.random() * ph, a = Math.random() * Math.PI, l = 5 + Math.random() * 14;
+      g.strokeStyle = Math.random() < 0.6 ? `rgba(150,115,70,${0.06 + Math.random() * 0.08})` : `rgba(255,255,248,${0.2 + Math.random() * 0.2})`;
+      g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + Math.cos(a) * l / 2 + (Math.random() - 0.5) * 4, y + Math.sin(a) * l / 2 + (Math.random() - 0.5) * 4, x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke();
+    }
+    // aged, slightly darker edges and a soft light from the top left
+    const vg = g.createRadialGradient(W * 0.42, H * 0.35, Math.min(pw, ph) * 0.3, W / 2, H / 2, Math.hypot(pw, ph) * 0.62);
+    vg.addColorStop(0, 'rgba(120,80,30,0)'); vg.addColorStop(1, 'rgba(120,78,28,0.26)'); g.fillStyle = vg; g.fillRect(m, m, pw, ph);
+    const sh = g.createLinearGradient(m, m, m + pw, m + ph); sh.addColorStop(0, 'rgba(255,255,255,0.18)'); sh.addColorStop(0.5, 'rgba(255,255,255,0)'); g.fillStyle = sh; g.fillRect(m, m, pw, ph);
+    // the words, in ink that has soaked in a little
+    g.globalAlpha = 0.9; g.shadowColor = 'rgba(50,35,20,0.45)'; g.shadowBlur = 0.8;
+    g.save(); g.translate(22, 14); paintText(g, ta, W - 44, H - 28, '#2a221c'); g.restore();
+    g.restore();
+    return c;
+  }
+  // The page on screen turns into that sheet: a warm light sweeps out from the middle, the glass
+  // gives way to paper and the words darken to ink, while the sheet settles as if laid on a table.
+  function becomePaper(cv, glass, paper, W, H, dpr) {
+    const cx = cv.getContext('2d');
+    const C = 5, cw = Math.ceil(W / C), ch = Math.ceil(H / C), n = noise2(Math.random() * 100);
+    const ox = W * 0.5, oy = H * 0.42, far = Math.hypot(Math.max(ox, W - ox), Math.max(oy, H - oy));
+    const thr = new Float32Array(cw * ch);
+    for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) thr[y * cw + x] = (Math.hypot(x * C - ox, (y * C - oy) * 1.15) / far) * 0.8 + n(x * C / 90, y * C / 90) * 0.22;
+    const mask = document.createElement('canvas'); mask.width = cw; mask.height = ch;
+    const mx = mask.getContext('2d'), md = mx.createImageData(cw, ch);
+    const shine = document.createElement('canvas'); shine.width = cw; shine.height = ch;
+    const sx = shine.getContext('2d'), sd = sx.createImageData(cw, ch);
+    const tmp = document.createElement('canvas'); tmp.width = cv.width; tmp.height = cv.height;
+    const tx = tmp.getContext('2d');
+    cv.animate([
+      { transform: 'perspective(1400px) rotateX(0deg) scale(1)', offset: 0 },
+      { transform: 'perspective(1400px) rotateX(7deg) translateY(-6px) scale(0.985)', offset: 0.45 },
+      { transform: 'perspective(1400px) rotateX(0deg) rotate(-0.6deg) scale(0.99)', offset: 1 },
+    ], { duration: 1700, easing: 'cubic-bezier(.3,.7,.2,1)', fill: 'forwards' });
+    const T = 1500, t0 = performance.now();
+    return new Promise((res) => {
+      const step = (now) => {
+        const k = Math.min(1, (now - t0) / T), t = -0.06 + 1.2 * (k * k * (3 - 2 * k));
+        for (let i = 0; i < thr.length; i++) {
+          const d = thr[i] - t, o = i * 4;
+          md.data[o + 3] = d <= 0 ? 255 : d >= 0.04 ? 0 : Math.round((1 - d / 0.04) * 255);
+          const s = d > -0.05 && d < 0.06 ? 1 - Math.abs(d - 0.005) / 0.055 : 0;
+          sd.data[o] = 255; sd.data[o + 1] = 214; sd.data[o + 2] = 160; sd.data[o + 3] = Math.max(0, s) * s * 95;
+        }
+        mx.putImageData(md, 0, 0); sx.putImageData(sd, 0, 0);
+        tx.globalCompositeOperation = 'copy'; tx.drawImage(paper, 0, 0);
+        tx.globalCompositeOperation = 'destination-in'; tx.imageSmoothingEnabled = true; tx.drawImage(mask, 0, 0, tmp.width, tmp.height);
+        cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv.width, cv.height);
+        cx.globalAlpha = Math.max(0, 1 - k * 1.3); cx.drawImage(glass, 0, 0); cx.globalAlpha = 1;
+        cx.drawImage(tmp, 0, 0);
+        cx.globalCompositeOperation = 'lighter'; cx.imageSmoothingEnabled = true; cx.drawImage(shine, 0, 0, cv.width, cv.height);
+        cx.globalCompositeOperation = 'source-over';
+        if (k < 1) requestAnimationFrame(step); else res();
+      };
+      requestAnimationFrame(step);
+    });
   }
   async function burn(why) {
     const ta = document.querySelector('#wrText');
@@ -424,6 +520,8 @@
     sheet.addColorStop(0, 'rgba(255,246,230,0.035)'); sheet.addColorStop(1, 'rgba(255,240,220,0.06)');
     sx.fillStyle = sheet; sx.fillRect(0, 0, W, H);
     paintText(sx, ta, W, H);
+    const glassSrc = src;
+    const paper = makePaper(ta, W, H, dpr);
     const cv = document.createElement('canvas');
     cv.className = 'burn-canvas'; cv.width = W * dpr; cv.height = H * dpr;
     Object.assign(cv.style, { left: r.left + 'px', top: r.top + 'px', width: W + 'px', height: H + 'px' });
@@ -436,6 +534,11 @@
     const burned = day;
     await io.burn(burned);
     ta.value = ''; lastText = ''; delete counts[burned];
+    // first it becomes a real sheet of paper, then it burns
+    Sound.soft();
+    await becomePaper(cv, glassSrc, paper, W, H, dpr);
+    await new Promise((r2) => setTimeout(r2, 350));
+    const srcPaper = paper;
     Sound.fire(4300);
 
     // Each little cell of the page catches fire at its own moment: nearer the spark first, with ragged noise.
@@ -484,7 +587,7 @@
         mx.putImageData(md, 0, 0); fx.putImageData(fd, 0, 0);
         cx.setTransform(1, 0, 0, 1, 0, 0);
         cx.clearRect(0, 0, cv.width, cv.height);
-        cx.globalCompositeOperation = 'source-over'; cx.drawImage(src, 0, 0);
+        cx.globalCompositeOperation = 'source-over'; cx.drawImage(srcPaper, 0, 0);
         cx.imageSmoothingEnabled = true;
         cx.globalCompositeOperation = 'destination-in'; cx.drawImage(mask, 0, 0, cv.width, cv.height);
         cx.globalCompositeOperation = 'source-atop'; cx.drawImage(fire, 0, 0, cv.width, cv.height);
@@ -520,11 +623,11 @@
     const after = document.createElement('div');
     after.className = 'burn-after';
     Object.assign(after.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
-    after.innerHTML = `<div class="burn-wisp"></div><div class="t">Released.</div>${why ? `<div class="w">${esc(why)}</div>` : ''}`;
+    after.innerHTML = `<div class="t"><span class="burn-wisp"></span>Released.</div>${why ? `<div class="w">${esc(why)}</div>` : ''}`;
     document.body.appendChild(after);
     Sound.bowl(196);
     setTimeout(() => after.classList.add('out'), 3600);
-    setTimeout(() => { after.remove(); ta.style.visibility = ''; ta.focus(); }, 4600);
+    setTimeout(() => { after.remove(); ta.style.visibility = ''; burning = false; ta.focus(); }, 4600);
     paintCount(0, false); paintCal();
     { const sv = document.querySelector('#wrSaved'); sv.textContent = 'Page burned. Nothing was kept.'; sv.classList.add('show'); }
   }
