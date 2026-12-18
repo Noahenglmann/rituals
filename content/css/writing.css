@@ -367,3 +367,17 @@ body.zen .wr-corner { display: none; }
   color: var(--ink); background: rgba(143, 240, 200, 0.08); font-size: 13px; font-weight: 600; text-decoration: none; transition: all 0.25s var(--ease); }
 .wr-foot .wr-newbtn:hover { background: rgba(143, 240, 200, 0.18); border-color: rgba(143, 240, 200, 0.4); }
 .wr-foot .wr-newbtn svg.i { width: 15px; height: 15px; }
+/* today's stone and the prompts written for it */
+.wr-nostone { font-size: 13px; color: var(--muted); padding: 10px 14px; border: 1px dashed var(--line); border-radius: 14px; }
+.wr-held { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 16px; padding: 14px; border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--sc) 40%, transparent); background: color-mix(in srgb, var(--sc) 7%, transparent); }
+.wr-held-stone { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding-top: 6px; }
+.wr-held-pic .stone-pic { width: 76px; height: 76px; filter: drop-shadow(0 0 16px color-mix(in srgb, var(--sc) 60%, transparent)); }
+.wr-held-stone .nm { font-family: var(--serif); font-size: 22px; margin-top: 2px; }
+.wr-held-stone .bl { font-size: 12.5px; color: var(--muted); }
+.wr-held-list { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.wr-sp { text-align: left; padding: 9px 13px; border-radius: 12px; border: 1px solid var(--line); color: var(--muted); font-size: 13.5px; line-height: 1.4;
+  background: rgba(255, 255, 255, 0.02); transition: all 0.25s var(--ease); animation: wrIn 0.5s var(--ease) backwards; animation-delay: var(--d); }
+.wr-sp:hover { color: var(--ink); border-color: color-mix(in srgb, var(--sc) 55%, transparent); background: color-mix(in srgb, var(--sc) 10%, transparent); transform: translateX(2px); }
+.wr-sp.on { color: var(--ink); border-color: color-mix(in srgb, var(--sc) 70%, transparent); }
+@media (max-width: 1100px) { .wr-held { grid-template-columns: 1fr; } .wr-held-stone { flex-direction: row; text-align: left; } .wr-held-pic .stone-pic { width: 56px; height: 56px; } }
