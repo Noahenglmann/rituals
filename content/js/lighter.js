@@ -32,7 +32,7 @@
   // ring of burning gas at the root, a darker cone of unburnt gas just over the wick, and a tip that tears
   // and flickers in the air. All noise, no images, so it never repeats.
   const FLAME_FS = `precision mediump float;
-uniform vec2 uRes, uIn; uniform float uT, uI;
+uniform vec2 uRes, uIn; uniform float uT, uI, uOff;
 float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float n(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
   return mix(mix(h(i), h(i + vec2(1.0, 0.0)), f.x), mix(h(i + vec2(0.0, 1.0)), h(i + vec2(1.0, 1.0)), f.x), f.y); }
@@ -41,8 +41,9 @@ void main() {
   // the flame is drawn in a box over the wick; the canvas is larger, so the tip and the glow fade out
   // well before its edges and never get clipped
   vec2 U = gl_FragCoord.xy / uRes;
-  vec2 uv = vec2((gl_FragCoord.x - (uRes.x - uIn.x) * 0.5) / uIn.x, gl_FragCoord.y / uIn.y);
-  float edge = smoothstep(0.0, 0.18, U.x) * smoothstep(1.0, 0.82, U.x) * smoothstep(1.0, 0.78, U.y);
+  vec2 uv = vec2((gl_FragCoord.x - (uRes.x - uIn.x) * 0.5) / uIn.x, (gl_FragCoord.y - uOff) / uIn.y);
+  // the canvas also reaches a little below the wick, so the glow fades out over the chimney instead of stopping at a line
+  float edge = smoothstep(0.0, 0.18, U.x) * smoothstep(1.0, 0.82, U.x) * smoothstep(1.0, 0.78, U.y) * smoothstep(0.0, uOff / uRes.y, U.y);
   float x = (uv.x - 0.5) * 2.0;
   float y = (uv.y - 0.06) / 0.9;
   float I = max(uI, 0.0), t = uT;
@@ -73,7 +74,7 @@ void main() {
   float blue = smoothstep(1.2, 0.6, rr) * smoothstep(0.2, 0.8, rr) * smoothstep(0.2, 0.0, yy) * smoothstep(-0.05, 0.02, yy);
   vec3 c = col * lum * 1.5 + vec3(0.16, 0.3, 1.0) * blue * 0.45;
   // a soft glow in the air around it
-  float halo = exp(-length(vec2(x * 1.25, (y - 0.32 * H) * 0.8)) * 3.4) * 0.3 * I;
+  float halo = exp(-length(vec2(x * 1.25, (y - 0.32 * H) * 0.8)) * 3.4) * 0.3 * I * smoothstep(-0.32, 0.06, y);
   c += vec3(1.0, 0.5, 0.16) * halo;
   c = vec3(1.0) - exp(-c * 1.5);      // gentle tone map, so the heart burns white without hard clipping
   gl_FragColor = vec4(c * min(1.0, I * 1.2) * edge, 0.0);
@@ -90,10 +91,10 @@ void main() {
     gl.useProgram(pr);
     const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const a = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-    const uRes = gl.getUniformLocation(pr, 'uRes'), uIn = gl.getUniformLocation(pr, 'uIn'), uT = gl.getUniformLocation(pr, 'uT'), uI = gl.getUniformLocation(pr, 'uI');
+    const uRes = gl.getUniformLocation(pr, 'uRes'), uIn = gl.getUniformLocation(pr, 'uIn'), uT = gl.getUniformLocation(pr, 'uT'), uOff = gl.getUniformLocation(pr, 'uOff'), uI = gl.getUniformLocation(pr, 'uI');
     return {
       draw(t, I) { gl.viewport(0, 0, canvas.width, canvas.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-        gl.uniform2f(uRes, canvas.width, canvas.height); gl.uniform2f(uIn, canvas.width / BOX_X, canvas.height / BOX_Y); gl.uniform1f(uT, t); gl.uniform1f(uI, I); gl.drawArrays(gl.TRIANGLES, 0, 3); },
+        gl.uniform2f(uRes, canvas.width, canvas.height); gl.uniform2f(uIn, canvas.width / BOX_X, canvas.height / BOX_Y / (1 + BELOW)); gl.uniform1f(uOff, canvas.height * BELOW / (1 + BELOW)); gl.uniform1f(uT, t); gl.uniform1f(uI, I); gl.drawArrays(gl.TRIANGLES, 0, 3); },
       dispose() { const e = gl.getExtension('WEBGL_lose_context'); if (e) e.loseContext(); },
     };
   }
@@ -104,7 +105,7 @@ void main() {
   const WICK = { x: 353 * K, y: 33 * K };  // top of the wick
   const WHEEL = { x: 566 * K, y: 210 * K };
   const FLAME_W = Math.round(64 * S), FLAME_H = Math.round(108 * S);
-  const BOX_X = 2.2, BOX_Y = 1.6;          // the flame canvas is this much bigger than the flame's box
+  const BOX_X = 2.2, BOX_Y = 1.6, BELOW = 0.2;   // the flame canvas is this much bigger than the flame box; BELOW is extra canvas under the wick
 
   // rect: the page on screen. Resolves with where the flame touched the page (page coordinates).
   function run({ rect, alive }) {
@@ -119,9 +120,9 @@ void main() {
     document.body.appendChild(el);
     const flameCv = el.querySelector('.lt-flame'), sparkCv = el.querySelector('.lt-sparks'), hint = el.querySelector('.lt-hint');
     const dpr = Math.min(2, devicePixelRatio || 1);
-    const FCW = Math.round(FLAME_W * BOX_X), FCH = Math.round(FLAME_H * BOX_Y);
+    const FCW = Math.round(FLAME_W * BOX_X), FCH = Math.round(FLAME_H * BOX_Y * (1 + BELOW));
     flameCv.width = FCW * dpr; flameCv.height = FCH * dpr;
-    Object.assign(flameCv.style, { width: FCW + 'px', height: FCH + 'px', left: (WICK.x - FCW / 2) + 'px', top: (WICK.y + FLAME_H * 0.07 - FCH) + 'px' });
+    Object.assign(flameCv.style, { width: FCW + 'px', height: FCH + 'px', left: (WICK.x - FCW / 2) + 'px', top: (WICK.y + FLAME_H * 0.07 + FCH * BELOW / (1 + BELOW) - FCH) + 'px' });
     const SP = 240; sparkCv.width = SP * dpr; sparkCv.height = SP * dpr;
     Object.assign(sparkCv.style, { width: SP + 'px', height: SP + 'px', left: (WHEEL.x - 20 - SP / 2) + 'px', top: (WHEEL.y - 22 - SP / 2) + 'px' });
     const flame = flameGL(flameCv);

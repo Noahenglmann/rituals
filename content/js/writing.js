@@ -382,18 +382,24 @@
       good = ta.value;
     });
   }
+  // The top right corner of each side is folded down. Hovering it, the words write themselves out of the fold.
+  function ear(say) {
+    const n = say.length;
+    const letters = [...say].map((c, k) => `<span style="--k:${n - 1 - k}">${c === ' ' ? '&nbsp;' : esc(c)}</span>`).join('');
+    return `<button class="dog-ear" title="${esc(say)}" aria-label="${esc(say)}"><span class="de-flap"><span class="de-paper"></span></span></button><div class="de-say" aria-hidden="true">${letters}</div>`;
+  }
   function sheetEl(i, front, back, placeholder) {
     const d = document.createElement('div'); d.className = 'sheet';
     d.innerHTML = `<div class="sheet-card">
-      <div class="side front">${i === 0 ? '<div class="sheet-head"></div>' : ''}<textarea class="sheet-ta" spellcheck="true" aria-label="Page ${i + 1}"></textarea><div class="sheet-no">${i + 1}</div></div>
-      <div class="side back" inert><textarea class="sheet-ta" spellcheck="true" aria-label="Page ${i + 1}, back"></textarea><div class="sheet-no">${i + 1}, back</div></div>
-    </div><button class="sheet-flip" title="Turn this page over">${I('page-turn')}<span>Turn over</span></button>`;
+      <div class="side front">${i === 0 ? '<div class="sheet-head"></div>' : ''}<textarea class="sheet-ta" spellcheck="true" aria-label="Page ${i + 1}"></textarea><div class="sheet-no">${i + 1}</div>${ear('Flip page?')}</div>
+      <div class="side back" inert><textarea class="sheet-ta" spellcheck="true" aria-label="Page ${i + 1}, back"></textarea><div class="sheet-no">${i + 1}, back</div>${ear('Flip back?')}</div>
+    </div>`;
     const [fa, ba] = d.querySelectorAll('.sheet-ta');
     fa.value = front || ''; ba.value = back || '';
     if (placeholder) d.hint = magicHint(fa, () => d.hintText || placeholder);
     d.hasBack = back != null;
     guard(fa); guard(ba); inkCaret(fa); inkCaret(ba); inkWrite(fa); inkWrite(ba);
-    d.querySelector('.sheet-flip').addEventListener('click', () => flip(d));
+    d.querySelectorAll('.dog-ear').forEach((b) => b.addEventListener('click', () => flip(d)));
     return d;
   }
   const sideTa = (s) => s.querySelector(s.classList.contains('flipped') ? '.back .sheet-ta' : '.front .sheet-ta');
@@ -405,10 +411,10 @@
     s.flipping = true;
     const toBack = !s.classList.contains('flipped');
     if (toBack) s.hasBack = true;
+    s.classList.remove('ask');
     s.classList.add('turning');                 // its shadow lifts away while it turns, and settles back after
     s.classList.toggle('flipped', toBack);
     s.querySelector('.front').inert = toBack; s.querySelector('.back').inert = !toBack;
-    s.querySelector('.sheet-flip span').textContent = toBack ? 'Front side' : 'Turn over';
     Sound.paperRustle();
     if (el) { const m = el.querySelector('#wrMore'); if (m) m.classList.remove('show'); }
     setTimeout(() => {
@@ -465,7 +471,10 @@
     const canFlip = !!pg && !pg.classList.contains('flipped') && !pg.querySelector('.back .sheet-ta').value.trim();
     more.classList.toggle('can-flip', canFlip);
     more.querySelector('.wr-more-t').textContent = canFlip ? 'This side is full' : 'This page is full';
-    more.classList.toggle('show', !!t && !!nearlyFull(t.value, t.clientHeight));
+    const full = !!t && !!nearlyFull(t.value, t.clientHeight);
+    more.classList.toggle('show', full);
+    box.querySelectorAll('.sheet.ask').forEach((x) => { if (x !== pg || !canFlip || !full) x.classList.remove('ask'); });
+    if (pg && canFlip && full) pg.classList.add('ask');     // the fold offers itself: "Flip page?"
   }
   function pageFull(ta) {
     const box = el.querySelector('#wrText');
@@ -828,12 +837,13 @@
       paintText(g, ta, ta.clientWidth, ta.clientHeight);
       const hq = ta.parentElement.querySelector('.sheet-head.on .sh-q');
       if (hq) {   // her prompt heading, in its own ink
-        const hk = hq.previousElementSibling, cs = getComputedStyle(hq), ck = getComputedStyle(hk);
-        g.save(); g.translate(hq.offsetLeft - ta.offsetLeft, hq.offsetTop - ta.offsetTop); g.shadowBlur = 0;
+        // the heading's lines sit inside .sheet-head, so their offsets count from it, not from the side
+        const hk = hq.previousElementSibling, hd = hq.parentElement, cs = getComputedStyle(hq), ck = getComputedStyle(hk);
+        g.save(); g.translate(hd.offsetLeft + hq.offsetLeft - ta.offsetLeft, hd.offsetTop + hq.offsetTop - ta.offsetTop); g.shadowBlur = 0;
         g.font = ck.font; g.fillStyle = ck.color; g.textBaseline = 'top'; g.fillText(hk.textContent, 0, hk.offsetTop - hq.offsetTop + (parseFloat(ck.lineHeight) - parseFloat(ck.fontSize)) / 2);
         g.font = cs.font; g.fillStyle = cs.color;
         const lh = parseFloat(cs.lineHeight); let line = '', y = (lh - parseFloat(cs.fontSize)) / 2;
-        for (const word of hq.textContent.split(/(\s+)/)) { if (g.measureText(line + word).width > hq.clientWidth && line.trim()) { g.fillText(line, 0, y); y += lh; line = word.trimStart(); } else line += word; }
+        for (const word of hq.textContent.split(/(\s+)/)) { if (g.measureText(line + word).width > hq.clientWidth - parseFloat(cs.paddingRight) && line.trim()) { g.fillText(line, 0, y); y += lh; line = word.trimStart(); } else line += word; }
         g.fillText(line, 0, y); g.restore();
       }
       g.shadowBlur = 0; g.font = "18px 'La Belle Aurore', cursive"; g.fillStyle = 'rgba(90, 66, 42, 0.45)'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';

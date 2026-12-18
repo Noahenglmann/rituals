@@ -468,14 +468,26 @@ body.zen > .stone-badge:hover .sb-stone { transform: translateY(4px) scale(1.12)
 .side.back::before { transform: scaleX(-1); filter: brightness(0.96) saturate(0.92); }
 .sheet::before { transition: opacity 0.45s ease; }
 .sheet.turning::before { opacity: 0; }
-.sheet-flip { position: absolute; z-index: 3; right: 34px; bottom: 22px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px 6px 9px; border-radius: 999px;
-  border: 1px solid rgba(90, 66, 42, 0.22); background: rgba(250, 238, 212, 0.5); color: rgba(80, 58, 36, 0.7); font: 600 13px var(--sans, system-ui); opacity: 0.4;
-  transition: opacity 0.35s ease, background 0.35s ease, transform 0.35s var(--ease); }
-.sheet-flip svg.i { width: 15px; height: 15px; }
-.sheet:hover .sheet-flip { opacity: 0.85; }
-.sheet-flip:hover { opacity: 1; background: rgba(250, 238, 212, 0.85); transform: translateY(-1px); }
+/* the folded top right corner: click it to turn the page */
+@property --fold { syntax: '<length>'; inherits: true; initial-value: 62px; }
+.side { --fold: 62px; transition: --fold 0.5s cubic-bezier(.3,.7,.2,1); }
+.side:has(.dog-ear:hover), .sheet.ask .side { --fold: 80px; }
+.side::before, .sheet::before { -webkit-mask: linear-gradient(225deg, transparent calc((var(--fold) + 12px) * 0.7071), #000 calc((var(--fold) + 12px) * 0.7071 + 0.6px)); }
+.side.back::before { -webkit-mask: linear-gradient(135deg, transparent calc((var(--fold) + 12px) * 0.7071), #000 calc((var(--fold) + 12px) * 0.7071 + 0.6px)); }
+.dog-ear { position: absolute; z-index: 4; top: 0; right: 0; width: calc(var(--fold) + 14px); height: calc(var(--fold) + 14px); padding: 0; border: 0; background: none; cursor: pointer; }
+.de-flap { position: absolute; top: 6px; right: 6px; width: var(--fold); height: var(--fold); filter: drop-shadow(-3px 4px 3px rgba(45, 28, 12, 0.32)) drop-shadow(-1px 1px 1px rgba(45, 28, 12, 0.25)); pointer-events: none; }
+.de-paper { position: absolute; inset: 0; clip-path: polygon(0 0, 100% 100%, 0 100%);
+  background: linear-gradient(225deg, transparent 50%, rgba(255, 246, 222, 0.9) 50%, rgba(255, 246, 222, 0) 62%),
+    linear-gradient(225deg, #efdcb4 50%, #e6cf9f 70%, #d5b986 100%); }
+.de-paper::after { content: ''; position: absolute; inset: 0; background: url(../img/parchment.webp) 92% 8% / 900px auto; mix-blend-mode: multiply; opacity: 0.35; }
+.de-say { position: absolute; z-index: 3; top: 20px; right: 96px; pointer-events: none; white-space: nowrap; font: 400 24px/30px 'La Belle Aurore', cursive; color: rgba(70, 48, 28, 0.85); }
+.de-say span { display: inline-block; opacity: 0; filter: blur(5px); transform: translate(22px, 6px) rotate(8deg) scale(0.7);
+  transition: opacity 0.35s ease, filter 0.35s ease, transform 0.35s ease; transition-delay: 0s; }
+.side:has(.dog-ear:hover) .de-say span, .sheet.ask .side .de-say span { opacity: 1; filter: none; transform: none;
+  transition: opacity 0.9s ease, filter 0.9s ease, transform 1s cubic-bezier(.2,.8,.25,1); transition-delay: calc(var(--k) * 55ms + 80ms); }
+body.burn-focus .dog-ear, body.burn-focus .de-say { opacity: 0 !important; pointer-events: none; }
+body.burn-focus .side, body.burn-focus .sheet { --fold: 0px; }
 .wr-more:not(.can-flip) #wrFlipPage { display: none; }
-body.burn-focus .sheet-flip { opacity: 0 !important; pointer-events: none; }
 .sheet-ta, .sheet-measure {
   position: absolute; z-index: 1; left: 78px; top: 84px; width: 604px; height: 952px; margin: 0; padding: 0; border: 0; outline: none; resize: none; overflow: hidden;
   font: 400 22px/34px 'La Belle Aurore', cursive; letter-spacing: 0.2px; color: #2c2118; caret-color: #7a4d24; user-select: text;
