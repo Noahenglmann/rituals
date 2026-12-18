@@ -4,7 +4,8 @@
   const G = SetsGame;
   const { COLORS, ACTIONS } = G;
   const CPU_NAMES = ['Vega', 'Sirius', 'Lyra', 'Altair'];
-  const GLYPH = { blackhole: '◉', shield: '✧', shooting: '☄', swap: '⇄', swipe: '☾', collect: '≈', party: '○', observatory: '⌂', temple: '⛩', eclipse: '◐' };
+  const GLYPH = { blackhole: 'orbit', shield: 'shield', shooting: 'wand-sparkles', swap: 'arrow-left-right', swipe: 'hand', collect: 'coins', party: 'party-popper', observatory: 'telescope', temple: 'landmark', eclipse: 'eclipse' };
+  const ico = (name) => `<div class="sc-glyph">${I(name)}</div>`;
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   let el, g = null, logLines = [], waiting = null, seen = new Set(), busy = false;
   const stats = () => Store.get('setsStats', { wins: 0, games: 0 });
@@ -22,7 +23,7 @@
     const isNew = !seen.has(card.id); seen.add(card.id);
     const v = card.v ? `<span class="sc-v">${card.v}</span>` : '';
     let body = '';
-    if (card.k === 'money') body = `<div class="sc-money">${card.v}<small>✦</small></div>`;
+    if (card.k === 'money') body = `<div class="sc-money">${card.v}<small>${I('sparkle')}</small></div>`;
     else if (card.k === 'prop') {
       const C = COLORS[card.c];
       body = `<div class="sc-band" style="${band(card)}"></div><div class="sc-name">${esc(card.name)}</div><div class="sc-set">${esc(C.name)}</div>
@@ -31,11 +32,11 @@
       const label = card.cs === 'any' ? 'Rainbow Wild' : `${COLORS[card.cs[0]].name} or ${COLORS[card.cs[1]].name}`;
       body = `<div class="sc-band" style="${band(card)}"></div><div class="sc-name">Wild</div><div class="sc-set">${esc(label)}</div>${card.as ? `<div class="sc-as">as ${esc(COLORS[card.as].name)}</div>` : ''}`;
     } else if (card.k === 'rent') {
-      body = `<div class="sc-band" style="${band(card)}"></div><div class="sc-glyph">⟲</div><div class="sc-name">${card.cs === 'any' ? 'Wild Rent' : 'Rent'}</div>
+      body = `<div class="sc-band" style="${band(card)}"></div>${ico('repeat')}<div class="sc-name">${card.cs === 'any' ? 'Wild Rent' : 'Rent'}</div>
         ${small ? '' : `<div class="sc-text">${card.cs === 'any' ? 'Charge one player rent for any of your colors.' : `Everyone pays you rent for ${esc(COLORS[card.cs[0]].name)} or ${esc(COLORS[card.cs[1]].name)}.`}</div>`}`;
     } else {
       const A = ACTIONS[card.a];
-      body = `<div class="sc-glyph">${GLYPH[card.a]}</div><div class="sc-name">${esc(A.name)}</div>${small ? '' : `<div class="sc-text">${esc(A.text)}</div>`}`;
+      body = `${ico(GLYPH[card.a])}<div class="sc-name">${esc(A.name)}</div>${small ? '' : `<div class="sc-text">${esc(A.text)}</div>`}`;
     }
     return `<div class="sc ${card.k} ${small ? 'small' : ''} ${isNew ? 'pop' : ''} ${cls}" data-id="${card.id}">${v}${body}</div>`;
   }
@@ -307,9 +308,9 @@
           <div class="cb-log st-log">${logLines.map((l) => `<div class="${l.me ? 'me' : ''}">${l.text}</div>`).join('')}</div>
         </div>
       </div>
-      <div class="st-hand" style="--n:${me.hand.length}">${me.hand.map((c, i) => cardHTML(c, { cls: myTurn && g.plays < 3 ? 'clickable' : '' }).replace('class="sc ', `style="--i:${i - (me.hand.length - 1) / 2}" class="sc fan `)).join('')}</div>
+      <div class="st-hand" style="--n:${me.hand.length}">${me.hand.map((c, i) => `<div class="slot" style="--i:${i - (me.hand.length - 1) / 2}" data-id="${c.id}">${cardHTML(c, { cls: (myTurn && g.plays < 3 ? 'clickable' : '') + ' fan' })}</div>`).join('')}</div>
     </div>`;
-    el.querySelectorAll('.st-hand .sc').forEach((c) => {
+    el.querySelectorAll('.st-hand .slot').forEach((c) => {
       c.addEventListener('click', () => clickHand(c.dataset.id));
       c.addEventListener('mouseenter', () => Sound.key());
     });
