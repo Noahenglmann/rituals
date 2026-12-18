@@ -130,7 +130,7 @@
           <div id="wrPrompt"></div>
           <div class="zen-bar" id="zenBar"><div class="zen-count" id="zenCount"></div><button class="btn ghost small" id="zenExit">Leave full screen <kbd>esc</kbd></button></div>
           <textarea class="wr-text" id="wrText" spellcheck="true" placeholder="${full ? 'Write a message to the moon. What are you ready to let go of?' : 'Begin anywhere. Good or bad, it all counts. The only rule is to keep going…'}"></textarea>
-          <div class="wr-foot"><span class="wr-count" id="wrCount"><span id="wrN"></span><span class="wr-bar"><span id="wrBar"></span></span></span><button class="btn ghost small wr-newbtn" id="wrNew" title="Save this note and start a fresh one">${I('plus')}Save &amp; new note</button><span id="wrSaved">${api ? 'Saves by itself to Documents › Daily Writing' : 'Saves by itself'}</span>
+          <div class="wr-foot"><span class="wr-count" id="wrCount"><span id="wrN"></span><span class="wr-bar"><span id="wrBar"></span></span></span><button class="btn ghost small wr-newbtn" id="wrNew" title="Save this note and start a fresh one">${I('plus')}Save &amp; new note</button><span id="wrSaved"></span>
 </div>
         </div>
         <div class="wr-spacer"></div>
@@ -520,7 +520,7 @@
     setTimeout(() => after.classList.add('out'), 3600);
     setTimeout(() => { after.remove(); ta.style.visibility = ''; ta.focus(); }, 4600);
     paintCount(0, false); paintCal();
-    document.querySelector('#wrSaved').textContent = 'Page burned. Nothing was kept.';
+    { const sv = document.querySelector('#wrSaved'); sv.textContent = 'Page burned. Nothing was kept.'; sv.classList.add('show'); }
   }
 
   // ---------- Your pages: every saved day, to reread or burn ----------
@@ -699,15 +699,15 @@
     const t = e.target.value;
     queuePaint();
     clearTimeout(saveTimer);
-    document.querySelector('#wrSaved').textContent = 'Saving…';
+    { const sv = document.querySelector('#wrSaved'); if (sv && sv.textContent) { sv.textContent = ''; sv.classList.remove('show'); } }
     saveTimer = setTimeout(async () => {
       const ok = await io.write(day, t);
-      if (ok === false) { const sv = document.querySelector('#wrSaved'); if (sv) sv.textContent = 'Couldn’t save just now. Keep writing, I’ll try again.'; saveTimer = setTimeout(() => onInput({ target: document.querySelector('#wrText') }), 4000); return; }
+      if (ok === false) { const sv = document.querySelector('#wrSaved'); if (sv) { sv.textContent = 'Couldn’t save just now. Keep writing, I’ll try again.'; sv.classList.add('show'); } saveTimer = setTimeout(() => onInput({ target: document.querySelector('#wrText') }), 4000); return; }
       lastText = t;
       const n = count(t);
       if (zen) paintCount(n, true); // still celebrate reaching 300 while in full screen
       counts[day] = n;
-      const s = document.querySelector('#wrSaved'); if (s) s.textContent = api ? 'Saved to Documents › Daily Writing ✓' : 'Saved ✓';
+      const s = document.querySelector('#wrSaved'); if (s) { s.textContent = 'Saved'; s.classList.add('show'); clearTimeout(s._t); s._t = setTimeout(() => s.classList.remove('show'), 1800); }
       paintCal();
     }, 600);
   }
