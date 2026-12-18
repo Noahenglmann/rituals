@@ -1,9 +1,11 @@
-# Push a tag like v1.0.1 (matching content/version.json) to publish an update.
+# Raising content/version.json on main publishes an update (tagged vX.Y.Z).
 # Bubsy's app sees it next time it opens and asks if she'd like it.
 name: Release
 on:
   push:
-    tags: ['v*']
+    branches: [main]
+    paths: ['content/version.json']
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -14,14 +16,22 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Check the tag matches content/version.json
-        run: |
-          V=$(node -p "require('./content/version.json').version")
-          [ "v$V" = "$GITHUB_REF_NAME" ] || { echo "Tag $GITHUB_REF_NAME doesn't match content/version.json ($V)"; exit 1; }
-      - run: npm ci --include=dev
-      - name: Build (the update message comes from content/whats-new.txt)
-        run: bash scripts/build-mac.sh
-      - name: Publish
+      - name: Read the version
+        id: v
+        run: echo "tag=v$(node -p "require('./content/version.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Skip if this version is already out
+        id: seen
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/* --title "$GITHUB_REF_NAME" --notes "$(cat dist/manifest.json)"
+        run: |
+          if gh release view "${{ steps.v.outputs.tag }}" >/dev/null 2>&1; then echo "done=1" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.seen.outputs.done != '1'
+        run: npm ci --include=dev
+      - name: Build (the update message comes from content/whats-new.txt)
+        if: steps.seen.outputs.done != '1'
+        run: bash scripts/build-mac.sh
+      - name: Publish
+        if: steps.seen.outputs.done != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${{ steps.v.outputs.tag }}" dist/* --target "$GITHUB_SHA" --title "${{ steps.v.outputs.tag }}" --notes "$(cat dist/manifest.json)"
