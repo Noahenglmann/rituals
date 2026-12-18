@@ -382,3 +382,44 @@ body.zen .wr-corner { display: none; }
 .wr-sp:hover { color: var(--ink); border-color: color-mix(in srgb, var(--sc) 55%, transparent); background: color-mix(in srgb, var(--sc) 10%, transparent); transform: translateX(2px); }
 .wr-sp.on { color: var(--ink); border-color: color-mix(in srgb, var(--sc) 70%, transparent); }
 @media (max-width: 1100px) { .wr-held { grid-template-columns: 1fr; } .wr-held-stone { flex-direction: row; text-align: left; } .wr-held-pic .stone-pic { width: 56px; height: 56px; } }
+/* the burn ritual: everything else slowly falls away, leaving only the page, the lighter and the fire */
+.nav, .stone-badge, .wr-rail, .wr-corner, .wr-top, #wrPrompt, .wr-foot, .wr-ritual, .zen-bar { transition: opacity 2.6s ease, visibility 0s linear 0s; }
+.wr-main { transition: background 2.6s ease, border-color 2.6s ease, box-shadow 2.6s ease; }
+body.burn-focus .nav, body.burn-focus .stone-badge, body.burn-focus .wr-rail, body.burn-focus .wr-corner, body.burn-focus .wr-top,
+body.burn-focus #wrPrompt, body.burn-focus .wr-foot, body.burn-focus .wr-ritual { opacity: 0; pointer-events: none; }
+body.burn-focus .wr-main { background: transparent; border-color: transparent; box-shadow: none; }
+body.burn-focus .titlebar ~ * .nav-glow { opacity: 0; }
+/* the lighter */
+.lighter { position: fixed; z-index: 650; width: calc(120px * var(--s)); height: calc(200px * var(--s)); opacity: 0; transform: translateY(46px) scale(0.96);
+  transition: opacity 1.3s ease, transform 1.3s cubic-bezier(.2,.8,.2,1), left 1.5s cubic-bezier(.45,0,.25,1), top 1.5s cubic-bezier(.45,0,.25,1); cursor: pointer; outline: none; --fire: 0; }
+.lighter.in { opacity: 1; transform: none; }
+.lighter.gone { opacity: 0; transform: translateY(30px); transition: opacity 1.2s ease, transform 1.2s ease; }
+.lt-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 20px 26px rgba(0, 0, 0, 0.5)); transition: transform 0.4s var(--ease); }
+.lighter.in:not(.open):hover .lt-svg { transform: translateY(-4px); }
+.lt-lid { transform-box: view-box; transform-origin: 98px 84px; transition: transform 0.52s cubic-bezier(.25,1.5,.45,1); }
+.lighter.open .lt-lid { transform: rotate(118deg); }
+.lt-teeth { transform-box: view-box; }
+.lighter.strike .lt-teeth { animation: ltSpin 0.2s ease-out; }
+.lighter.strike .lt-svg { animation: ltKick 0.22s ease-out; }
+@keyframes ltSpin { from { transform: translateY(0); } to { transform: translateY(-9px); } }
+@keyframes ltKick { 0% { transform: none; } 35% { transform: translate(-1px, 2px) rotate(-1.2deg); } 100% { transform: none; } }
+.lt-name { font: italic 600 23px var(--serif); fill: #343a3e; fill-opacity: 0.75; letter-spacing: 0.5px; }
+.lt-name-hi { fill: #ffffff; fill-opacity: 0.55; }
+.lighter .lt-warm { opacity: calc(var(--fire) * 0.75); }
+.lt-flame, .lt-sparks, .lt-glow { position: absolute; pointer-events: none; }
+.lt-glow { left: calc(55.5px * var(--s) - 170px); top: calc(40px * var(--s) - 230px); width: 340px; height: 340px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 170, 80, 0.28), rgba(255, 120, 40, 0.08) 55%, transparent); opacity: calc(var(--fire) * 1); mix-blend-mode: screen; }
+.lt-hint { position: absolute; left: 50%; top: calc(100% + 14px); transform: translateX(-50%); white-space: nowrap; font: italic 19px var(--serif); color: var(--muted); opacity: 0; transition: opacity 0.6s ease; pointer-events: none; }
+.lt-hint.show { opacity: 1; }
+.wr-pi { width: 32px; height: 32px; border-radius: 50%; display: inline-grid; place-items: center; color: var(--muted); border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); transition: color 0.25s, background 0.25s, transform 0.25s var(--ease); }
+.wr-pi:hover { color: var(--ink); background: rgba(255, 255, 255, 0.08); }
+.wr-pi svg { width: 15px; height: 15px; }
+#wrAnother:hover svg { transform: rotate(90deg); transition: transform 0.4s var(--ease); }
+.ash-field { position: fixed; inset: 0; z-index: 590; pointer-events: none; }
+.burn-intent { position: fixed; z-index: 640; text-align: center; pointer-events: none; opacity: 0; transform: translateY(8px); transition: opacity 2.2s ease, transform 2.2s var(--ease); }
+.burn-intent.show { opacity: 1; transform: none; }
+.burn-intent .k { font: 600 11px var(--sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
+.burn-intent .v { font: italic 30px var(--serif); color: var(--ink); margin-top: 6px; text-shadow: 0 0 24px rgba(255, 190, 120, 0.25); }
+.burn-again { position: fixed; z-index: 660; transform: translate(-50%, 10px); opacity: 0; pointer-events: none; transition: opacity 1.6s ease, transform 1.6s var(--ease); }
+.burn-again.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.lt-hint { color: rgba(58, 40, 26, 0.75); text-shadow: 0 1px 0 rgba(255, 245, 225, 0.5); }

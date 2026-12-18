@@ -35,7 +35,7 @@
   // Recorded sounds: content/sounds/<name>.mp3. Each one that exists replaces the built-in synth version.
   const BUF = {};
   const FILES = ['ui-tap', 'ui-soft', 'chime', 'sparkle', 'win', 'singing-bowl', 'key-tap', 'card-deal', 'card-flip', 'chip', 'peg',
-    'burn', 'stone-hold',
+    'burn', 'stone-hold', 'lighter-open', 'lighter-light', 'lighter-close', 'lighter-flick2', 'lighter-flick4', 'lighter-flick5', 'paper-magic', 'paper-rustle',
     'stone-clear-quartz', 'stone-rose-quartz', 'stone-amethyst', 'stone-citrine', 'stone-black-tourmaline', 'stone-green-aventurine',
     'stone-tigers-eye', 'stone-carnelian', 'stone-lapis-lazuli', 'stone-moonstone', 'stone-smoky-quartz', 'stone-hematite', 'stone-selenite',
     ...['clear-quartz', 'rose-quartz', 'amethyst', 'citrine', 'black-tourmaline', 'green-aventurine', 'tigers-eye', 'carnelian', 'lapis-lazuli', 'moonstone', 'smoky-quartz', 'hematite', 'selenite'].map((id) => 'stone-tone-' + id)];
@@ -72,6 +72,12 @@
     sparkle() { if (sample('sparkle')) return; [0, 2, 4, 5, 7].forEach((p, i) => tone(PENT[p], { dur: 1.4, vol: 0.08, delay: i * 0.08 })); },
     win() { if (sample('win')) return; [0, 2, 4, 7, 5, 7].forEach((p, i) => { tone(PENT[p], { dur: 1.6, vol: 0.1, delay: i * 0.11 }); tone(PENT[p] / 2, { dur: 1.6, vol: 0.05, delay: i * 0.11 }); }); },
     soft() { if (sample('ui-soft')) return; tone(330, { dur: 0.25, vol: 0.07, type: 'triangle' }); tone(311, { dur: 0.3, vol: 0.05, delay: 0.08, type: 'triangle' }); },
+    // the burning ritual: the page turning to paper, and the lighter. These play even with game sounds off (she chose to burn).
+    paperMagic() { sample('paper-magic', { force: true, vol: 0.8 }); setTimeout(() => sample('paper-rustle', { force: true, vol: 0.9 }), 380); },
+    lighterOpen() { if (!sample('lighter-open', { force: true })) tone(2600, { dur: 0.4, vol: 0.05, force: true }); },
+    lighterFlick() { const k = ['lighter-flick2', 'lighter-flick4', 'lighter-flick5'][Math.floor(Math.random() * 3)]; if (!sample(k, { force: true, vol: 0.8 })) noise({ dur: 0.08, vol: 0.08, freq: 4000, q: 1, force: true }); },
+    lighterLight() { if (!sample('lighter-light', { force: true })) noise({ dur: 0.6, vol: 0.06, freq: 500, q: 0.5, force: true }); },
+    lighterClose() { sample('lighter-close', { force: true, vol: 0.8 }); },
     // a soft fire: a breathy whoosh and a few crackles. Plays even with game sounds off (she chose to burn).
     fire(ms = 3200) {
       const h = sample('burn', { force: true });

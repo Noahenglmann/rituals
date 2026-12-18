@@ -134,9 +134,28 @@
       badge.classList.add('arrive');
       B.burstAt(badge.querySelector('.stone-pic'), 16, 60);
       setTimeout(() => badge.classList.remove('arrive'), 1400);
-      B.toast(`You’re holding ${s.name} today. ${s.line}`, 3600);
+      speak(s, badge);
     };
     refreshHome();
+  }
+
+  // The stone speaks: its words rise out of it, glowing in its colour, word by word, then sink back in.
+  function speak(s, badge) {
+    const old = document.querySelector('.stone-say'); if (old) old.remove();
+    const at = badge.querySelector('.stone-pic').getBoundingClientRect();
+    const el = document.createElement('div');
+    el.className = 'stone-say';
+    el.style.setProperty('--sc', s.c[1]);
+    el.style.setProperty('--sc2', s.c[2] || s.c[1]);
+    const words = (t, d0) => t.split(' ').map((w, i) => `<span style="animation-delay:${(d0 + i * 0.09).toFixed(2)}s">${B.esc(w)}</span>`).join(' ');
+    const head = `You’re holding ${s.name} today.`;
+    el.innerHTML = `<div class="ss-beam"></div><div class="ss-body"><div class="ss-h">${words(head, 0.35)}</div><div class="ss-l">${words(s.line, 0.45 + head.split(' ').length * 0.09)}</div></div>`;
+    Object.assign(el.style, { right: Math.max(12, innerWidth - at.right - 6) + 'px', top: (at.bottom + 8) + 'px', '--ox': (at.left + at.width / 2) + 'px' });
+    document.body.appendChild(el);
+    const ox = el.getBoundingClientRect(); el.style.transformOrigin = `${at.left + at.width / 2 - ox.left}px -${at.height / 2 + 8}px`;
+    requestAnimationFrame(() => el.classList.add('show'));
+    setTimeout(() => { el.classList.remove('show'); el.classList.add('back'); }, 5600);
+    setTimeout(() => el.remove(), 6800);
   }
 
   function paintBadge(hidden) {

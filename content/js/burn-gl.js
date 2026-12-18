@@ -126,7 +126,7 @@ void main(){
   }
 
   // When each spot of the page catches (0 first, 1 last), plus where the paper is.
-  function burnMap(W, H, paper, rand, fbm) {
+  function burnMap(W, H, paper, rand, fbm, ignite) {
     const C = 3, fw = Math.ceil(W / C), fh = Math.ceil(H / C);
     // the paper's own shape (its deckled edge), sampled down to the map's size
     const mc = document.createElement('canvas'); mc.width = fw; mc.height = fh;
@@ -134,15 +134,16 @@ void main(){
     const alpha = mx.getImageData(0, 0, fw, fh).data;
     // where it catches: one to three spots, usually low down or at an edge, a little apart in time
     const S = Math.max(W, H), pts = [];
-    const nIgn = 1 + Math.floor(rand() * rand() * 3.2);
-    for (let i = 0; i < nIgn; i++) {
+    const nIgn = ignite ? (rand() < 0.25 ? 2 : 1) : 1 + Math.floor(rand() * rand() * 3.2);
+    if (ignite) pts.push({ x: ignite.x, y: ignite.y, delay: 0 });
+    for (let i = pts.length; i < nIgn; i++) {
       const side = rand();
       let x, y;
       if (side < 0.55) { x = 0.1 + rand() * 0.8; y = 0.9 + rand() * 0.12; }          // bottom edge
       else if (side < 0.75) { x = rand() < 0.5 ? -0.02 + rand() * 0.1 : 0.92 + rand() * 0.1; y = 0.45 + rand() * 0.55; } // a side
       else if (side < 0.9) { x = rand() < 0.5 ? 0.02 : 0.98; y = rand() < 0.5 ? 0.98 : 0.02; } // a corner
       else { x = 0.25 + rand() * 0.5; y = 0.3 + rand() * 0.5; }                         // a spark lands in the middle
-      pts.push({ x: x * W, y: y * H, delay: i === 0 ? 0 : 0.12 + rand() * 0.25 });
+      pts.push({ x: x * W, y: y * H, delay: i === 0 ? 0 : (ignite ? 0.3 : 0.12) + rand() * 0.25 });
     }
     const warp = 0.06 + rand() * 0.1, sc = 2.2 + rand() * 2.5, finger = 0.12 + rand() * 0.14;
     const upFast = 0.6 + rand() * 0.15, ox = rand() * 200, oy = rand() * 200;
@@ -198,7 +199,7 @@ void main(){
 
     const seed = (Math.random() * 4294967295) >>> 0, rand = rng(seed);
     const { P, fbm } = vnoise(rand);
-    const map = burnMap(W, H, paper, rand, fbm);
+    const map = burnMap(W, H, paper, rand, fbm, opts.ignite);
 
     const tex = (unit, filter, wrap) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filter); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filter);
@@ -254,8 +255,10 @@ void main(){
             if (Math.abs(d) < 0.012) {
               onEdge++;
               if (parts.length < MAXP && Math.random() < 0.35) parts.push({ x, y, vx: (Math.random() - 0.5) * 30 + wind * 60, vy: -(20 + Math.random() * 60), life: 1, dec: 0.35 + Math.random() * 0.6, sz: 2 + Math.random() * 2.6, k: 0, rot: 0, w: 0 });
-            } else if (d < -charW * 0.85 && d > -charW * 1.05 && parts.length < MAXP && Math.random() < 0.09) {
-              parts.push({ x, y, vx: (Math.random() - 0.5) * 14 + wind * 30, vy: -(8 + Math.random() * 26), life: 1, dec: 0.18 + Math.random() * 0.25, sz: 4 + Math.random() * 7, k: 1, rot: Math.random() * 6.28, w: (Math.random() - 0.5) * 4 });
+            } else if (d < -charW * 0.85 && d > -charW * 1.05 && Math.random() < (opts.ash ? 0.14 : 0.09)) {
+              const vx = (Math.random() - 0.5) * 14 + wind * 30, vy = -(8 + Math.random() * 26);
+              if (opts.ash) opts.ash.add(rect.left - PAD.l + x, rect.top - PAD.t + y, vx, vy);
+              else if (parts.length < MAXP) parts.push({ x, y, vx, vy, life: 1, dec: 0.18 + Math.random() * 0.25, sz: 4 + Math.random() * 7, k: 1, rot: Math.random() * 6.28, w: (Math.random() - 0.5) * 4 });
             }
           }
           let n = 0;
@@ -303,5 +306,84 @@ void main(){
     };
   }
 
-  window.BurnGL = { run };
+  // Ash that stays in the air after the burn. It drifts on its own, and moving the mouse through it
+  // blows it around. Drawn with plain 2D canvas: a few hundred small flakes is light work.
+  function ashField() {
+    const cv = document.createElement('canvas'); cv.className = 'ash-field';
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    let W = 0, H = 0;
+    const size = () => { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px'; };
+    size(); addEventListener('resize', size);
+    document.body.appendChild(cv);
+    const cx = cv.getContext('2d');
+    const MAX = 520, flakes = [];
+    let mx = -1e4, my = -1e4, mvx = 0, mvy = 0, lastMove = 0, raf = 0, dead = false, fade = 1, fading = false, last = performance.now();
+    const shape = () => { const n = 5 + (Math.random() * 3 | 0), pts = []; for (let i = 0; i < n; i++) { const a = i / n * 6.283 + Math.random() * 0.6, r = 0.55 + Math.random() * 0.45; pts.push([Math.cos(a) * r, Math.sin(a) * r * (0.45 + Math.random() * 0.4)]); } return pts; };
+    const add = (x, y, vx, vy) => {
+      if (flakes.length >= MAX) flakes.splice(0, 1);
+      const g = Math.random() < 0.2 ? 70 + Math.random() * 60 : 14 + Math.random() * 30;
+      flakes.push({ x, y, vx, vy, r: Math.random() < 0.3 ? 1 + Math.random() * 1.2 : 2.5 + Math.random() * 6, rot: Math.random() * 6.28, w: (Math.random() - 0.5) * 2, heat: Math.random() < 0.5 ? 0.5 + Math.random() * 0.5 : 0, pts: shape(),
+        c: `rgb(${g + 6},${g + 2},${g})`, ph: Math.random() * 100, lift: 1 });
+    };
+    const onMove = (e) => {
+      const now = performance.now(), dt = Math.max(8, now - lastMove);
+      if (mx > -1e3) { mvx = mvx * 0.5 + (e.clientX - mx) / dt * 1000 * 0.5; mvy = mvy * 0.5 + (e.clientY - my) / dt * 1000 * 0.5; }
+      mx = e.clientX; my = e.clientY; lastMove = now;
+    };
+    addEventListener('pointermove', onMove);
+    const step = (now) => {
+      if (dead) return;
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      if (now - lastMove > 60) { mvx *= 0.85; mvy *= 0.85; }
+      if (fading) fade = Math.max(0, fade - dt / 3.5);
+      cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H);
+      const t = now / 1000, R = 150;
+      for (const f of flakes) {
+        // rising heat fades; then it just floats, turning slowly in the still air
+        f.lift = Math.max(0, f.lift - dt * 0.12);
+        const drift = Math.sin(t * 0.4 + f.ph) * 6, bob = Math.cos(t * 0.31 + f.ph * 1.7) * 4;
+        f.vx += (drift - f.vx * 0.6) * dt; f.vy += ((-14 * f.lift + bob + (1 - f.lift) * 1.5) - f.vy * 0.6) * dt;
+        // the mouse: a soft breath that pushes flakes along the way it moves, swirling them a little
+        const dx = f.x - mx, dy = f.y - my, d2 = dx * dx + dy * dy;
+        if (d2 < R * R) {
+          const k = 1 - Math.sqrt(d2) / R, sp = Math.hypot(mvx, mvy);
+          if (sp > 20) {
+            f.vx += (mvx * 0.9 + dx * 2) * k * k * dt * 3; f.vy += (mvy * 0.9 + dy * 2) * k * k * dt * 3;
+            f.w += (Math.random() - 0.5) * k * 8 * dt * 10;
+          }
+        }
+        f.vx *= Math.pow(0.35, dt); f.vy *= Math.pow(0.35, dt); f.w *= Math.pow(0.6, dt);
+        f.x += f.vx * dt; f.y += f.vy * dt; f.rot += f.w * dt;
+        if (f.x < -20) f.x = W + 20; if (f.x > W + 20) f.x = -20; if (f.y < -20) f.y = H + 20; if (f.y > H + 20) f.y = -20;
+        f.heat = Math.max(0, f.heat - dt * 0.08);
+        // draw: a curled flake, darker in the middle, its edge lit as it turns
+        const sh = Math.abs(Math.sin(f.rot * 0.7 + f.ph));
+        cx.save(); cx.translate(f.x, f.y); cx.rotate(f.rot); cx.scale(f.r, f.r * (0.35 + 0.65 * sh));
+        cx.beginPath(); f.pts.forEach((p, i) => (i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1]))); cx.closePath();
+        cx.globalAlpha = 0.9 * fade; cx.fillStyle = f.c; cx.fill();
+        cx.globalAlpha = (0.18 + sh * 0.35) * fade; cx.lineWidth = 0.16; cx.strokeStyle = '#c9c3bb'; cx.stroke();
+        if (f.heat > 0.02) {   // a last ember still glowing in it
+          cx.globalCompositeOperation = 'lighter'; cx.globalAlpha = f.heat * (0.6 + 0.4 * Math.sin(t * 9 + f.ph)) * fade;
+          cx.fillStyle = '#ff7a2a'; cx.beginPath(); cx.arc(f.pts[0][0] * 0.4, f.pts[0][1] * 0.4, 0.28, 0, 6.283); cx.fill();
+          cx.globalCompositeOperation = 'source-over';
+        }
+        cx.restore();
+      }
+      cx.globalAlpha = 1;
+      if (fading && fade <= 0) return api.dispose();
+      raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    const api = {
+      add,
+      count: () => flakes.length,
+      // sprinkle a few more where the page was, so the air is full when the fire is done
+      scatter(rect, n) { for (let i = 0; i < n; i++) add(rect.left + Math.random() * rect.width, rect.top + Math.random() * rect.height * 0.9, (Math.random() - 0.5) * 10, -(4 + Math.random() * 10)); },
+      fadeOut() { fading = true; return new Promise((res) => setTimeout(res, 3600)); },
+      dispose() { dead = true; cancelAnimationFrame(raf); removeEventListener('pointermove', onMove); removeEventListener('resize', size); cv.remove(); },
+    };
+    return api;
+  }
+
+  window.BurnGL = { run, ashField };
 })();

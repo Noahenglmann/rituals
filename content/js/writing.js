@@ -299,7 +299,7 @@
     const st = stoneOf(p.cat);
     const head = st ? `<span class="wr-pstone" style="--sc:${st.c[1]}">${Stones.pic(st.id)}</span> Your stone · ${esc(st.name)}` : `<span class="ic">${iconOf(p.cat)}</span> ${esc(p.cat)}`;
     box.innerHTML = `<div class="wr-prompt ${fresh ? 'fresh' : ''}"><div class="eyebrow">${head}</div><div class="p">${esc(p.text)}</div>
-      <div class="row"><button class="btn ghost small" id="wrAnother">↻ Another one</button><button class="btn ghost small" id="wrHide">Hide</button></div></div>`;
+      <div class="row"><button class="wr-pi" id="wrAnother" title="Another prompt" aria-label="Another prompt">${I('refresh-cw')}</button><button class="wr-pi" id="wrHide" title="Hide the prompt" aria-label="Hide the prompt">${I('eye')}</button></div></div>`;
     box.querySelector('#wrAnother').addEventListener('click', () => pickFrom(p.cat));
     box.querySelector('#wrHide').addEventListener('click', () => {
       const a = Store.get('prompts', {}); if (a[day]) { a[day].hidden = true; Store.set('prompts', a); }
@@ -368,6 +368,24 @@
   // ---------- Burn a page ----------
   // Works for any saved day: today's page, or one she reopens from the calendar or "Your pages".
   let burning = false;
+  // After a burn the blank page comes back slowly, like light moving across it from left to right (about 8 s).
+  // If she starts typing before it has finished, it simply hurries to finish so her words are never hidden.
+  function revealPage(ta) {
+    const M = 'linear-gradient(90deg, #000 0%, #000 42%, transparent 58%, transparent 100%)';
+    Object.assign(ta.style, { webkitMaskImage: M, webkitMaskSize: '260% 100%', webkitMaskRepeat: 'no-repeat', webkitMaskPosition: '100% 0' });
+    ta.style.visibility = '';
+    ta.focus();
+    document.body.classList.remove('burn-focus');
+    const an = ta.animate([{ webkitMaskPosition: '100% 0', opacity: 0.2 }, { webkitMaskPosition: '0% 0', opacity: 1 }], { duration: 8000, easing: 'cubic-bezier(.35,.1,.3,1)', fill: 'forwards' });
+    const hurry = () => {
+      off();
+      const left = (an.effect.getComputedTiming().duration || 8000) - (an.currentTime || 0);
+      if (left > 700) an.updatePlaybackRate(left / 700);
+    };
+    const off = () => { ta.removeEventListener('keydown', hurry); ta.removeEventListener('input', hurry); };
+    ta.addEventListener('keydown', hurry); ta.addEventListener('input', hurry);
+    an.onfinish = () => { off(); an.cancel(); ['webkitMaskImage', 'webkitMaskSize', 'webkitMaskRepeat', 'webkitMaskPosition'].forEach((k) => { ta.style[k] = ''; }); };
+  }
   function askBurn() {
     if (burning) return;
     const ta = document.querySelector('#wrText');
@@ -511,7 +529,15 @@
     const ta = document.querySelector('#wrText');
     const main = document.querySelector('.wr-main');
     clearTimeout(saveTimer); saveTimer = null;
+    document.body.classList.add('burn-focus');
     const r = ta.getBoundingClientRect();
+    let intent = null;
+    if (why) {
+      intent = document.createElement('div'); intent.className = 'burn-intent';
+      intent.innerHTML = `<div class="k">Letting go of</div><div class="v">${esc(why)}</div>`;
+      Object.assign(intent.style, { left: r.left + 'px', width: r.width + 'px', top: Math.max(14, r.top - 92) + 'px' });
+      document.body.appendChild(intent); requestAnimationFrame(() => requestAnimationFrame(() => intent.classList.add('show')));
+    }
     const W = Math.round(r.width), H = Math.round(r.height), dpr = Math.min(2, devicePixelRatio || 1);
     // the page: its words on a faint sheet of paper
     const src = document.createElement('canvas'); src.width = W * dpr; src.height = H * dpr;
@@ -535,19 +561,28 @@
     await io.burn(burned);
     ta.value = ''; lastText = ''; delete counts[burned];
     // first it becomes a real sheet of paper, then it burns
-    Sound.soft();
+    Sound.paperMagic();
     await becomePaper(cv, glassSrc, paper, W, H, dpr);
     await new Promise((r2) => setTimeout(r2, 350));
     const srcPaper = paper;
-    const stopFire = Sound.fire(30000);
     const alive = () => document.body.contains(main);
-    const gl = window.BurnGL && BurnGL.run({ rect: r, paper: srcPaper, dpr, light: glow, alive, transform: getComputedStyle(cv).transform !== 'none' ? 'perspective(1400px) rotate(-0.6deg) scale(0.99)' : '' });
+    // the lighter: she opens it, strikes it until it catches, and it lights the page where the flame touches
+    let ignite = null, lighter = null;
+    if (window.Lighter) {
+      lighter = Lighter.run({ rect: r, alive });
+      ignite = await lighter.touch();
+      if (!alive()) { lighter.dispose(); cv.remove(); glow.remove(); if (intent) intent.remove(); burning = false; document.body.classList.remove('burn-focus'); return; }
+      setTimeout(() => lighter.away(), 1100);
+    }
+    const stopFire = Sound.fire(30000);
+    const ash = window.BurnGL ? BurnGL.ashField() : null;
+    const gl = window.BurnGL && BurnGL.run({ rect: r, paper: srcPaper, dpr, light: glow, alive, ignite, ash, transform: getComputedStyle(cv).transform !== 'none' ? 'perspective(1400px) rotate(-0.6deg) scale(0.99)' : '' });
     if (gl) {
       cv.remove();
       const ok = await gl.done;
       gl.canvas.classList.add('gone'); glow.remove();
       setTimeout(() => gl.dispose(), 900);
-      if (!ok) { if (stopFire) stopFire(); burning = false; return; }
+      if (!ok) { if (stopFire) stopFire(); if (ash) ash.dispose(); if (intent) intent.remove(); burning = false; document.body.classList.remove('burn-focus'); return; }
     } else {
 
       // Each little cell of the page catches fire at its own moment: nearer the spark first, with ragged noise.
@@ -630,14 +665,32 @@
       cv.classList.add('gone'); fire.classList.add('gone'); glow.remove();
       setTimeout(() => { cv.remove(); fire.remove(); }, 900);
     }
+    if (ash) ash.scatter(r, 40);
     const after = document.createElement('div');
     after.className = 'burn-after';
     Object.assign(after.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
-    after.innerHTML = `<div class="t"><span class="burn-wisp"></span>Released.</div>${why ? `<div class="w">${esc(why)}</div>` : ''}`;
+    after.innerHTML = `<div class="t"><span class="burn-wisp"></span>Released.</div>`;
     document.body.appendChild(after);
     Sound.bowl(196);
-    setTimeout(() => after.classList.add('out'), 3600);
-    setTimeout(() => { after.remove(); ta.style.visibility = ''; burning = false; ta.focus(); }, 4600);
+    setTimeout(() => { after.classList.add('out'); if (intent) intent.classList.remove('show'); }, 4200);
+    // the ash stays in the air for her to play with; she brings the page back when she is ready
+    const again = document.createElement('button');
+    again.className = 'btn ghost burn-again'; again.textContent = 'Begin again';
+    Object.assign(again.style, { left: (r.left + r.width / 2) + 'px', top: Math.min(innerHeight - 70, r.bottom - 30) + 'px' });
+    document.body.appendChild(again);
+    setTimeout(() => again.classList.add('show'), 2600);
+    let resumed = false;
+    const resume = (e) => {
+      if (resumed) return; resumed = true;
+      if (e && e.type === 'keydown' && (e.metaKey || e.ctrlKey || e.key === 'Escape' || e.key === 'Tab')) { resumed = false; return; }
+      removeEventListener('keydown', resume, true);
+      again.classList.remove('show'); setTimeout(() => again.remove(), 900);
+      after.remove(); if (intent) setTimeout(() => intent.remove(), 1200);
+      if (ash) ash.fadeOut();
+      burning = false; revealPage(ta);
+    };
+    again.addEventListener('click', () => resume());
+    setTimeout(() => { if (!resumed) addEventListener('keydown', resume, true); }, 1200);
     paintCount(0, false); paintCal();
     { const sv = document.querySelector('#wrSaved'); sv.textContent = 'Page burned. Nothing was kept.'; sv.classList.add('show'); }
   }
