@@ -21,15 +21,37 @@
   }
   window.addEventListener('resize', resize);
   window.addEventListener('mousemove', (e) => { tmx = (e.clientX / W - 0.5) * 2; tmy = (e.clientY / H - 0.5) * 2; });
-  let last = 0, nextShoot = performance.now() + 4000, focused = document.hasFocus(), paused = false;
-  window.addEventListener('focus', () => { focused = true; });
-  window.addEventListener('blur', () => { focused = false; });
+  let last = 0, nextShoot = performance.now() + 4000, paused = false, running = false;
+  // about 24 fps for a gentle twinkle while she is using the app (15 on battery); 4 fps when she's sat still;
+  // when the app is away (another app in front, hidden, minimized) the loop stops completely
+  let battery = false;
+  if (navigator.getBattery) navigator.getBattery().then((b) => { const f = () => { battery = !b.charging; }; f(); b.addEventListener('chargingchange', f); }).catch(() => {});
+  const P = () => B.power || { away: false, still: false };
+  // the aurora's slow drift (was a CSS animation, which made the screen redraw 60 times a second forever)
+  const AU = [...document.querySelectorAll('.aurora')].map((el, i) => ({ el, p: [38, 46, 52][i], to: [[14, 8, 1.15], [-12, -10, 0.9], [-10, -6, 1.2]][i] }));
+  // it moves a few pixels a second behind soft edges: a new spot every two seconds, glided there by a CSS transition
+  let lastDrift = -1e9;
+  function drift(now) {
+    if (now - lastDrift < 2000) return;
+    lastDrift = now;
+    const t = now / 1000;
+    for (const a of AU) {
+      const ph = (t % (a.p * 2)) / a.p, k = ph < 1 ? ph : 2 - ph, e = k * k * (3 - 2 * k);   // ease in and out, back and forth
+      a.el.style.transform = `translate(${(a.to[0] * e).toFixed(2)}vw, ${(a.to[1] * e).toFixed(2)}vh) scale(${(1 + (a.to[2] - 1) * e).toFixed(4)})`;
+    }
+  }
+  // frames are asked for only when one is due (a timer, then one animation frame), so between them the
+  // app asks the screen for nothing
+  let timer = 0;
+  const gap = () => (P().still ? 250 : battery ? 66 : 41);
+  function start() { if (!running && !P().away && !paused) { running = true; clearTimeout(timer); requestAnimationFrame(frame); } }
+  if (B.power) B.power.onChange((st) => { if (st.away) { running = false; clearTimeout(timer); } else start(); });
   function frame(now) {
-    requestAnimationFrame(frame);
-    // about 24 fps for a gentle twinkle; much slower when she's in another app
-    if (document.hidden || paused || now - last < (focused ? 41 : 160)) return;
+    if (P().away || paused || !running) { running = false; return; }
+    timer = setTimeout(() => { if (running) requestAnimationFrame(frame); }, Math.max(0, gap() - 8));
     last = now;
-    mx += (tmx - mx) * 0.04; my += (tmy - my) * 0.04;
+    drift(now);
+    { const k = 1 - Math.pow(0.96, gap() / 41); mx += (tmx - mx) * k; my += (tmy - my) * k; }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
     const t = now / 1000;
@@ -70,7 +92,7 @@
       ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(m.x - m.vx * 9, m.y - m.vy * 9); ctx.stroke();
     }
   }
-  resize(); requestAnimationFrame(frame);
+  resize(); start();
 
   // ---------- astronomy ----------
   const SYNODIC = 29.530588853;
@@ -265,5 +287,5 @@
   }
   setTimeout(updateAmbient, 0); setInterval(updateAmbient, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) updateAmbient(); });
-  window.Sky = { pause(b) { paused = !!b; }, moon, sunSign, drawMoon, ambient, now: () => clock(), preview(d) { clock = d ? () => new Date(d) : () => new Date(); updateAmbient(); } };
+  window.Sky = { pause(b) { paused = !!b; if (!paused) start(); }, moon, sunSign, drawMoon, ambient, now: () => clock(), preview(d) { clock = d ? () => new Date(d) : () => new Date(); updateAmbient(); } };
 })();

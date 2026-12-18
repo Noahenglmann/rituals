@@ -59,13 +59,11 @@ body { transition: --bg0 6s ease, --bg1 6s ease, --bg2 6s ease, --horizon 6s eas
 .sky::before { content: ''; position: absolute; inset: 0; opacity: calc(var(--moonlight) * 0.9);
   background: radial-gradient(70% 60% at 82% 8%, rgba(205, 228, 255, 0.10), transparent 70%); }
 body.moon-waning .sky::before { background: radial-gradient(70% 60% at 18% 8%, rgba(205, 228, 255, 0.10), transparent 70%); }
-.aurora { position: absolute; opacity: calc(0.4 * var(--aurora)); will-change: transform; }
-.a1 { width: 60vw; height: 50vh; left: -10vw; top: -12vh; background: radial-gradient(closest-side, #1fae86 0%, color-mix(in srgb, #1fae86 32%, transparent) 40%, transparent 100%); animation: drift1 38s ease-in-out infinite alternate; }
-.a2 { width: 55vw; height: 55vh; right: -15vw; top: 20vh; background: radial-gradient(closest-side, #2f7fff 0%, color-mix(in srgb, #2f7fff 32%, transparent) 40%, transparent 100%); opacity: calc(0.22 * var(--aurora)); animation: drift2 46s ease-in-out infinite alternate; }
-.a3 { width: 50vw; height: 40vh; left: 20vw; bottom: -20vh; background: radial-gradient(closest-side, #2bc4c9 0%, color-mix(in srgb, #2bc4c9 32%, transparent) 40%, transparent 100%); opacity: calc(0.25 * var(--aurora)); animation: drift3 52s ease-in-out infinite alternate; }
-@keyframes drift1 { to { transform: translate(14vw, 8vh) scale(1.15); } }
-@keyframes drift2 { to { transform: translate(-12vw, -10vh) scale(0.9); } }
-@keyframes drift3 { to { transform: translate(-10vw, -6vh) scale(1.2); } }
+.aurora { position: absolute; opacity: calc(0.4 * var(--aurora)); will-change: transform; transition: transform 2s linear; }
+.a1 { width: 60vw; height: 50vh; left: -10vw; top: -12vh; background: radial-gradient(closest-side, #1fae86 0%, color-mix(in srgb, #1fae86 32%, transparent) 40%, transparent 100%); }
+.a2 { width: 55vw; height: 55vh; right: -15vw; top: 20vh; background: radial-gradient(closest-side, #2f7fff 0%, color-mix(in srgb, #2f7fff 32%, transparent) 40%, transparent 100%); opacity: calc(0.22 * var(--aurora)); }
+.a3 { width: 50vw; height: 40vh; left: 20vw; bottom: -20vh; background: radial-gradient(closest-side, #2bc4c9 0%, color-mix(in srgb, #2bc4c9 32%, transparent) 40%, transparent 100%); opacity: calc(0.25 * var(--aurora)); }
+/* the aurora drifts are moved by the sky's own clock (sky.js), so they only update when the stars do */
 
 .titlebar { position: fixed; top: 0; left: 0; right: 0; height: 52px; -webkit-app-region: drag; z-index: 5; }
 
@@ -462,3 +460,6 @@ body.modal-on main, body.modal-on .nav, body.modal-on .stone-badge { filter: blu
 .nav .nav-page.active { color: #3d2a12; }
 .nav .nav-page.active .ico, .nav .nav-page.active svg { color: #5a3d17; }
 .nav .nav-page.active ~ .nav-glow { background: linear-gradient(135deg, #fbf1dc, #ecd3a2 55%, #d9b679); box-shadow: 0 0 24px rgba(236, 211, 162, 0.45); }
+/* resting: looping glows and drifting aurora hold still while she's away or sitting still (they cost GPU every frame) */
+body.app-away *, body.app-away *::before, body.app-away *::after,
+body.app-still *, body.app-still *::before, body.app-still *::after { animation-play-state: paused !important; }

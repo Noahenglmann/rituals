@@ -90,5 +90,7 @@
     B.go(id);
   });
   setTimeout(push, 800);
-  setInterval(push, 700);
+  // the Touch Bar only shows for the app in front, so there's nothing to keep up to date while it's away
+  setInterval(() => { if (!(B.power && B.power.away)) push(); }, 700);
+  if (B.power) B.power.onChange((st) => { if (!st.away) push(); });
 })();
