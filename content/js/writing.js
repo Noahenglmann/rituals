@@ -124,13 +124,13 @@
           <div class="wr-top">
             <div><div class="eyebrow">${isToday ? 'Today · ' : ''}${esc(Dates.nice(date, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }))}</div><h1>${full ? 'Full Moon' : 'Daily Writing'}</h1>
               ${notes.length > 1 ? `<div class="wr-notes">${notes.map((k) => `<button class="wr-note ${k === day ? 'on' : ''}" data-k="${k}">Note ${noteNo(k)}</button>`).join('')}</div>` : ''}</div>
-            <div class="wr-top-btns"><button class="btn ghost small wr-breathe" id="wrBreathe" title="A minute of guided breathing, with your prompt in front of you">${I('waves')}Breathe first</button><button class="btn ghost small" id="wrNew" title="Save this note and start a fresh one">${I('plus')}Save &amp; new note</button><button class="btn ghost small" id="wrPromptBtn">${promptBtnLabel()}</button></div>
+            <div class="wr-top-btns"><button class="btn ghost small" id="wrPromptBtn">${promptBtnLabel()}</button><button class="btn ghost small wr-breathe" id="wrBreathe" title="A minute of guided breathing, with your prompt in front of you">${I('waves')}Breathe first</button></div>
           </div>
           ${full ? ritualCard(isToday) : ''}
           <div id="wrPrompt"></div>
           <div class="zen-bar" id="zenBar"><div class="zen-count" id="zenCount"></div><button class="btn ghost small" id="zenExit">Leave full screen <kbd>esc</kbd></button></div>
           <textarea class="wr-text" id="wrText" spellcheck="true" placeholder="${full ? 'Write a message to the moon. What are you ready to let go of?' : 'Begin anywhere. Good or bad, it all counts. The only rule is to keep going…'}"></textarea>
-          <div class="wr-foot"><span class="wr-count" id="wrCount"><span id="wrN"></span><span class="wr-bar"><span id="wrBar"></span></span></span><span id="wrSaved">${api ? 'Saves by itself to Documents › Daily Writing' : 'Saves by itself'}</span>
+          <div class="wr-foot"><span class="wr-count" id="wrCount"><span id="wrN"></span><span class="wr-bar"><span id="wrBar"></span></span></span><button class="btn ghost small wr-newbtn" id="wrNew" title="Save this note and start a fresh one">${I('plus')}Save &amp; new note</button><span id="wrSaved">${api ? 'Saves by itself to Documents › Daily Writing' : 'Saves by itself'}</span>
 </div>
         </div>
         <div class="wr-spacer"></div>

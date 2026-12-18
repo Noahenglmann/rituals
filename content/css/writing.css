@@ -359,3 +359,5 @@ body.zen.zen-ui .wr-rail { opacity: 1; pointer-events: auto; transform: translat
 .wr-ci.wr-burn.glow { border-radius: 50%; }
 .wr-top { padding-right: 96px; }
 body.zen .wr-corner { display: none; }
+.wr-foot .wr-newbtn { margin-left: auto; margin-right: 14px; text-decoration: none; color: var(--muted); font-size: 13px; }
+.wr-foot .wr-newbtn svg.i { width: 15px; height: 15px; margin-right: 2px; }
