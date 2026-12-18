@@ -255,6 +255,7 @@
         if (ta.value || document.activeElement !== ta) return;
         shown = true;
         h.classList.remove('out');
+        h.style.top = ta.style.top || '';      // under the heading, when there is one
         h.innerHTML = getText().split(/(\s+)/).map((w, i) => (/^\s+$/.test(w) ? w : `<span style="animation-delay:${(i / 2) * 0.17}s">${esc(w)}</span>`)).join('');
       }, 1100);
     };
