@@ -121,7 +121,8 @@
     const stone = (Store.get('stoneLog', {}))[d], st = stone && window.Stones && Stones.STONES.find((s) => s.id === stone);
     const prompt = (Store.get('prompts', {}))[d];
     const r = box.querySelector('#calDay');
-    const old = r.querySelector('.cal-in'); if (old) { old.classList.add('out'); setTimeout(() => old.remove(), 380); }
+    // every panel still showing slides away (moving fast across days can leave more than one), so none pile up
+    r.querySelectorAll('.cal-in:not(.out)').forEach((old) => { old.classList.add('out'); setTimeout(() => old.remove(), 380); });
     const el = document.createElement('div'); el.className = 'cal-in';
     el.innerHTML = `<div class="cal-dhead">${moonImg(d, 84, 'cal-big')}
         <div><div class="eyebrow">${esc(Dates.nice(d, { weekday: 'long' }))}</div><h3>${esc(Dates.nice(d, { month: 'long', day: 'numeric' }))}</h3>
