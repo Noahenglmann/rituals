@@ -130,7 +130,7 @@
           <div id="wrPrompt"></div>
           <div class="zen-bar" id="zenBar"><div class="zen-count" id="zenCount"></div><button class="btn ghost small" id="zenExit">Leave full screen <kbd>esc</kbd></button></div>
           <textarea class="wr-text" id="wrText" spellcheck="true" placeholder="${full ? 'Write a message to the moon. What are you ready to let go of?' : 'Begin anywhere. Good or bad, it all counts. The only rule is to keep going…'}"></textarea>
-          <div class="wr-foot"><span class="wr-count" id="wrCount"><span id="wrN"></span><span class="wr-bar"><span id="wrBar"></span></span></span><button class="btn ghost small wr-newbtn" id="wrNew" title="Save this note and start a fresh one">${I('plus')}Save &amp; new note</button><span id="wrSaved"></span>
+          <div class="wr-foot"><span class="wr-count" id="wrCount"><span id="wrN"></span><span class="wr-bar"><span id="wrBar"></span></span></span><span id="wrSaved"></span><button class="wr-newbtn" id="wrNew" title="Save this note and start a new one" aria-label="New note">${I('plus')}Note</button>
 </div>
         </div>
         <div class="wr-spacer"></div>

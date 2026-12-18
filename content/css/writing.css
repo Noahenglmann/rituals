@@ -359,8 +359,11 @@ body.zen.zen-ui .wr-rail { opacity: 1; pointer-events: auto; transform: translat
 .wr-ci.wr-burn.glow { border-radius: 50%; }
 .wr-top { padding-right: 96px; }
 body.zen .wr-corner { display: none; }
-.wr-foot .wr-newbtn { margin-left: auto; margin-right: 14px; text-decoration: none; color: var(--muted); font-size: 13px; }
 .wr-foot .wr-newbtn svg.i { width: 15px; height: 15px; margin-right: 2px; }
-#wrSaved { min-width: 60px; text-align: right; transition: opacity 0.6s; }
+#wrSaved { margin-left: auto; margin-right: 12px; text-align: right; transition: opacity 0.6s; }
 #wrSaved { opacity: 0; }
 #wrSaved.show { opacity: 1; }
+.wr-foot .wr-newbtn { display: inline-flex; align-items: center; gap: 5px; padding: 7px 14px 7px 11px; border-radius: 999px; border: 1px solid var(--line);
+  color: var(--ink); background: rgba(143, 240, 200, 0.08); font-size: 13px; font-weight: 600; text-decoration: none; transition: all 0.25s var(--ease); }
+.wr-foot .wr-newbtn:hover { background: rgba(143, 240, 200, 0.18); border-color: rgba(143, 240, 200, 0.4); }
+.wr-foot .wr-newbtn svg.i { width: 15px; height: 15px; }
