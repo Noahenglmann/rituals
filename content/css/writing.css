@@ -507,3 +507,17 @@ body.burn-focus .sheet-flip { opacity: 0 !important; pointer-events: none; }
 body.burn-focus .wr-more { opacity: 0; pointer-events: none; }
 body.zen .wr-main { overflow-y: auto; overflow-x: hidden; }
 body.zen .wr-sheets { margin: 70px auto 150px; }
+/* misspellings: a soft hand-drawn wave in faded sepia ink instead of the system's red dots */
+.sheet-ta::spelling-error { text-decoration: underline wavy rgba(150, 96, 40, 0.5); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.sheet-ta::grammar-error { text-decoration: underline wavy rgba(70, 110, 120, 0.4); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+textarea::spelling-error, input::spelling-error { text-decoration: underline wavy rgba(143, 240, 200, 0.55); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+/* her cursor: a gold nib of light. It glides between places, and breathes instead of blinking */
+.sheet-ta { caret-color: transparent; }
+.caret-mirror { position: fixed !important; left: -4000px !important; top: 0 !important; visibility: hidden; white-space: pre-wrap; overflow-wrap: break-word; height: auto !important; background: none !important; }
+.ink-caret { position: absolute; left: 0; top: 0; z-index: 2; width: 2px; height: 25px; border-radius: 2px; pointer-events: none; opacity: 0;
+  background: linear-gradient(to bottom, rgba(196, 140, 60, 0.2), #b07a34 30%, #8a5a22 80%, rgba(138, 90, 34, 0.3));
+  box-shadow: 0 0 6px rgba(214, 160, 80, 0.55), 0 0 14px rgba(214, 160, 80, 0.25);
+  transition: transform 0.09s cubic-bezier(.3,.7,.3,1), opacity 0.4s ease; will-change: transform; }
+.ink-caret.on { opacity: 1; animation: caretBreathe 2.2s ease-in-out infinite; }
+.ink-caret.on.typing { animation: none; opacity: 1; }
+@keyframes caretBreathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.28; } }

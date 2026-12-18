@@ -278,6 +278,31 @@
     return { refresh() { if (shown) { shown = false; h.innerHTML = ''; show(); } } };
   }
 
+  // Her cursor: a fine gold nib of light that glides to where she is writing and breathes
+  // softly while she pauses, in place of the system's blinking bar.
+  let caretMirror = null;
+  function inkCaret(ta) {
+    const c = document.createElement('div'); c.className = 'ink-caret'; c.setAttribute('aria-hidden', 'true');
+    ta.after(c);
+    let raf = 0, idle = 0;
+    const place = () => {
+      raf = 0;
+      if (document.activeElement !== ta || ta.selectionStart !== ta.selectionEnd) { c.classList.remove('on'); return; }
+      if (!caretMirror) { caretMirror = document.createElement('div'); caretMirror.className = 'sheet-ta caret-mirror'; document.body.appendChild(caretMirror); }
+      const m = caretMirror;
+      m.textContent = ta.value.slice(0, ta.selectionStart);
+      const mk = document.createElement('span'); mk.textContent = '\u200b'; m.appendChild(mk);
+      const x = mk.offsetLeft, y = mk.offsetTop;
+      c.style.transform = `translate(${ta.offsetLeft + x - 1}px, ${ta.offsetTop + y + 5}px)`;
+      c.classList.add('on', 'typing');
+      clearTimeout(idle); idle = setTimeout(() => c.classList.remove('typing'), 650);
+    };
+    const queue = () => { if (!raf) raf = requestAnimationFrame(place); };
+    ['input', 'keyup', 'keydown', 'mouseup', 'focus', 'select'].forEach((e) => ta.addEventListener(e, queue));
+    ta.addEventListener('blur', () => c.classList.remove('on'));
+    document.addEventListener('selectionchange', () => { if (document.activeElement === ta) queue(); });
+  }
+
   // A sheet has two sides. She can turn it over whenever she likes and write on the back.
   // In the file the back follows the front after a vertical tab on its own line.
   const BACK_BREAK = '\n\v\n';
@@ -304,7 +329,7 @@
     fa.value = front || ''; ba.value = back || '';
     if (placeholder) d.hint = magicHint(fa, () => d.hintText || placeholder);
     d.hasBack = back != null;
-    guard(fa); guard(ba);
+    guard(fa); guard(ba); inkCaret(fa); inkCaret(ba);
     d.querySelector('.sheet-flip').addEventListener('click', () => flip(d));
     return d;
   }

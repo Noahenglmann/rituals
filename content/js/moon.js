@@ -105,16 +105,17 @@
 
   /* The close-up: a near-side disc baked from NASA's 16K colour map, plus a relief map from the
      LOLA laser altimeter (also NASA SVS 4720), so craters cast real light and shade along the terminator. */
-  function paintNear(A, Nm, N, phase, fill = 0.98) {
+  function paintNear(A, Nm, N, phase, fill = 0.98, part) {
     const S = A.w, ad = A.d, nd = Nm.d;
     const R = (N / 2) * fill, cx = N / 2, cy = N / 2;
-    const out = new ImageData(N, N), o = out.data;
+    const out = (part && part.out) || new ImageData(N, N), o = out.data;
     const a = phase * 2 * Math.PI, sx = Math.sin(a), sz = -Math.cos(a);
     const illum = (1 - Math.cos(a)) / 2;
     const earth = 0.03 + 0.07 * (1 - illum) * (1 - illum);
     const soft = 0.03;
     const x0 = Math.max(0, Math.floor(cx - R - 1)), x1 = Math.min(N, Math.ceil(cx + R + 1));
-    for (let y = x0; y < x1; y++) {
+    const ya = part ? Math.max(x0, part.y0) : x0, yb = part ? Math.min(x1, part.y1) : x1;
+    for (let y = ya; y < yb; y++) {
       const ny = (cy - (y + 0.5)) / R;
       const fy = Math.min(S - 1.001, Math.max(0, ((1 - ny) / 2) * S - 0.5));
       const iy = Math.floor(fy), ty = fy - iy, ra = iy * S * 4, rb = Math.min(S - 1, iy + 1) * S * 4;
@@ -147,6 +148,36 @@
     }
     return out;
   }
+
+  // the detailed moon is painted a few rows at a time between frames, so nothing on screen ever stalls
+  function paintNearSoon(A, Nm, N, phase, alive) {
+    const out = new ImageData(N, N);
+    return new Promise((res) => {
+      let y = 0;
+      const step = () => {
+        if (!alive()) return res(null);
+        const t0 = performance.now();
+        while (y < N && performance.now() - t0 < 7) { paintNear(A, Nm, N, phase, 0.98, { out, y0: y, y1: y + 24 }); y += 24; }
+        if (y < N) requestAnimationFrame(step); else res(out);
+      };
+      requestAnimationFrame(step);
+    });
+  }
+
+  // A small copy of the detailed moon, painted quietly in the background a few seconds after the app opens,
+  // so the close-up can appear at once and the sharp one fades in over the very same picture.
+  let preview = null;
+  function prewarm() {
+    if (preview) return;
+    Promise.all([load('moon-near.jpg'), load('moon-near-n.jpg')]).then(([A, Nm]) => {
+      const n = 640, ph = Sky.moon(new Date()).phase;
+      return paintNearSoon(A[0], Nm[0], n, ph, () => true).then((img) => {
+        const c = document.createElement('canvas'); c.width = c.height = n; c.getContext('2d').putImageData(img, 0, 0);
+        preview = { c, ph, at: Date.now() };
+      });
+    }).catch(() => {});
+  }
+  setTimeout(() => { try { prewarm(); } catch {} }, 3500);
 
   let small = null;
   const ready = load('moon-1k.jpg').then((lv) => { small = lv; document.dispatchEvent(new Event('moon:ready')); return lv; });
@@ -184,7 +215,7 @@
     view = document.createElement('div');
     view.className = 'moonview';
     view.innerHTML = `<button class="mv-x" aria-label="Close">${window.I ? I('x') : '✕'}</button>
-      <div class="mv-stage"><canvas class="mv-moon"></canvas></div>
+      <div class="mv-stage"><div class="mv-disc"><div class="mv-glow"></div><canvas class="mv-moon"></canvas><canvas class="mv-moon mv-hi"></canvas></div></div>
       <div class="mv-info">
         <div class="eyebrow">The moon right now</div>
         <h2>${m.name}</h2>
@@ -193,14 +224,14 @@
         <div class="mv-credit">NASA Lunar Reconnaissance Orbiter colour and laser-mapped relief, lit for this moment</div>
       </div>`;
     document.body.appendChild(view);
-    const cv = view.querySelector('.mv-moon');
+    const cv = view.querySelector('.mv-moon'), hi = view.querySelector('.mv-hi'), disc = view.querySelector('.mv-disc');
     const close = () => {
       if (!view) return;
       const v = view; view = null;
-      v.classList.remove('show');
+      v.classList.add('closing');
       document.removeEventListener('keydown', onKey);
       clearInterval(tick);
-      setTimeout(() => { v.remove(); delete maps['moon-near.jpg']; delete maps['moon-near-n.jpg']; }, 450); // let the big maps go
+      setTimeout(() => { v.remove(); }, 450);
     };
     const onKey = (e) => { if (e.key === 'Escape') close(); };
     view.querySelector('.mv-x').addEventListener('click', close);
@@ -209,20 +240,42 @@
     // the moon fills most of the height; never more than about 1800 pixels to paint
     const css = Math.round(innerWidth > 1100 ? Math.min(innerHeight * 0.84, innerWidth * 0.56) : Math.min(innerHeight * 0.6, innerWidth * 0.8));
     const dpr = Math.min(2, window.devicePixelRatio || 1), N = Math.min(1800, Math.round(css * dpr));
-    cv.style.width = cv.style.height = css + 'px';
-    cv.width = cv.height = N;
-    const render = (levels) => {
+    disc.style.width = disc.style.height = css + 'px';
+    // a quick, light first moon (a third of the pixels), shown at once; the detailed one fades in over it later
+    const NL = Math.min(N, 640);
+    cv.width = cv.height = NL; hi.width = hi.height = N;
+    const render = (levels, c = cv, n = NL) => {
       const t = new Date(), mm = Sky.moon(t), gg = geometry(t);
-      cv.getContext('2d').putImageData(paint(levels, N, mm.phase, { l: gg.l, b: gg.b, fill: 0.98 }), 0, 0);
+      c.getContext('2d').putImageData(paint(levels, n, mm.phase, { l: gg.l, b: gg.b, fill: 0.98 }), 0, 0);
     };
     let near = null;
-    const renderNear = () => { const mm = Sky.moon(new Date()); cv.getContext('2d').putImageData(paintNear(near[0], near[1], N, mm.phase), 0, 0); };
-    if (small) render(small); // straight away from the small map...
+    const mine = view;
+    const alive = () => view === mine;
+    const renderNear = () => paintNearSoon(near[0], near[1], N, Sky.moon(new Date()).phase, alive).then((img) => {
+      if (!img || !alive()) return;
+      hi.getContext('2d').putImageData(img, 0, 0);
+      requestAnimationFrame(() => hi.classList.add('in'));
+    });
+    if (preview && Date.now() - preview.at < 3 * 3600000) cv.getContext('2d').drawImage(preview.c, 0, 0, NL, NL);
+    else if (small) render(small);
+    // it grows out of the little moon on the Today page, to its place in the middle of the screen
+    const from = document.getElementById('homeMoon');
+    const fr = from && from.getBoundingClientRect(), to = disc.getBoundingClientRect();
+    if (fr && fr.width && to.width) {
+      const k = fr.width / to.width;
+      disc.animate([
+        { transform: `translate(${fr.left + fr.width / 2 - (to.left + to.width / 2)}px, ${fr.top + fr.height / 2 - (to.top + to.height / 2)}px) scale(${k})` },
+        { transform: 'none' },
+      ], { duration: 950, easing: 'cubic-bezier(.22,.8,.2,1)', fill: 'backwards' });
+      from.style.visibility = 'hidden';
+      setTimeout(() => { from.style.visibility = ''; }, 950);
+    }
     requestAnimationFrame(() => view && view.classList.add('show'));
-    setTimeout(() => Promise.all([load('moon-near.jpg'), load('moon-near-n.jpg')]).then(([A, Nm]) => {
+    // the detailed maps wait until it has finished arriving, so the move is never interrupted
+    setTimeout(() => { if (alive()) Promise.all([load('moon-near.jpg'), load('moon-near-n.jpg')]).then(([A, Nm]) => {
       near = [A[0], Nm[0]];
-      if (view && view.contains(cv)) { renderNear(); cv.classList.add('sharp'); }
-    }).catch(() => {}), 380); // ...then the detailed close-up maps
+      if (alive()) renderNear();
+    }).catch(() => {}); }, 1050);
     // it keeps moving: repaint every ten minutes while she's looking
     const tick = setInterval(() => { if (view) { if (near) renderNear(); else render(small); } }, 600000);
   }
