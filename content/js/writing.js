@@ -117,6 +117,7 @@
           <div class="wr-timer" id="wrTimer"></div>
           <div class="wr-music" id="wrMusic"></div>
           <span class="wr-rsep"></span>
+          <button class="wr-rb" id="wrFont" title="Handwriting and fonts">${I('type')}</button>
           <button class="wr-rb" id="wrPages" title="Your pages">${I('book-open')}</button>
           <button class="wr-rb" id="wrOpen" title="Show my writing folder">${I('folder')}</button>
           <span class="wr-rsep"></span>
@@ -155,6 +156,7 @@
     el.querySelector('#zenExit').addEventListener('click', exitZen);
     el.querySelector('#wrOpen').addEventListener('click', () => io.open(day));
     el.querySelector('#wrPages').addEventListener('click', openPages);
+    el.querySelector('#wrFont').addEventListener('click', (e) => { e.stopPropagation(); Sound.tap(); fontPicker(e.currentTarget); });
     el.querySelector('#wrNew').addEventListener('click', newNote);
     el.querySelector('#wrCalBtn').addEventListener('click', openCal);
     el.querySelectorAll('.wr-note').forEach((b) => b.addEventListener('click', async () => { if (b.dataset.k === day) return; await flush(); day = b.dataset.k; Sound.tap(); render(); }));
@@ -1380,6 +1382,55 @@
     const s = B.streak((k) => (dc[k] || 0) >= GOAL);
     return { text: n >= GOAL ? 'Wrote today ✦' : n ? `${n} of 300 words` : 'Today’s page is blank', done: n >= GOAL, extra: s ? `${s} day streak` : '' };
   }
+
+  // ---------- the page's font: her handwriting, or any of these ----------
+  // (all but the first and Cormorant are fonts every Mac already has)
+  const FONTS = [
+    { id: 'hand', name: 'Handwriting', css: "'La Belle Aurore', cursive", size: 22, ls: 0.2 },
+    { id: 'times', name: 'Times New Roman', css: "'Times New Roman', Times, serif", size: 20, ls: 0 },
+    { id: 'georgia', name: 'Georgia', css: 'Georgia, serif', size: 18.5, ls: 0 },
+    { id: 'baskerville', name: 'Baskerville', css: "Baskerville, 'Libre Baskerville', serif", size: 20, ls: 0 },
+    { id: 'palatino', name: 'Palatino', css: "Palatino, 'Palatino Linotype', 'Book Antiqua', serif", size: 19, ls: 0 },
+    { id: 'cormorant', name: 'Cormorant', css: "'Cormorant Garamond', serif", size: 22, ls: 0 },
+    { id: 'typewriter', name: 'American Typewriter', css: "'American Typewriter', 'Courier New', monospace", size: 18, ls: 0 },
+    { id: 'courier', name: 'Courier New', css: "'Courier New', Courier, monospace", size: 18, ls: 0 },
+    { id: 'bradley', name: 'Bradley Hand', css: "'Bradley Hand', 'Segoe Print', cursive", size: 20, ls: 0 },
+    { id: 'snell', name: 'Snell Roundhand', css: "'Snell Roundhand', 'Apple Chancery', cursive", size: 21, ls: 0 },
+    { id: 'noteworthy', name: 'Noteworthy', css: "Noteworthy, 'Marker Felt', cursive", size: 19, ls: 0 },
+    { id: 'avenir', name: 'Avenir Next', css: "'Avenir Next', Avenir, 'Helvetica Neue', sans-serif", size: 17.5, ls: 0 },
+  ];
+  const fontOf = () => FONTS.find((f) => f.id === Store.get('pageFont', 'hand')) || FONTS[0];
+  function applyFont() {
+    const f = fontOf(), r = document.documentElement.style;
+    r.setProperty('--pf', f.css); r.setProperty('--pfs', f.size + 'px'); r.setProperty('--pfl', f.ls + 'px');
+  }
+  applyFont();
+  let fontPop = null;
+  function fontPicker(btn) {
+    if (fontPop) { fontPop.remove(); fontPop = null; return; }
+    const cur = fontOf();
+    fontPop = document.createElement('div');
+    fontPop.className = 'glass wr-fontpop';
+    fontPop.innerHTML = `<div class="eyebrow">Write in</div>${FONTS.map((f) => `<button class="wr-fo ${f.id === cur.id ? 'on' : ''}" data-f="${f.id}" style="font-family:${f.css.replace(/"/g, "'")}">${esc(f.name)}${f.id === cur.id ? I('check') : ''}</button>`).join('')}`;
+    document.body.appendChild(fontPop);
+    const r = btn.getBoundingClientRect();
+    fontPop.style.left = Math.round(r.right + 12) + 'px';
+    fontPop.style.top = Math.round(Math.max(16, Math.min(innerHeight - fontPop.offsetHeight - 16, r.top - 40))) + 'px';
+    requestAnimationFrame(() => fontPop && fontPop.classList.add('in'));
+    fontPop.querySelectorAll('[data-f]').forEach((b) => b.addEventListener('click', async () => {
+      Store.set('pageFont', b.dataset.f); Sound.tap();
+      applyFont();
+      const f = fontOf();
+      try { await document.fonts.load(`${f.size}px ${f.css}`); } catch {}
+      // lay the pages out again in the new letters (setting the text re-flows every sheet)
+      const ta = el && el.querySelector('#wrText');
+      if (ta) { const t = ta.value; ta.value = t; paintMore(); }
+      closeFonts();
+    }));
+    setTimeout(() => document.addEventListener('pointerdown', outside, true), 0);
+  }
+  const outside = (e) => { if (fontPop && !e.target.closest('.wr-fontpop, #wrFont')) closeFonts(); };
+  function closeFonts() { document.removeEventListener('pointerdown', outside, true); if (fontPop) { const p = fontPop; fontPop = null; p.classList.remove('in'); setTimeout(() => p.remove(), 250); } }
 
   B.views.writing = {
     todayWords,

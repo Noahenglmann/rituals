@@ -511,13 +511,13 @@ body.burn-focus .dog-ear { pointer-events: none; }
 .wr-more:not(.can-flip) #wrFlipPage { display: none; }
 .sheet-ta, .sheet-measure {
   position: absolute; z-index: 1; left: 78px; top: 84px; width: 604px; height: 952px; margin: 0; padding: 0; border: 0; outline: none; resize: none; overflow: hidden;
-  font: 400 22px/34px 'La Belle Aurore', cursive; letter-spacing: 0.2px; color: #2c2118; caret-color: #7a4d24; user-select: text;
+  font: 400 var(--pfs, 22px)/34px var(--pf, 'La Belle Aurore', cursive); letter-spacing: var(--pfl, 0.2px); color: #2c2118; caret-color: #7a4d24; user-select: text;
   background: repeating-linear-gradient(to bottom, transparent 0, transparent 32px, rgba(120, 88, 48, 0.1) 32px, rgba(120, 88, 48, 0.1) 33px, transparent 33px, transparent 34px);
   text-shadow: 0 0 0.6px rgba(44, 33, 24, 0.35);
 }
 .sheet-ta::placeholder { color: rgba(70, 52, 34, 0.4); }
 /* the line that writes itself in when she sits down to a blank page */
-.sheet-hint { position: absolute; z-index: 1; left: 78px; top: 84px; width: 604px; font: 400 22px/34px 'La Belle Aurore', cursive; letter-spacing: 0.2px;
+.sheet-hint { position: absolute; z-index: 1; left: 78px; top: 84px; width: 604px; font: 400 var(--pfs, 22px)/34px var(--pf, 'La Belle Aurore', cursive); letter-spacing: var(--pfl, 0.2px);
   color: rgba(70, 52, 34, 0.42); pointer-events: none; white-space: pre-wrap; transition: opacity 0.9s ease, filter 0.9s ease; }
 .sheet-hint.out { opacity: 0; filter: blur(3px); }
 .sheet-hint span { display: inline-block; opacity: 0; animation: hintIn 1.9s cubic-bezier(.3,.6,.25,1) both; }
@@ -594,3 +594,14 @@ textarea::spelling-error, input::spelling-error { text-decoration: underline wav
 /* full screen writing: no scroll bar on the side; it still scrolls with the trackpad */
 body.zen .wr-main { scrollbar-width: none; }
 body.zen .wr-main::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+/* the font picker beside the tool rail */
+.wr-fontpop { position: fixed; z-index: 46; width: 250px; padding: 12px 8px 8px; border-radius: 18px; background: rgba(9, 30, 44, 0.97);
+  opacity: 0; transform: translateX(-8px); transition: opacity 0.25s ease, transform 0.3s var(--ease); -webkit-app-region: no-drag; }
+.wr-fontpop.in { opacity: 1; transform: none; }
+.wr-fontpop .eyebrow { padding: 0 10px 6px; }
+.wr-fo { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 7px 10px; border-radius: 10px; background: none; border: 0;
+  color: var(--ink); font-size: 18px; text-align: left; cursor: pointer; }
+.wr-fo:hover { background: rgba(255, 255, 255, 0.07); }
+.wr-fo.on { background: rgba(143, 240, 200, 0.12); color: var(--mint2); }
+.wr-fo svg { width: 15px; height: 15px; flex: none; }

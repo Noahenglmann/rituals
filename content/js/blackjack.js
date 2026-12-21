@@ -267,6 +267,11 @@
     bank += won; st.best = Math.max(st.best, bank);
     Store.set('bjBank', bank); Store.set('bjStats', st);
     const net = won - hands.reduce((a, h) => a + h.bet, 0);
+    // the day's own tally, for the calendar
+    { const all = Store.get('bjDays', {}), k = B.Dates.today(), t = all[k] || (all[k] = { hands: 0, wins: 0, blackjacks: 0, net: 0, end: bank, high: bank });
+      for (const h of hands) { t.hands++; if (h.res === 'Win' || h.res === 'Blackjack!') t.wins++; if (h.res === 'Blackjack!') t.blackjacks++; }
+      t.net = Math.round(t.net + net); t.end = bank; t.high = Math.max(t.high, bank);
+      Store.set('bjDays', all); }
     phase = 'done';
     msg = net > 0 ? `You won ${Math.round(net)} ✦` : net < 0 ? (d > 21 ? 'Dealer busts, but…' : 'The dealer takes this one') : 'Push · bet returned';
     if (net > 0 && hands.some((h) => h.res === 'Blackjack!')) msg = 'Winner winner, chicken dinner ✦';
@@ -285,6 +290,35 @@
   function clearBet() { if (phase !== 'bet') return; bet = 0; Sound.tap(); render(); }
 
   const badge = (c, hidden) => (mode === 'show' && !hidden ? `<span class="hl-badge ${hilo(c) > 0 ? 'p' : hilo(c) < 0 ? 'm' : 'z'}">${hilo(c) > 0 ? '+1' : hilo(c) < 0 ? '−1' : '0'}</span>` : '');
+  // the calendar: every day she's played, down the left side, newest first
+  let calOpen = false;
+  function setCal(open) {
+    calOpen = open;
+    if (!el) return;
+    const box = el.querySelector('#bjSide'), b = el.querySelector('#bjCalBtn');
+    if (b) b.classList.toggle('on', open);
+    if (!box) return;
+    if (open) paintCal(box);
+    box.classList.toggle('open', open);
+  }
+  document.addEventListener('pointerdown', (e) => { if (calOpen && !e.target.closest('#bjSide, #bjCalBtn')) setCal(false); }, true);
+  document.addEventListener('keydown', (e) => { if (calOpen && e.key === 'Escape') { e.stopPropagation(); setCal(false); } }, true);
+  function paintCal(box) {
+    const days = Store.get('bjDays', {}), log = Store.get('playLog', {});
+    const keys = [...new Set([...Object.keys(days), ...Object.keys(log).filter((k) => log[k].blackjack)])].sort().reverse();
+    const top = Math.max(0, ...Object.values(days).map((t) => t.net || 0));   // her best day ever, in stars won
+    const nice = (k) => (k === B.Dates.today() ? 'Today' : B.esc(B.Dates.nice(k, { weekday: 'short', month: 'short', day: 'numeric' })));
+    const rows = keys.map((k) => {
+      const t = days[k];
+      if (!t) return `<div class="ws-row"><span class="ws-t"><b>${nice(k)}</b><span>Played (before scores were kept)</span></span></div>`;
+      const n = t.net, cls = n > 0 ? '' : n < 0 ? 'lost' : 'part', high = top > 0 && n === top;
+      return `<div class="ws-row ${high ? 'high' : ''}"><span class="ws-t"><b>${nice(k)}</b><span>${t.hands} hand${t.hands === 1 ? '' : 's'} · ${t.wins} won${t.blackjacks ? ` · ${t.blackjacks} blackjack${t.blackjacks === 1 ? '' : 's'}` : ''}</span>${high ? `<i class="ws-high">${I('star')}High score · +${n}</i>` : ''}</span>
+        <span class="ws-r"><span class="ws-word bj-end">${t.end} ✦</span><span class="ws-n ${cls}">${n > 0 ? '+' : ''}${n}</span></span></div>`;
+    });
+    box.innerHTML = `<div class="ws-head"><div class="eyebrow">Your days at the table</div><h3>Calendar</h3></div>
+      <div class="ws-list">${rows.join('') || '<div class="ws-empty">Play a hand and today shows up here.</div>'}</div>`;
+  }
+
   function render(fresh) {
     el = document.getElementById('view-blackjack');
     if (!shoe.length) { shoe = Cards.deck(6); }
@@ -296,19 +330,20 @@
     el.innerHTML = `
       <div class="bj">
         <div class="game-head">
-          <div><div class="eyebrow">${st.hands} hands played · ${st.wins} won · best ${st.best} ✦</div><h1>Blackjack</h1></div>
-          <div class="tools"><div class="bj-coachwrap"><button class="bj-coachbtn ${mode === 'off' ? '' : 'on'}" id="bjCoachBtn" aria-label="Counting coach" aria-pressed="${mode !== 'off'}">${I('count')}</button>
+          <div><div class="eyebrow">${st.hands} hand${st.hands === 1 ? '' : 's'} played · ${st.wins} won · best ${st.best} ✦</div><h1>Blackjack</h1></div>
+          <div class="tools"><button class="btn ghost small" id="bjCalBtn">${I('calendar')} Calendar</button><div class="bj-coachwrap"><button class="bj-coachbtn ${mode === 'off' ? '' : 'on'}" id="bjCoachBtn" aria-label="Counting coach" aria-pressed="${mode !== 'off'}">${I('count')}</button>
             <div class="bj-coachtip glass"><div class="eyebrow">Counting coach · ${mode === 'off' ? 'off' : 'on'}</div><h4>Learn to count cards</h4>
               <p>The same Hi-Lo system the MIT team used in <i>21</i>. Every card gets a value: <b class="p">+1</b> for 2 to 6, <b>0</b> for 7 to 9, <b class="m">−1</b> for tens, faces and aces.</p>
               <p>Keep a running total as cards come out. When it climbs, the deck is full of tens and aces, so you bet more. The coach shows the count, tells you the best play, and tells you when the count says to break the rules.</p>
               <div class="foot">${mode === 'off' ? 'Click to turn it on' : 'Click to turn it off'}</div></div></div></div>
         </div>
-        <div class="glass bj-table">
+        <div class="glass bj-table ${phase === 'done' ? (/won|Blackjack/.test(msg) ? 'won' : /Push/.test(msg) ? 'push' : 'lost') : ''}">
           <div class="bj-row">
             <div class="bj-cards">${dealer.length ? '' : '<div class="bj-ghost"></div><div class="bj-ghost"></div>'}${dealer.map((c, i) => `<div class="bjc ${fresh === 'd' && i === dealer.length - 1 ? 'deal-in' : ''}">${Cards.html(c, { back: i === 1 && holeHidden })}${badge(c, i === 1 && holeHidden)}</div>`).join('')}</div>
-            ${dealer.length ? `<div class="bj-total ${holeHidden ? '' : totalCls(dealer)}">Dealer · ${holeHidden ? dv : showTotal(dealer)}</div>` : '<div class="bj-sub">Dealer stands on 17</div>'}
+            ${dealer.length ? `<div class="bj-total ${holeHidden ? '' : totalCls(dealer)}">Dealer · ${holeHidden ? dv : showTotal(dealer)}</div>` : '<div class="bj-sub">Dealer</div>'}
           </div>
-          <div class="bj-center"><div class="bj-msg ${phase === 'done' ? (/won|Blackjack/.test(msg) ? 'win' : /Push/.test(msg) ? 'push' : 'lose') : ''}">${esc(msg)}</div><div class="bj-sub">${esc(sub)}</div></div>
+          <div class="bj-center"><svg class="bj-felt" viewBox="0 0 900 90" aria-hidden="true"><defs><path id="bjArc" d="M10 10 Q450 120 890 10"/></defs>
+            <text><textPath href="#bjArc" startOffset="17%" text-anchor="middle">Blackjack pays 3 to 2</textPath><textPath href="#bjArc" startOffset="83%" text-anchor="middle">Dealer stands on 17</textPath></text></svg><div class="bj-msg ${phase === 'done' ? (/won|Blackjack/.test(msg) ? 'win' : /Push/.test(msg) ? 'push' : 'lose') : ''}">${esc(msg)}</div><div class="bj-sub">${esc(sub)}</div></div>
           <div class="bj-hands">
             ${hands.length ? hands.map((h, i) => `<div class="bj-hand ${phase === 'play' && i === active && hands.length > 1 ? 'active' : ''}">
               <div class="bj-cards">${h.cards.map((c, j) => `<div class="bjc ${fresh === 'p' && i === active && j === h.cards.length - 1 ? 'deal-in' : ''}">${Cards.html(c)}${badge(c)}</div>`).join('')}</div>
@@ -343,6 +378,8 @@
     el.querySelectorAll('[data-chip]').forEach((b) => b.addEventListener('click', () => addChip(+b.dataset.chip)));
     on('#bjDeal', deal); on('#bjClear', clearBet); on('#bjHit', hit); on('#bjStand', stand); on('#bjDouble', double); on('#bjSplit', split); on('#bjAgain', again);
     on('#bjHint', showHint);
+    on('#bjCalBtn', () => { Sound.tap(); setCal(!calOpen); });
+    { const sd = document.createElement('div'); sd.className = 'glass wd-side'; sd.id = 'bjSide'; el.querySelector('.bj').appendChild(sd); calOpen = false; }   // never left open while she plays
     on('#bjBetIt', () => { if (phase !== 'bet') return; bet = Math.min(bank, betUnits() * unit()); Sound.chip(); render(); });
     on('#bjCoachBtn', () => { if (mode === 'off') setMode(Store.get('bjCoachLast', 'show')); else { Store.set('bjCoachLast', mode); setMode('off'); } });
     el.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
@@ -382,5 +419,5 @@
     else if (k === ' ' || k === 'enter') { e.preventDefault(); if (phase === 'bet') deal(); else if (phase === 'done') again(); }
   }
   function status() { const st = stats(); return { text: `${Math.round(bank)} ✦ stars`, extra: st.hands ? `${st.wins} hands won` : '' }; }
-  B.views.blackjack = { render, onShow: () => render(), onKey, status };
+  B.views.blackjack = { render, onShow: () => { calOpen = false; render(); }, onKey, status };
 })();

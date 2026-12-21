@@ -169,6 +169,8 @@
       <div class="count-total">${res.total === 0 ? 'Nineteen, as they say' : res.total + (res.total === 1 ? ' point' : ' points')}</div>
       <div class="actions"><button class="btn" id="showOk">${S.showStep === 2 ? 'Next hand' : 'Next'}</button></div>`, { dismiss: false });
     if (res.total && st.who === 'me') Sound.chime(Math.min(6, Math.ceil(res.total / 3)));
+    // her best hand of the day (hand or crib), for the calendar
+    if (st.who === 'me') { const D = Store.get('cribDays', {}), k = B.Dates.today(), t = D[k] || (D[k] = { games: [], bestHand: 0 }); if (res.total > t.bestHand) { t.bestHand = res.total; Store.set('cribDays', D); } }
     document.getElementById('showOk').addEventListener('click', () => {
       B.closeModal();
       S.showStep++;
@@ -191,6 +193,7 @@
     const st = stats();
     if (winner === 'me') { st.wins++; if (skunk) st.skunks++; } else st.losses++;
     Store.set('cribStats', st);
+    { const D = Store.get('cribDays', {}), k = B.Dates.today(), t = D[k] || (D[k] = { games: [], bestHand: 0 }); t.games.push({ me: S.scores.me, ai: S.scores.ai, won: winner === 'me', skunk }); Store.set('cribDays', D); }
     save(); render();
     setTimeout(() => {
       if (winner === 'me') { Sound.win(); B.burst(window.innerWidth / 2, window.innerHeight / 2, 40, 260); }
@@ -292,7 +295,7 @@
       <div class="crib">
         <div class="game-head">
           <div><div class="eyebrow">Hand ${S.hand} · ${S.dealer === 'me' ? 'Your crib' : 'The Moon’s crib'} · Record ${st.wins}–${st.losses}</div><h1>Cribbage</h1></div>
-          <div class="tools"><button class="btn ghost small" id="cbNew">New game</button></div>
+          <div class="tools"><button class="btn ghost small" id="cbCalBtn">${I('calendar')} Calendar</button><button class="btn ghost small" id="cbNew">New game</button></div>
         </div>
         <div class="glass cb-board">${boardSVG()}</div>
         <div class="cb-table">
@@ -327,6 +330,10 @@
     const tc = el.querySelector('#toCrib'); if (tc) tc.addEventListener('click', sendToCrib);
     const ag = el.querySelector('#again2'); if (ag) ag.addEventListener('click', newGame);
     el.querySelector('#cbNew').addEventListener('click', confirmNew);
+    // the calendar list: never left open while she plays, so it starts closed with every redraw
+    calOpen = false;
+    { const sd = document.createElement('div'); sd.className = 'glass wd-side'; sd.id = 'cbSide'; el.querySelector('.crib').appendChild(sd); }
+    el.querySelector('#cbCalBtn').addEventListener('click', () => { Sound.tap(); setCal(!calOpen); });
   }
   function renderIntro() {
     const st = stats();
@@ -337,10 +344,13 @@
           <h1 style="font-size:52px;font-weight:400;margin:8px 0">Cribbage</h1>
           <p style="color:var(--muted);line-height:1.6">A cozy game against the Moon, first to 121.<br>The counting is done for you, so you can just enjoy it.</p>
           ${st.wins + st.losses ? `<p style="color:var(--muted)">Your record: <b style="color:var(--mint2)">${st.wins}</b> wins, ${st.losses} losses</p>` : ''}
-          <div class="actions" style="display:flex;gap:10px;justify-content:center;margin-top:22px"><button class="btn" id="cbStart">Deal the cards</button></div>
+          <div class="actions" style="display:flex;gap:10px;justify-content:center;margin-top:22px"><button class="btn" id="cbStart">Deal the cards</button><button class="btn ghost" id="cbCalBtn">${I('calendar')} Calendar</button></div>
         </div>
       </div>`;
     el.querySelector('#cbStart').addEventListener('click', () => { Sound.card(); newGame(); });
+    calOpen = false;
+    { const sd = document.createElement('div'); sd.className = 'glass wd-side'; sd.id = 'cbSide'; el.querySelector('.crib').appendChild(sd); }
+    el.querySelector('#cbCalBtn').addEventListener('click', () => { Sound.tap(); setCal(!calOpen); });
   }
   function clickCard(id) {
     if (busy) return;
@@ -371,6 +381,38 @@
       3. Then each hand is counted for you, with the starter card. Fifteens, pairs, runs and flushes all score.<br><br>
       First to <b>121</b> wins. Your peg glows green on the board.</p>
       <div class="actions"><button class="btn" data-close>Got it</button></div>`);
+  }
+
+  // ---------- the calendar: each day's games and best hand, down the left side ----------
+  let calOpen = false;
+  function setCal(open) {
+    calOpen = open;
+    const box = el && el.querySelector('#cbSide'), b = el && el.querySelector('#cbCalBtn');
+    if (b) b.classList.toggle('on', open);
+    if (!box) return;
+    if (open) paintCal(box);
+    box.classList.toggle('open', open);
+  }
+  document.addEventListener('pointerdown', (e) => { if (calOpen && !e.target.closest('#cbSide, #cbCalBtn')) setCal(false); }, true);
+  document.addEventListener('keydown', (e) => { if (calOpen && e.key === 'Escape') { e.stopPropagation(); setCal(false); } }, true);
+  function paintCal(box) {
+    const D = Store.get('cribDays', {}), log = Store.get('playLog', {});
+    const keys = [...new Set([...Object.keys(D), ...Object.keys(log).filter((k) => log[k].cribbage)])].sort().reverse();
+    const top = Math.max(0, ...Object.values(D).map((t) => t.bestHand || 0));
+    const nice = (k) => (k === B.Dates.today() ? 'Today' : esc(B.Dates.nice(k, { weekday: 'short', month: 'short', day: 'numeric' })));
+    const rows = keys.map((k) => {
+      const t = D[k];
+      if (!t) return `<div class="ws-row"><span class="ws-t"><b>${nice(k)}</b><span>Played (before scores were kept)</span></span></div>`;
+      const g = t.games, won = g.filter((x) => x.won).length;
+      // the day's score: her best game that day
+      const best = g.slice().sort((a, b) => (b.won - a.won) || (b.me - b.ai) - (a.me - a.ai))[0];
+      const high = top > 0 && t.bestHand === top;
+      const sub = `${g.length ? `${g.length} game${g.length === 1 ? '' : 's'} · ${won} won` : 'Game in progress'}${t.bestHand ? ` · best hand ${t.bestHand}` : ''}`;
+      return `<div class="ws-row ${high ? 'high' : ''}"><span class="ws-t"><b>${nice(k)}</b><span>${sub}</span>${high ? `<i class="ws-high">${I('star')}High score · ${t.bestHand}</i>` : ''}</span>
+        <span class="ws-r">${best ? `<span class="ws-n ${best.won ? '' : 'lost'}">${best.me}–${best.ai}</span>` : ''}</span></div>`;
+    });
+    box.innerHTML = `<div class="ws-head"><div class="eyebrow">You against the Moon</div><h3>Calendar</h3></div>
+      <div class="ws-list">${rows.join('') || '<div class="ws-empty">Finish a game and today shows up here.</div>'}</div>`;
   }
 
   function onShow() {
