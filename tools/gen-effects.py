@@ -62,20 +62,37 @@ def stereo(l, r=None):
 # ------------------------------------------------------------------ the effects
 
 def vinyl():
-    # the warm, quiet hiss of a record, a low rumble, and soft crackle with the odd pop
-    hiss = shaped(mul(pink, lp(5000), hp(300))) * 0.10
-    rumble = shaped(mul(brown, lp(70, 3))) * 0.20
-    out = [hiss + rumble, shaped(mul(pink, lp(5000), hp(300))) * 0.10 + rumble]
-    for ch in out:
-        for _ in range(int(DUR * 9)):        # fine dust crackle
-            place(ch, click(0.004, rng.uniform(1500, 4500), 0.0008, 1.5), rng.integers(N), rng.uniform(0.04, 0.16) * rng.choice([-1, 1]))
-        for _ in range(int(DUR * 0.6)):      # softer, rounder pops
-            place(ch, click(0.02, rng.uniform(400, 1200), 0.004), rng.integers(N), rng.uniform(0.15, 0.35) * rng.choice([-1, 1]))
-    # once round the turntable: 33 1/3 rpm = one soft tick every 1.8 s (33 per loop)
-    tick = click(0.03, 700, 0.006) * 0.12
-    for k in range(33):
-        for ch in out: place(ch, tick, int(k * N / 33))
-    return stereo(*out)
+    # A record, not rain: a soft warm hiss, a low rumble, and crackle that is mostly sparse, sharp
+    # ticks (single-sample impulses, not noise bursts) that come round again with every turn of the
+    # record (33 1/3 rpm = every 1.8 s), plus a few stray ticks and the odd deeper pop.
+    rev = N // 33
+    def tick(size):
+        n = int(SR * 0.006)
+        g = np.zeros(n); g[0] = 1.0; g[1] = -0.6 * rng.uniform(0.3, 1)        # a sharp edge
+        g += rng.standard_normal(n) * np.exp(-np.arange(n) / (SR * 0.0004)) * 0.35
+        return g * size
+    def pop():
+        n = int(SR * 0.03); tt = np.arange(n) / SR
+        return np.sin(TWO * rng.uniform(90, 220) * tt) * np.exp(-tt / 0.006) + tick(0.5)[:n] if n <= int(SR * 0.006) else \
+            np.concatenate([tick(0.6), np.zeros(n - int(SR * 0.006))]) + np.sin(TWO * rng.uniform(90, 220) * tt) * np.exp(-tt / 0.006) * 0.8
+    out = []
+    pattern = [(rng.integers(rev), rng.uniform(0.15, 0.6)) for _ in range(7)]       # the dust on this record
+    for side in range(2):
+        ch = shaped(mul(pink, lp(3500), hp(200))) * 0.045                           # surface hiss
+        ch += shaped(mul(brown, lp(60, 3))) * 0.10                                   # turntable rumble
+        ch *= 0.9 + 0.1 * slow(1.8)
+        for k in range(33):                                                          # the same ticks each turn
+            for at, size in pattern:
+                if rng.random() < 0.85:
+                    place(ch, tick(size * rng.uniform(0.7, 1.1) * (1 if side == 0 else rng.uniform(0.6, 1))), k * rev + at)
+        for _ in range(int(DUR * 2.5)):                                              # stray ticks
+            place(ch, tick(rng.uniform(0.05, 0.3)), rng.integers(N))
+        for _ in range(int(DUR * 0.15)):                                             # an occasional soft pop
+            place(ch, pop(), rng.integers(N), rng.uniform(0.25, 0.45))
+        out.append(ch)
+    l, r = out
+    # crackle sits near the centre of a record, so keep the sides mostly together
+    return stereo(0.75 * l + 0.25 * r, 0.25 * l + 0.75 * r)
 
 
 def rain():
@@ -191,9 +208,10 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
     for name in names:
         st = EFFECTS[name]().astype(np.float32)
-        st *= np.float32(10 ** ((LUFS - lufs(st.tobytes())) / 20))
+        target = LUFS - 3 if name == 'vinyl' else LUFS   # crackle reads louder than its measured level
+        st *= np.float32(10 ** ((target - lufs(st.tobytes())) / 20))
         peak = np.abs(st).max()
-        if peak > 0.89: st *= np.float32(0.89 / peak)   # keep pops from clipping
+        if peak > 0.6: st = np.float32(0.6) * np.tanh(st / np.float32(0.6))   # round off the loudest ticks instead of turning it all down
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-',
                         '-c:a', 'libmp3lame', '-b:a', '96k', os.path.join(out_dir, name + '.mp3')], input=st.tobytes(), check=True)
         print(name, 'ok')
