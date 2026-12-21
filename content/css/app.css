@@ -463,3 +463,14 @@ body.modal-on main, body.modal-on .nav, body.modal-on .stone-badge { filter: blu
 /* resting: looping glows and drifting aurora hold still while she's away or sitting still (they cost GPU every frame) */
 body.app-away *, body.app-away *::before, body.app-away *::after,
 body.app-still *, body.app-still *::before, body.app-still *::after { animation-play-state: paused !important; }
+/* the frequency of the stone she's holding: a little gem dot and a wash of the stone's own colours */
+.sp .stone-opt, .wr-rail .stone-opt { display: inline-flex; align-items: center; gap: 7px; color: var(--ink);
+  border-color: color-mix(in srgb, var(--s2) 55%, transparent);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--s2) 22%, transparent), color-mix(in srgb, var(--s3) 18%, transparent)); }
+.sp .stone-opt::before, .wr-rail .stone-opt::before { content: ''; width: 10px; height: 10px; border-radius: 50%; flex: none;
+  background: radial-gradient(circle at 35% 30%, var(--s1), var(--s2) 55%, var(--s3)); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35); }
+.sp .stone-opt:hover, .wr-rail .stone-opt:hover { background: linear-gradient(135deg, color-mix(in srgb, var(--s2) 34%, transparent), color-mix(in srgb, var(--s3) 28%, transparent)); }
+.sp .stone-opt.on, .wr-rail .stone-opt.on { color: #fff; border-color: var(--s2);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--s2) 48%, transparent), color-mix(in srgb, var(--s3) 42%, transparent));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--s2) 45%, transparent); }
+.sp .stone-opt.on::before, .wr-rail .stone-opt.on::before { box-shadow: 0 0 0 1px #fff, 0 0 8px var(--s1); }

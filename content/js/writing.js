@@ -48,7 +48,15 @@
   // frequency drone (content/frequencies, listed in window.FREQUENCIES). Each fades in and out gently.
   function Layer(dir, listName, key) {
     const audio = new Audio(); audio.preload = 'auto'; audio.loop = true;
-    const list = () => window[listName] || [];
+    const list = () => {
+      const l = window[listName] || [];
+      if (key !== 'freq') return l;
+      // the frequency of the stone she's holding today comes first, in the stone's colours
+      const s = window.Stones && Stones.held(), f = s && (window.STONE_FREQS || {})[s.id];
+      if (!f) return l;
+      const hz = String(f.hz).replace(/\.0+$/, '');
+      return [{ file: f.file, title: `${s.name} · ${hz} Hz`, note: f.note, stone: s }, ...l.filter((t) => t.file !== f.file)];
+    };
     let cur = Store.get(key + 'Pick', null), vol = Store.get(key + 'Vol', 0.5), playing = false, fadeT = null;
     function fadeTo(target, ms, done) {
       clearInterval(fadeT);
@@ -79,6 +87,13 @@
     };
   }
   const Tracks = Layer('music', 'MUSIC', 'music'), Freqs = Layer('frequencies', 'FREQUENCIES', 'freq');
+  // when she picks up a different stone while a stone frequency plays, move to the new stone's frequency
+  const stoneFile = (f) => Object.values(window.STONE_FREQS || {}).some((x) => x.file === f);
+  document.addEventListener('stone:change', () => {
+    const s = window.Stones && Stones.held(), f = s && (window.STONE_FREQS || {})[s.id];
+    if (Freqs.playing && f && stoneFile(Freqs.cur) && Freqs.cur !== f.file) Freqs.pick(f.file);
+    document.dispatchEvent(new Event('sound:change'));
+  });
   // the sound panel (top right) and the Touch Bar share these
   window.Focus = { Tracks, Freqs };
   document.addEventListener('sound:change', () => {
@@ -1249,7 +1264,7 @@
     const now = [Tracks.list.find((t) => t.file === Tracks.cur && Tracks.playing), Freqs.list.find((t) => t.file === Freqs.cur && Freqs.playing)].filter(Boolean).map((t) => t.title);
     const layer = (L, name, id, empty) => `<div class="mx-sec"><div class="mx-h"><span>${name}</span>
         ${L.list.length ? `<input type="range" class="wr-vol" data-vol="${id}" min="0" max="1" step="0.01" value="${L.vol}" title="Volume">` : ''}</div>
-      ${L.list.length ? `<div class="mx-list"><button class="mx-opt ${!L.playing ? 'on' : ''}" data-pick="${id}" data-file="">Off</button>${L.list.map((t) => `<button class="mx-opt ${L.playing && L.cur === t.file ? 'on' : ''}" data-pick="${id}" data-file="${esc(t.file)}" title="${esc(t.note || t.title)}">${esc(t.title)}</button>`).join('')}</div>` : `<div class="mx-empty">${empty}</div>`}</div>`;
+      ${L.list.length ? `<div class="mx-list"><button class="mx-opt ${!L.playing ? 'on' : ''}" data-pick="${id}" data-file="">Off</button>${L.list.map((t) => `<button class="mx-opt ${t.stone ? 'stone-opt' : ''} ${L.playing && L.cur === t.file ? 'on' : ''}" ${t.stone ? `style="--s1:${t.stone.c[0]};--s2:${t.stone.c[1]};--s3:${t.stone.c[2]}"` : ''} data-pick="${id}" data-file="${esc(t.file)}" title="${esc(t.note || t.title)}">${esc(t.title)}</button>`).join('')}</div>` : `<div class="mx-empty">${empty}</div>`}</div>`;
     box.className = 'wr-music' + (on ? ' on' : '');
     box.innerHTML = `<button class="wr-rb ${on ? 'on' : ''}" id="wrMusicBtn" title="${on && now.length ? 'Playing: ' + esc(now.join(' + ')) : 'Focus music and frequencies'}">${I('music')}</button>
       ${mixOpen ? `<div class="wr-mix">${layer(Tracks, 'Writing music', 't', 'Songs are on their way in a little update.')}${layer(Freqs, 'Frequencies', 'f', 'Frequencies are on their way in a little update.')}</div>` : ''}`;

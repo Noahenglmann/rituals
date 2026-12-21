@@ -1,5 +1,6 @@
 /* Focus sound for the writing page.
    MUSIC: songs in content/music.  FREQUENCIES: background frequencies in content/frequencies.
+   STONE_FREQS (below): a frequency for each stone.
    Each entry: { file: 'name.mp3', title: 'Shown name', note: 'optional short description' } */
 window.MUSIC = [
   { file: 'moonlit-thoughts.mp3', title: 'Moonlit Thoughts', note: 'Felt piano and soft chimes, for reflective, late-night writing' },
@@ -17,3 +18,21 @@ window.FREQUENCIES = [
   { file: 'higher-self-852hz.mp3', title: 'Higher Self · 852 Hz', note: 'Intuition and awareness' },
   { file: 'cosmic-connection-963hz.mp3', title: 'Cosmic Connection · 963 Hz', note: 'Unity and contemplation' },
 ];
+// One frequency per stone. Whichever stone she's holding today shows at the top of Frequencies, in its colours.
+// Made with tools/gen-freq.py. Solfeggio tones follow each stone's chakra; a few use Hans Cousto's
+// "cosmic octave" tones for the planet or moon the stone is tied to.
+window.STONE_FREQS = {
+  'clear-quartz': { file: 'stone-clear-quartz.mp3', hz: 963, note: 'Crown, the master healer' },
+  'rose-quartz': { file: 'heartspace-639hz.mp3', hz: 639, note: 'Heart, love and compassion' },
+  'amethyst': { file: 'stone-amethyst.mp3', hz: 852, note: 'Third eye, a quiet mind' },
+  'citrine': { file: 'stone-citrine.mp3', hz: 528, note: 'Solar plexus, sunshine and plenty' },
+  'black-tourmaline': { file: 'stone-black-tourmaline.mp3', hz: 174, note: 'The deepest solfeggio tone, safety and foundation' },
+  'green-aventurine': { file: 'stone-green-aventurine.mp3', hz: 183.58, note: 'Jupiter, the planet of luck' },
+  'tigers-eye': { file: 'stone-tigers-eye.mp3', hz: 144.72, note: 'Mars, the planet of courage' },
+  'carnelian': { file: 'stone-carnelian.mp3', hz: 417, note: 'Sacral, creativity and change' },
+  'lapis-lazuli': { file: 'clarity-741hz.mp3', hz: 741, note: 'Throat, speaking your truth' },
+  'moonstone': { file: 'stone-moonstone.mp3', hz: 210.42, note: 'The new moon, fresh starts' },
+  'smoky-quartz': { file: 'stone-smoky-quartz.mp3', hz: 396, note: 'Root, releasing fear and letting go' },
+  'hematite': { file: 'stone-hematite.mp3', hz: 136.1, note: 'The Earth tone (Om), grounding' },
+  'selenite': { file: 'stone-selenite.mp3', hz: 285, note: 'Renewal, cleansing and reset' },
+};

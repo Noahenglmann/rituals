@@ -134,12 +134,13 @@
         <div class="actions">${cur && cur.id === s.id ? '<button class="btn ghost" data-close>Close</button><button class="btn ghost" id="sdLet">Set it down</button>' : `<button class="btn ghost" data-close>Not today</button><button class="btn" id="sdHold">Hold this stone today</button>`}</div>
       </div>`);
     const h = box.querySelector('#sdHold'); if (h) h.addEventListener('click', () => hold(s, box.querySelector('.sd-pic .stone-pic')));
-    const l = box.querySelector('#sdLet'); if (l) l.addEventListener('click', () => { B.Store.set('stone', null); timeStop(); B.closeModal(); Sound.soft(); paintBadge(); refreshHome(); });
+    const l = box.querySelector('#sdLet'); if (l) l.addEventListener('click', () => { B.Store.set('stone', null); timeStop(); document.dispatchEvent(new Event('stone:change')); B.closeModal(); Sound.soft(); paintBadge(); refreshHome(); });
   }
 
   // Selecting a stone: it lifts out of the card and floats up to the top right, where it stays all day.
   function hold(s, fromEl) {
     B.Store.set('stone', { day: today(), id: s.id });
+    document.dispatchEvent(new Event('stone:change'));
     timeStart(s.id);
     // every stone she holds is kept for the day, in the order she picked them up
     { const log = B.Store.get('stoneLog', {}), t = today(); const day = [].concat(log[t] || []).filter((x) => x !== s.id); day.push(s.id); log[t] = day; B.Store.set('stoneLog', log); }

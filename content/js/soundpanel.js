@@ -17,7 +17,7 @@
     return `<div class="sp-sec ${cls} ${L.playing ? '' : 'off'}">
         <div class="sp-row"><span class="sp-t">${name}</span><button class="switch ${L.playing ? 'on' : ''}" data-sw="${id}" aria-label="${name}"></button></div>
         <div class="sp-row sp-sub"><span>Volume</span>${slider(`data-vol="${id}"`, L.vol, name + ' volume')}</div>
-        <div class="sp-list">${L.list.map((t) => `<button class="sp-opt ${L.playing && L.cur === t.file ? 'on' : ''}" data-pick="${id}" data-file="${esc(t.file)}" title="${esc(t.note || '')}">${esc(t.title)}</button>`).join('')}</div></div>`;
+        <div class="sp-list">${L.list.map((t) => `<button class="sp-opt ${t.stone ? 'stone-opt' : ''} ${L.playing && L.cur === t.file ? 'on' : ''}" ${t.stone ? `style="--s1:${t.stone.c[0]};--s2:${t.stone.c[1]};--s3:${t.stone.c[2]}"` : ''} data-pick="${id}" data-file="${esc(t.file)}" title="${esc(t.note || '')}">${esc(t.title)}</button>`).join('')}</div></div>`;
   }
   function changed() {
     const F = window.Focus || {};
