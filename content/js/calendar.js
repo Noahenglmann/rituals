@@ -9,6 +9,8 @@
     { id: 'wordle', name: 'Daily Word', c: '#8ff0c8', icon: 'sparkle' },
     { id: 'crossword', name: 'Mini Crossword', c: '#6fb4ff', icon: 'grid-3x3' },
     { id: 'hive', name: 'Honeycomb', c: '#ffd76a', icon: 'hexagon' },
+    { id: 'sudoku', name: 'Sudoku', c: '#ffd27a', icon: 'hash' },
+    { id: 'mines', name: 'Minesweeper', c: '#ff9ab6', icon: 'bomb' },
     { id: 'cribbage', name: 'Cribbage', c: '#c9a6ff', icon: 'peg' },
     { id: 'blackjack', name: 'Blackjack', c: '#ff9ab6', icon: 'spade' },
     { id: 'sets', name: 'Constellations', c: '#7fe0ff', icon: 'star' },
@@ -28,6 +30,10 @@
     if (c && (c.done || Object.keys(c.fill || {}).length)) out.push({ id: 'crossword', text: c.done ? 'Solved' : 'Started' });
     const h = (Store.get('hive', {}))[d];
     if (h && h.found && h.found.length) out.push({ id: 'hive', text: plural(h.found.length, 'word') });
+    const sd = (Store.get('sudoku', {}))[d];
+    if (sd && (sd.done || /\d/.test(sd.v || ''))) out.push({ id: 'sudoku', text: sd.done ? 'Solved' : 'Started' });
+    const ms = (Store.get('mines', {}))[d];
+    if (ms && (ms.won || ms.done || (ms.open || []).length > 1)) out.push({ id: 'mines', text: ms.won ? 'Cleared' : 'Started' });
     const log = (Store.get('playLog', {}))[d] || {};
     if (log.cribbage) out.push({ id: 'cribbage', text: plural(log.cribbage, 'game') });
     if (log.blackjack) out.push({ id: 'blackjack', text: plural(log.blackjack, 'session') });
@@ -40,7 +46,7 @@
   function streaks() {
     const cur = B.streak(active);
     // the longest run, over every day she has any record for
-    const keys = new Set([...Object.keys(Store.get('wordle', {})), ...Object.keys(Store.get('cross', {})), ...Object.keys(Store.get('hive', {})),
+    const keys = new Set([...Object.keys(Store.get('wordle', {})), ...Object.keys(Store.get('cross', {})), ...Object.keys(Store.get('hive', {})), ...Object.keys(Store.get('sudoku', {})), ...Object.keys(Store.get('mines', {})),
       ...Object.keys(Store.get('playLog', {})), ...Object.keys(words)].filter((k) => /^\d{4}-\d\d-\d\d$/.test(k) && active(k)));
     let best = 0;
     keys.forEach((k) => { if (keys.has(Dates.add(k, -1))) return; let n = 0, x = k; while (keys.has(x)) { n++; x = Dates.add(x, 1); } best = Math.max(best, n); });

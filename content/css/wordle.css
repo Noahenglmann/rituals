@@ -65,3 +65,43 @@
   .wd-legend { margin-top: 2px; } .wd-note { min-height: 22px; }
 }
 #wdCalBtn svg.i { width: 14px; height: 14px; margin-right: 4px; vertical-align: -2px; }
+
+/* Calendar and Levels: a list that slides in down the left side, clear of the buttons that open it */
+.wd-side { position: fixed; z-index: 30; top: 76px; left: 18px; bottom: 18px; width: 330px; display: flex; flex-direction: column; padding: 18px 0 8px;
+  background: rgba(9, 30, 44, 0.97); border-radius: 22px; transform: translateX(calc(-100% - 30px)); opacity: 0; pointer-events: none;
+  transition: transform 0.45s var(--ease), opacity 0.3s ease; -webkit-app-region: no-drag; }
+.wd-side.open { transform: none; opacity: 1; pointer-events: auto; }
+.ws-head { padding: 0 20px 12px; border-bottom: 1px solid var(--line); }
+.ws-head h3 { font-size: 26px; margin: 4px 0 0; font-weight: 400; }
+.ws-list { flex: 1; overflow-y: auto; padding: 10px 4px 16px 10px; scroll-behavior: smooth; overscroll-behavior: contain;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 14px, #000 calc(100% - 22px), transparent); }
+.ws-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 10px 12px; margin: 2px 0; border-radius: 12px;
+  background: none; border: 1px solid transparent; color: var(--ink); text-align: left; cursor: pointer; transition: background 0.2s; }
+.ws-row:hover { background: rgba(255, 255, 255, 0.06); }
+.ws-row.sel { background: rgba(143, 240, 200, 0.1); border-color: rgba(143, 240, 200, 0.4); }
+.ws-row.locked { opacity: 0.35; cursor: default; }
+.ws-row.locked:hover { background: none; }
+.ws-t b { display: block; font-weight: 600; font-size: 14px; }
+.ws-t span { display: block; color: var(--muted); font-size: 12px; margin-top: 1px; }
+.ws-r { display: flex; align-items: center; gap: 10px; flex: none; }
+.ws-word { font-family: var(--serif); font-size: 17px; letter-spacing: 0.14em; color: var(--mint2); }
+.ws-word.lost { color: var(--muted); }
+.ws-n { font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: rgba(60, 196, 106, 0.2); color: #b9f5c6; }
+.ws-n.lost { background: rgba(255, 140, 140, 0.14); color: #ffb3b3; }
+.ws-n.part { background: rgba(245, 200, 60, 0.16); color: #ffe7a0; }
+.wd-next { margin-top: 10px; }
+.wd-next svg { width: 14px; height: 14px; margin-left: 4px; }
+div.ws-row { cursor: default; }
+div.ws-row:hover { background: rgba(255, 255, 255, 0.03); }
+.ws-word.bj-end { font-size: 15px; letter-spacing: 0.04em; color: var(--ink); }
+.ws-empty { padding: 30px 16px; color: var(--muted); font-size: 13.5px; text-align: center; }
+/* a day that holds her all-time best */
+.ws-row.high { background: linear-gradient(100deg, rgba(255, 214, 120, 0.12), rgba(255, 214, 120, 0.02) 70%); border-color: rgba(255, 214, 120, 0.35); }
+.ws-high { display: inline-flex; align-items: center; gap: 5px; margin-top: 6px; padding: 3px 9px 3px 7px; border-radius: 999px; font-style: normal;
+  font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #3a2700;
+  background: linear-gradient(135deg, #fff1c4, #ffd27a 55%, #f0b44c); box-shadow: 0 0 16px rgba(255, 205, 110, 0.45); }
+.ws-high svg { width: 11px; height: 11px; fill: currentColor; }
+/* the board and keyboard sit in the middle of the space under the title, not tucked up under it */
+.wordle { min-height: 100%; }
+.wordle .wd-board { margin-top: auto; }
+.wordle::after { content: ''; margin-top: auto; }

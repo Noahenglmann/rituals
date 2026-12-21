@@ -1,8 +1,6 @@
 Here's what's new:
-• A breathing circle on Today. Tap it for a full-screen breathing room with three rhythms and your music
-• The moon close-up shows the real stars behind the moon tonight, and you can drag the moon to turn it
-• The lighter's flame shows up properly now
-• The Touch Bar walks you through the burn: open the lighter, flick it, burn the page, then a new page
-• Rituals rests when you're not using it, so it's much easier on your battery
-• Your calendar shows the stone you held each day, and Daily Word has a calendar too
-• Sound settings have on/off switches and new volume sliders
+• Two new games: Sudoku and Minesweeper, each with a new puzzle every day
+• A thousand levels each for Word, Crossword, Honeycomb, Sudoku and Minesweeper. Tap Levels in any of them
+• Blackjack and Cribbage keep a calendar of your games, with your high score in gold
+• Twelve handwriting fonts for your Daily Page
+• Softer scrollbars, and the games sit in the middle of the window

@@ -2,7 +2,7 @@
 (function () {
   const tb = B.api && B.api.touchbar;
   if (!tb) return;
-  const ICON = { home: 'sun', wordle: 'sparkle', crossword: 'grid-3x3', hive: 'hexagon', cribbage: 'peg', blackjack: 'spade', sets: 'sparkles', writing: 'pen-line' };
+  const ICON = { home: 'sun', wordle: 'sparkle', crossword: 'grid-3x3', hive: 'hexagon', sudoku: 'hash', mines: 'bomb', cribbage: 'peg', blackjack: 'spade', sets: 'sparkles', writing: 'pen-line' };
   const cache = {};
   // draw an SVG (or image file) into a PNG the Touch Bar can show
   function toPng(src, size, key) {
@@ -42,6 +42,8 @@
     cribbage: [['#toCrib', 'Send to crib', 'check', GO], ['#again2', 'Play again', 'refresh-cw', GO]],
     crossword: [['#cwCheck', 'Check', 'check'], ['#cwReveal', 'Reveal', 'wand-sparkles']],
     hive: [['#hvShuf', 'Shuffle', 'shuffle'], ['#hvDel', 'Delete', 'delete'], ['#hvEnter', 'Enter', 'corner-down-left', GO]],
+    sudoku: [['#sdNotes', 'Notes', 'pencil'], ['#sdErase', 'Erase', 'eraser'], ['#sdCheck', 'Check', 'check'], ['#sdHint', 'Hint', 'wand-sparkles']],
+    mines: [['#msFlag', 'Flag mode', 'flag'], ['#msAgain', 'Start over', 'refresh-cw']],
     sets: [['#stEnd', 'End turn', 'arrow-right', GO]],
   };
   let current = []; // the elements behind the action buttons now showing

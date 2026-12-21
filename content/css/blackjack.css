@@ -111,3 +111,37 @@
 .bj-coachtip .foot { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); margin-top: 6px; }
 .bj-lesson { grid-column: 1 / -1; font: italic 15.5px/1.5 var(--serif); color: var(--faint); border-top: 1px solid var(--line); padding-top: 8px; }
 .bj-coach #bjBetIt { grid-column: 1 / -1; justify-self: start; }
+
+/* ---- 2026-12-20 pass: centred on the screen, bigger cards, a printed felt, a glow when she wins ---- */
+#view-blackjack > .bj { min-height: 100%; display: flex; flex-direction: column; --bjw: clamp(80px, calc((100vh - 420px) / 3.3), 104px); }
+#view-blackjack > .bj > .bj-table { margin-top: auto; }
+#view-blackjack > .bj::after { content: ''; margin-top: auto; }
+.bj-table { padding: 30px 30px 22px; border-radius: 30px; min-height: clamp(430px, calc(100vh - 300px), 600px);
+  background: radial-gradient(120% 90% at 50% 38%, rgba(36, 96, 110, 0.55), rgba(12, 40, 58, 0.62) 70%);
+  box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.07), inset 0 0 0 1px rgba(143, 240, 200, 0.08); }
+.bj-table > * { position: relative; z-index: 1; }
+.bj .game-head { width: 100%; }
+.bj-center { position: relative; }
+.bj-felt { position: absolute; z-index: -1; left: 50%; top: 50%; width: min(900px, 96%); transform: translate(-50%, -62%); pointer-events: none; overflow: visible; }
+.bj-felt text { font: 600 13px var(--sans); letter-spacing: 0.32em; text-transform: uppercase; fill: rgba(243, 216, 154, 0.16); }
+.bj-cards { min-height: calc(var(--bjw) * 1.4 + 4px); }
+.bj-cards .pcard { --cw: var(--bjw); }
+.bj-cards .bjc { margin-left: calc(var(--bjw) * -0.3); }
+.bj-cards .bjc:first-child { margin-left: 0; }
+.bj-ghost { width: var(--bjw); height: calc(var(--bjw) * 1.4); border-radius: calc(var(--bjw) * 0.1); }
+.bj-cards .pcard { box-shadow: 0 10px 22px -10px rgba(0, 0, 0, 0.65); }
+.bj-total { padding: 5px 14px; background: rgba(6, 24, 34, 0.55); }
+.bj-center { min-height: 64px; }
+.bj-msg { font-size: 28px; }
+.bj-msg.push { color: var(--ink); }
+.bj-actions .btn { min-width: 104px; height: 44px; font-size: 15px; }
+.bj-actions #bjAgain { min-width: 150px; }
+.bj-betbtns .btn { min-width: 84px; }
+.bet-ring.has { background: radial-gradient(circle at 40% 35%, rgba(143, 240, 200, 0.18), rgba(143, 240, 200, 0.03) 70%); }
+.bj-coachbtn { font-weight: 700; }
+/* a soft light across the felt when a hand ends: plays once, nothing keeps running */
+.bj-table::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; z-index: 0; }
+.bj-table.won::after { background: radial-gradient(60% 50% at 50% 55%, rgba(143, 240, 200, 0.16), transparent 70%); animation: bjGlow 2.4s var(--ease) both; }
+.bj-table.won .bj-total:not(.bust) { border-color: rgba(143, 240, 200, 0.5); color: var(--mint2); }
+.bj-table.lost::after { background: radial-gradient(60% 50% at 50% 55%, rgba(255, 140, 170, 0.07), transparent 70%); animation: bjGlow 2.4s var(--ease) both; }
+@keyframes bjGlow { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0.55; } }

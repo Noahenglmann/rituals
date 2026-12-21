@@ -27,9 +27,10 @@ jobs:
           node-version: 22
       - run: node puzzles/tools/export.js
       - run: node puzzles/tools/check.js
+      - run: node tools/gen-bank.js   # Rituals' own copy of the levels and the daily Sudoku and Minesweeper
       - name: Commit if anything changed
         run: |
-          git add puzzles
+          git add puzzles content/js/bank-*.js
           if git diff --cached --quiet; then echo "Already up to date"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

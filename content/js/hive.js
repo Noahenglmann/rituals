@@ -1,4 +1,5 @@
-/* Honeycomb: make words from seven letters. Every word must use the center letter. */
+/* Honeycomb: make words from seven letters. Every word must use the center letter. A puzzle a day, plus 1,000
+   Honeycomb Levels from the puzzle bank (bank-hive.js): reaching Moonbeam opens the next one. */
 (function () {
   const { Store, Dates, esc } = B;
   const START = HIVE.START;
@@ -8,7 +9,30 @@
   const saveRec = (k, r) => { const a = all(); a[k] = r; Store.set('hive', a); };
   const RANKS = [['Stardust', 0], ['Spark', 0.05], ['Glimmer', 0.12], ['Comet', 0.22], ['Moonbeam', 0.35], ['Constellation', 0.5], ['Nova', 0.7], ['Galaxy', 0.85], ['Universe', 1]];
 
-  let day = Dates.today(), el, P, outer = [], input = '';
+  const LV = (window.BANK && BANK.hive && BANK.hive.levels) || [];
+  const OPENS = 4;   // the rank (Moonbeam) that opens the next level
+  const allLv = () => Store.get('hiveLv', {});
+  const recLv = (n) => allLv()[n] || { found: [] };
+  let day = Dates.today(), el, P, outer = [], input = '', mode = 'day', lv = 1;
+  const recC = () => (mode === 'day' ? rec(day) : recLv(lv));
+  const saveC = (r) => { if (mode === 'day') saveRec(day, r); else { const a = allLv(); a[lv] = r; Store.set('hiveLv', a); } };
+  const rankIn = (p, r) => { const save = P; P = p; const rk = rankOf(score(r)); P = save; return rk; };
+  const lvDone = (n) => { const r = allLv()[n]; return !!(r && r.found.length && rankIn(LV[n - 1], r).i >= OPENS); };
+  const lvOpen = (n) => n === 1 || lvDone(n - 1);
+  const side = B.side('view-hive', { box: '#hvSide2', buttons: { cal: '#hvCalBtn', lv: '#hvLvBtn' }, paint(w, box) {
+    if (w === 'cal') {
+      box.innerHTML = B.calRows({ start: START, sel: mode === 'day' ? day : null, info: (k) => { const x = all()[k]; if (!x || !x.found.length) return null; const rk = rankIn(puzzleFor(k), x); return { done: rk.i >= 5, right: `<span class="ws-n ${rk.i >= 5 ? '' : 'part'}">${rk.name}</span>`, sub: `${x.found.length} word${x.found.length === 1 ? '' : 's'}` }; } });
+      box.querySelectorAll('[data-day]').forEach((b) => b.addEventListener('click', () => { Sound.tap(); mode = 'day'; day = b.dataset.day; side.reset(); render(); }));
+      return;
+    }
+    const a = allLv();
+    box.innerHTML = B.levelRows({ count: LV.length, sel: mode === 'lv' ? lv : 0, solvedWord: 'past Moonbeam', info: (n) => {
+      const r = a[n], rk = r && r.found.length ? rankIn(LV[n - 1], r) : null;
+      return { open: lvOpen(n), done: !!(rk && rk.i >= OPENS), part: !!rk, sub: rk ? `${rk.name} · ${r.found.length} of ${LV[n - 1].w.length} words` : undefined,
+        right: `<span class="ws-word">${LV[n - 1].c.toUpperCase()}</span>` };
+    } });
+    box.querySelectorAll('[data-lv]').forEach((b) => b.addEventListener('click', () => { if (b.disabled) return; Sound.tap(); mode = 'lv'; lv = +b.dataset.lv; side.reset(); render(); }));
+  } });
   const isPangram = (w) => new Set(w).size === 7;
   const points = (w) => (w.length === 4 ? 1 : w.length) + (isPangram(w) ? 7 : 0);
   const maxScore = () => P.w.reduce((a, w) => a + points(w), 0);
@@ -21,16 +45,16 @@
 
   function render() {
     el = document.getElementById('view-hive');
-    P = puzzleFor(day);
+    P = mode === 'day' ? puzzleFor(day) : LV[lv - 1];
     outer = [...P.l];
     input = '';
     el.innerHTML = `
       <div class="hv">
         <div class="game-head">
-          <div><div class="eyebrow">${esc(Dates.nice(day))}</div><h1>Honeycomb</h1></div>
-          
+          <div><div class="eyebrow">${mode === 'day' ? esc(Dates.nice(day)) : `Level ${lv} of ${LV.length}`}</div><h1>${mode === 'day' ? 'Honeycomb' : 'Honeycomb Levels'}</h1></div>
+          <div class="tools"><button class="btn ghost small" id="hvCalBtn">${I('calendar')} Calendar</button>${LV.length ? `<button class="btn ghost small" id="hvLvBtn">${I('star')} Levels</button>` : ''}</div>
         </div>
-        <div class="days" id="hvDays"></div>
+        <div class="glass wd-side" id="hvSide2"></div>
         <div class="hv-wrap">
           <div class="glass hv-play">
             <div class="hv-input" id="hvIn"></div>
@@ -44,14 +68,12 @@
           <div class="glass hv-side" id="hvSide"></div>
         </div>
       </div>`;
-    B.dayStrip(el.querySelector('#hvDays'), {
-      start: START, selected: day,
-      statusOf: (k) => { const x = all()[k]; if (!x || !x.found.length) return null; const save = P; P = puzzleFor(k); const rk = rankOf(score(x)); P = save; return { mark: rk.i >= 5 ? '✦' : '•' }; },
-      onPick: (k) => { day = k; render(); },
-    });
     el.querySelector('#hvDel').addEventListener('click', () => { input = input.slice(0, -1); Sound.key(); paintInput(); });
     el.querySelector('#hvShuf').addEventListener('click', shuffle);
     el.querySelector('#hvEnter').addEventListener('click', submit);
+    { const b = el.querySelector('#hvLvBtn'); if (b) b.addEventListener('click', () => { Sound.tap(); side.toggle('lv'); }); }
+    el.querySelector('#hvCalBtn').addEventListener('click', () => { Sound.tap(); side.toggle('cal'); });
+    side.reset();   // never left open while she plays
     paintComb(); paintInput(); paintSide();
   }
   function paintComb() {
@@ -67,13 +89,15 @@
     el.querySelector('#hvIn').innerHTML = [...input].map((ch) => `<span class="${ch === P.c ? 'c' : L.has(ch) ? '' : 'x'}">${ch}</span>`).join('') + '<span class="caret"></span>';
   }
   function paintSide() {
-    const r = rec(day), sc = score(r), rk = rankOf(sc), m = maxScore();
+    const r = recC(), sc = score(r), rk = rankOf(sc), m = maxScore();
     el.querySelector('#hvSide').innerHTML = `
       <div class="hv-rank"><h3>${rk.name}</h3><span>${sc} points</span></div>
       <div class="hv-track"><div class="line"></div><div class="fill" style="width:${Math.min(100, (sc / m) * 100)}%"></div>
         ${RANKS.map((x, i) => `<div class="dot ${i <= rk.i ? 'on' : ''}" style="left:${x[1] * 100}%" title="${x[0]}"></div>`).join('')}</div>
       <div class="hv-found"><h4>${r.found.length} of ${P.w.length} words found${rk.next ? ` · ${rk.next} to ${RANKS[rk.i + 1][0]}` : ''}</h4>
-        <div class="hv-words">${r.found.slice().sort().map((w) => `<div class="${isPangram(w) ? 'pg' : ''}">${esc(w)}</div>`).join('')}</div></div>`;
+        <div class="hv-words">${r.found.slice().sort().map((w) => `<div class="${isPangram(w) ? 'pg' : ''}">${esc(w)}</div>`).join('')}</div></div>
+      ${mode === 'lv' && lv < LV.length && rk.i >= OPENS ? `<button class="btn small hv-next" id="hvNext">Level ${lv + 1} ${I('arrow-right')}</button>` : ''}`;
+    { const nb = el.querySelector('#hvNext'); if (nb) nb.addEventListener('click', () => { Sound.tap(); mode = 'lv'; lv = Math.min(LV.length, lv + 1); render(); }); }
   }
   function add(l) { if (input.length >= 19) return; input += l; Sound.key(); paintInput(); }
   function shuffle() {
@@ -89,7 +113,7 @@
   }
   function submit() {
     const w = input.toLowerCase();
-    const r = rec(day);
+    const r = recC();
     if (!w) return;
     if (w.length < 4) return fail('Too short · four letters or more');
     if (!w.includes(P.c)) return fail('Use the center letter');
@@ -97,13 +121,13 @@
     if (r.found.includes(w)) return fail('Already found');
     if (!P.w.includes(w)) return fail('Not in the word list');
     const before = rankOf(score(r)).i;
-    r.found.push(w); saveRec(day, r);
+    r.found.push(w); saveC(r);
     input = ''; paintInput(); paintSide();
     const p = points(w);
     if (isPangram(w)) { B.toast(`Pangram! +${p} ✦`, 2200); Sound.sparkle(); B.burstAt(el.querySelector('#hvComb'), 30, 180); }
     else { B.toast(p === 1 ? 'Nice · +1' : p < 7 ? `Lovely · +${p}` : `Wonderful · +${p}`, 1300); Sound.chime(Math.min(4, p)); }
     const after = rankOf(score(r));
-    if (after.i > before) setTimeout(() => { B.toast(`You reached ${after.name} ✦`, 2200); if (after.i >= 5) B.burstAt(el.querySelector('.hv-rank'), 18, 90); }, 1300);
+    if (after.i > before) setTimeout(() => { B.toast(mode === 'lv' && after.i === OPENS && lv < LV.length ? `You reached ${after.name} ✦ Level ${lv + 1} is open` : `You reached ${after.name} ✦`, 2400); if (after.i >= 5) B.burstAt(el.querySelector('.hv-rank'), 18, 90); }, 1300);
   }
   function help() {
     B.modal(`<div class="big-ico">⬡</div><h2>Honeycomb</h2>

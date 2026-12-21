@@ -106,8 +106,6 @@ main { position: relative; z-index: 2; height: 100%; }
   transition: opacity 0.5s var(--ease), transform 0.6s var(--ease), visibility 0s 0.5s;
 }
 .view.active { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition: opacity 0.5s var(--ease), transform 0.6s var(--ease); }
-.view::-webkit-scrollbar { width: 8px; }
-.view::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 8px; }
 
 .glass {
   /* no backdrop blur: it pops in at the end of every fade and is slow on Intel graphics */
@@ -474,3 +472,25 @@ body.app-still *, body.app-still *::before, body.app-still *::after { animation-
   background: linear-gradient(135deg, color-mix(in srgb, var(--s2) 48%, transparent), color-mix(in srgb, var(--s3) 42%, transparent));
   box-shadow: 0 0 12px color-mix(in srgb, var(--s2) 45%, transparent); }
 .sp .stone-opt.on::before, .wr-rail .stone-opt.on::before { box-shadow: 0 0 0 1px #fff, 0 0 8px var(--s1); }
+
+/* Scrollbars everywhere: a slim mint-to-sky pill on a clear track. It stays faint until the pointer is over the list.
+   Chromium ignores these when scrollbar-width or scrollbar-color is set on the element, so never set those except to hide one. */
+:root { color-scheme: dark; }
+::-webkit-scrollbar { width: 12px; height: 12px; background: transparent; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+::-webkit-scrollbar-thumb { min-height: 44px; min-width: 44px; border-radius: 12px; border: 4px solid transparent; background-clip: padding-box;
+  background-image: linear-gradient(180deg, rgba(143, 240, 200, 0.16), rgba(120, 190, 255, 0.16)); }
+:hover::-webkit-scrollbar-thumb { background-image: linear-gradient(180deg, rgba(143, 240, 200, 0.38), rgba(120, 190, 255, 0.34)); }
+::-webkit-scrollbar-thumb:hover { border-width: 3px; background-image: linear-gradient(180deg, rgba(143, 240, 200, 0.6), rgba(120, 190, 255, 0.55)); }
+::-webkit-scrollbar-thumb:active { background-image: linear-gradient(180deg, rgba(143, 240, 200, 0.8), rgba(120, 190, 255, 0.72)); }
+::-webkit-scrollbar-thumb:horizontal { background-image: linear-gradient(90deg, rgba(143, 240, 200, 0.16), rgba(120, 190, 255, 0.16)); }
+:hover::-webkit-scrollbar-thumb:horizontal { background-image: linear-gradient(90deg, rgba(143, 240, 200, 0.38), rgba(120, 190, 255, 0.34)); }
+/* Today card previews for Sudoku and Minesweeper */
+.mini-sudoku .msd { display: grid; grid-template-columns: repeat(3, 22px); gap: 2px; padding: 3px; border-radius: 7px; background: rgba(226, 246, 244, 0.22); }
+.mini-sudoku i { width: 22px; height: 22px; border-radius: 3px; background: rgba(240, 250, 255, 0.86); color: #0b2a3a; font: 600 15px/22px var(--serif); text-align: center; font-style: normal; }
+.mini-sudoku i.on { background: #8ff0c8; }
+.mini-mines .mms { display: grid; grid-template-columns: repeat(4, 18px); gap: 2px; }
+.mini-mines i { width: 18px; height: 18px; border-radius: 4px; background: rgba(255, 255, 255, 0.06); color: #8fd0ff; font: 800 11px/18px var(--sans); text-align: center; font-style: normal; }
+.mini-mines i.q { background: linear-gradient(160deg, rgba(198, 228, 255, 0.36), rgba(111, 180, 255, 0.2)); }
+.mini-mines i.f::after { content: ''; display: block; width: 6px; height: 6px; margin: 6px auto; border-radius: 50%; background: #ffd27a; box-shadow: 0 0 8px #ffd27a; }
