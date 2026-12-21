@@ -66,7 +66,7 @@
     setVol(v) { vol = v; B.Store.set('soundVol', v); if (master) master.gain.value = 0.7 * v; },
     tap() { if (sample('ui-tap')) return; noise({ dur: 0.04, vol: 0.12, freq: 3200, q: 0.8 }); },
     // opening a game has its own sound: a card laid on the table, a peg pressed into the board.
-    // The sound panel and settings buttons have theirs too (Kenney Interface Sounds, CC0).
+    // The sound panel opens with a little kalimba arpeggio; settings has a soft switch (Kenney Interface Sounds, CC0).
     nav(view) {
       const f = { wordle: 'nav-wordle', blackjack: 'nav-blackjack', cribbage: 'nav-cribbage', music: 'nav-music', settings: 'nav-settings' }[view];
       if (view === 'writing') return;
