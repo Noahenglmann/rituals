@@ -87,6 +87,64 @@
     };
   }
   const Tracks = Layer('music', 'MUSIC', 'music'), Freqs = Layer('frequencies', 'FREQUENCIES', 'freq');
+  // Effects (content/effects, listed in window.EFFECTS): soft sounds over the music that she can stack.
+  // They loop gaplessly through Web Audio; one Amount sets how loud they all are.
+  function EffectsLayer() {
+    let ac = null, master = null, playing = false, duckT = null;
+    let sel = Store.get('fxPick', []), vol = Store.get('fxVol', 0.5);
+    const nodes = {}, bufs = {};
+    const list = () => window.EFFECTS || [];
+    function ctx() {
+      if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); master = ac.createGain(); master.gain.value = vol; master.connect(ac.destination); }
+      if (ac.state === 'suspended') ac.resume().catch(() => {});
+      return ac;
+    }
+    function load(id) {
+      if (bufs[id]) return bufs[id];
+      const t = list().find((x) => x.id === id);
+      return (bufs[id] = new Promise((res) => {
+        if (!t) return res(null);
+        const x = new XMLHttpRequest(); x.open('GET', 'effects/' + encodeURI(t.file)); x.responseType = 'arraybuffer';
+        x.onload = () => { if (!x.response || !x.response.byteLength) return res(null); ctx().decodeAudioData(x.response, res, () => res(null)); };
+        x.onerror = () => res(null); x.send();
+      }));
+    }
+    async function startOne(id) {
+      if (nodes[id]) return;
+      const a = ctx(), g = a.createGain(); g.gain.value = 0; g.connect(master);
+      const n = (nodes[id] = { g, src: null });
+      const b = await load(id);
+      if (!b || nodes[id] !== n) { if (nodes[id] === n) delete nodes[id]; g.disconnect(); return; }
+      const s = a.createBufferSource(); s.buffer = b; s.loop = true; s.connect(g);
+      s.start(0, Math.random() * b.duration); n.src = s;
+      g.gain.setTargetAtTime(1, a.currentTime, 0.45);
+    }
+    function stopOne(id, ms = 900) {
+      const n = nodes[id]; if (!n) return; delete nodes[id];
+      const a = ctx(); n.g.gain.cancelScheduledValues(a.currentTime); n.g.gain.setTargetAtTime(0, a.currentTime, ms / 4000);
+      setTimeout(() => { try { if (n.src) n.src.stop(); } catch (e) {} n.g.disconnect(); }, ms + 300);
+    }
+    const save = () => Store.set('fxPick', sel);
+    function to(v, ms) { if (!master) return; const a = ctx(); master.gain.cancelScheduledValues(a.currentTime); master.gain.setTargetAtTime(v, a.currentTime, ms / 4000); }
+    return {
+      get list() { return list(); },
+      get sel() { return sel.slice(); },
+      get playing() { return playing; },
+      get vol() { return vol; },
+      has(id) { return sel.includes(id); },
+      // tapping an effect adds it to the mix (and turns Effects on), tapping it again takes it out
+      toggle(id) {
+        if (playing && sel.includes(id)) { sel = sel.filter((x) => x !== id); save(); stopOne(id); if (!sel.length) playing = false; return; }
+        if (!sel.includes(id)) { sel = sel.concat(id); save(); }
+        if (!playing) this.start(); else startOne(id);
+      },
+      start() { sel = sel.filter((id) => list().some((t) => t.id === id)); if (!sel.length) return false; playing = true; to(vol, 300); sel.forEach(startOne); return true; },
+      stop(ms = 900) { if (!playing) return; playing = false; Object.keys(nodes).forEach((id) => stopOne(id, ms)); },
+      duck(level, ms) { if (!playing) return; clearTimeout(duckT); to(vol * level, 2500); duckT = setTimeout(() => { if (playing) to(vol, 4000); }, 2500 + ms); },
+      setVol(v) { vol = v; Store.set('fxVol', v); if (master) master.gain.setTargetAtTime(v, ctx().currentTime, 0.05); },
+    };
+  }
+  const Fx = EffectsLayer();
   // when she picks up a different stone while a stone frequency plays, move to the new stone's frequency
   const stoneFile = (f) => Object.values(window.STONE_FREQS || {}).some((x) => x.file === f);
   document.addEventListener('stone:change', () => {
@@ -95,15 +153,15 @@
     document.dispatchEvent(new Event('sound:change'));
   });
   // the sound panel (top right) and the Touch Bar share these
-  window.Focus = { Tracks, Freqs };
+  window.Focus = { Tracks, Freqs, Fx };
   document.addEventListener('sound:change', () => {
     if (typeof paintMusic === 'function') paintMusic();
   });
   const Music = {
-    get playing() { return Tracks.playing || Freqs.playing; },
-    start() { const a = Tracks.start(), b = Freqs.start(); return a || b; },
-    stop(ms) { Tracks.stop(ms); Freqs.stop(ms); },
-    duck(l, ms) { Tracks.duck(l, ms); Freqs.duck(l, ms); },
+    get playing() { return Tracks.playing || Freqs.playing || Fx.playing; },
+    start() { const a = Tracks.start(), b = Freqs.start(), c = Store.get('fxOn', false) && Fx.start(); return a || b || c; },
+    stop(ms) { Tracks.stop(ms); Freqs.stop(ms); Fx.stop(ms); },
+    duck(l, ms) { Tracks.duck(l, ms); Freqs.duck(l, ms); Fx.duck(l, ms); },
     set onChange(f) {},
   };
 
@@ -1267,9 +1325,13 @@
     const layer = (L, name, id, empty) => `<div class="mx-sec"><div class="mx-h"><span>${name}</span>
         ${L.list.length ? `<input type="range" class="wr-vol" data-vol="${id}" min="0" max="1" step="0.01" value="${L.vol}" title="Volume">` : ''}</div>
       ${L.list.length ? `<div class="mx-list"><button class="mx-opt ${!L.playing ? 'on' : ''}" data-pick="${id}" data-file="">Off</button>${L.list.map((t) => `<button class="mx-opt ${t.stone ? 'stone-opt' : ''} ${L.playing && L.cur === t.file ? 'on' : ''}" ${t.stone ? `style="--s1:${t.stone.c[0]};--s2:${t.stone.c[1]};--s3:${t.stone.c[2]}"` : ''} data-pick="${id}" data-file="${esc(t.file)}" title="${esc(t.note || t.title)}">${esc(t.title)}</button>`).join('')}</div>` : `<div class="mx-empty">${empty}</div>`}</div>`;
+    // effects sit in their own column to the right; she can stack several
+    const fxCol = () => (Fx.list.length ? `<div class="mx-col mx-fx"><div class="mx-sec"><div class="mx-h"><span>Effects</span>
+        <input type="range" class="wr-vol" data-fxvol min="0" max="1" step="0.01" value="${Fx.vol}" title="Amount"></div>
+      <div class="mx-list"><button class="mx-opt ${!Fx.playing ? 'on' : ''}" data-fx="">Off</button>${Fx.list.map((t) => `<button class="mx-opt ${Fx.playing && Fx.has(t.id) ? 'on' : ''}" data-fx="${esc(t.id)}" title="${esc(t.note || t.title)}">${esc(t.title)}</button>`).join('')}</div></div></div>` : '');
     box.className = 'wr-music' + (on ? ' on' : '');
     box.innerHTML = `<button class="wr-rb ${on ? 'on' : ''}" id="wrMusicBtn" title="${on && now.length ? 'Playing: ' + esc(now.join(' + ')) : 'Focus music and frequencies'}">${I('music')}</button>
-      ${mixOpen ? `<div class="wr-mix">${layer(Tracks, 'Writing music', 't', 'Songs are on their way in a little update.')}${layer(Freqs, 'Frequencies', 'f', 'Frequencies are on their way in a little update.')}</div>` : ''}`;
+      ${mixOpen ? `<div class="wr-mix"><div class="mx-col">${layer(Tracks, 'Writing music', 't', 'Songs are on their way in a little update.')}${layer(Freqs, 'Frequencies', 'f', 'Frequencies are on their way in a little update.')}</div>${fxCol()}</div>` : ''}`;
     box.querySelector('#wrMusicBtn').addEventListener('click', () => { mixOpen = !mixOpen; Sound.tap(); paintMusic(); });
     box.querySelectorAll('[data-pick]').forEach((b) => b.addEventListener('click', () => {
       const L = b.dataset.pick === 't' ? Tracks : Freqs;
@@ -1278,6 +1340,12 @@
       setTimeout(paintMusic, 50);
     }));
     box.querySelectorAll('[data-vol]').forEach((v) => v.addEventListener('input', () => (v.dataset.vol === 't' ? Tracks : Freqs).setVol(+v.value)));
+    box.querySelectorAll('[data-fx]').forEach((b) => b.addEventListener('click', () => {
+      if (b.dataset.fx) Fx.toggle(b.dataset.fx); else Fx.stop();
+      Store.set('fxOn', Fx.playing); Store.set('focusMusic', Music.playing);
+      setTimeout(paintMusic, 50);
+    }));
+    box.querySelectorAll('[data-fxvol]').forEach((v) => v.addEventListener('input', () => Fx.setVol(+v.value)));
   }
   document.addEventListener('click', (e) => { if (mixOpen && e.target.isConnected && !e.target.closest('#wrMusic')) { mixOpen = false; paintMusic(); } });
 

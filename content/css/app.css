@@ -527,3 +527,11 @@ body.app-still *, body.app-still *::before, body.app-still *::after { animation-
 .sky-find li button { width: 100%; text-align: left; padding: 9px 16px; border-radius: 12px; font-size: 14.5px; }
 .sky-find li button:hover { background: var(--glass2); }
 .sky-find li span { color: var(--faint); }
+/* Effects: a second column to the right of the music controls in the sound panel */
+.sp.wide { width: 590px; }
+.sp-cols { display: flex; gap: 0; align-items: stretch; }
+.sp-col { flex: 1 1 0; min-width: 0; }
+.sp-col-fx { margin-left: 16px; padding-left: 16px; border-left: 1px solid var(--line); }
+.sp-fx .sp-vol { --a: #f59fb4; --b: #ffc7a1; }
+.sp-fx .switch.on { background: linear-gradient(135deg, #f59fb4, #ffc7a1); }
+.sp-fx .sp-opt.on { color: #ffd9c8; border-color: rgba(255, 190, 170, 0.5); background: rgba(255, 180, 170, 0.13); }

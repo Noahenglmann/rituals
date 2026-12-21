@@ -36,3 +36,14 @@ window.STONE_FREQS = {
   'hematite': { file: 'stone-hematite.mp3', hz: 136.1, note: 'The Earth tone (Om), grounding' },
   'selenite': { file: 'stone-selenite.mp3', hz: 285, note: 'Renewal, cleansing and reset' },
 };
+// Effects: soft sounds that play over the music (content/effects, made with tools/gen-effects.py).
+// She can stack any of them; one Amount slider sets how loud they all are.
+window.EFFECTS = [
+  { id: 'vinyl', file: 'vinyl.mp3', title: 'Record', note: 'The warm crackle and hiss of a record' },
+  { id: 'rain', file: 'rain.mp3', title: 'Rain', note: 'Soft, steady rain' },
+  { id: 'fireplace', file: 'fireplace.mp3', title: 'Fireplace', note: 'A crackling wood fire' },
+  { id: 'ocean', file: 'ocean.mp3', title: 'Ocean', note: 'Slow waves rolling in' },
+  { id: 'night', file: 'night.mp3', title: 'Night', note: 'Warm night air and distant crickets' },
+  { id: 'chimes', file: 'chimes.mp3', title: 'Wind chimes', note: 'Chimes far off in a light breeze' },
+  { id: 'wind', file: 'wind.mp3', title: 'Breeze', note: 'A soft breeze through the trees' },
+];

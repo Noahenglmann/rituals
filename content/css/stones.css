@@ -66,8 +66,9 @@
 .stone-badge:hover .sb-card { opacity: 1; transform: none; pointer-events: auto; transition-delay: 0.25s; }
 .sb-card > * { opacity: 0; transform: translateY(4px); transition: opacity 0.4s var(--ease), transform 0.4s var(--ease); }
 .stone-badge:hover .sb-card > * { opacity: 1; transform: none; }
-.stone-badge:hover .sb-card > :nth-child(2) { transition-delay: 0.3s; } .stone-badge:hover .sb-card > :nth-child(3) { transition-delay: 0.36s; }
-.stone-badge:hover .sb-card > :nth-child(4) { transition-delay: 0.42s; } .stone-badge:hover .sb-card > :nth-child(5) { transition-delay: 0.48s; } .stone-badge:hover .sb-card > :nth-child(6) { transition-delay: 0.54s; }
+/* each line arrives with its own glass tink (stones.js plays them at the same moments) */
+.stone-badge:hover .sb-card > :nth-child(2) { transition-delay: 0.3s; } .stone-badge:hover .sb-card > :nth-child(3) { transition-delay: 0.44s; }
+.stone-badge:hover .sb-card > :nth-child(4) { transition-delay: 0.58s; } .stone-badge:hover .sb-card > :nth-child(5) { transition-delay: 0.72s; } .stone-badge:hover .sb-card > :nth-child(6) { transition-delay: 0.86s; }
 .sb-halo { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(120% 60% at 85% 0%, color-mix(in srgb, var(--sc) 22%, transparent), transparent 70%); }
 .sb-card .eyebrow { color: var(--sc); }
 .sb-card h4 { margin: 2px 0 6px; font-family: var(--serif); font-weight: 400; font-size: 20px; }

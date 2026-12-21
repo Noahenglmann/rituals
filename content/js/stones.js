@@ -205,6 +205,14 @@
         pic.classList.remove('ring'); void pic.offsetWidth; pic.classList.add('ring');
       });
       // hovering only lifts it up (CSS); it sings only when she taps it
+      // as the card's lines fade in (see .sb-card in stones.css), each one rings like glass
+      let glassT = [], lastGlass = 0;
+      badge.addEventListener('mouseenter', () => {
+        if (badge.classList.contains('waiting') || Date.now() - lastGlass < 1500) return;
+        glassT.forEach(clearTimeout);
+        glassT = [300, 440, 580, 720, 860].map((ms, i) => setTimeout(() => { lastGlass = Date.now(); Sound.glassLine(i); }, ms));
+      });
+      badge.addEventListener('mouseleave', () => { glassT.forEach(clearTimeout); glassT = []; });
     }
     // already showing this stone: leave it be, so its glow keeps breathing without a restart
     if (!hidden && badge.dataset.id === s.id && badge.dataset.pic === String(!!HAS[s.id])) return;
