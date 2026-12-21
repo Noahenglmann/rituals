@@ -494,3 +494,11 @@ body.app-still *, body.app-still *::before, body.app-still *::after { animation-
 .mini-mines i { width: 18px; height: 18px; border-radius: 4px; background: rgba(255, 255, 255, 0.06); color: #8fd0ff; font: 800 11px/18px var(--sans); text-align: center; font-style: normal; }
 .mini-mines i.q { background: linear-gradient(160deg, rgba(198, 228, 255, 0.36), rgba(111, 180, 255, 0.2)); }
 .mini-mines i.f::after { content: ''; display: block; width: 6px; height: 6px; margin: 6px auto; border-radius: 50%; background: #ffd27a; box-shadow: 0 0 8px #ffd27a; }
+/* Effects: a second column to the right of the music controls in the sound panel */
+.sp.wide { width: 590px; }
+.sp-cols { display: flex; gap: 0; align-items: stretch; }
+.sp-col { flex: 1 1 0; min-width: 0; }
+.sp-col-fx { margin-left: 16px; padding-left: 16px; border-left: 1px solid var(--line); }
+.sp-fx .sp-vol { --a: #f59fb4; --b: #ffc7a1; }
+.sp-fx .switch.on { background: linear-gradient(135deg, #f59fb4, #ffc7a1); }
+.sp-fx .sp-opt.on { color: #ffd9c8; border-color: rgba(255, 190, 170, 0.5); background: rgba(255, 180, 170, 0.13); }
