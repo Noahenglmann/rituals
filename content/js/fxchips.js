@@ -1,6 +1,6 @@
 /* Effect buttons that are also sliders. Each effect's button fills from the left with its level:
    drag along it, or swipe two fingers on the trackpad while over it, to set how much of that effect
-   plays; tap to turn it on or off. They stretch a little at the ends and spring back, and glow more
+   plays; tap to turn it on or off. A soft note climbs a pentatonic scale as the level changes. They stretch a little at the ends and spring back, and glow more
    the higher they go. Used by the sound panel and the Daily Page music menu. */
 (function () {
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -23,12 +23,12 @@
   // stretch past the ends, like a rubber band (Apple's overscroll feel)
   function stretch(b, over) {
     if (!over) { b.style.transform = ''; return; }
-    const d = Math.sign(over) * Math.min(14, Math.sqrt(Math.abs(over)) * 1.6);
-    b.style.transform = `translateX(${d.toFixed(1)}px) scaleX(${(1 + Math.abs(d) / 220).toFixed(3)})`;
+    const d = Math.sign(over) * Math.min(6, Math.sqrt(Math.abs(over)) * 1.1);
+    b.style.transform = `translateX(${d.toFixed(1)}px) scaleX(${(1 + Math.abs(d) / 300).toFixed(3)})`;
   }
   function springBack(b) {
     b.classList.add('spring'); b.style.transform = '';
-    setTimeout(() => b.classList.remove('spring'), 600);
+    setTimeout(() => b.classList.remove('spring'), 380);
   }
 
   // live(): cheap update while she drags (switch, section); done(): after she lets go
@@ -53,14 +53,17 @@
         if (!drag.moved && Math.abs(dx) < 4) return;
         if (!drag.moved) { drag.moved = true; b.classList.add('dragging'); }
         const raw = drag.v0 + dx / drag.w, v = clamp(raw);
-        stretch(b, raw > 1 ? (raw - 1) * drag.w : raw < 0 ? raw * drag.w : 0);
-        if (Math.abs(v - X.level(id)) > 0.002 || (v > 0) !== X.has(id)) { X.setLevel(id, v); paint(b, v); live && live(); }
+        const over = raw > 1 ? (raw - 1) * drag.w : raw < 0 ? raw * drag.w : 0;
+        stretch(b, over);
+        clearTimeout(drag.back);
+        if (over) drag.back = setTimeout(() => springBack(b), 120);   // don't stay stretched while she holds it at the end
+        if (Math.abs(v - X.level(id)) > 0.002 || (v > 0) !== X.has(id)) { X.setLevel(id, v); paint(b, v); live && live(); if (window.Sound && Sound.stepTone) Sound.stepTone(id, v); }
       });
       const end = () => {
         if (!drag) return;
-        const tap = !drag.moved; drag = null;
+        const tap = !drag.moved; clearTimeout(drag.back); drag = null;
         b.classList.remove('press', 'dragging');
-        if (tap) { X.toggle(id); paint(b, X.playing ? X.level(id) : 0); live && live(); }
+        if (tap) { X.toggle(id); const v = X.playing ? X.level(id) : 0; paint(b, v); live && live(); if (window.Sound && Sound.stepToggle) Sound.stepToggle(id, v > 0.001, v > 0.001 ? v : X.level(id) || 0.6); }
         springBack(b);
         done && done();
       };
@@ -68,18 +71,24 @@
       b.addEventListener('pointercancel', end);
       b.addEventListener('click', (e) => e.preventDefault());
       // two fingers on the trackpad: swipe right or up for more, left or down for less
-      let wheelT = null, over = 0;
+      // at either end it gives a little and springs straight back, and the trackpad's momentum
+      // doesn't keep it pinned there
+      let wheelT = null, backT = null, locked = false;
       b.addEventListener('wheel', (e) => {
         e.preventDefault();
         const k = e.deltaMode === 1 ? 16 : 1;
         const d = (e.deltaY - e.deltaX) * k / 260;
         const cur = X.playing ? X.level(id) : 0, raw = cur + d, v = clamp(raw);
-        if (raw > 1 || raw < 0) over = Math.max(-40, Math.min(40, over + (raw - v) * 160)); else over *= 0.5;
-        stretch(b, over);
-        if (Math.abs(v - cur) > 0.0005) { X.setLevel(id, v); paint(b, v); live && live(); }
+        if (raw > 1 || raw < 0) {
+          if (!locked) {
+            locked = true; stretch(b, raw > 1 ? 10 : -10);
+            clearTimeout(backT); backT = setTimeout(() => springBack(b), 70);
+          }
+        } else if (Math.abs(d) > 0.0005) locked = false;
+        if (Math.abs(v - cur) > 0.0005) { X.setLevel(id, v); paint(b, v); live && live(); if (window.Sound && Sound.stepTone) Sound.stepTone(id, v); }
         b.classList.add('dragging');
         clearTimeout(wheelT);
-        wheelT = setTimeout(() => { over = 0; b.classList.remove('dragging'); springBack(b); done && done(); }, 160);
+        wheelT = setTimeout(() => { locked = false; b.classList.remove('dragging'); done && done(); }, 160);
       }, { passive: false });
     });
   }

@@ -1357,7 +1357,7 @@
     box.querySelectorAll('[data-vol]').forEach((v) => v.addEventListener('input', () => (v.dataset.vol === 't' ? Tracks : Freqs).setVol(+v.value)));
     const fxBox = box.querySelector('.mx-fx');
     if (fxBox) FxChips.bind(fxBox, Fx, null, () => { Store.set('fxOn', Fx.playing); Store.set('focusMusic', Music.playing); });
-    box.querySelectorAll('[data-fxvol]').forEach((v) => v.addEventListener('input', () => Fx.setVol(+v.value)));
+    box.querySelectorAll('[data-fxvol]').forEach((v) => v.addEventListener('input', () => { Fx.setVol(+v.value); Sound.stepTone('fxAmount', +v.value); }));
   }
   document.addEventListener('click', (e) => { if (mixOpen && e.target.isConnected && !e.target.closest('#wrMusic')) { mixOpen = false; paintMusic(); } });
 
