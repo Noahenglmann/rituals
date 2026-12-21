@@ -1,4 +1,5 @@
-/* Mini Crossword: a small puzzle for every day. */
+/* Mini Crossword: a small puzzle for every day, plus 1,000 Crossword Levels from the puzzle bank (bank-cross.js)
+   that open one after another. */
 (function () {
   const { Store, Dates, esc } = B;
   const START = CROSS.START;
@@ -6,11 +7,27 @@
   const all = () => Store.get('cross', {});
   const rec = (k) => all()[k] || { fill: {}, done: false, revealed: {} };
   const saveRec = (k, r) => { const a = all(); a[k] = r; Store.set('cross', a); };
+  const LV = (window.BANK && BANK.cross && BANK.cross.levels) || [];
+  const allLv = () => Store.get('crossLv', {});
+  const recLv = (n) => allLv()[n] || { fill: {}, done: false, revealed: {} };
+  const lvOpen = (n) => n === 1 || !!recLv(n - 1).done;
 
-  let day = Dates.today(), el, P, words, cur = { r: 0, c: 0, d: 'A' }, wrong = {};
+  let day = Dates.today(), el, P, words, cur = { r: 0, c: 0, d: 'A' }, wrong = {}, mode = 'day', lv = 1;
+  // what's on the board now: a day or a level
+  const recC = () => (mode === 'day' ? rec(day) : recLv(lv));
+  const saveC = (r) => { if (mode === 'day') saveRec(day, r); else { const a = allLv(); a[lv] = r; Store.set('crossLv', a); } };
+  const side = B.side('view-crossword', { box: '#cwSide', buttons: { lv: '#cwLvBtn' }, paint(w, box) {
+    const a = allLv();
+    box.innerHTML = B.levelRows({ count: LV.length, sel: mode === 'lv' ? lv : 0, info: (n) => {
+      const r = a[n], cells = LV[n - 1].g.length + '×' + LV[n - 1].g[0].length;
+      return { open: lvOpen(n), done: !!(r && r.done), part: !!(r && !r.done && Object.keys(r.fill).length), sub: r && r.done ? `Solved · ${cells}` : undefined,
+        right: r && r.done ? `<span class="ws-n">${Object.keys(r.revealed || {}).length ? 'With help' : 'Clean'}</span>` : '' };
+    } });
+    box.querySelectorAll('[data-lv]').forEach((b) => b.addEventListener('click', () => { if (b.disabled) return; Sound.tap(); mode = 'lv'; lv = +b.dataset.lv; side.reset(); render(); }));
+  } });
 
   function setup() {
-    P = puzzleFor(day);
+    P = mode === 'day' ? puzzleFor(day) : LV[lv - 1];
     // number the words like a newspaper crossword
     const starts = {};
     P.w.forEach((w) => { starts[w.r + ',' + w.x] = true; });
@@ -29,14 +46,15 @@
   function render() {
     el = document.getElementById('view-crossword');
     setup();
-    const r = rec(day);
+    const r = recC();
     const rows = P.g.length, cols = P.g[0].length;
     el.innerHTML = `
       <div class="cw">
         <div class="game-head">
-          <div><div class="eyebrow">${esc(Dates.nice(day))}</div><h1>Mini Crossword</h1></div>
-          
+          <div><div class="eyebrow">${mode === 'day' ? esc(Dates.nice(day)) : `Level ${lv} of ${LV.length}`}</div><h1>${mode === 'day' ? 'Mini Crossword' : 'Crossword Levels'}</h1></div>
+          <div class="tools">${LV.length ? `<button class="btn ghost small" id="cwLvBtn">${I('star')} Levels</button>` : ''}</div>
         </div>
+        <div class="glass wd-side" id="cwSide"></div>
         <div class="days" id="cwDays"></div>
         <div class="cw-wrap">
           <div class="glass cw-left">
@@ -53,9 +71,9 @@
         </div>
       </div>`;
     B.dayStrip(el.querySelector('#cwDays'), {
-      start: START, selected: day,
+      start: START, selected: mode === 'day' ? day : null,
       statusOf: (k) => { const x = all()[k]; if (!x) return null; return x.done ? { mark: '✦' } : Object.keys(x.fill).length ? { mark: '•' } : null; },
-      onPick: (k) => { day = k; render(); },
+      onPick: (k) => { mode = 'day'; day = k; render(); },
     });
     el.querySelectorAll('.cw-cell:not(.block)').forEach((c) => c.addEventListener('click', () => {
       const rr = +c.dataset.r, cc = +c.dataset.c;
@@ -65,17 +83,19 @@
     }));
     el.querySelectorAll('.cw-clue').forEach((c) => c.addEventListener('click', () => {
       const w = words.find((x) => x.n === +c.dataset.n && x.d === c.dataset.d);
-      const fill = rec(day).fill;
+      const fill = recC().fill;
       const empty = w.cells.find(([a, b]) => !fill[a + ',' + b]) || w.cells[0];
       cur = { r: empty[0], c: empty[1], d: w.d }; Sound.tap(); paint();
     }));
     el.querySelector('#cwCheck').addEventListener('click', check);
+    { const b = el.querySelector('#cwLvBtn'); if (b) b.addEventListener('click', () => { Sound.tap(); side.toggle('lv'); }); }
+    side.reset();   // never left open while she plays
     el.querySelector('#cwReveal').addEventListener('click', reveal);
     paint();
   }
 
   function paint() {
-    const r = rec(day), w = curWord();
+    const r = recC(), w = curWord();
     if (w) cur.d = w.d;
     const inWord = new Set((w ? w.cells : []).map(([a, b]) => a + ',' + b));
     el.querySelectorAll('.cw-cell:not(.block)').forEach((c) => {
@@ -91,7 +111,8 @@
       c.classList.toggle('on', ww === w);
       c.classList.toggle('done', ww.cells.every(([a, b]) => r.fill[a + ',' + b]));
     });
-    el.querySelector('#cwBar').innerHTML = r.done ? '<b>✦ Solved</b><span>Beautifully done.</span>' : w ? `<b>${w.n} ${w.d === 'A' ? 'Across' : 'Down'}</b><span>${esc(w.q)}</span>` : '';
+    el.querySelector('#cwBar').innerHTML = r.done ? `<b>✦ Solved</b><span>Beautifully done.</span>${mode === 'lv' && lv < LV.length ? `<button class="btn small cw-next" id="cwNext">Level ${lv + 1} ${I('arrow-right')}</button>` : ''}` : w ? `<b>${w.n} ${w.d === 'A' ? 'Across' : 'Down'}</b><span>${esc(w.q)}</span>` : '';
+    { const nb = el.querySelector('#cwNext'); if (nb) nb.addEventListener('click', () => { Sound.tap(); mode = 'lv'; lv = Math.min(LV.length, lv + 1); render(); }); }
   }
 
   function move(dr, dc) {
@@ -105,7 +126,7 @@
   function advance() {
     const w = curWord(); if (!w) return;
     const i = w.cells.findIndex(([a, b]) => a === cur.r && b === cur.c);
-    const fill = rec(day).fill;
+    const fill = recC().fill;
     for (let j = i + 1; j < w.cells.length; j++) if (!fill[w.cells[j].join(',')]) { [cur.r, cur.c] = w.cells[j]; return; }
     if (i + 1 < w.cells.length) { [cur.r, cur.c] = w.cells[i + 1]; return; }
     // jump to the next unfinished word
@@ -118,30 +139,30 @@
     }
   }
   function type(ch) {
-    const r = rec(day); if (r.done) return;
+    const r = recC(); if (r.done) return;
     const k = cur.r + ',' + cur.c;
     r.fill[k] = ch; delete wrong[k];
-    saveRec(day, r); Sound.key();
+    saveC(r); Sound.key();
     advance(); paint(); checkDone();
   }
   function back() {
-    const r = rec(day); if (r.done) return;
+    const r = recC(); if (r.done) return;
     const k = cur.r + ',' + cur.c;
     if (r.fill[k]) { delete r.fill[k]; }
     else {
       const w = curWord(); const i = w.cells.findIndex(([a, b]) => a === cur.r && b === cur.c);
       if (i > 0) { [cur.r, cur.c] = w.cells[i - 1]; delete r.fill[cur.r + ',' + cur.c]; }
     }
-    saveRec(day, r); Sound.key(); paint();
+    saveC(r); Sound.key(); paint();
   }
   function checkDone() {
-    const r = rec(day);
+    const r = recC();
     let full = true, right = true;
     for (let i = 0; i < P.g.length; i++) for (let j = 0; j < P.g[0].length; j++) if (isLetter(i, j)) {
       const f = r.fill[i + ',' + j]; if (!f) full = false; else if (f !== P.g[i][j]) right = false;
     }
     if (full && right) {
-      r.done = true; r.doneOn = Dates.today(); saveRec(day, r);
+      r.done = true; r.doneOn = Dates.today(); saveC(r);
       el.querySelector('#cwGrid').classList.add('solved');
       el.querySelectorAll('.cw-cell:not(.block)').forEach((c, i) => (c.style.animationDelay = i * 0.025 + 's'));
       paint(); Sound.sparkle(); B.burstAt(el.querySelector('#cwGrid'), 30, 200);
@@ -149,15 +170,15 @@
     } else if (full) B.toast('Almost! Something isn’t quite right. Try Check.', 2600);
   }
   function check() {
-    const r = rec(day); let n = 0;
+    const r = recC(); let n = 0;
     for (const [k, v] of Object.entries(r.fill)) { const [i, j] = k.split(',').map(Number); if (P.g[i][j] !== v) { wrong[k] = true; n++; } }
     paint(); B.toast(n ? `${n} letter${n > 1 ? 's' : ''} to fix` : 'Everything so far is right ✦'); if (n) Sound.soft(); else Sound.chime(2);
   }
   function reveal() {
-    const r = rec(day); if (r.done) return;
+    const r = recC(); if (r.done) return;
     const k = cur.r + ',' + cur.c;
     r.fill[k] = P.g[cur.r][cur.c]; r.revealed[k] = true; delete wrong[k];
-    saveRec(day, r); Sound.flip(1); advance(); paint(); checkDone();
+    saveC(r); Sound.flip(1); advance(); paint(); checkDone();
   }
   function help() {
     B.modal(`<div class="big-ico">✚</div><h2>Mini Crossword</h2>

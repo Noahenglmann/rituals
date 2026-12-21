@@ -175,3 +175,42 @@ B.monthPick = function (el, { start, selected, statusOf, onPick }) {
   }
   paint(0);
 };
+
+/* The list down the left side that the puzzle games share (Levels, and a Calendar where a game has one).
+   B.side(view, { box, buttons: { lv: '#cwLvBtn' }, paint(which, box) }) -> { set(which), get() }.
+   A click outside the list, or Escape, closes it; it is never left open while she plays. */
+B.side = function (viewId, { box, buttons, paint }) {
+  let which = null;
+  const root = () => document.getElementById(viewId);
+  const ids = Object.values(buttons).concat(box).join(', ');
+  function set(w) {
+    which = w;
+    const el = root(); if (!el) return;
+    for (const [k, sel] of Object.entries(buttons)) { const b = el.querySelector(sel); if (b) b.classList.toggle('on', which === k); }
+    const bx = el.querySelector(box); if (!bx) return;
+    if (which) {
+      paint(which, bx);
+      const s = bx.querySelector('.ws-row.sel') || bx.querySelector('.ws-row:not(.won):not(.lost):not(.locked)');
+      if (s) requestAnimationFrame(() => { const l = bx.querySelector('.ws-list'); if (l) l.scrollTop = s.offsetTop - l.clientHeight / 2 + s.offsetHeight / 2; });
+    }
+    bx.classList.toggle('open', !!which);
+  }
+  document.addEventListener('pointerdown', (e) => { if (which && !e.target.closest(ids)) set(null); }, true);
+  document.addEventListener('keydown', (e) => { if (which && e.key === 'Escape') { e.stopPropagation(); set(null); } }, true);
+  return { set, get: () => which, toggle(w) { set(which === w ? null : w); }, reset() { which = null; } };
+};
+/* Rows for a list of levels that open one after another.
+   info(n) -> { open, done, won, part, right } ; right is the html on the right of a finished or started row */
+B.levelRows = function ({ count, info, sel, title = 'Levels', solvedWord = 'solved' }) {
+  let solved = 0, next = 0;
+  const rows = [];
+  for (let n = 1; n <= count; n++) {
+    const x = info(n);
+    if (x.done && x.won !== false) solved++;
+    if (!next && x.open && !x.done) next = n;
+    const sub = x.done ? (x.won === false ? 'Finished' : 'Solved') : x.part ? 'Started' : x.open ? (n === next ? 'Up next' : 'Open') : 'Locked';
+    rows.push(`<button class="ws-row ${n === sel ? 'sel' : ''} ${x.open ? '' : 'locked'} ${x.done ? (x.won === false ? 'lost' : 'won') : ''}" data-lv="${n}" ${x.open ? '' : 'disabled'}>
+      <span class="ws-t"><b>Level ${n}</b><span>${x.sub || sub}</span></span><span class="ws-r">${x.right || ''}</span></button>`);
+  }
+  return `<div class="ws-head"><div class="eyebrow">${solved} of ${count} ${solvedWord}</div><h3>${title}</h3></div><div class="ws-list">${rows.join('')}</div>`;
+};

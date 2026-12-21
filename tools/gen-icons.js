@@ -1,7 +1,7 @@
 // Builds content/js/icons.js from lucide-static (ISC license). Run: node tools/gen-icons.js <lucide-static/icons dir>
 const fs = require('fs'), path = require('path');
 const dir = process.argv[2];
-const names = 'sparkle sparkles moon sun star spade heart diamond club grid-3x3 hexagon pen-line music volume-2 volume-x settings lock delete corner-down-left hand repeat arrow-left-right refresh-cw x check arrow-right waves circle telescope eclipse circle-dot wand-sparkles landmark infinity hand-heart flower-2 leaf sprout cloud moon-star orbit party-popper coins shield maximize-2 minimize-2 shuffle flame timer pause play square'.split(' ');
+const names = 'sparkle sparkles moon sun star spade heart diamond club grid-3x3 hexagon pen-line music volume-2 volume-x settings lock delete corner-down-left hand repeat arrow-left-right refresh-cw x check arrow-right waves circle telescope eclipse circle-dot wand-sparkles landmark infinity hand-heart flower-2 leaf sprout cloud moon-star orbit party-popper coins shield maximize-2 minimize-2 shuffle flame timer pause play square hash bomb flag eraser'.split(' ');
 const out = {};
 for (const n of names) {
   const s = fs.readFileSync(path.join(dir, n + '.svg'), 'utf8');
@@ -20,7 +20,7 @@ const js = `/* Icons from Lucide (lucide.dev), ISC License, Copyright (c) Lucide
   // so nothing ever falls back to a system emoji.
   const GLYPHS = {
     '✦': 'sparkle', '✧': 'sparkles', '✶': 'sparkles', '★': 'star', '☾': 'moon', '☀': 'sun', '☼': 'sun',
-    '♠': 'spade', '♥': 'heart', '♦': 'diamond', '♣': 'club', '♡': 'heart', '✚': 'grid-3x3', '⬡': 'hexagon',
+    '♠': 'spade', '♥': 'heart', '♦': 'diamond', '♣': 'club', '♡': 'heart', '✚': 'grid-3x3', '⬡': 'hexagon', '⊞': 'hash', '✸': 'bomb', '⚑': 'flag',
     '✎': 'pen-line', '♪': 'music', '⚙': 'settings', '🔒': 'lock', '⌫': 'delete', '⏎': 'corner-down-left',
     '✋': 'hand', '⟲': 'repeat', '⇄': 'arrow-left-right', '↻': 'refresh-cw', '✕': 'x', '✓': 'check',
     '≈': 'waves', '○': 'circle', '⌂': 'telescope', '◐': 'eclipse', '◉': 'circle-dot', '☄': 'wand-sparkles',

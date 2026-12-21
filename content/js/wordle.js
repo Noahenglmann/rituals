@@ -12,9 +12,12 @@
   const rec = (k) => all()[k] || { guesses: [], done: false, won: false };
   const saveRec = (k, r) => { const a = all(); a[k] = r; Store.set('wordle', a); };
   // the levels: their own words and their own records
-  const LV = []; for (let i = 0; i < (window.WORD_LEVELS || '').length; i += 5) LV.push(WORD_LEVELS.slice(i, i + 5));
+  // (from the shared puzzle bank, bank-word.js; the old in-app list kept its records under another key)
+  const BW = (window.BANK && BANK.word) || { levels: '', allowed: '' };
+  const LV = []; for (let i = 0; i < BW.levels.length; i += 5) LV.push(BW.levels.slice(i, i + 5));
   LV.forEach((w) => VALID.add(w));
-  const allLv = () => Store.get('wordleLv', {});
+  for (let i = 0; i < BW.allowed.length; i += 5) VALID.add(BW.allowed.slice(i, i + 5));
+  const allLv = () => Store.get('wordLv', {});
   const recLv = (n) => allLv()[n] || { guesses: [], done: false, won: false };
   const lvOpen = (n) => n === 1 || !!recLv(n - 1).done;   // each level opens once the one before is finished
   const nextLv = () => { const a = allLv(); let n = 1; while (n < LV.length && a[n] && a[n].done) n++; return n; };
@@ -30,7 +33,7 @@
   let day = Dates.today(), cur = '', busy = false, el, mode = 'day', lv = 1, side = null;
   // what's on the board now: a day or a level
   const recCur = () => (mode === 'day' ? rec(day) : recLv(lv));
-  const saveCur = (r) => { if (mode === 'day') saveRec(day, r); else { const a = allLv(); a[lv] = r; Store.set('wordleLv', a); } };
+  const saveCur = (r) => { if (mode === 'day') saveRec(day, r); else { const a = allLv(); a[lv] = r; Store.set('wordLv', a); } };
   const ans = () => (mode === 'day' ? answerFor(day) : LV[lv - 1]);
   // the list down the left side ('cal' or 'lv'); a click outside it or Escape closes it
   function setSide(which) {

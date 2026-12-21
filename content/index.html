@@ -32,6 +32,8 @@
     <button data-view="wordle"><span class="ico">✦</span><span>Word</span></button>
     <button data-view="crossword"><span class="ico">✚</span><span>Crossword</span></button>
     <button data-view="hive"><span class="ico">⬡</span><span>Honeycomb</span></button>
+    <button data-view="sudoku"><span class="ico">⊞</span><span>Sudoku</span></button>
+    <button data-view="mines"><span class="ico">✸</span><span>Minesweeper</span></button>
     <button data-view="cribbage"><span class="ico">⚲</span><span>Cribbage</span></button>
     <button data-view="blackjack"><span class="ico">♠</span><span>Blackjack</span></button>
     <button data-view="sets"><span class="ico">✶</span><span>Constellations</span></button>
@@ -46,6 +48,8 @@
     <section class="view" id="view-wordle"></section>
     <section class="view" id="view-crossword"></section>
     <section class="view" id="view-hive"></section>
+    <section class="view" id="view-sudoku"></section>
+    <section class="view" id="view-mines"></section>
     <section class="view" id="view-cribbage"></section>
     <section class="view" id="view-blackjack"></section>
     <section class="view" id="view-sets"></section>
@@ -57,7 +61,11 @@
   <div class="modal-back" id="modalBack"><div class="modal" id="modal"></div></div>
 
   <script src="js/words.js"></script>
-  <script src="js/levels.js"></script>
+  <script src="js/bank-word.js"></script>
+  <script src="js/bank-cross.js"></script>
+  <script src="js/bank-hive.js"></script>
+  <script src="js/bank-sudoku.js"></script>
+  <script src="js/bank-mines.js"></script>
   <script src="js/prompts.js"></script>
   <script src="js/stone-prompts.js"></script>
   <script src="music/tracks.js"></script>
@@ -82,6 +90,8 @@
   <script src="js/sets.js"></script>
   <script src="js/crossword.js"></script>
   <script src="js/hive.js"></script>
+  <script src="js/sudoku.js"></script>
+  <script src="js/mines.js"></script>
   <script src="js/burn-gl.js"></script>
   <script src="js/lighter.js"></script>
   <script src="js/writing.js"></script>

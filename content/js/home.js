@@ -21,6 +21,8 @@
     { id: 'wordle', title: 'Daily Word', glyph: '✦', sub: 'Six tries to find the day’s five-letter word.', orb: 'radial-gradient(circle at 35% 35%, #c6fbe4, #3fc7a0 45%, transparent 70%)' },
     { id: 'crossword', title: 'Mini Crossword', glyph: '✚', sub: 'A small, cozy crossword for every day.', orb: 'radial-gradient(circle at 35% 35%, #d6ecff, #4f8fff 45%, transparent 70%)' },
     { id: 'hive', title: 'Honeycomb', glyph: '⬡', sub: 'Seven letters. How many words can you find?', orb: 'radial-gradient(circle at 35% 35%, #e7ffd6, #6fd08a 45%, transparent 70%)' },
+    { id: 'sudoku', title: 'Sudoku', glyph: '⊞', sub: 'A calm grid of nine, gentle on Monday, tricky by Sunday.', orb: 'radial-gradient(circle at 35% 35%, #fff1d6, #e8b25a 45%, transparent 70%)' },
+    { id: 'mines', title: 'Minesweeper', glyph: '✸', sub: 'Clear the board by logic alone. No guessing, ever.', orb: 'radial-gradient(circle at 35% 35%, #ffe0ea, #e0708f 45%, transparent 70%)' },
     { id: 'cribbage', title: 'Cribbage', glyph: '⚲', sub: 'A relaxing game against the Moon, to 121.', orb: 'radial-gradient(circle at 35% 35%, #e6f3ff, #6aa6d8 40%, transparent 70%)' },
     { id: 'blackjack', title: 'Blackjack', glyph: '♠', sub: 'A calm table, and a coach to teach you counting.', orb: 'radial-gradient(circle at 35% 35%, #dff7ff, #3aa0c8 45%, transparent 70%)' },
     { id: 'sets', title: 'Constellations', glyph: '✶', sub: 'Collect three star sets before the computers do.', orb: 'radial-gradient(circle at 35% 35%, #e3ffef, #2fae86 45%, transparent 70%)' },
@@ -39,6 +41,8 @@
       return `<div class="mg">${Array.from({ length: 25 }, (_, i) => `<i class="${black.includes(i) ? 'b' : ''}">${[0, 1, 2, 3].includes(i) ? '<b></b>' : ''}</i>`).join('')}</div>`;
     }
     if (id === 'hive') return `<div class="mh">${[0, 1, 2, 3, 4, 5, 6].map((n) => `<i class="h${n}"></i>`).join('')}</div>`;
+    if (id === 'sudoku') return `<div class="msd">${'5.3.7.6..1.9.8.2..'.slice(0, 9).split('').map((c, i) => `<i class="${i === 4 ? 'on' : ''}">${c === '.' ? '' : c}</i>`).join('')}</div>`;
+    if (id === 'mines') return `<div class="mms">${['', '', '1', 'q', '', '1', '2', 'f', '1', '2', 'q', 'q'].map((c) => `<i class="${c === 'q' ? 'q' : c === 'f' ? 'q f' : ''}">${c === 'q' || c === 'f' ? '' : c}</i>`).join('')}</div>`;
     if (id === 'cribbage') {
       const row = (cls, peg) => `<div class="mb-row">${Array.from({ length: 10 }, (_, i) => `<i class="${i === peg ? 'peg ' + cls : ''}"></i>`).join('')}</div>`;
       return `<div class="mb">${row('me', 6)}${row('ai', 3)}</div>`;
