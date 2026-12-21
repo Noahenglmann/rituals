@@ -15,7 +15,17 @@
       <span class="br-mini-orb"><span></span></span><span class="br-mini-t">Breathe</span></button>`;
   }
 
-  let view = null, timer = 0, n = 0, breaths = 0;
+  let view = null, timer = 0, n = 0, breaths = 0, rhythm = 'calm', began = 0;
+
+  // each sitting goes in her calendar: Store 'breaths'[day] = [{ r: rhythm, s: seconds, b: breaths, at: 'HH:MM' }]
+  function keep() {
+    if (!began || breaths < 2) { began = 0; return; }
+    const s = Math.round((Date.now() - began) / 1000), d = B.Dates.today(), all = Store.get('breaths', {});
+    const at = new Date(began), hm = `${String(at.getHours()).padStart(2, '0')}:${String(at.getMinutes()).padStart(2, '0')}`;
+    (all[d] = all[d] || []).push({ r: rhythm, s, b: breaths, at: hm });
+    Store.set('breaths', all); began = 0;
+    B.played('breathe');
+  }
 
   function open() {
     if (view) return;
@@ -48,7 +58,7 @@
   }
 
   function restart(rk, delay = 500) {
-    clearTimeout(timer); n = 0; breaths = 0;
+    clearTimeout(timer); keep(); n = 0; breaths = 0; rhythm = rk;
     const orb = view.querySelector('#brOrb'), ring = view.querySelector('.br-ring'), say = view.querySelector('#brSay'), count = view.querySelector('#brCount');
     const steps = RHYTHMS[rk].steps;
     say.textContent = 'Settle in'; count.innerHTML = '&nbsp;';
@@ -56,6 +66,7 @@
     const step = () => {
       if (!view) return;
       const [words, scale, s] = steps[n % steps.length];
+      if (!began) began = Date.now();
       if (n % steps.length === 0) { breaths++; count.textContent = breaths === 1 ? 'First breath' : `${breaths} breaths`; Sound.bowl && Sound.bowl(196); }
       say.classList.remove('in'); void say.offsetWidth; say.textContent = words; say.classList.add('in');
       say.style.setProperty('--s', s + 's');
@@ -97,7 +108,7 @@
 
   function close() {
     if (!view) return;
-    clearTimeout(timer);
+    clearTimeout(timer); keep();
     const v = view; view = null;
     document.removeEventListener('keydown', onKey, true);
     document.removeEventListener('sound:change', paintMusic);
@@ -106,5 +117,5 @@
     setTimeout(() => v.remove(), 600);
   }
 
-  window.Breath = { mini, open, close, get open_() { return !!view; } };
+  window.Breath = { mini, open, close, RHYTHMS, get open_() { return !!view; } };
 })();
