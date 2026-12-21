@@ -49,7 +49,7 @@
   document.addEventListener('played', () => B.paintDone());
   B.applyNav();
   const sb = document.getElementById('settingsBtn');
-  sb.addEventListener('click', () => { Sound.tap(); go(current === 'settings' ? 'home' : 'settings'); });
+  sb.addEventListener('click', () => { Sound.nav('settings'); go(current === 'settings' ? 'home' : 'settings'); });
   window.addEventListener('resize', placeGlow);
 
   document.addEventListener('keydown', (e) => {
