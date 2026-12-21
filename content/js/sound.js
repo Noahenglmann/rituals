@@ -34,7 +34,7 @@
   }
   // Recorded sounds: content/sounds/<name>.mp3. Each one that exists replaces the built-in synth version.
   const BUF = {};
-  const FILES = ['ui-tap', 'nav-wordle', 'nav-blackjack', 'nav-cribbage', 'nav-music', 'nav-settings', 'stone-text-1', 'stone-text-2', 'stone-text-3', 'stone-text-4', 'stone-text-5', 'ui-soft', 'chime', 'sparkle', 'win', 'singing-bowl', 'key-1', 'key-2', 'key-3', 'key-4', 'key-5', 'pen-stroke', 'card-deal', 'card-flip', 'chip', 'peg',
+  const FILES = ['ui-tap', 'nav-wordle', 'nav-blackjack', 'nav-cribbage', 'nav-music', 'nav-music-close', 'nav-settings', 'stone-text-1', 'stone-text-2', 'stone-text-3', 'stone-text-4', 'stone-text-5', 'ui-soft', 'chime', 'sparkle', 'win', 'singing-bowl', 'key-1', 'key-2', 'key-3', 'key-4', 'key-5', 'pen-stroke', 'card-deal', 'card-flip', 'chip', 'peg',
     'burn', 'stone-hold', 'lighter-open', 'lighter-light', 'lighter-close', 'lighter-flick2', 'lighter-flick4', 'lighter-flick5', 'paper-magic', 'paper-rustle', 'moon-open',
     'stone-clear-quartz', 'stone-rose-quartz', 'stone-amethyst', 'stone-citrine', 'stone-black-tourmaline', 'stone-green-aventurine',
     'stone-tigers-eye', 'stone-carnelian', 'stone-lapis-lazuli', 'stone-moonstone', 'stone-smoky-quartz', 'stone-hematite', 'stone-selenite',
@@ -66,7 +66,7 @@
     setVol(v) { vol = v; B.Store.set('soundVol', v); if (master) master.gain.value = 0.7 * v; },
     tap() { if (sample('ui-tap')) return; noise({ dur: 0.04, vol: 0.12, freq: 3200, q: 0.8 }); },
     // opening a game has its own sound: a card laid on the table, a peg pressed into the board.
-    // The sound panel opens with a little kalimba arpeggio; settings has a soft switch (Kenney Interface Sounds, CC0).
+    // The sound panel has a kalimba arpeggio (see panel()); settings has a soft switch (Kenney Interface Sounds, CC0).
     nav(view) {
       const f = { wordle: 'nav-wordle', blackjack: 'nav-blackjack', cribbage: 'nav-cribbage', music: 'nav-music', settings: 'nav-settings' }[view];
       if (view === 'writing') return;
@@ -82,6 +82,8 @@
     },
     // the stone's card fading in, line by line: soft rising glass tinks (Kenney Interface Sounds, CC0)
     glassLine(i) { sample('stone-text-' + (1 + (i % 5)), { vol: 0.55 }); },
+    // the sound panel: the kalimba arpeggio, a fourth higher as it opens and at home pitch as it closes
+    panel(open) { if (sample(open ? 'nav-music' : 'nav-music-close')) return; this.tap(); },
     // opening Daily Writing: a pen moving across paper
     pen() { sample('pen-stroke', { vol: 0.8 }); },
     card() { if (sample('card-deal')) return; noise({ dur: 0.07, vol: 0.16, freq: 1800, q: 0.6 }); tone(180, { dur: 0.08, vol: 0.05 }); },
