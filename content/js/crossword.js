@@ -16,7 +16,12 @@
   // what's on the board now: a day or a level
   const recC = () => (mode === 'day' ? rec(day) : recLv(lv));
   const saveC = (r) => { if (mode === 'day') saveRec(day, r); else { const a = allLv(); a[lv] = r; Store.set('crossLv', a); } };
-  const side = B.side('view-crossword', { box: '#cwSide', buttons: { lv: '#cwLvBtn' }, paint(w, box) {
+  const side = B.side('view-crossword', { box: '#cwSide', buttons: { cal: '#cwCalBtn', lv: '#cwLvBtn' }, paint(w, box) {
+    if (w === 'cal') {
+      box.innerHTML = B.calRows({ start: START, sel: mode === 'day' ? day : null, info: (k) => { const x = all()[k]; return x && (x.done || Object.keys(x.fill).length) ? { done: x.done, part: !x.done, right: x.done ? `<span class="ws-n">${Object.keys(x.revealed || {}).length ? 'With help' : 'Solved'}</span>` : '<span class="ws-n part">Started</span>' } : null; } });
+      box.querySelectorAll('[data-day]').forEach((b) => b.addEventListener('click', () => { Sound.tap(); mode = 'day'; day = b.dataset.day; side.reset(); render(); }));
+      return;
+    }
     const a = allLv();
     box.innerHTML = B.levelRows({ count: LV.length, sel: mode === 'lv' ? lv : 0, info: (n) => {
       const r = a[n], cells = LV[n - 1].g.length + '×' + LV[n - 1].g[0].length;
@@ -52,10 +57,9 @@
       <div class="cw">
         <div class="game-head">
           <div><div class="eyebrow">${mode === 'day' ? esc(Dates.nice(day)) : `Level ${lv} of ${LV.length}`}</div><h1>${mode === 'day' ? 'Mini Crossword' : 'Crossword Levels'}</h1></div>
-          <div class="tools">${LV.length ? `<button class="btn ghost small" id="cwLvBtn">${I('star')} Levels</button>` : ''}</div>
+          <div class="tools"><button class="btn ghost small" id="cwCalBtn">${I('calendar')} Calendar</button>${LV.length ? `<button class="btn ghost small" id="cwLvBtn">${I('star')} Levels</button>` : ''}</div>
         </div>
         <div class="glass wd-side" id="cwSide"></div>
-        <div class="days" id="cwDays"></div>
         <div class="cw-wrap">
           <div class="glass cw-left">
             <div class="cw-clue-bar" id="cwBar"></div>
@@ -70,11 +74,6 @@
           </div>
         </div>
       </div>`;
-    B.dayStrip(el.querySelector('#cwDays'), {
-      start: START, selected: mode === 'day' ? day : null,
-      statusOf: (k) => { const x = all()[k]; if (!x) return null; return x.done ? { mark: '✦' } : Object.keys(x.fill).length ? { mark: '•' } : null; },
-      onPick: (k) => { mode = 'day'; day = k; render(); },
-    });
     el.querySelectorAll('.cw-cell:not(.block)').forEach((c) => c.addEventListener('click', () => {
       const rr = +c.dataset.r, cc = +c.dataset.c;
       if (rr === cur.r && cc === cur.c) cur.d = cur.d === 'A' ? 'D' : 'A';
@@ -89,6 +88,7 @@
     }));
     el.querySelector('#cwCheck').addEventListener('click', check);
     { const b = el.querySelector('#cwLvBtn'); if (b) b.addEventListener('click', () => { Sound.tap(); side.toggle('lv'); }); }
+    el.querySelector('#cwCalBtn').addEventListener('click', () => { Sound.tap(); side.toggle('cal'); });
     side.reset();   // never left open while she plays
     el.querySelector('#cwReveal').addEventListener('click', reveal);
     paint();

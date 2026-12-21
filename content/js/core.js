@@ -214,3 +214,15 @@ B.levelRows = function ({ count, info, sel, title = 'Levels', solvedWord = 'solv
   }
   return `<div class="ws-head"><div class="eyebrow">${solved} of ${count} ${solvedWord}</div><h3>${title}</h3></div><div class="ws-list">${rows.join('')}</div>`;
 };
+/* Rows for a Calendar side list, newest day first, the way Daily Word shows it.
+   info(k) -> { done, won, part, sub, right } for each day she can play */
+B.calRows = function ({ start, sel, info }) {
+  const { Dates, esc } = B;
+  const rows = [];
+  for (let k = Dates.today(); Dates.diff(k, start) >= 0; k = Dates.add(k, -1)) {
+    const x = info(k) || {}, n = Dates.diff(k, start) + 1;
+    rows.push(`<button class="ws-row ${k === sel ? 'sel' : ''} ${x.done ? (x.won === false ? 'lost' : 'won') : ''}" data-day="${k}">
+      <span class="ws-t"><b>${k === Dates.today() ? 'Today' : esc(Dates.nice(k, { weekday: 'short', month: 'short', day: 'numeric' }))}</b><span>${x.sub || `No. ${n}`}</span></span><span class="ws-r">${x.right || ''}</span></button>`);
+  }
+  return `<div class="ws-head"><div class="eyebrow">Every day so far</div><h3>Calendar</h3></div><div class="ws-list">${rows.join('')}</div>`;
+};

@@ -38,7 +38,12 @@
     r.open = [...open];
   }
 
-  const side = B.side('view-mines', { box: '#msSide', buttons: { lv: '#msLvBtn' }, paint(w, box) {
+  const side = B.side('view-mines', { box: '#msSide', buttons: { cal: '#msCalBtn', lv: '#msLvBtn' }, paint(w, box) {
+    if (w === 'cal') {
+      box.innerHTML = B.calRows({ start: START, sel: mode === 'day' ? day : null, info: (k) => { const x = all()[k]; if (!x || (!x.done && x.open.length <= 1 && (x.tries || 1) === 1)) return null; return { done: x.won, right: x.won ? `<span class="ws-n">${x.tries === 1 ? 'First try' : `${x.tries} tries`}</span>` : '<span class="ws-n part">Started</span>' }; } });
+      box.querySelectorAll('[data-day]').forEach((b) => b.addEventListener('click', () => { Sound.tap(); mode = 'day'; day = b.dataset.day; side.reset(); render(); }));
+      return;
+    }
     const a = allLv();
     box.innerHTML = B.levelRows({ count: LV.length, sel: mode === 'lv' ? lv : 0, solvedWord: 'cleared', info: (n) => {
       const r = a[n], p = LV[n - 1], size = `${p[0]}×${p[1]} · ${p[4].length} mines`;
@@ -61,10 +66,9 @@
       <div class="ms">
         <div class="game-head">
           <div><div class="eyebrow">${mode === 'day' ? esc(Dates.nice(day)) : `Level ${lv} of ${LV.length}`} · ${B0.rows}×${B0.cols}</div><h1>${mode === 'day' ? 'Minesweeper' : 'Minesweeper Levels'}</h1></div>
-          <div class="tools">${LV.length ? `<button class="btn ghost small" id="msLvBtn">${I('star')} Levels</button>` : ''}<button class="btn ghost small" id="msHelp">How to play</button></div>
+          <div class="tools"><button class="btn ghost small" id="msCalBtn">${I('calendar')} Calendar</button>${LV.length ? `<button class="btn ghost small" id="msLvBtn">${I('star')} Levels</button>` : ''}<button class="btn ghost small" id="msHelp">How to play</button></div>
         </div>
         <div class="glass wd-side" id="msSide"></div>
-        <div class="days" id="msDays"></div>
         <div class="ms-wrap">
           <div class="glass ms-play">
             <div class="ms-bar" id="msBar"></div>
@@ -76,11 +80,6 @@
           </div>
         </div>
       </div>`;
-    B.dayStrip(el.querySelector('#msDays'), {
-      start: START, selected: mode === 'day' ? day : null,
-      statusOf: (k) => { const x = all()[k]; if (!x) return null; return x.won ? { mark: '✦' } : x.open.length > 1 ? { mark: '•' } : null; },
-      onPick: (k) => { mode = 'day'; day = k; render(); },
-    });
     const grid = el.querySelector('#msGrid');
     grid.addEventListener('contextmenu', (e) => { e.preventDefault(); const c = e.target.closest('.ms-c'); if (c) flag(+c.dataset.i); });
     grid.addEventListener('click', (e) => { const c = e.target.closest('.ms-c'); if (!c) return; const i = +c.dataset.i; if (flagMode || e.ctrlKey || e.altKey) flag(i); else dig(i); });
@@ -88,6 +87,7 @@
     el.querySelector('#msAgain').addEventListener('click', again);
     el.querySelector('#msHelp').addEventListener('click', help);
     { const b = el.querySelector('#msLvBtn'); if (b) b.addEventListener('click', () => { Sound.tap(); side.toggle('lv'); }); }
+    el.querySelector('#msCalBtn').addEventListener('click', () => { Sound.tap(); side.toggle('cal'); });
     side.reset();   // never left open while she plays
     paint();
   }

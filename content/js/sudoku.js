@@ -25,7 +25,12 @@
     return out; };
   const PEERS = Array.from({ length: 81 }, (_, i) => peers(i));
 
-  const side = B.side('view-sudoku', { box: '#sdSide', buttons: { lv: '#sdLvBtn' }, paint(w, box) {
+  const side = B.side('view-sudoku', { box: '#sdSide', buttons: { cal: '#sdCalBtn', lv: '#sdLvBtn' }, paint(w, box) {
+    if (w === 'cal') {
+      box.innerHTML = B.calRows({ start: START, sel: mode === 'day' ? day : null, info: (k) => { const x = all()[k], p = dailyFor(k), d = p ? NAME[p[2]] : ''; return x && (x.done || /\d/.test(x.v)) ? { done: x.done, sub: d, right: x.done ? `<span class="ws-n">${x.helped ? 'With hints' : 'Solved'}</span>` : '<span class="ws-n part">Started</span>' } : { sub: d }; } });
+      box.querySelectorAll('[data-day]').forEach((b) => b.addEventListener('click', () => { Sound.tap(); mode = 'day'; day = b.dataset.day; sel = -1; side.reset(); render(); }));
+      return;
+    }
     const a = allLv();
     box.innerHTML = B.levelRows({ count: LV.length, sel: mode === 'lv' ? lv : 0, info: (n) => {
       const r = a[n], d = NAME[LV[n - 1][2]] || '';
@@ -47,10 +52,9 @@
       <div class="sd">
         <div class="game-head">
           <div><div class="eyebrow">${eyebrow}</div><h1>${mode === 'day' ? 'Sudoku' : 'Sudoku Levels'}</h1></div>
-          <div class="tools">${LV.length ? `<button class="btn ghost small" id="sdLvBtn">${I('star')} Levels</button>` : ''}<button class="btn ghost small" id="sdHelp">How to play</button></div>
+          <div class="tools"><button class="btn ghost small" id="sdCalBtn">${I('calendar')} Calendar</button>${LV.length ? `<button class="btn ghost small" id="sdLvBtn">${I('star')} Levels</button>` : ''}<button class="btn ghost small" id="sdHelp">How to play</button></div>
         </div>
         <div class="glass wd-side" id="sdSide"></div>
-        <div class="days" id="sdDays"></div>
         <div class="sd-wrap">
           <div class="glass sd-play">
             <div class="sd-grid ${r.done ? 'solved' : ''}" id="sdGrid">${Array.from({ length: 81 }, (_, i) => `<div class="sd-cell ${given(i) ? 'given' : ''}" data-i="${i}"></div>`).join('')}</div>
@@ -67,11 +71,6 @@
           </div>
         </div>
       </div>`;
-    B.dayStrip(el.querySelector('#sdDays'), {
-      start: START, selected: mode === 'day' ? day : null,
-      statusOf: (k) => { const x = all()[k]; if (!x) return null; return x.done ? { mark: '✦' } : /\d/.test(x.v) ? { mark: '•' } : null; },
-      onPick: (k) => { mode = 'day'; day = k; sel = -1; render(); },
-    });
     el.querySelectorAll('.sd-cell').forEach((c) => c.addEventListener('pointerdown', () => { sel = +c.dataset.i; Sound.tap(); paint(); }));
     el.querySelectorAll('.sd-k').forEach((b) => b.addEventListener('click', () => put(b.dataset.d)));
     el.querySelector('#sdNotes').addEventListener('click', toggleNotes);
@@ -80,6 +79,7 @@
     el.querySelector('#sdHint').addEventListener('click', hint);
     el.querySelector('#sdHelp').addEventListener('click', help);
     { const b = el.querySelector('#sdLvBtn'); if (b) b.addEventListener('click', () => { Sound.tap(); side.toggle('lv'); }); }
+    el.querySelector('#sdCalBtn').addEventListener('click', () => { Sound.tap(); side.toggle('cal'); });
     side.reset();   // never left open while she plays
     paint();
   }

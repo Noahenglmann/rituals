@@ -19,7 +19,12 @@
   const rankIn = (p, r) => { const save = P; P = p; const rk = rankOf(score(r)); P = save; return rk; };
   const lvDone = (n) => { const r = allLv()[n]; return !!(r && r.found.length && rankIn(LV[n - 1], r).i >= OPENS); };
   const lvOpen = (n) => n === 1 || lvDone(n - 1);
-  const side = B.side('view-hive', { box: '#hvSide2', buttons: { lv: '#hvLvBtn' }, paint(w, box) {
+  const side = B.side('view-hive', { box: '#hvSide2', buttons: { cal: '#hvCalBtn', lv: '#hvLvBtn' }, paint(w, box) {
+    if (w === 'cal') {
+      box.innerHTML = B.calRows({ start: START, sel: mode === 'day' ? day : null, info: (k) => { const x = all()[k]; if (!x || !x.found.length) return null; const rk = rankIn(puzzleFor(k), x); return { done: rk.i >= 5, right: `<span class="ws-n ${rk.i >= 5 ? '' : 'part'}">${rk.name}</span>`, sub: `${x.found.length} word${x.found.length === 1 ? '' : 's'}` }; } });
+      box.querySelectorAll('[data-day]').forEach((b) => b.addEventListener('click', () => { Sound.tap(); mode = 'day'; day = b.dataset.day; side.reset(); render(); }));
+      return;
+    }
     const a = allLv();
     box.innerHTML = B.levelRows({ count: LV.length, sel: mode === 'lv' ? lv : 0, solvedWord: 'past Moonbeam', info: (n) => {
       const r = a[n], rk = r && r.found.length ? rankIn(LV[n - 1], r) : null;
@@ -47,10 +52,9 @@
       <div class="hv">
         <div class="game-head">
           <div><div class="eyebrow">${mode === 'day' ? esc(Dates.nice(day)) : `Level ${lv} of ${LV.length}`}</div><h1>${mode === 'day' ? 'Honeycomb' : 'Honeycomb Levels'}</h1></div>
-          <div class="tools">${LV.length ? `<button class="btn ghost small" id="hvLvBtn">${I('star')} Levels</button>` : ''}</div>
+          <div class="tools"><button class="btn ghost small" id="hvCalBtn">${I('calendar')} Calendar</button>${LV.length ? `<button class="btn ghost small" id="hvLvBtn">${I('star')} Levels</button>` : ''}</div>
         </div>
         <div class="glass wd-side" id="hvSide2"></div>
-        <div class="days" id="hvDays"></div>
         <div class="hv-wrap">
           <div class="glass hv-play">
             <div class="hv-input" id="hvIn"></div>
@@ -64,15 +68,11 @@
           <div class="glass hv-side" id="hvSide"></div>
         </div>
       </div>`;
-    B.dayStrip(el.querySelector('#hvDays'), {
-      start: START, selected: mode === 'day' ? day : null,
-      statusOf: (k) => { const x = all()[k]; if (!x || !x.found.length) return null; const save = P; P = puzzleFor(k); const rk = rankOf(score(x)); P = save; return { mark: rk.i >= 5 ? '✦' : '•' }; },
-      onPick: (k) => { mode = 'day'; day = k; render(); },
-    });
     el.querySelector('#hvDel').addEventListener('click', () => { input = input.slice(0, -1); Sound.key(); paintInput(); });
     el.querySelector('#hvShuf').addEventListener('click', shuffle);
     el.querySelector('#hvEnter').addEventListener('click', submit);
     { const b = el.querySelector('#hvLvBtn'); if (b) b.addEventListener('click', () => { Sound.tap(); side.toggle('lv'); }); }
+    el.querySelector('#hvCalBtn').addEventListener('click', () => { Sound.tap(); side.toggle('cal'); });
     side.reset();   // never left open while she plays
     paintComb(); paintInput(); paintSide();
   }
