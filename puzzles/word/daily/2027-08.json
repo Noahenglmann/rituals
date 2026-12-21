@@ -1,0 +1,193 @@
+{
+ "game": "word",
+ "kind": "daily",
+ "month": "2027-08",
+ "puzzles": [
+  {
+   "id": "word-2027-08-01",
+   "date": "2027-08-01",
+   "answer": "QUEST",
+   "rituals_index": 243
+  },
+  {
+   "id": "word-2027-08-02",
+   "date": "2027-08-02",
+   "answer": "STEEP",
+   "rituals_index": 244
+  },
+  {
+   "id": "word-2027-08-03",
+   "date": "2027-08-03",
+   "answer": "VOWEL",
+   "rituals_index": 245
+  },
+  {
+   "id": "word-2027-08-04",
+   "date": "2027-08-04",
+   "answer": "PLUME",
+   "rituals_index": 246
+  },
+  {
+   "id": "word-2027-08-05",
+   "date": "2027-08-05",
+   "answer": "BLOOM",
+   "rituals_index": 247
+  },
+  {
+   "id": "word-2027-08-06",
+   "date": "2027-08-06",
+   "answer": "WACKY",
+   "rituals_index": 248
+  },
+  {
+   "id": "word-2027-08-07",
+   "date": "2027-08-07",
+   "answer": "CREED",
+   "rituals_index": 249
+  },
+  {
+   "id": "word-2027-08-08",
+   "date": "2027-08-08",
+   "answer": "LAPEL",
+   "rituals_index": 250
+  },
+  {
+   "id": "word-2027-08-09",
+   "date": "2027-08-09",
+   "answer": "POUCH",
+   "rituals_index": 251
+  },
+  {
+   "id": "word-2027-08-10",
+   "date": "2027-08-10",
+   "answer": "EMBER",
+   "rituals_index": 252
+  },
+  {
+   "id": "word-2027-08-11",
+   "date": "2027-08-11",
+   "answer": "GRAPE",
+   "rituals_index": 253
+  },
+  {
+   "id": "word-2027-08-12",
+   "date": "2027-08-12",
+   "answer": "SPARK",
+   "rituals_index": 254
+  },
+  {
+   "id": "word-2027-08-13",
+   "date": "2027-08-13",
+   "answer": "BENCH",
+   "rituals_index": 255
+  },
+  {
+   "id": "word-2027-08-14",
+   "date": "2027-08-14",
+   "answer": "VILLA",
+   "rituals_index": 256
+  },
+  {
+   "id": "word-2027-08-15",
+   "date": "2027-08-15",
+   "answer": "CLOCK",
+   "rituals_index": 257
+  },
+  {
+   "id": "word-2027-08-16",
+   "date": "2027-08-16",
+   "answer": "APPLE",
+   "rituals_index": 258
+  },
+  {
+   "id": "word-2027-08-17",
+   "date": "2027-08-17",
+   "answer": "THYME",
+   "rituals_index": 259
+  },
+  {
+   "id": "word-2027-08-18",
+   "date": "2027-08-18",
+   "answer": "LUCKY",
+   "rituals_index": 260
+  },
+  {
+   "id": "word-2027-08-19",
+   "date": "2027-08-19",
+   "answer": "SMILE",
+   "rituals_index": 261
+  },
+  {
+   "id": "word-2027-08-20",
+   "date": "2027-08-20",
+   "answer": "SATIN",
+   "rituals_index": 262
+  },
+  {
+   "id": "word-2027-08-21",
+   "date": "2027-08-21",
+   "answer": "WAIST",
+   "rituals_index": 263
+  },
+  {
+   "id": "word-2027-08-22",
+   "date": "2027-08-22",
+   "answer": "VIVID",
+   "rituals_index": 264
+  },
+  {
+   "id": "word-2027-08-23",
+   "date": "2027-08-23",
+   "answer": "KNACK",
+   "rituals_index": 265
+  },
+  {
+   "id": "word-2027-08-24",
+   "date": "2027-08-24",
+   "answer": "SWEET",
+   "rituals_index": 266
+  },
+  {
+   "id": "word-2027-08-25",
+   "date": "2027-08-25",
+   "answer": "HAPPY",
+   "rituals_index": 267
+  },
+  {
+   "id": "word-2027-08-26",
+   "date": "2027-08-26",
+   "answer": "RANCH",
+   "rituals_index": 268
+  },
+  {
+   "id": "word-2027-08-27",
+   "date": "2027-08-27",
+   "answer": "METAL",
+   "rituals_index": 269
+  },
+  {
+   "id": "word-2027-08-28",
+   "date": "2027-08-28",
+   "answer": "UNITY",
+   "rituals_index": 270
+  },
+  {
+   "id": "word-2027-08-29",
+   "date": "2027-08-29",
+   "answer": "ELDER",
+   "rituals_index": 271
+  },
+  {
+   "id": "word-2027-08-30",
+   "date": "2027-08-30",
+   "answer": "PLAID",
+   "rituals_index": 272
+  },
+  {
+   "id": "word-2027-08-31",
+   "date": "2027-08-31",
+   "answer": "VIOLA",
+   "rituals_index": 273
+  }
+ ]
+}

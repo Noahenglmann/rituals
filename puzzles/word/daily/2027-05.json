@@ -1,0 +1,193 @@
+{
+ "game": "word",
+ "kind": "daily",
+ "month": "2027-05",
+ "puzzles": [
+  {
+   "id": "word-2027-05-01",
+   "date": "2027-05-01",
+   "answer": "TWEED",
+   "rituals_index": 151
+  },
+  {
+   "id": "word-2027-05-02",
+   "date": "2027-05-02",
+   "answer": "SABLE",
+   "rituals_index": 152
+  },
+  {
+   "id": "word-2027-05-03",
+   "date": "2027-05-03",
+   "answer": "HONOR",
+   "rituals_index": 153
+  },
+  {
+   "id": "word-2027-05-04",
+   "date": "2027-05-04",
+   "answer": "FUSSY",
+   "rituals_index": 154
+  },
+  {
+   "id": "word-2027-05-05",
+   "date": "2027-05-05",
+   "answer": "MOTTO",
+   "rituals_index": 155
+  },
+  {
+   "id": "word-2027-05-06",
+   "date": "2027-05-06",
+   "answer": "POLAR",
+   "rituals_index": 156
+  },
+  {
+   "id": "word-2027-05-07",
+   "date": "2027-05-07",
+   "answer": "DANCE",
+   "rituals_index": 157
+  },
+  {
+   "id": "word-2027-05-08",
+   "date": "2027-05-08",
+   "answer": "FLINT",
+   "rituals_index": 158
+  },
+  {
+   "id": "word-2027-05-09",
+   "date": "2027-05-09",
+   "answer": "SERVE",
+   "rituals_index": 159
+  },
+  {
+   "id": "word-2027-05-10",
+   "date": "2027-05-10",
+   "answer": "ICING",
+   "rituals_index": 160
+  },
+  {
+   "id": "word-2027-05-11",
+   "date": "2027-05-11",
+   "answer": "NYMPH",
+   "rituals_index": 161
+  },
+  {
+   "id": "word-2027-05-12",
+   "date": "2027-05-12",
+   "answer": "LEMUR",
+   "rituals_index": 162
+  },
+  {
+   "id": "word-2027-05-13",
+   "date": "2027-05-13",
+   "answer": "SPOON",
+   "rituals_index": 163
+  },
+  {
+   "id": "word-2027-05-14",
+   "date": "2027-05-14",
+   "answer": "MIMIC",
+   "rituals_index": 164
+  },
+  {
+   "id": "word-2027-05-15",
+   "date": "2027-05-15",
+   "answer": "SILLY",
+   "rituals_index": 165
+  },
+  {
+   "id": "word-2027-05-16",
+   "date": "2027-05-16",
+   "answer": "MISTY",
+   "rituals_index": 166
+  },
+  {
+   "id": "word-2027-05-17",
+   "date": "2027-05-17",
+   "answer": "FLORA",
+   "rituals_index": 167
+  },
+  {
+   "id": "word-2027-05-18",
+   "date": "2027-05-18",
+   "answer": "ZIPPY",
+   "rituals_index": 168
+  },
+  {
+   "id": "word-2027-05-19",
+   "date": "2027-05-19",
+   "answer": "AMBER",
+   "rituals_index": 169
+  },
+  {
+   "id": "word-2027-05-20",
+   "date": "2027-05-20",
+   "answer": "ONION",
+   "rituals_index": 170
+  },
+  {
+   "id": "word-2027-05-21",
+   "date": "2027-05-21",
+   "answer": "NOVEL",
+   "rituals_index": 171
+  },
+  {
+   "id": "word-2027-05-22",
+   "date": "2027-05-22",
+   "answer": "SCONE",
+   "rituals_index": 172
+  },
+  {
+   "id": "word-2027-05-23",
+   "date": "2027-05-23",
+   "answer": "TITAN",
+   "rituals_index": 173
+  },
+  {
+   "id": "word-2027-05-24",
+   "date": "2027-05-24",
+   "answer": "SHINY",
+   "rituals_index": 174
+  },
+  {
+   "id": "word-2027-05-25",
+   "date": "2027-05-25",
+   "answer": "WHIRL",
+   "rituals_index": 175
+  },
+  {
+   "id": "word-2027-05-26",
+   "date": "2027-05-26",
+   "answer": "SCOUT",
+   "rituals_index": 176
+  },
+  {
+   "id": "word-2027-05-27",
+   "date": "2027-05-27",
+   "answer": "MORAL",
+   "rituals_index": 177
+  },
+  {
+   "id": "word-2027-05-28",
+   "date": "2027-05-28",
+   "answer": "SCENT",
+   "rituals_index": 178
+  },
+  {
+   "id": "word-2027-05-29",
+   "date": "2027-05-29",
+   "answer": "VINYL",
+   "rituals_index": 179
+  },
+  {
+   "id": "word-2027-05-30",
+   "date": "2027-05-30",
+   "answer": "DRIFT",
+   "rituals_index": 180
+  },
+  {
+   "id": "word-2027-05-31",
+   "date": "2027-05-31",
+   "answer": "SWOON",
+   "rituals_index": 181
+  }
+ ]
+}

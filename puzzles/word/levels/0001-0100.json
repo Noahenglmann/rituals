@@ -1,0 +1,506 @@
+{
+ "game": "word",
+ "kind": "levels",
+ "puzzles": [
+  {
+   "id": "word-L0001",
+   "level": 1,
+   "answer": "ISSUE"
+  },
+  {
+   "id": "word-L0002",
+   "level": 2,
+   "answer": "TRADE"
+  },
+  {
+   "id": "word-L0003",
+   "level": 3,
+   "answer": "WORTH"
+  },
+  {
+   "id": "word-L0004",
+   "level": 4,
+   "answer": "AFTER"
+  },
+  {
+   "id": "word-L0005",
+   "level": 5,
+   "answer": "LOCAL"
+  },
+  {
+   "id": "word-L0006",
+   "level": 6,
+   "answer": "BLACK"
+  },
+  {
+   "id": "word-L0007",
+   "level": 7,
+   "answer": "SORRY"
+  },
+  {
+   "id": "word-L0008",
+   "level": 8,
+   "answer": "MARCH"
+  },
+  {
+   "id": "word-L0009",
+   "level": 9,
+   "answer": "ROUND"
+  },
+  {
+   "id": "word-L0010",
+   "level": 10,
+   "answer": "WHOLE"
+  },
+  {
+   "id": "word-L0011",
+   "level": 11,
+   "answer": "GUESS"
+  },
+  {
+   "id": "word-L0012",
+   "level": 12,
+   "answer": "STUFF"
+  },
+  {
+   "id": "word-L0013",
+   "level": 13,
+   "answer": "DRIVE"
+  },
+  {
+   "id": "word-L0014",
+   "level": 14,
+   "answer": "MONTH"
+  },
+  {
+   "id": "word-L0015",
+   "level": 15,
+   "answer": "VALUE"
+  },
+  {
+   "id": "word-L0016",
+   "level": 16,
+   "answer": "LATER"
+  },
+  {
+   "id": "word-L0017",
+   "level": 17,
+   "answer": "GROUP"
+  },
+  {
+   "id": "word-L0018",
+   "level": 18,
+   "answer": "MOVIE"
+  },
+  {
+   "id": "word-L0019",
+   "level": 19,
+   "answer": "SHORT"
+  },
+  {
+   "id": "word-L0020",
+   "level": 20,
+   "answer": "ALONG"
+  },
+  {
+   "id": "word-L0021",
+   "level": 21,
+   "answer": "CLEAR"
+  },
+  {
+   "id": "word-L0022",
+   "level": 22,
+   "answer": "CHILD"
+  },
+  {
+   "id": "word-L0023",
+   "level": 23,
+   "answer": "POINT"
+  },
+  {
+   "id": "word-L0024",
+   "level": 24,
+   "answer": "THING"
+  },
+  {
+   "id": "word-L0025",
+   "level": 25,
+   "answer": "CHECK"
+  },
+  {
+   "id": "word-L0026",
+   "level": 26,
+   "answer": "PRICE"
+  },
+  {
+   "id": "word-L0027",
+   "level": 27,
+   "answer": "TODAY"
+  },
+  {
+   "id": "word-L0028",
+   "level": 28,
+   "answer": "ALONE"
+  },
+  {
+   "id": "word-L0029",
+   "level": 29,
+   "answer": "FORCE"
+  },
+  {
+   "id": "word-L0030",
+   "level": 30,
+   "answer": "TRIED"
+  },
+  {
+   "id": "word-L0031",
+   "level": 31,
+   "answer": "MAYBE"
+  },
+  {
+   "id": "word-L0032",
+   "level": 32,
+   "answer": "CLOSE"
+  },
+  {
+   "id": "word-L0033",
+   "level": 33,
+   "answer": "FINAL"
+  },
+  {
+   "id": "word-L0034",
+   "level": 34,
+   "answer": "FIGHT"
+  },
+  {
+   "id": "word-L0035",
+   "level": 35,
+   "answer": "MONEY"
+  },
+  {
+   "id": "word-L0036",
+   "level": 36,
+   "answer": "THINK"
+  },
+  {
+   "id": "word-L0037",
+   "level": 37,
+   "answer": "CLASS"
+  },
+  {
+   "id": "word-L0038",
+   "level": 38,
+   "answer": "MIGHT"
+  },
+  {
+   "id": "word-L0039",
+   "level": 39,
+   "answer": "BREAK"
+  },
+  {
+   "id": "word-L0040",
+   "level": 40,
+   "answer": "LEAVE"
+  },
+  {
+   "id": "word-L0041",
+   "level": 41,
+   "answer": "BRING"
+  },
+  {
+   "id": "word-L0042",
+   "level": 42,
+   "answer": "RIGHT"
+  },
+  {
+   "id": "word-L0043",
+   "level": 43,
+   "answer": "READY"
+  },
+  {
+   "id": "word-L0044",
+   "level": 44,
+   "answer": "PRESS"
+  },
+  {
+   "id": "word-L0045",
+   "level": 45,
+   "answer": "MATCH"
+  },
+  {
+   "id": "word-L0046",
+   "level": 46,
+   "answer": "HEARD"
+  },
+  {
+   "id": "word-L0047",
+   "level": 47,
+   "answer": "CAUSE"
+  },
+  {
+   "id": "word-L0048",
+   "level": 48,
+   "answer": "STILL"
+  },
+  {
+   "id": "word-L0049",
+   "level": 49,
+   "answer": "OFTEN"
+  },
+  {
+   "id": "word-L0050",
+   "level": 50,
+   "answer": "TAKEN"
+  },
+  {
+   "id": "word-L0051",
+   "level": 51,
+   "answer": "OTHER"
+  },
+  {
+   "id": "word-L0052",
+   "level": 52,
+   "answer": "COURT"
+  },
+  {
+   "id": "word-L0053",
+   "level": 53,
+   "answer": "ABOVE"
+  },
+  {
+   "id": "word-L0054",
+   "level": 54,
+   "answer": "QUITE"
+  },
+  {
+   "id": "word-L0055",
+   "level": 55,
+   "answer": "STAND"
+  },
+  {
+   "id": "word-L0056",
+   "level": 56,
+   "answer": "ABOUT"
+  },
+  {
+   "id": "word-L0057",
+   "level": 57,
+   "answer": "PLACE"
+  },
+  {
+   "id": "word-L0058",
+   "level": 58,
+   "answer": "EVERY"
+  },
+  {
+   "id": "word-L0059",
+   "level": 59,
+   "answer": "SOUND"
+  },
+  {
+   "id": "word-L0060",
+   "level": 60,
+   "answer": "THERE"
+  },
+  {
+   "id": "word-L0061",
+   "level": 61,
+   "answer": "SHARE"
+  },
+  {
+   "id": "word-L0062",
+   "level": 62,
+   "answer": "UNDER"
+  },
+  {
+   "id": "word-L0063",
+   "level": 63,
+   "answer": "POWER"
+  },
+  {
+   "id": "word-L0064",
+   "level": 64,
+   "answer": "LOWER"
+  },
+  {
+   "id": "word-L0065",
+   "level": 65,
+   "answer": "FIRST"
+  },
+  {
+   "id": "word-L0066",
+   "level": 66,
+   "answer": "RANGE"
+  },
+  {
+   "id": "word-L0067",
+   "level": 67,
+   "answer": "NEVER"
+  },
+  {
+   "id": "word-L0068",
+   "level": 68,
+   "answer": "START"
+  },
+  {
+   "id": "word-L0069",
+   "level": 69,
+   "answer": "FRONT"
+  },
+  {
+   "id": "word-L0070",
+   "level": 70,
+   "answer": "WRONG"
+  },
+  {
+   "id": "word-L0071",
+   "level": 71,
+   "answer": "HUMAN"
+  },
+  {
+   "id": "word-L0072",
+   "level": 72,
+   "answer": "THANK"
+  },
+  {
+   "id": "word-L0073",
+   "level": 73,
+   "answer": "GREAT"
+  },
+  {
+   "id": "word-L0074",
+   "level": 74,
+   "answer": "THREE"
+  },
+  {
+   "id": "word-L0075",
+   "level": 75,
+   "answer": "CHIEF"
+  },
+  {
+   "id": "word-L0076",
+   "level": 76,
+   "answer": "THIRD"
+  },
+  {
+   "id": "word-L0077",
+   "level": 77,
+   "answer": "VIDEO"
+  },
+  {
+   "id": "word-L0078",
+   "level": 78,
+   "answer": "LARGE"
+  },
+  {
+   "id": "word-L0079",
+   "level": 79,
+   "answer": "TOTAL"
+  },
+  {
+   "id": "word-L0080",
+   "level": 80,
+   "answer": "BOARD"
+  },
+  {
+   "id": "word-L0081",
+   "level": 81,
+   "answer": "STUDY"
+  },
+  {
+   "id": "word-L0082",
+   "level": 82,
+   "answer": "WATCH"
+  },
+  {
+   "id": "word-L0083",
+   "level": 83,
+   "answer": "GREEN"
+  },
+  {
+   "id": "word-L0084",
+   "level": 84,
+   "answer": "MAJOR"
+  },
+  {
+   "id": "word-L0085",
+   "level": 85,
+   "answer": "KNOWN"
+  },
+  {
+   "id": "word-L0086",
+   "level": 86,
+   "answer": "EVENT"
+  },
+  {
+   "id": "word-L0087",
+   "level": 87,
+   "answer": "WHITE"
+  },
+  {
+   "id": "word-L0088",
+   "level": 88,
+   "answer": "LEAST"
+  },
+  {
+   "id": "word-L0089",
+   "level": 89,
+   "answer": "PHONE"
+  },
+  {
+   "id": "word-L0090",
+   "level": 90,
+   "answer": "SENSE"
+  },
+  {
+   "id": "word-L0091",
+   "level": 91,
+   "answer": "AGAIN"
+  },
+  {
+   "id": "word-L0092",
+   "level": 92,
+   "answer": "GIVEN"
+  },
+  {
+   "id": "word-L0093",
+   "level": 93,
+   "answer": "STATE"
+  },
+  {
+   "id": "word-L0094",
+   "level": 94,
+   "answer": "SMALL"
+  },
+  {
+   "id": "word-L0095",
+   "level": 95,
+   "answer": "LEVEL"
+  },
+  {
+   "id": "word-L0096",
+   "level": 96,
+   "answer": "WOMAN"
+  },
+  {
+   "id": "word-L0097",
+   "level": 97,
+   "answer": "FOUND"
+  },
+  {
+   "id": "word-L0098",
+   "level": 98,
+   "answer": "TRUST"
+  },
+  {
+   "id": "word-L0099",
+   "level": 99,
+   "answer": "WHILE"
+  },
+  {
+   "id": "word-L0100",
+   "level": 100,
+   "answer": "ORDER"
+  }
+ ]
+}

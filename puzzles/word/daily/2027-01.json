@@ -1,0 +1,193 @@
+{
+ "game": "word",
+ "kind": "daily",
+ "month": "2027-01",
+ "puzzles": [
+  {
+   "id": "word-2027-01-01",
+   "date": "2027-01-01",
+   "answer": "DREAM",
+   "rituals_index": 31
+  },
+  {
+   "id": "word-2027-01-02",
+   "date": "2027-01-02",
+   "answer": "CRANE",
+   "rituals_index": 32
+  },
+  {
+   "id": "word-2027-01-03",
+   "date": "2027-01-03",
+   "answer": "BAKER",
+   "rituals_index": 33
+  },
+  {
+   "id": "word-2027-01-04",
+   "date": "2027-01-04",
+   "answer": "VIGOR",
+   "rituals_index": 34
+  },
+  {
+   "id": "word-2027-01-05",
+   "date": "2027-01-05",
+   "answer": "TULIP",
+   "rituals_index": 35
+  },
+  {
+   "id": "word-2027-01-06",
+   "date": "2027-01-06",
+   "answer": "SAINT",
+   "rituals_index": 36
+  },
+  {
+   "id": "word-2027-01-07",
+   "date": "2027-01-07",
+   "answer": "CROWN",
+   "rituals_index": 37
+  },
+  {
+   "id": "word-2027-01-08",
+   "date": "2027-01-08",
+   "answer": "CHARM",
+   "rituals_index": 38
+  },
+  {
+   "id": "word-2027-01-09",
+   "date": "2027-01-09",
+   "answer": "BLUSH",
+   "rituals_index": 39
+  },
+  {
+   "id": "word-2027-01-10",
+   "date": "2027-01-10",
+   "answer": "MOUNT",
+   "rituals_index": 40
+  },
+  {
+   "id": "word-2027-01-11",
+   "date": "2027-01-11",
+   "answer": "BADGE",
+   "rituals_index": 41
+  },
+  {
+   "id": "word-2027-01-12",
+   "date": "2027-01-12",
+   "answer": "SOUTH",
+   "rituals_index": 42
+  },
+  {
+   "id": "word-2027-01-13",
+   "date": "2027-01-13",
+   "answer": "REIGN",
+   "rituals_index": 43
+  },
+  {
+   "id": "word-2027-01-14",
+   "date": "2027-01-14",
+   "answer": "WHEAT",
+   "rituals_index": 44
+  },
+  {
+   "id": "word-2027-01-15",
+   "date": "2027-01-15",
+   "answer": "FROST",
+   "rituals_index": 45
+  },
+  {
+   "id": "word-2027-01-16",
+   "date": "2027-01-16",
+   "answer": "SHELL",
+   "rituals_index": 46
+  },
+  {
+   "id": "word-2027-01-17",
+   "date": "2027-01-17",
+   "answer": "STORK",
+   "rituals_index": 47
+  },
+  {
+   "id": "word-2027-01-18",
+   "date": "2027-01-18",
+   "answer": "SKATE",
+   "rituals_index": 48
+  },
+  {
+   "id": "word-2027-01-19",
+   "date": "2027-01-19",
+   "answer": "TRUTH",
+   "rituals_index": 49
+  },
+  {
+   "id": "word-2027-01-20",
+   "date": "2027-01-20",
+   "answer": "NIFTY",
+   "rituals_index": 50
+  },
+  {
+   "id": "word-2027-01-21",
+   "date": "2027-01-21",
+   "answer": "BEACH",
+   "rituals_index": 51
+  },
+  {
+   "id": "word-2027-01-22",
+   "date": "2027-01-22",
+   "answer": "CRISP",
+   "rituals_index": 52
+  },
+  {
+   "id": "word-2027-01-23",
+   "date": "2027-01-23",
+   "answer": "LEMON",
+   "rituals_index": 53
+  },
+  {
+   "id": "word-2027-01-24",
+   "date": "2027-01-24",
+   "answer": "PASTA",
+   "rituals_index": 54
+  },
+  {
+   "id": "word-2027-01-25",
+   "date": "2027-01-25",
+   "answer": "CACAO",
+   "rituals_index": 55
+  },
+  {
+   "id": "word-2027-01-26",
+   "date": "2027-01-26",
+   "answer": "YEARN",
+   "rituals_index": 56
+  },
+  {
+   "id": "word-2027-01-27",
+   "date": "2027-01-27",
+   "answer": "NERDY",
+   "rituals_index": 57
+  },
+  {
+   "id": "word-2027-01-28",
+   "date": "2027-01-28",
+   "answer": "KOALA",
+   "rituals_index": 58
+  },
+  {
+   "id": "word-2027-01-29",
+   "date": "2027-01-29",
+   "answer": "IVORY",
+   "rituals_index": 59
+  },
+  {
+   "id": "word-2027-01-30",
+   "date": "2027-01-30",
+   "answer": "FLAIR",
+   "rituals_index": 60
+  },
+  {
+   "id": "word-2027-01-31",
+   "date": "2027-01-31",
+   "answer": "MIRTH",
+   "rituals_index": 61
+  }
+ ]
+}

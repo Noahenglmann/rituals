@@ -1,0 +1,2386 @@
+{
+ "game": "minesweeper",
+ "kind": "levels",
+ "puzzles": [
+  {
+   "id": "minesweeper-L0101",
+   "level": 101,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 10,
+   "start": [
+    6,
+    3
+   ],
+   "mines": [
+    0,
+    3,
+    14,
+    25,
+    26,
+    29,
+    32,
+    42,
+    61,
+    72
+   ]
+  },
+  {
+   "id": "minesweeper-L0102",
+   "level": 102,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 10,
+   "start": [
+    5,
+    8
+   ],
+   "mines": [
+    2,
+    4,
+    14,
+    17,
+    20,
+    28,
+    45,
+    46,
+    66,
+    74
+   ]
+  },
+  {
+   "id": "minesweeper-L0103",
+   "level": 103,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 10,
+   "start": [
+    0,
+    1
+   ],
+   "mines": [
+    14,
+    16,
+    18,
+    27,
+    35,
+    39,
+    49,
+    50,
+    53,
+    63
+   ]
+  },
+  {
+   "id": "minesweeper-L0104",
+   "level": 104,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 10,
+   "start": [
+    6,
+    4
+   ],
+   "mines": [
+    15,
+    16,
+    18,
+    38,
+    43,
+    44,
+    54,
+    74,
+    75,
+    79
+   ]
+  },
+  {
+   "id": "minesweeper-L0105",
+   "level": 105,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 10,
+   "start": [
+    3,
+    8
+   ],
+   "mines": [
+    1,
+    8,
+    24,
+    28,
+    40,
+    48,
+    53,
+    55,
+    69,
+    72
+   ]
+  },
+  {
+   "id": "minesweeper-L0106",
+   "level": 106,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 10,
+   "start": [
+    8,
+    6
+   ],
+   "mines": [
+    5,
+    8,
+    15,
+    19,
+    23,
+    33,
+    34,
+    47,
+    60,
+    80
+   ]
+  },
+  {
+   "id": "minesweeper-L0107",
+   "level": 107,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 10,
+   "start": [
+    6,
+    8
+   ],
+   "mines": [
+    16,
+    19,
+    21,
+    34,
+    39,
+    44,
+    63,
+    68,
+    72,
+    73
+   ]
+  },
+  {
+   "id": "minesweeper-L0108",
+   "level": 108,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 10,
+   "start": [
+    3,
+    3
+   ],
+   "mines": [
+    0,
+    5,
+    16,
+    35,
+    44,
+    47,
+    49,
+    63,
+    72,
+    75
+   ]
+  },
+  {
+   "id": "minesweeper-L0109",
+   "level": 109,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 10,
+   "start": [
+    1,
+    6
+   ],
+   "mines": [
+    0,
+    2,
+    27,
+    38,
+    49,
+    55,
+    64,
+    68,
+    71,
+    75
+   ]
+  },
+  {
+   "id": "minesweeper-L0110",
+   "level": 110,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 10,
+   "start": [
+    0,
+    3
+   ],
+   "mines": [
+    23,
+    26,
+    33,
+    36,
+    41,
+    51,
+    52,
+    58,
+    68,
+    79
+   ]
+  },
+  {
+   "id": "minesweeper-L0111",
+   "level": 111,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 10,
+   "start": [
+    6,
+    6
+   ],
+   "mines": [
+    13,
+    16,
+    21,
+    40,
+    41,
+    46,
+    56,
+    63,
+    64,
+    65
+   ]
+  },
+  {
+   "id": "minesweeper-L0112",
+   "level": 112,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 10,
+   "start": [
+    7,
+    3
+   ],
+   "mines": [
+    2,
+    3,
+    5,
+    7,
+    30,
+    31,
+    46,
+    55,
+    70,
+    79
+   ]
+  },
+  {
+   "id": "minesweeper-L0113",
+   "level": 113,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 10,
+   "start": [
+    8,
+    1
+   ],
+   "mines": [
+    15,
+    23,
+    29,
+    32,
+    38,
+    45,
+    46,
+    49,
+    54,
+    79
+   ]
+  },
+  {
+   "id": "minesweeper-L0114",
+   "level": 114,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 10,
+   "start": [
+    2,
+    3
+   ],
+   "mines": [
+    1,
+    4,
+    10,
+    33,
+    48,
+    55,
+    56,
+    65,
+    70,
+    78
+   ]
+  },
+  {
+   "id": "minesweeper-L0115",
+   "level": 115,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 10,
+   "start": [
+    3,
+    8
+   ],
+   "mines": [
+    9,
+    13,
+    23,
+    27,
+    29,
+    33,
+    36,
+    60,
+    62,
+    71
+   ]
+  },
+  {
+   "id": "minesweeper-L0116",
+   "level": 116,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 10,
+   "start": [
+    7,
+    4
+   ],
+   "mines": [
+    0,
+    14,
+    26,
+    31,
+    45,
+    50,
+    53,
+    54,
+    55,
+    70
+   ]
+  },
+  {
+   "id": "minesweeper-L0117",
+   "level": 117,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 10,
+   "start": [
+    8,
+    4
+   ],
+   "mines": [
+    0,
+    6,
+    9,
+    14,
+    24,
+    33,
+    41,
+    52,
+    65,
+    74
+   ]
+  },
+  {
+   "id": "minesweeper-L0118",
+   "level": 118,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 10,
+   "start": [
+    6,
+    0
+   ],
+   "mines": [
+    1,
+    8,
+    16,
+    21,
+    31,
+    35,
+    43,
+    56,
+    61,
+    71
+   ]
+  },
+  {
+   "id": "minesweeper-L0119",
+   "level": 119,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 10,
+   "start": [
+    1,
+    0
+   ],
+   "mines": [
+    4,
+    17,
+    24,
+    33,
+    39,
+    41,
+    51,
+    64,
+    66,
+    70
+   ]
+  },
+  {
+   "id": "minesweeper-L0120",
+   "level": 120,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 10,
+   "start": [
+    8,
+    5
+   ],
+   "mines": [
+    17,
+    25,
+    30,
+    31,
+    35,
+    36,
+    41,
+    53,
+    54,
+    55
+   ]
+  },
+  {
+   "id": "minesweeper-L0121",
+   "level": 121,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 10,
+   "start": [
+    2,
+    3
+   ],
+   "mines": [
+    18,
+    19,
+    25,
+    36,
+    39,
+    44,
+    48,
+    57,
+    62,
+    71
+   ]
+  },
+  {
+   "id": "minesweeper-L0122",
+   "level": 122,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 10,
+   "start": [
+    0,
+    0
+   ],
+   "mines": [
+    24,
+    26,
+    30,
+    35,
+    42,
+    56,
+    58,
+    66,
+    76,
+    79
+   ]
+  },
+  {
+   "id": "minesweeper-L0123",
+   "level": 123,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 10,
+   "start": [
+    4,
+    7
+   ],
+   "mines": [
+    3,
+    9,
+    10,
+    23,
+    36,
+    40,
+    47,
+    59,
+    60,
+    78
+   ]
+  },
+  {
+   "id": "minesweeper-L0124",
+   "level": 124,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 10,
+   "start": [
+    3,
+    5
+   ],
+   "mines": [
+    1,
+    11,
+    12,
+    15,
+    26,
+    39,
+    57,
+    67,
+    78,
+    80
+   ]
+  },
+  {
+   "id": "minesweeper-L0125",
+   "level": 125,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 10,
+   "start": [
+    8,
+    7
+   ],
+   "mines": [
+    1,
+    13,
+    18,
+    19,
+    35,
+    37,
+    41,
+    51,
+    54,
+    58
+   ]
+  },
+  {
+   "id": "minesweeper-L0126",
+   "level": 126,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 10,
+   "start": [
+    1,
+    2
+   ],
+   "mines": [
+    0,
+    6,
+    25,
+    28,
+    41,
+    49,
+    50,
+    71,
+    72,
+    75
+   ]
+  },
+  {
+   "id": "minesweeper-L0127",
+   "level": 127,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 10,
+   "start": [
+    2,
+    8
+   ],
+   "mines": [
+    5,
+    9,
+    19,
+    23,
+    29,
+    45,
+    53,
+    67,
+    75,
+    80
+   ]
+  },
+  {
+   "id": "minesweeper-L0128",
+   "level": 128,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 10,
+   "start": [
+    5,
+    7
+   ],
+   "mines": [
+    0,
+    12,
+    15,
+    30,
+    48,
+    65,
+    69,
+    72,
+    77,
+    78
+   ]
+  },
+  {
+   "id": "minesweeper-L0129",
+   "level": 129,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 10,
+   "start": [
+    5,
+    5
+   ],
+   "mines": [
+    4,
+    6,
+    21,
+    26,
+    33,
+    35,
+    37,
+    38,
+    56,
+    80
+   ]
+  },
+  {
+   "id": "minesweeper-L0130",
+   "level": 130,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 10,
+   "start": [
+    1,
+    6
+   ],
+   "mines": [
+    12,
+    21,
+    26,
+    27,
+    28,
+    37,
+    47,
+    64,
+    66,
+    78
+   ]
+  },
+  {
+   "id": "minesweeper-L0131",
+   "level": 131,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 10,
+   "start": [
+    1,
+    0
+   ],
+   "mines": [
+    8,
+    29,
+    33,
+    38,
+    39,
+    43,
+    47,
+    58,
+    60,
+    61
+   ]
+  },
+  {
+   "id": "minesweeper-L0132",
+   "level": 132,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 10,
+   "start": [
+    8,
+    2
+   ],
+   "mines": [
+    0,
+    6,
+    8,
+    22,
+    29,
+    41,
+    44,
+    54,
+    71,
+    72
+   ]
+  },
+  {
+   "id": "minesweeper-L0133",
+   "level": 133,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 10,
+   "start": [
+    4,
+    0
+   ],
+   "mines": [
+    19,
+    21,
+    34,
+    49,
+    55,
+    58,
+    63,
+    67,
+    68,
+    72
+   ]
+  },
+  {
+   "id": "minesweeper-L0134",
+   "level": 134,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 10,
+   "start": [
+    3,
+    3
+   ],
+   "mines": [
+    12,
+    13,
+    23,
+    37,
+    44,
+    46,
+    54,
+    59,
+    66,
+    76
+   ]
+  },
+  {
+   "id": "minesweeper-L0135",
+   "level": 135,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 10,
+   "start": [
+    5,
+    0
+   ],
+   "mines": [
+    2,
+    7,
+    11,
+    20,
+    31,
+    42,
+    44,
+    63,
+    66,
+    77
+   ]
+  },
+  {
+   "id": "minesweeper-L0136",
+   "level": 136,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 10,
+   "start": [
+    5,
+    0
+   ],
+   "mines": [
+    14,
+    15,
+    26,
+    28,
+    29,
+    35,
+    44,
+    71,
+    75,
+    78
+   ]
+  },
+  {
+   "id": "minesweeper-L0137",
+   "level": 137,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 10,
+   "start": [
+    8,
+    0
+   ],
+   "mines": [
+    9,
+    17,
+    22,
+    41,
+    42,
+    43,
+    48,
+    56,
+    57,
+    80
+   ]
+  },
+  {
+   "id": "minesweeper-L0138",
+   "level": 138,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 10,
+   "start": [
+    4,
+    1
+   ],
+   "mines": [
+    18,
+    22,
+    25,
+    34,
+    39,
+    42,
+    56,
+    67,
+    74,
+    77
+   ]
+  },
+  {
+   "id": "minesweeper-L0139",
+   "level": 139,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 10,
+   "start": [
+    3,
+    2
+   ],
+   "mines": [
+    2,
+    4,
+    11,
+    13,
+    36,
+    51,
+    69,
+    70,
+    74,
+    80
+   ]
+  },
+  {
+   "id": "minesweeper-L0140",
+   "level": 140,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 10,
+   "start": [
+    7,
+    4
+   ],
+   "mines": [
+    0,
+    9,
+    17,
+    18,
+    30,
+    35,
+    48,
+    73,
+    74,
+    79
+   ]
+  },
+  {
+   "id": "minesweeper-L0141",
+   "level": 141,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 11,
+   "start": [
+    4,
+    8
+   ],
+   "mines": [
+    5,
+    6,
+    11,
+    17,
+    18,
+    24,
+    25,
+    42,
+    57,
+    59,
+    69
+   ]
+  },
+  {
+   "id": "minesweeper-L0142",
+   "level": 142,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 11,
+   "start": [
+    7,
+    4
+   ],
+   "mines": [
+    23,
+    27,
+    28,
+    33,
+    39,
+    41,
+    49,
+    52,
+    63,
+    78,
+    79
+   ]
+  },
+  {
+   "id": "minesweeper-L0143",
+   "level": 143,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 11,
+   "start": [
+    7,
+    5
+   ],
+   "mines": [
+    14,
+    16,
+    17,
+    29,
+    31,
+    32,
+    35,
+    47,
+    48,
+    54,
+    62
+   ]
+  },
+  {
+   "id": "minesweeper-L0144",
+   "level": 144,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 11,
+   "start": [
+    4,
+    4
+   ],
+   "mines": [
+    0,
+    14,
+    27,
+    35,
+    38,
+    44,
+    54,
+    57,
+    62,
+    78,
+    80
+   ]
+  },
+  {
+   "id": "minesweeper-L0145",
+   "level": 145,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 11,
+   "start": [
+    8,
+    6
+   ],
+   "mines": [
+    3,
+    6,
+    16,
+    27,
+    37,
+    45,
+    47,
+    48,
+    58,
+    67,
+    80
+   ]
+  },
+  {
+   "id": "minesweeper-L0146",
+   "level": 146,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 11,
+   "start": [
+    0,
+    5
+   ],
+   "mines": [
+    16,
+    37,
+    39,
+    42,
+    43,
+    44,
+    52,
+    57,
+    62,
+    63,
+    75
+   ]
+  },
+  {
+   "id": "minesweeper-L0147",
+   "level": 147,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 11,
+   "start": [
+    8,
+    1
+   ],
+   "mines": [
+    3,
+    6,
+    12,
+    41,
+    46,
+    50,
+    54,
+    55,
+    56,
+    60,
+    71
+   ]
+  },
+  {
+   "id": "minesweeper-L0148",
+   "level": 148,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 11,
+   "start": [
+    4,
+    3
+   ],
+   "mines": [
+    0,
+    11,
+    12,
+    14,
+    23,
+    35,
+    50,
+    64,
+    66,
+    75,
+    78
+   ]
+  },
+  {
+   "id": "minesweeper-L0149",
+   "level": 149,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 11,
+   "start": [
+    5,
+    0
+   ],
+   "mines": [
+    6,
+    12,
+    14,
+    17,
+    18,
+    26,
+    40,
+    56,
+    58,
+    66,
+    67
+   ]
+  },
+  {
+   "id": "minesweeper-L0150",
+   "level": 150,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 11,
+   "start": [
+    3,
+    1
+   ],
+   "mines": [
+    3,
+    4,
+    5,
+    9,
+    31,
+    33,
+    39,
+    41,
+    61,
+    63,
+    75
+   ]
+  },
+  {
+   "id": "minesweeper-L0151",
+   "level": 151,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 11,
+   "start": [
+    3,
+    2
+   ],
+   "mines": [
+    8,
+    9,
+    15,
+    43,
+    45,
+    50,
+    62,
+    63,
+    65,
+    68,
+    74
+   ]
+  },
+  {
+   "id": "minesweeper-L0152",
+   "level": 152,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 11,
+   "start": [
+    4,
+    7
+   ],
+   "mines": [
+    5,
+    13,
+    15,
+    19,
+    20,
+    24,
+    25,
+    40,
+    55,
+    73,
+    78
+   ]
+  },
+  {
+   "id": "minesweeper-L0153",
+   "level": 153,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 11,
+   "start": [
+    2,
+    8
+   ],
+   "mines": [
+    3,
+    24,
+    38,
+    42,
+    49,
+    55,
+    56,
+    58,
+    69,
+    77,
+    80
+   ]
+  },
+  {
+   "id": "minesweeper-L0154",
+   "level": 154,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 11,
+   "start": [
+    2,
+    3
+   ],
+   "mines": [
+    5,
+    9,
+    14,
+    15,
+    18,
+    23,
+    38,
+    54,
+    55,
+    58,
+    79
+   ]
+  },
+  {
+   "id": "minesweeper-L0155",
+   "level": 155,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 11,
+   "start": [
+    1,
+    6
+   ],
+   "mines": [
+    8,
+    30,
+    39,
+    43,
+    45,
+    50,
+    54,
+    59,
+    66,
+    67,
+    70
+   ]
+  },
+  {
+   "id": "minesweeper-L0156",
+   "level": 156,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 11,
+   "start": [
+    6,
+    0
+   ],
+   "mines": [
+    3,
+    6,
+    9,
+    11,
+    25,
+    39,
+    43,
+    53,
+    60,
+    77,
+    78
+   ]
+  },
+  {
+   "id": "minesweeper-L0157",
+   "level": 157,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 11,
+   "start": [
+    7,
+    6
+   ],
+   "mines": [
+    5,
+    10,
+    17,
+    18,
+    19,
+    24,
+    39,
+    44,
+    53,
+    56,
+    71
+   ]
+  },
+  {
+   "id": "minesweeper-L0158",
+   "level": 158,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 11,
+   "start": [
+    3,
+    3
+   ],
+   "mines": [
+    4,
+    15,
+    16,
+    25,
+    28,
+    41,
+    48,
+    57,
+    62,
+    64,
+    79
+   ]
+  },
+  {
+   "id": "minesweeper-L0159",
+   "level": 159,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 11,
+   "start": [
+    8,
+    7
+   ],
+   "mines": [
+    2,
+    21,
+    23,
+    28,
+    30,
+    32,
+    33,
+    44,
+    51,
+    61,
+    76
+   ]
+  },
+  {
+   "id": "minesweeper-L0160",
+   "level": 160,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 11,
+   "start": [
+    6,
+    4
+   ],
+   "mines": [
+    2,
+    9,
+    16,
+    32,
+    33,
+    37,
+    41,
+    42,
+    43,
+    54,
+    65
+   ]
+  },
+  {
+   "id": "minesweeper-L0161",
+   "level": 161,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 11,
+   "start": [
+    6,
+    6
+   ],
+   "mines": [
+    4,
+    17,
+    23,
+    24,
+    35,
+    53,
+    55,
+    58,
+    64,
+    76,
+    78
+   ]
+  },
+  {
+   "id": "minesweeper-L0162",
+   "level": 162,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 11,
+   "start": [
+    4,
+    5
+   ],
+   "mines": [
+    0,
+    4,
+    6,
+    12,
+    18,
+    43,
+    45,
+    52,
+    60,
+    72,
+    79
+   ]
+  },
+  {
+   "id": "minesweeper-L0163",
+   "level": 163,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 11,
+   "start": [
+    5,
+    8
+   ],
+   "mines": [
+    7,
+    8,
+    19,
+    30,
+    33,
+    34,
+    49,
+    64,
+    70,
+    71,
+    75
+   ]
+  },
+  {
+   "id": "minesweeper-L0164",
+   "level": 164,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 11,
+   "start": [
+    4,
+    1
+   ],
+   "mines": [
+    16,
+    18,
+    23,
+    25,
+    30,
+    35,
+    40,
+    42,
+    52,
+    63,
+    70
+   ]
+  },
+  {
+   "id": "minesweeper-L0165",
+   "level": 165,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 11,
+   "start": [
+    1,
+    2
+   ],
+   "mines": [
+    18,
+    23,
+    26,
+    32,
+    35,
+    41,
+    42,
+    52,
+    65,
+    71,
+    74
+   ]
+  },
+  {
+   "id": "minesweeper-L0166",
+   "level": 166,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 11,
+   "start": [
+    6,
+    0
+   ],
+   "mines": [
+    0,
+    22,
+    31,
+    41,
+    56,
+    67,
+    69,
+    76,
+    78,
+    79,
+    80
+   ]
+  },
+  {
+   "id": "minesweeper-L0167",
+   "level": 167,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 11,
+   "start": [
+    7,
+    1
+   ],
+   "mines": [
+    23,
+    25,
+    26,
+    31,
+    34,
+    39,
+    40,
+    50,
+    57,
+    75,
+    77
+   ]
+  },
+  {
+   "id": "minesweeper-L0168",
+   "level": 168,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 11,
+   "start": [
+    7,
+    3
+   ],
+   "mines": [
+    0,
+    1,
+    10,
+    14,
+    18,
+    27,
+    48,
+    64,
+    70,
+    71,
+    73
+   ]
+  },
+  {
+   "id": "minesweeper-L0169",
+   "level": 169,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 11,
+   "start": [
+    5,
+    6
+   ],
+   "mines": [
+    6,
+    8,
+    10,
+    21,
+    22,
+    26,
+    27,
+    48,
+    54,
+    55,
+    57
+   ]
+  },
+  {
+   "id": "minesweeper-L0170",
+   "level": 170,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 11,
+   "start": [
+    7,
+    3
+   ],
+   "mines": [
+    0,
+    1,
+    14,
+    20,
+    22,
+    29,
+    38,
+    40,
+    61,
+    73,
+    80
+   ]
+  },
+  {
+   "id": "minesweeper-L0171",
+   "level": 171,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 11,
+   "start": [
+    4,
+    8
+   ],
+   "mines": [
+    5,
+    19,
+    22,
+    25,
+    32,
+    39,
+    41,
+    46,
+    54,
+    72,
+    76
+   ]
+  },
+  {
+   "id": "minesweeper-L0172",
+   "level": 172,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 11,
+   "start": [
+    6,
+    4
+   ],
+   "mines": [
+    7,
+    14,
+    15,
+    20,
+    23,
+    36,
+    37,
+    44,
+    63,
+    72,
+    73
+   ]
+  },
+  {
+   "id": "minesweeper-L0173",
+   "level": 173,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 11,
+   "start": [
+    6,
+    1
+   ],
+   "mines": [
+    0,
+    9,
+    13,
+    22,
+    28,
+    30,
+    31,
+    40,
+    49,
+    72,
+    78
+   ]
+  },
+  {
+   "id": "minesweeper-L0174",
+   "level": 174,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 11,
+   "start": [
+    0,
+    3
+   ],
+   "mines": [
+    6,
+    7,
+    19,
+    21,
+    36,
+    45,
+    48,
+    53,
+    56,
+    57,
+    61
+   ]
+  },
+  {
+   "id": "minesweeper-L0175",
+   "level": 175,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 11,
+   "start": [
+    1,
+    2
+   ],
+   "mines": [
+    4,
+    8,
+    25,
+    34,
+    36,
+    45,
+    51,
+    60,
+    61,
+    62,
+    69
+   ]
+  },
+  {
+   "id": "minesweeper-L0176",
+   "level": 176,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 11,
+   "start": [
+    0,
+    1
+   ],
+   "mines": [
+    17,
+    19,
+    31,
+    32,
+    45,
+    48,
+    50,
+    58,
+    66,
+    68,
+    72
+   ]
+  },
+  {
+   "id": "minesweeper-L0177",
+   "level": 177,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 11,
+   "start": [
+    5,
+    3
+   ],
+   "mines": [
+    0,
+    2,
+    17,
+    18,
+    23,
+    60,
+    70,
+    71,
+    72,
+    79,
+    80
+   ]
+  },
+  {
+   "id": "minesweeper-L0178",
+   "level": 178,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 11,
+   "start": [
+    2,
+    7
+   ],
+   "mines": [
+    1,
+    6,
+    7,
+    8,
+    10,
+    22,
+    23,
+    39,
+    46,
+    62,
+    69
+   ]
+  },
+  {
+   "id": "minesweeper-L0179",
+   "level": 179,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 11,
+   "start": [
+    0,
+    7
+   ],
+   "mines": [
+    13,
+    19,
+    25,
+    27,
+    30,
+    34,
+    35,
+    44,
+    48,
+    77,
+    79
+   ]
+  },
+  {
+   "id": "minesweeper-L0180",
+   "level": 180,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 11,
+   "start": [
+    2,
+    6
+   ],
+   "mines": [
+    11,
+    18,
+    19,
+    40,
+    44,
+    45,
+    47,
+    48,
+    53,
+    74,
+    80
+   ]
+  },
+  {
+   "id": "minesweeper-L0181",
+   "level": 181,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 12,
+   "start": [
+    2,
+    1
+   ],
+   "mines": [
+    1,
+    5,
+    8,
+    32,
+    40,
+    42,
+    44,
+    47,
+    62,
+    65,
+    78,
+    80
+   ]
+  },
+  {
+   "id": "minesweeper-L0182",
+   "level": 182,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 12,
+   "start": [
+    2,
+    5
+   ],
+   "mines": [
+    18,
+    21,
+    26,
+    28,
+    40,
+    44,
+    52,
+    59,
+    64,
+    68,
+    70,
+    75
+   ]
+  },
+  {
+   "id": "minesweeper-L0183",
+   "level": 183,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 12,
+   "start": [
+    1,
+    6
+   ],
+   "mines": [
+    9,
+    17,
+    29,
+    32,
+    34,
+    42,
+    46,
+    54,
+    55,
+    64,
+    69,
+    77
+   ]
+  },
+  {
+   "id": "minesweeper-L0184",
+   "level": 184,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 12,
+   "start": [
+    5,
+    7
+   ],
+   "mines": [
+    0,
+    1,
+    24,
+    32,
+    38,
+    47,
+    54,
+    67,
+    68,
+    75,
+    77,
+    78
+   ]
+  },
+  {
+   "id": "minesweeper-L0185",
+   "level": 185,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 12,
+   "start": [
+    4,
+    1
+   ],
+   "mines": [
+    1,
+    2,
+    6,
+    12,
+    17,
+    18,
+    20,
+    39,
+    41,
+    61,
+    63,
+    78
+   ]
+  },
+  {
+   "id": "minesweeper-L0186",
+   "level": 186,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 12,
+   "start": [
+    8,
+    5
+   ],
+   "mines": [
+    0,
+    3,
+    17,
+    25,
+    34,
+    39,
+    40,
+    44,
+    46,
+    49,
+    66,
+    75
+   ]
+  },
+  {
+   "id": "minesweeper-L0187",
+   "level": 187,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 12,
+   "start": [
+    4,
+    1
+   ],
+   "mines": [
+    1,
+    7,
+    13,
+    16,
+    23,
+    24,
+    26,
+    31,
+    52,
+    70,
+    71,
+    77
+   ]
+  },
+  {
+   "id": "minesweeper-L0188",
+   "level": 188,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 12,
+   "start": [
+    3,
+    1
+   ],
+   "mines": [
+    3,
+    4,
+    13,
+    14,
+    39,
+    40,
+    48,
+    49,
+    65,
+    70,
+    71,
+    74
+   ]
+  },
+  {
+   "id": "minesweeper-L0189",
+   "level": 189,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 12,
+   "start": [
+    1,
+    6
+   ],
+   "mines": [
+    13,
+    21,
+    33,
+    35,
+    47,
+    50,
+    55,
+    63,
+    64,
+    69,
+    70,
+    80
+   ]
+  },
+  {
+   "id": "minesweeper-L0190",
+   "level": 190,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 12,
+   "start": [
+    2,
+    2
+   ],
+   "mines": [
+    5,
+    9,
+    13,
+    25,
+    34,
+    47,
+    52,
+    54,
+    62,
+    63,
+    64,
+    68
+   ]
+  },
+  {
+   "id": "minesweeper-L0191",
+   "level": 191,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 12,
+   "start": [
+    7,
+    6
+   ],
+   "mines": [
+    0,
+    10,
+    15,
+    16,
+    35,
+    41,
+    45,
+    48,
+    52,
+    54,
+    72,
+    76
+   ]
+  },
+  {
+   "id": "minesweeper-L0192",
+   "level": 192,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 12,
+   "start": [
+    1,
+    2
+   ],
+   "mines": [
+    9,
+    36,
+    37,
+    42,
+    43,
+    49,
+    50,
+    51,
+    53,
+    61,
+    67,
+    74
+   ]
+  },
+  {
+   "id": "minesweeper-L0193",
+   "level": 193,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 12,
+   "start": [
+    5,
+    2
+   ],
+   "mines": [
+    4,
+    6,
+    8,
+    9,
+    17,
+    34,
+    43,
+    44,
+    45,
+    58,
+    75,
+    76
+   ]
+  },
+  {
+   "id": "minesweeper-L0194",
+   "level": 194,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 12,
+   "start": [
+    2,
+    1
+   ],
+   "mines": [
+    6,
+    17,
+    21,
+    24,
+    31,
+    34,
+    35,
+    41,
+    42,
+    50,
+    73,
+    80
+   ]
+  },
+  {
+   "id": "minesweeper-L0195",
+   "level": 195,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 12,
+   "start": [
+    5,
+    7
+   ],
+   "mines": [
+    5,
+    13,
+    14,
+    22,
+    29,
+    40,
+    45,
+    55,
+    56,
+    72,
+    73,
+    78
+   ]
+  },
+  {
+   "id": "minesweeper-L0196",
+   "level": 196,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 12,
+   "start": [
+    1,
+    7
+   ],
+   "mines": [
+    0,
+    18,
+    20,
+    36,
+    38,
+    43,
+    44,
+    49,
+    52,
+    54,
+    60,
+    64
+   ]
+  },
+  {
+   "id": "minesweeper-L0197",
+   "level": 197,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 12,
+   "start": [
+    8,
+    2
+   ],
+   "mines": [
+    3,
+    8,
+    9,
+    12,
+    15,
+    24,
+    30,
+    32,
+    45,
+    46,
+    53,
+    80
+   ]
+  },
+  {
+   "id": "minesweeper-L0198",
+   "level": 198,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 12,
+   "start": [
+    3,
+    5
+   ],
+   "mines": [
+    4,
+    13,
+    17,
+    34,
+    47,
+    56,
+    64,
+    69,
+    73,
+    76,
+    77,
+    80
+   ]
+  },
+  {
+   "id": "minesweeper-L0199",
+   "level": 199,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 12,
+   "start": [
+    3,
+    6
+   ],
+   "mines": [
+    1,
+    6,
+    7,
+    17,
+    21,
+    26,
+    38,
+    46,
+    48,
+    69,
+    76,
+    77
+   ]
+  },
+  {
+   "id": "minesweeper-L0200",
+   "level": 200,
+   "rows": 9,
+   "cols": 9,
+   "mine_count": 12,
+   "start": [
+    0,
+    0
+   ],
+   "mines": [
+    6,
+    13,
+    14,
+    21,
+    33,
+    48,
+    52,
+    59,
+    69,
+    73,
+    74,
+    76
+   ]
+  }
+ ]
+}

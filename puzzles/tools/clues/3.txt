@@ -1,0 +1,317 @@
+ACE|Card that can be high or low
+ACT|Part of a play
+ADD|Find the sum
+AGE|How old you are
+AGO|In the past
+AID|Help
+AIM|Point at a target
+AIR|What we breathe
+ALE|Pub drink
+ALL|Every one
+AND|Plus
+ANT|Picnic pest
+ANY|Even one
+APE|Gorilla or chimp
+APT|Fitting, suitable
+ARC|Curved line
+ARE|We ___ here
+ARK|Noah's boat
+ARM|Limb with an elbow
+ART|Paintings and sculpture
+ASH|What's left after a fire
+ASK|Pose a question
+ATE|Had dinner
+AWE|Wonder and amazement
+AXE|Woodcutter's tool
+BAD|Not good
+BAG|Grocery carrier
+BAN|Forbid
+BAR|Place for a drink
+BAT|Baseball club
+BAY|Inlet of the sea
+BED|Where you sleep
+BEE|Honey maker
+BEG|Plead
+BET|Wager
+BIB|Baby's mealtime cover
+BID|Offer at an auction
+BIG|Large
+BIN|Trash container
+BIT|Small piece
+BOW|Ribbon tied on a gift
+BOX|Cardboard container
+BOY|Young man
+BUD|Flower before it opens
+BUG|Insect
+BUN|Bread roll
+BUS|School transport
+BUT|However
+BUY|Purchase
+BYE|See you later
+CAB|Taxi
+CAN|Soup container
+CAP|Baseball hat
+CAR|Vehicle in the driveway
+CAT|Pet that purrs
+COD|White fish
+COT|Camp bed
+COW|Animal that moos
+CRY|Shed tears
+CUB|Young bear
+CUE|Pool stick
+CUP|Mug
+CUT|Use scissors
+DAD|Father
+DAM|River barrier
+DAY|Sunrise to sunset
+DEN|Lion's home
+DEW|Morning moisture on grass
+DIG|Use a shovel
+DIM|Not bright
+DIP|Quick swim
+DOE|Female deer
+DOG|Man's best friend
+DOT|Tiny round mark
+DRY|Not wet
+DUE|Owed; expected
+DUG|Used a shovel
+DUO|Pair of performers
+DYE|Colour for fabric or hair
+EAR|You hear with it
+EAT|Have a meal
+EBB|Go out, like the tide
+EEL|Snake-like fish
+EGG|Hen's product
+EGO|Sense of self-importance
+ELF|Santa's helper
+ELM|Shade tree
+END|Finish
+ERA|Long stretch of history
+EVE|Night before a holiday
+EYE|You see with it
+FAN|Supporter; cooler
+FAR|Not near
+FAT|Not thin
+FED|Gave food to
+FEE|Charge for a service
+FEW|Not many
+FIG|Sweet fruit
+FIN|Shark's dorsal part
+FIT|In good shape
+FIX|Repair
+FLU|Winter bug
+FLY|Buzzing insect
+FOE|Enemy
+FOG|Thick mist
+FOR|In favour of
+FOX|Sly animal
+FRY|Cook in oil
+FUN|Enjoyment
+FUR|Animal coat
+GAP|Opening
+GAS|Fuel for a car
+GEM|Jewel
+GET|Receive
+GUM|Chewy treat
+GUT|Belly
+GUY|Fellow
+GYM|Place to work out
+HAM|Christmas meat
+HAT|Head cover
+HAY|Dried grass for horses
+HEN|Female chicken
+HER|Not him
+HID|Stayed out of sight
+HIP|Joint below the waist
+HIS|Not hers
+HIT|Strike
+HOG|Pig
+HOP|Jump on one foot
+HOT|Very warm
+HOW|In what way?
+HUB|Centre of a wheel
+HUG|Warm embrace
+HUM|Sing with closed lips
+HUT|Small cabin
+ICE|Frozen water
+ICY|Freezing cold
+ILL|Sick
+INK|Pen fluid
+INN|Small hotel
+ION|Charged atom
+IVY|Climbing plant
+JAM|Fruit spread
+JAR|Glass container
+JAW|Lower part of the face
+JET|Fast plane
+JOB|Work position
+JOG|Run slowly
+JOY|Happiness
+JUG|Pitcher
+KEY|It opens a lock
+KID|Child
+KIN|Family
+KIT|Set of tools
+LAB|Science room
+LAD|Young boy
+LAG|Fall behind
+LAP|One time around the track
+LAW|Rule of the land
+LAY|Put down
+LEG|Limb with a knee
+LET|Allow
+LID|Top of a jar
+LIE|Fib
+LIP|Edge of the mouth
+LIT|Turned on, like a lamp
+LOG|Piece of firewood
+LOT|Parking area
+LOW|Not high
+MAD|Angry
+MAN|Adult male
+MAP|Guide for a road trip
+MAT|Doormat, say
+MAY|Spring month
+MEN|Gentlemen
+MET|Got to know
+MIX|Stir together
+MOB|Unruly crowd
+MOM|Mother
+MOP|Floor cleaner
+MUD|Wet dirt
+MUG|Coffee cup
+NAP|Short sleep
+NET|Fishing mesh
+NEW|Not old
+NOD|Say yes with your head
+NOR|Neither's partner
+NOT|In no way
+NOW|At this moment
+NUN|Sister in a convent
+NUT|Squirrel's snack
+OAK|Tree that grows acorns
+OAR|Rowing paddle
+ODD|Strange; not even
+OFF|Not on
+OIL|Olive ___
+OLD|Not new
+ONE|Single digit before two
+OPT|Choose
+ORE|Rock mined for metal
+OUR|Belonging to us
+OUT|Not in
+OWE|Be in debt
+OWL|Night bird that hoots
+OWN|Possess
+PAD|Notebook
+PAL|Buddy
+PAN|Frying ___
+PAT|Gentle tap
+PAW|Dog's foot
+PAY|Wages
+PEA|Small green vegetable
+PEN|Writing tool
+PET|Dog or cat at home
+PIE|Apple ___
+PIG|Animal that oinks
+PIN|Sewing kit item
+PIT|Hole in the ground
+POD|Pea holder
+POP|Fizzy drink
+POT|Cooking vessel
+PUB|Bar
+PUN|Play on words
+PUP|Young dog
+PUT|Place
+RAG|Cleaning cloth
+RAM|Male sheep
+RAN|Went quickly
+RAP|Knock
+RAT|Large rodent
+RAW|Not cooked
+RAY|Beam of light
+RED|Colour of a stop sign
+RIB|Bone in your chest
+RID|Free of
+RIM|Edge of a cup
+RIP|Tear
+ROB|Steal from
+ROD|Fishing pole
+ROT|Decay
+ROW|Line of seats
+RUB|Massage
+RUG|Floor covering
+RUN|Go faster than a jog
+RYE|Grain for bread
+SAD|Unhappy
+SAP|Tree juice
+SAT|Took a seat
+SAW|Carpenter's tool
+SAY|Speak
+SEA|Big body of salt water
+SEE|Look at
+SET|Put in place
+SEW|Use a needle and thread
+SHE|Her, as the subject
+SHY|Timid
+SIP|Small drink
+SIR|Polite form of address
+SIT|Take a seat
+SIX|Half a dozen
+SKI|Glide down a slope
+SKY|Where clouds float
+SLY|Cunning
+SON|Male child
+SOY|___ sauce
+SPA|Place to relax
+SPY|Secret agent
+SUM|Total
+SUN|Our star
+TAB|Bill at a bar
+TAG|Price label
+TAN|Sun-kissed colour
+TAP|Faucet
+TAR|Black road goo
+TEA|Hot drink in a cup
+TEN|One more than nine
+THE|Most common English word
+TIE|Necktie
+TIN|Metal can
+TIP|Gratuity
+TOE|One of ten on your feet
+TON|Very heavy weight
+TOO|Also
+TOP|Highest point
+TOW|Pull a car
+TOY|Plaything
+TRY|Make an attempt
+TUB|Bath
+TUG|Pull hard
+TWO|One plus one
+URN|Big vase
+USE|Make use of
+VAN|Moving vehicle
+VAT|Large tank
+VET|Animal doctor
+VOW|Solemn promise
+WAR|Armed conflict
+WAS|Used to be
+WAX|Candle material
+WAY|Path or method
+WEB|Spider's home
+WED|Got married
+WET|Soaked
+WHO|What person?
+WHY|For what reason?
+WIG|Fake hair
+WIN|Come first
+WIT|Clever humour
+WON|Came first
+WOW|Expression of amazement
+YAK|Shaggy ox
+YAM|Sweet potato
+YES|Not no
+YET|Up to now
+YOU|Me, to you
+ZIP|Close a jacket
+ZOO|Place with animals

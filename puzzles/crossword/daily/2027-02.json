@@ -1,0 +1,2509 @@
+{
+ "game": "crossword",
+ "kind": "daily",
+ "month": "2027-02",
+ "puzzles": [
+  {
+   "id": "crossword-2027-02-01",
+   "date": "2027-02-01",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "#T#####A",
+    "#WHISPER",
+    "#O##P##M",
+    "####E#B#",
+    "#SQUARE#",
+    "#T##K#G#",
+    "BEAN##I#",
+    "#W##PONY"
+   ],
+   "entries": [
+    {
+     "num": 3,
+     "dir": "across",
+     "row": 1,
+     "col": 1,
+     "answer": "WHISPER",
+     "clue": "Speak softly"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "SQUARE",
+     "clue": "Four-sided shape"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 6,
+     "col": 0,
+     "answer": "BEAN",
+     "clue": "Lima or kidney"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 7,
+     "col": 4,
+     "answer": "PONY",
+     "clue": "Small horse"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "TWO",
+     "clue": "Pair"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 7,
+     "answer": "ARM",
+     "clue": "Limb with an elbow"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 1,
+     "col": 4,
+     "answer": "SPEAK",
+     "clue": "Talk"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 3,
+     "col": 6,
+     "answer": "BEGIN",
+     "clue": "Start"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 4,
+     "col": 1,
+     "answer": "STEW",
+     "clue": "Slow-cooked one-pot meal"
+    }
+   ],
+   "rituals_index": 62
+  },
+  {
+   "id": "crossword-2027-02-02",
+   "date": "2027-02-02",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "D#PAINT#",
+    "E#H#V##P",
+    "STORY##O",
+    "K#T##TEN",
+    "#MOUTH#Y",
+    "#####R##",
+    "##QUIET#",
+    "#####E##"
+   ],
+   "entries": [
+    {
+     "num": 2,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "PAINT",
+     "clue": "Use a brush on canvas"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "STORY",
+     "clue": "Tale"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 3,
+     "col": 5,
+     "answer": "TEN",
+     "clue": "Digits on two hands"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "MOUTH",
+     "clue": "Where words come out"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 6,
+     "col": 2,
+     "answer": "QUIET",
+     "clue": "Hushed"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "DESK",
+     "clue": "Writing table"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "PHOTO",
+     "clue": "Snapshot"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "IVY",
+     "clue": "Climbing vine"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 1,
+     "col": 7,
+     "answer": "PONY",
+     "clue": "Small horse"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 3,
+     "col": 5,
+     "answer": "THREE",
+     "clue": "Trio"
+    }
+   ],
+   "rituals_index": 63
+  },
+  {
+   "id": "crossword-2027-02-03",
+   "date": "2027-02-03",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "##BANANA",
+    "###L###U",
+    "#S#M#S#N",
+    "#H#O#M#T",
+    "RAINBOW#",
+    "#D#D#K#A",
+    "FOX#BEAR",
+    "#W#####M"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "BANANA",
+     "clue": "Peel-it-first yellow fruit"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "RAINBOW",
+     "clue": "Arc after a storm"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 6,
+     "col": 0,
+     "answer": "FOX",
+     "clue": "Sly animal"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 6,
+     "col": 4,
+     "answer": "BEAR",
+     "clue": "Grizzly or panda"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "ALMOND",
+     "clue": "Marzipan nut"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 7,
+     "answer": "AUNT",
+     "clue": "Parent's sister"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 2,
+     "col": 1,
+     "answer": "SHADOW",
+     "clue": "Dark shape on the ground"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 5,
+     "answer": "SMOKE",
+     "clue": "Fire's plume"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 5,
+     "col": 7,
+     "answer": "ARM",
+     "clue": "Limb with an elbow"
+    }
+   ],
+   "rituals_index": 64
+  },
+  {
+   "id": "crossword-2027-02-04",
+   "date": "2027-02-04",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "M###P#E#",
+    "I#C#IVY#",
+    "SKATE#E#",
+    "T#R####M",
+    "#CABIN#O",
+    "P#M####N",
+    "ELEPHANT",
+    "N#L####H"
+   ],
+   "entries": [
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 1,
+     "col": 4,
+     "answer": "IVY",
+     "clue": "Climbing vine"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "SKATE",
+     "clue": "Glide on ice"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "CABIN",
+     "clue": "Log home"
+    },
+    {
+     "num": 10,
+     "dir": "across",
+     "row": 6,
+     "col": 0,
+     "answer": "ELEPHANT",
+     "clue": "Trunked giant"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "MIST",
+     "clue": "Light fog"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "PIE",
+     "clue": "Apple ___"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 6,
+     "answer": "EYE",
+     "clue": "Organ of sight"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 1,
+     "col": 2,
+     "answer": "CARAMEL",
+     "clue": "Sticky candy"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 3,
+     "col": 7,
+     "answer": "MONTH",
+     "clue": "About four weeks"
+    },
+    {
+     "num": 9,
+     "dir": "down",
+     "row": 5,
+     "col": 0,
+     "answer": "PEN",
+     "clue": "Ink writer"
+    }
+   ],
+   "rituals_index": 65
+  },
+  {
+   "id": "crossword-2027-02-05",
+   "date": "2027-02-05",
+   "width": 7,
+   "height": 8,
+   "grid": [
+    "##G##D#",
+    "#PAPER#",
+    "S#R##A#",
+    "I#L##W#",
+    "SKIRT#S",
+    "T#C#OAK",
+    "E###Y#I",
+    "RING##P"
+   ],
+   "entries": [
+    {
+     "num": 3,
+     "dir": "across",
+     "row": 1,
+     "col": 1,
+     "answer": "PAPER",
+     "clue": "Notebook sheet"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "SKIRT",
+     "clue": "Lower garment with a hem"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 5,
+     "col": 4,
+     "answer": "OAK",
+     "clue": "Tree from an acorn"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 7,
+     "col": 0,
+     "answer": "RING",
+     "clue": "Engagement jewel holder"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "GARLIC",
+     "clue": "Pungent bulb in many sauces"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 5,
+     "answer": "DRAW",
+     "clue": "Sketch"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "SISTER",
+     "clue": "Female sibling"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 4,
+     "col": 4,
+     "answer": "TOY",
+     "clue": "Plaything"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 4,
+     "col": 6,
+     "answer": "SKIP",
+     "clue": "Hop along"
+    }
+   ],
+   "rituals_index": 66
+  },
+  {
+   "id": "crossword-2027-02-06",
+   "date": "2027-02-06",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "R####P#S",
+    "E###LION",
+    "DRUM#L#O",
+    "#E#I#L#W",
+    "#CARROT#",
+    "#I#R#W#F",
+    "#P#O###O",
+    "#EARRING"
+   ],
+   "entries": [
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 4,
+     "answer": "LION",
+     "clue": "King of the jungle"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "DRUM",
+     "clue": "Percussion instrument"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "CARROT",
+     "clue": "Orange root a rabbit loves"
+    },
+    {
+     "num": 10,
+     "dir": "across",
+     "row": 7,
+     "col": 1,
+     "answer": "EARRING",
+     "clue": "Lobe jewelry"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "RED",
+     "clue": "Color of a stop sign"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 5,
+     "answer": "PILLOW",
+     "clue": "Bed cushion"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 7,
+     "answer": "SNOW",
+     "clue": "Winter flakes"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 1,
+     "answer": "RECIPE",
+     "clue": "Cooking instructions"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 2,
+     "col": 3,
+     "answer": "MIRROR",
+     "clue": "Reflective glass"
+    },
+    {
+     "num": 9,
+     "dir": "down",
+     "row": 5,
+     "col": 7,
+     "answer": "FOG",
+     "clue": "Thick mist"
+    }
+   ],
+   "rituals_index": 67
+  },
+  {
+   "id": "crossword-2027-02-07",
+   "date": "2027-02-07",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "#####M#S",
+    "#S#TOOTH",
+    "#T###N#O",
+    "#O#T#K#E",
+    "#VIOLET#",
+    "#E#D#Y##",
+    "###A####",
+    "LILY####"
+   ],
+   "entries": [
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 3,
+     "answer": "TOOTH",
+     "clue": "Molar"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "VIOLET",
+     "clue": "Purple flower"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 7,
+     "col": 0,
+     "answer": "LILY",
+     "clue": "Easter flower"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 5,
+     "answer": "MONKEY",
+     "clue": "Banana-loving primate"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 7,
+     "answer": "SHOE",
+     "clue": "Sneaker or loafer"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 1,
+     "col": 1,
+     "answer": "STOVE",
+     "clue": "Range top"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 3,
+     "col": 3,
+     "answer": "TODAY",
+     "clue": "This very day"
+    }
+   ],
+   "rituals_index": 68
+  },
+  {
+   "id": "crossword-2027-02-08",
+   "date": "2027-02-08",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "S###LOUD",
+    "WEST##M#",
+    "I###BABY",
+    "N#B###R#",
+    "GIRAFFE#",
+    "##O###L#",
+    "SHOUT#L#",
+    "##M##JAM"
+   ],
+   "entries": [
+    {
+     "num": 2,
+     "dir": "across",
+     "row": 0,
+     "col": 4,
+     "answer": "LOUD",
+     "clue": "Noisy"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "WEST",
+     "clue": "Where the sun sets"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 4,
+     "answer": "BABY",
+     "clue": "Newborn"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "GIRAFFE",
+     "clue": "Long-necked animal"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 6,
+     "col": 0,
+     "answer": "SHOUT",
+     "clue": "Yell"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 7,
+     "col": 5,
+     "answer": "JAM",
+     "clue": "Toast spread"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "SWING",
+     "clue": "Playground ride"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 6,
+     "answer": "UMBRELLA",
+     "clue": "Rainy-day canopy"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 3,
+     "col": 2,
+     "answer": "BROOM",
+     "clue": "Sweeping tool"
+    }
+   ],
+   "rituals_index": 69
+  },
+  {
+   "id": "crossword-2027-02-09",
+   "date": "2027-02-09",
+   "width": 7,
+   "height": 8,
+   "grid": [
+    "##T####",
+    "SHORT##",
+    "I#P###M",
+    "L##B##E",
+    "LEMON#A",
+    "Y##A##D",
+    "#POTATO",
+    "######W"
+   ],
+   "entries": [
+    {
+     "num": 2,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "SHORT",
+     "clue": "Not tall"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "LEMON",
+     "clue": "Sour yellow fruit"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 6,
+     "col": 1,
+     "answer": "POTATO",
+     "clue": "Spud"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "TOP",
+     "clue": "Highest point"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 1,
+     "col": 0,
+     "answer": "SILLY",
+     "clue": "Goofy"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 2,
+     "col": 6,
+     "answer": "MEADOW",
+     "clue": "Grassy field"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 3,
+     "col": 3,
+     "answer": "BOAT",
+     "clue": "Sailing vessel"
+    }
+   ],
+   "rituals_index": 70
+  },
+  {
+   "id": "crossword-2027-02-10",
+   "date": "2027-02-10",
+   "width": 7,
+   "height": 7,
+   "grid": [
+    "#WARM#N",
+    "####U#E",
+    "##LIGHT",
+    "#H###A#",
+    "PEPPER#",
+    "#A###D#",
+    "#DOLL##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 1,
+     "answer": "WARM",
+     "clue": "Toasty"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 2,
+     "col": 2,
+     "answer": "LIGHT",
+     "clue": "Opposite of dark"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "PEPPER",
+     "clue": "Salt's partner"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 6,
+     "col": 1,
+     "answer": "DOLL",
+     "clue": "Toy figure"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "MUG",
+     "clue": "Coffee cup with a handle"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 6,
+     "answer": "NET",
+     "clue": "Tennis divider"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 5,
+     "answer": "HARD",
+     "clue": "Like a rock"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 3,
+     "col": 1,
+     "answer": "HEAD",
+     "clue": "Top of the body"
+    }
+   ],
+   "rituals_index": 71
+  },
+  {
+   "id": "crossword-2027-02-11",
+   "date": "2027-02-11",
+   "width": 8,
+   "height": 7,
+   "grid": [
+    "#####P#M",
+    "#P#FLAME",
+    "#E#U#R#M",
+    "#N#N#TWO",
+    "#CANDY#R",
+    "#I#Y###Y",
+    "OLD#####"
+   ],
+   "entries": [
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 3,
+     "answer": "FLAME",
+     "clue": "Candle's light"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 3,
+     "col": 5,
+     "answer": "TWO",
+     "clue": "Pair"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "CANDY",
+     "clue": "Trick-or-treat haul"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 6,
+     "col": 0,
+     "answer": "OLD",
+     "clue": "Ancient"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 5,
+     "answer": "PARTY",
+     "clue": "Celebration"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 7,
+     "answer": "MEMORY",
+     "clue": "Recollection"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 1,
+     "col": 1,
+     "answer": "PENCIL",
+     "clue": "Number 2 writer"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 1,
+     "col": 3,
+     "answer": "FUNNY",
+     "clue": "Hilarious"
+    }
+   ],
+   "rituals_index": 72
+  },
+  {
+   "id": "crossword-2027-02-12",
+   "date": "2027-02-12",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "##ASH###",
+    "#B#A####",
+    "HAND####",
+    "#G##B##F",
+    "#EARLY#I",
+    "#L##A##V",
+    "####CAKE",
+    "CHICK###"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "ASH",
+     "clue": "Fire remnant"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "HAND",
+     "clue": "Five-fingered appendage"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "EARLY",
+     "clue": "Before the usual time"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 6,
+     "col": 4,
+     "answer": "CAKE",
+     "clue": "Birthday dessert"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 7,
+     "col": 0,
+     "answer": "CHICK",
+     "clue": "Baby chicken"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "SAD",
+     "clue": "Down in the dumps"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 1,
+     "col": 1,
+     "answer": "BAGEL",
+     "clue": "Ring-shaped roll"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 3,
+     "col": 4,
+     "answer": "BLACK",
+     "clue": "Darkest color"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 3,
+     "col": 7,
+     "answer": "FIVE",
+     "clue": "Fingers on a hand"
+    }
+   ],
+   "rituals_index": 73
+  },
+  {
+   "id": "crossword-2027-02-13",
+   "date": "2027-02-13",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "SCISSORS",
+    "####P##P",
+    "#SPARK#O",
+    "#U##I##R",
+    "#GIANT#T",
+    "#A##K#B#",
+    "ARM#L#U#",
+    "###FEAST"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "SCISSORS",
+     "clue": "Cutting tool"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 2,
+     "col": 1,
+     "answer": "SPARK",
+     "clue": "Tiny flame starter"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "GIANT",
+     "clue": "Huge one"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 6,
+     "col": 0,
+     "answer": "ARM",
+     "clue": "Limb with an elbow"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 7,
+     "col": 3,
+     "answer": "FEAST",
+     "clue": "Big meal"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "SPRINKLE",
+     "clue": "Cupcake topping bit"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 7,
+     "answer": "SPORT",
+     "clue": "Soccer or tennis"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 2,
+     "col": 1,
+     "answer": "SUGAR",
+     "clue": "Sweetener in a bowl"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 5,
+     "col": 6,
+     "answer": "BUS",
+     "clue": "School transport"
+    }
+   ],
+   "rituals_index": 74
+  },
+  {
+   "id": "crossword-2027-02-14",
+   "date": "2027-02-14",
+   "width": 8,
+   "height": 7,
+   "grid": [
+    "SALAD##E",
+    "O##N#KEY",
+    "FAST#O#E",
+    "T#N##A##",
+    "#WAFFLE#",
+    "##I##A##",
+    "#GLUE###"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "SALAD",
+     "clue": "Bowl of greens"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 5,
+     "answer": "KEY",
+     "clue": "Lock opener"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "FAST",
+     "clue": "Speedy"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "WAFFLE",
+     "clue": "Breakfast with little squares"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 6,
+     "col": 1,
+     "answer": "GLUE",
+     "clue": "Sticky craft supply"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "SOFT",
+     "clue": "Like a pillow"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "ANT",
+     "clue": "Picnic pest"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 7,
+     "answer": "EYE",
+     "clue": "Organ of sight"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 1,
+     "col": 5,
+     "answer": "KOALA",
+     "clue": "Eucalyptus eater"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 2,
+     "answer": "SNAIL",
+     "clue": "Slow shelled crawler"
+    }
+   ],
+   "rituals_index": 75
+  },
+  {
+   "id": "crossword-2027-02-15",
+   "date": "2027-02-15",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "#BENCH#H",
+    "#A###A#O",
+    "#G#SYRUP",
+    "##P##V#E",
+    "#MITTEN#",
+    "##Z##S#E",
+    "##Z##TOY",
+    "COAT###E"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 1,
+     "answer": "BENCH",
+     "clue": "Park seat"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 2,
+     "col": 3,
+     "answer": "SYRUP",
+     "clue": "Maple topping"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "MITTEN",
+     "clue": "Thumb-only glove"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 6,
+     "col": 5,
+     "answer": "TOY",
+     "clue": "Plaything"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 7,
+     "col": 0,
+     "answer": "COAT",
+     "clue": "Winter outerwear"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "BAG",
+     "clue": "Tote or purse"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 5,
+     "answer": "HARVEST",
+     "clue": "Fall gathering of crops"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 7,
+     "answer": "HOPE",
+     "clue": "Optimism"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 3,
+     "col": 2,
+     "answer": "PIZZA",
+     "clue": "Pie with pepperoni, maybe"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 5,
+     "col": 7,
+     "answer": "EYE",
+     "clue": "Organ of sight"
+    }
+   ],
+   "rituals_index": 76
+  },
+  {
+   "id": "crossword-2027-02-16",
+   "date": "2027-02-16",
+   "width": 8,
+   "height": 7,
+   "grid": [
+    "FULL#ARM",
+    "O#I#M#I#",
+    "G#B#I#V#",
+    "#BRIDGE#",
+    "I#A#D#R#",
+    "CIRCLE##",
+    "E#Y#E###"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "FULL",
+     "clue": "Stuffed"
+    },
+    {
+     "num": 3,
+     "dir": "across",
+     "row": 0,
+     "col": 5,
+     "answer": "ARM",
+     "clue": "Limb with an elbow"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 3,
+     "col": 1,
+     "answer": "BRIDGE",
+     "clue": "River crossing"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 5,
+     "col": 0,
+     "answer": "CIRCLE",
+     "clue": "Round shape"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "FOG",
+     "clue": "Thick mist"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "LIBRARY",
+     "clue": "Place to borrow books"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 0,
+     "col": 6,
+     "answer": "RIVER",
+     "clue": "Flowing stream"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 1,
+     "col": 4,
+     "answer": "MIDDLE",
+     "clue": "Center"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 4,
+     "col": 0,
+     "answer": "ICE",
+     "clue": "Frozen water"
+    }
+   ],
+   "rituals_index": 77
+  },
+  {
+   "id": "crossword-2027-02-17",
+   "date": "2027-02-17",
+   "width": 8,
+   "height": 7,
+   "grid": [
+    "P#B##C#T",
+    "A#A#HOUR",
+    "GOLD#U#I",
+    "E#L##S#P",
+    "#COOKIE#",
+    "##O##N##",
+    "LUNCH###"
+   ],
+   "entries": [
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 1,
+     "col": 4,
+     "answer": "HOUR",
+     "clue": "Sixty minutes"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "GOLD",
+     "clue": "Olympic first prize"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "COOKIE",
+     "clue": "Chocolate chip treat"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 6,
+     "col": 0,
+     "answer": "LUNCH",
+     "clue": "Midday meal"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "PAGE",
+     "clue": "Leaf in a book"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "BALLOON",
+     "clue": "Party decoration with helium"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 5,
+     "answer": "COUSIN",
+     "clue": "Aunt's child"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 0,
+     "col": 7,
+     "answer": "TRIP",
+     "clue": "Vacation"
+    }
+   ],
+   "rituals_index": 78
+  },
+  {
+   "id": "crossword-2027-02-18",
+   "date": "2027-02-18",
+   "width": 7,
+   "height": 8,
+   "grid": [
+    "#BAGEL#",
+    "#R#####",
+    "POPCORN",
+    "#T####I",
+    "THUMB#G",
+    "#E##I#H",
+    "TRUCK#T",
+    "####E##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 1,
+     "answer": "BAGEL",
+     "clue": "Ring-shaped roll"
+    },
+    {
+     "num": 2,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "POPCORN",
+     "clue": "Movie snack"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "THUMB",
+     "clue": "Opposable digit"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 6,
+     "col": 0,
+     "answer": "TRUCK",
+     "clue": "Big hauler"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "BROTHER",
+     "clue": "Male sibling"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 2,
+     "col": 6,
+     "answer": "NIGHT",
+     "clue": "Bedtime"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 4,
+     "col": 4,
+     "answer": "BIKE",
+     "clue": "Two-wheeler"
+    }
+   ],
+   "rituals_index": 79
+  },
+  {
+   "id": "crossword-2027-02-19",
+   "date": "2027-02-19",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "###LAMP#",
+    "######O#",
+    "##TIGER#",
+    "######C#",
+    "#BRANCH#",
+    "#E###A#J",
+    "OLD##V#A",
+    "#L#CREAM"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 3,
+     "answer": "LAMP",
+     "clue": "Bedside light"
+    },
+    {
+     "num": 3,
+     "dir": "across",
+     "row": 2,
+     "col": 2,
+     "answer": "TIGER",
+     "clue": "Striped big cat"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "BRANCH",
+     "clue": "Tree limb"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 6,
+     "col": 0,
+     "answer": "OLD",
+     "clue": "Ancient"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 7,
+     "col": 3,
+     "answer": "CREAM",
+     "clue": "Coffee whitener"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 6,
+     "answer": "PORCH",
+     "clue": "Front-of-house deck"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 4,
+     "col": 1,
+     "answer": "BELL",
+     "clue": "Ringing thing on a door"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 4,
+     "col": 5,
+     "answer": "CAVE",
+     "clue": "Bat's home"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 5,
+     "col": 7,
+     "answer": "JAM",
+     "clue": "Toast spread"
+    }
+   ],
+   "rituals_index": 80
+  },
+  {
+   "id": "crossword-2027-02-20",
+   "date": "2027-02-20",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "#B#N#ASH",
+    "FIRE##E#",
+    "#G#CAFE#",
+    "###K##D#",
+    "#COLOR##",
+    "#O#A####",
+    "PRICE###",
+    "#N#E####"
+   ],
+   "entries": [
+    {
+     "num": 3,
+     "dir": "across",
+     "row": 0,
+     "col": 5,
+     "answer": "ASH",
+     "clue": "Fire remnant"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "FIRE",
+     "clue": "Campfire"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 2,
+     "col": 3,
+     "answer": "CAFE",
+     "clue": "Coffee shop"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "COLOR",
+     "clue": "Hue"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 6,
+     "col": 0,
+     "answer": "PRICE",
+     "clue": "Cost"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "BIG",
+     "clue": "Large"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "NECKLACE",
+     "clue": "Pendant chain"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 0,
+     "col": 6,
+     "answer": "SEED",
+     "clue": "Start of a plant"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 4,
+     "col": 1,
+     "answer": "CORN",
+     "clue": "Cob vegetable"
+    }
+   ],
+   "rituals_index": 81
+  },
+  {
+   "id": "crossword-2027-02-21",
+   "date": "2027-02-21",
+   "width": 7,
+   "height": 8,
+   "grid": [
+    "S######",
+    "U#T####",
+    "ROAD###",
+    "F#K#T##",
+    "#BEGIN#",
+    "####N#O",
+    "#CRAYON",
+    "######E"
+   ],
+   "entries": [
+    {
+     "num": 3,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "ROAD",
+     "clue": "Street"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "BEGIN",
+     "clue": "Start"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 6,
+     "col": 1,
+     "answer": "CRAYON",
+     "clue": "Coloring stick"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "SURF",
+     "clue": "Ride the waves"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 1,
+     "col": 2,
+     "answer": "TAKE",
+     "clue": "Grab"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 3,
+     "col": 4,
+     "answer": "TINY",
+     "clue": "Very small"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 5,
+     "col": 6,
+     "answer": "ONE",
+     "clue": "Single"
+    }
+   ],
+   "rituals_index": 82
+  },
+  {
+   "id": "crossword-2027-02-22",
+   "date": "2027-02-22",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "N#D##M##",
+    "A#ONION#",
+    "PIG##U##",
+    "###K#N#L",
+    "#SKIRT#A",
+    "#U#S#A#U",
+    "FROSTING",
+    "#F###N#H"
+   ],
+   "entries": [
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 2,
+     "answer": "ONION",
+     "clue": "Bulb that can make you cry"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "PIG",
+     "clue": "Oinker"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "SKIRT",
+     "clue": "Lower garment with a hem"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 6,
+     "col": 0,
+     "answer": "FROSTING",
+     "clue": "Cake topping"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "NAP",
+     "clue": "Afternoon snooze"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "DOG",
+     "clue": "Man's best friend"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 5,
+     "answer": "MOUNTAIN",
+     "clue": "Peak"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 3,
+     "col": 3,
+     "answer": "KISS",
+     "clue": "Smooch"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 3,
+     "col": 7,
+     "answer": "LAUGH",
+     "clue": "Giggle"
+    },
+    {
+     "num": 8,
+     "dir": "down",
+     "row": 4,
+     "col": 1,
+     "answer": "SURF",
+     "clue": "Ride the waves"
+    }
+   ],
+   "rituals_index": 83
+  },
+  {
+   "id": "crossword-2027-02-23",
+   "date": "2027-02-23",
+   "width": 7,
+   "height": 7,
+   "grid": [
+    "##PEAR#",
+    "#####U#",
+    "E#PAINT",
+    "A#L#D#E",
+    "SKATE#A",
+    "T#N#A#C",
+    "######H"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "PEAR",
+     "clue": "Fruit shaped like a light bulb"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 2,
+     "col": 2,
+     "answer": "PAINT",
+     "clue": "Use a brush on canvas"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "SKATE",
+     "clue": "Glide on ice"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 5,
+     "answer": "RUN",
+     "clue": "Jog"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "EAST",
+     "clue": "Where the sun rises"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 2,
+     "col": 2,
+     "answer": "PLAN",
+     "clue": "Strategy"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 4,
+     "answer": "IDEA",
+     "clue": "Lightbulb moment"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 6,
+     "answer": "TEACH",
+     "clue": "Instruct"
+    }
+   ],
+   "rituals_index": 84
+  },
+  {
+   "id": "crossword-2027-02-24",
+   "date": "2027-02-24",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "W##SHELF",
+    "I#R##A#R",
+    "SHIP#G#O",
+    "H#V##L#G",
+    "#BEAVER#",
+    "##R###O#",
+    "######S#",
+    "###LIME#"
+   ],
+   "entries": [
+    {
+     "num": 2,
+     "dir": "across",
+     "row": 0,
+     "col": 3,
+     "answer": "SHELF",
+     "clue": "Spot for books"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "SHIP",
+     "clue": "Ocean liner"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "BEAVER",
+     "clue": "Dam builder"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 7,
+     "col": 3,
+     "answer": "LIME",
+     "clue": "Margarita fruit"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "WISH",
+     "clue": "Birthday candle hope"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 5,
+     "answer": "EAGLE",
+     "clue": "Bald national bird"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 0,
+     "col": 7,
+     "answer": "FROG",
+     "clue": "Croaking pond hopper"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 1,
+     "col": 2,
+     "answer": "RIVER",
+     "clue": "Flowing stream"
+    },
+    {
+     "num": 8,
+     "dir": "down",
+     "row": 4,
+     "col": 6,
+     "answer": "ROSE",
+     "clue": "Valentine flower"
+    }
+   ],
+   "rituals_index": 85
+  },
+  {
+   "id": "crossword-2027-02-25",
+   "date": "2027-02-25",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "T##DRUM#",
+    "E#####O#",
+    "ANT#GIVE",
+    "#E#B##I#",
+    "#SQUARE#",
+    "#T#I####",
+    "##CLIMB#",
+    "###D####"
+   ],
+   "entries": [
+    {
+     "num": 2,
+     "dir": "across",
+     "row": 0,
+     "col": 3,
+     "answer": "DRUM",
+     "clue": "Percussion instrument"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "ANT",
+     "clue": "Picnic pest"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 2,
+     "col": 4,
+     "answer": "GIVE",
+     "clue": "Donate"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "SQUARE",
+     "clue": "Four-sided shape"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 6,
+     "col": 2,
+     "answer": "CLIMB",
+     "clue": "Scale a wall"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "TEA",
+     "clue": "Earl Grey, for one"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 6,
+     "answer": "MOVIE",
+     "clue": "Film"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 1,
+     "answer": "NEST",
+     "clue": "Bird's home"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 3,
+     "col": 3,
+     "answer": "BUILD",
+     "clue": "Construct"
+    }
+   ],
+   "rituals_index": 86
+  },
+  {
+   "id": "crossword-2027-02-26",
+   "date": "2027-02-26",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "##DANCE#",
+    "#Q###L##",
+    "MUG#SOUP",
+    "#I#S#S#I",
+    "#LATTE#L",
+    "#T#E#T#L",
+    "###W###O",
+    "####DRAW"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "DANCE",
+     "clue": "Move to music"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "MUG",
+     "clue": "Coffee cup with a handle"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 4,
+     "answer": "SOUP",
+     "clue": "Bowl of minestrone"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "LATTE",
+     "clue": "Espresso with steamed milk"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 7,
+     "col": 4,
+     "answer": "DRAW",
+     "clue": "Sketch"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 5,
+     "answer": "CLOSET",
+     "clue": "Place to hang clothes"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 1,
+     "col": 1,
+     "answer": "QUILT",
+     "clue": "Patchwork bed cover"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 7,
+     "answer": "PILLOW",
+     "clue": "Bed cushion"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 3,
+     "col": 3,
+     "answer": "STEW",
+     "clue": "Slow-cooked one-pot meal"
+    }
+   ],
+   "rituals_index": 87
+  },
+  {
+   "id": "crossword-2027-02-27",
+   "date": "2027-02-27",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "#PATH###",
+    "###R#K##",
+    "#COUSIN#",
+    "###S#T##",
+    "#MOTHER#",
+    "##P###E#",
+    "POEM#MAP",
+    "##N###D#"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 1,
+     "answer": "PATH",
+     "clue": "Trail"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 2,
+     "col": 1,
+     "answer": "COUSIN",
+     "clue": "Aunt's child"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "MOTHER",
+     "clue": "Mom"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 6,
+     "col": 0,
+     "answer": "POEM",
+     "clue": "Verse"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 6,
+     "col": 5,
+     "answer": "MAP",
+     "clue": "Atlas page"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "TRUST",
+     "clue": "Faith in someone"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 1,
+     "col": 5,
+     "answer": "KITE",
+     "clue": "Windy-day toy"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 4,
+     "col": 2,
+     "answer": "OPEN",
+     "clue": "Unlock"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 4,
+     "col": 6,
+     "answer": "READ",
+     "clue": "Enjoy a book"
+    }
+   ],
+   "rituals_index": 88
+  },
+  {
+   "id": "crossword-2027-02-28",
+   "date": "2027-02-28",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "##TOMATO",
+    "#####P#V",
+    "BABY#PIE",
+    "##R##L#N",
+    "SWEATER#",
+    "A#A#E###",
+    "L#DINNER",
+    "T###T###"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "TOMATO",
+     "clue": "Salsa base"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "BABY",
+     "clue": "Newborn"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 2,
+     "col": 5,
+     "answer": "PIE",
+     "clue": "Apple ___"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "SWEATER",
+     "clue": "Knit top"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 6,
+     "col": 2,
+     "answer": "DINNER",
+     "clue": "Evening meal"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 5,
+     "answer": "APPLE",
+     "clue": "Fruit that keeps the doctor away"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 7,
+     "answer": "OVEN",
+     "clue": "Baker's appliance"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 2,
+     "answer": "BREAD",
+     "clue": "Loaf from the bakery"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 4,
+     "col": 0,
+     "answer": "SALT",
+     "clue": "Shaker partner of pepper"
+    },
+    {
+     "num": 8,
+     "dir": "down",
+     "row": 4,
+     "col": 4,
+     "answer": "TENT",
+     "clue": "Camping shelter"
+    }
+   ],
+   "rituals_index": 89
+  }
+ ]
+}

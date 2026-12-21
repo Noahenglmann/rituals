@@ -1,0 +1,506 @@
+{
+ "game": "word",
+ "kind": "levels",
+ "puzzles": [
+  {
+   "id": "word-L0501",
+   "level": 501,
+   "answer": "UTTER"
+  },
+  {
+   "id": "word-L0502",
+   "level": 502,
+   "answer": "BLEND"
+  },
+  {
+   "id": "word-L0503",
+   "level": 503,
+   "answer": "PORCH"
+  },
+  {
+   "id": "word-L0504",
+   "level": 504,
+   "answer": "ATLAS"
+  },
+  {
+   "id": "word-L0505",
+   "level": 505,
+   "answer": "STALL"
+  },
+  {
+   "id": "word-L0506",
+   "level": 506,
+   "answer": "FATTY"
+  },
+  {
+   "id": "word-L0507",
+   "level": 507,
+   "answer": "DWARF"
+  },
+  {
+   "id": "word-L0508",
+   "level": 508,
+   "answer": "QUEUE"
+  },
+  {
+   "id": "word-L0509",
+   "level": 509,
+   "answer": "HARDY"
+  },
+  {
+   "id": "word-L0510",
+   "level": 510,
+   "answer": "SLATE"
+  },
+  {
+   "id": "word-L0511",
+   "level": 511,
+   "answer": "DECAY"
+  },
+  {
+   "id": "word-L0512",
+   "level": 512,
+   "answer": "DIGIT"
+  },
+  {
+   "id": "word-L0513",
+   "level": 513,
+   "answer": "DITCH"
+  },
+  {
+   "id": "word-L0514",
+   "level": 514,
+   "answer": "SCRAP"
+  },
+  {
+   "id": "word-L0515",
+   "level": 515,
+   "answer": "CHEEK"
+  },
+  {
+   "id": "word-L0516",
+   "level": 516,
+   "answer": "THIEF"
+  },
+  {
+   "id": "word-L0517",
+   "level": 517,
+   "answer": "TROUT"
+  },
+  {
+   "id": "word-L0518",
+   "level": 518,
+   "answer": "SHAVE"
+  },
+  {
+   "id": "word-L0519",
+   "level": 519,
+   "answer": "BARON"
+  },
+  {
+   "id": "word-L0520",
+   "level": 520,
+   "answer": "CURRY"
+  },
+  {
+   "id": "word-L0521",
+   "level": 521,
+   "answer": "DRAKE"
+  },
+  {
+   "id": "word-L0522",
+   "level": 522,
+   "answer": "SPILL"
+  },
+  {
+   "id": "word-L0523",
+   "level": 523,
+   "answer": "GRILL"
+  },
+  {
+   "id": "word-L0524",
+   "level": 524,
+   "answer": "NOTCH"
+  },
+  {
+   "id": "word-L0525",
+   "level": 525,
+   "answer": "CLOWN"
+  },
+  {
+   "id": "word-L0526",
+   "level": 526,
+   "answer": "CEDAR"
+  },
+  {
+   "id": "word-L0527",
+   "level": 527,
+   "answer": "SPIKE"
+  },
+  {
+   "id": "word-L0528",
+   "level": 528,
+   "answer": "PINCH"
+  },
+  {
+   "id": "word-L0529",
+   "level": 529,
+   "answer": "VAGUE"
+  },
+  {
+   "id": "word-L0530",
+   "level": 530,
+   "answer": "LINER"
+  },
+  {
+   "id": "word-L0531",
+   "level": 531,
+   "answer": "COMBO"
+  },
+  {
+   "id": "word-L0532",
+   "level": 532,
+   "answer": "TOKEN"
+  },
+  {
+   "id": "word-L0533",
+   "level": 533,
+   "answer": "FAINT"
+  },
+  {
+   "id": "word-L0534",
+   "level": 534,
+   "answer": "CRAWL"
+  },
+  {
+   "id": "word-L0535",
+   "level": 535,
+   "answer": "MERRY"
+  },
+  {
+   "id": "word-L0536",
+   "level": 536,
+   "answer": "MESSY"
+  },
+  {
+   "id": "word-L0537",
+   "level": 537,
+   "answer": "GRIND"
+  },
+  {
+   "id": "word-L0538",
+   "level": 538,
+   "answer": "PUPIL"
+  },
+  {
+   "id": "word-L0539",
+   "level": 539,
+   "answer": "DOUGH"
+  },
+  {
+   "id": "word-L0540",
+   "level": 540,
+   "answer": "COUGH"
+  },
+  {
+   "id": "word-L0541",
+   "level": 541,
+   "answer": "PRONE"
+  },
+  {
+   "id": "word-L0542",
+   "level": 542,
+   "answer": "SWAMP"
+  },
+  {
+   "id": "word-L0543",
+   "level": 543,
+   "answer": "DODGE"
+  },
+  {
+   "id": "word-L0544",
+   "level": 544,
+   "answer": "TENSE"
+  },
+  {
+   "id": "word-L0545",
+   "level": 545,
+   "answer": "SPINE"
+  },
+  {
+   "id": "word-L0546",
+   "level": 546,
+   "answer": "CREEP"
+  },
+  {
+   "id": "word-L0547",
+   "level": 547,
+   "answer": "RELAY"
+  },
+  {
+   "id": "word-L0548",
+   "level": 548,
+   "answer": "HAIRY"
+  },
+  {
+   "id": "word-L0549",
+   "level": 549,
+   "answer": "SALON"
+  },
+  {
+   "id": "word-L0550",
+   "level": 550,
+   "answer": "WRECK"
+  },
+  {
+   "id": "word-L0551",
+   "level": 551,
+   "answer": "ROGUE"
+  },
+  {
+   "id": "word-L0552",
+   "level": 552,
+   "answer": "SWORN"
+  },
+  {
+   "id": "word-L0553",
+   "level": 553,
+   "answer": "SEIZE"
+  },
+  {
+   "id": "word-L0554",
+   "level": 554,
+   "answer": "IRONY"
+  },
+  {
+   "id": "word-L0555",
+   "level": 555,
+   "answer": "RESET"
+  },
+  {
+   "id": "word-L0556",
+   "level": 556,
+   "answer": "CHOIR"
+  },
+  {
+   "id": "word-L0557",
+   "level": 557,
+   "answer": "RULER"
+  },
+  {
+   "id": "word-L0558",
+   "level": 558,
+   "answer": "SPOIL"
+  },
+  {
+   "id": "word-L0559",
+   "level": 559,
+   "answer": "MERGE"
+  },
+  {
+   "id": "word-L0560",
+   "level": 560,
+   "answer": "BATCH"
+  },
+  {
+   "id": "word-L0561",
+   "level": 561,
+   "answer": "FLUSH"
+  },
+  {
+   "id": "word-L0562",
+   "level": 562,
+   "answer": "SURGE"
+  },
+  {
+   "id": "word-L0563",
+   "level": 563,
+   "answer": "IMPLY"
+  },
+  {
+   "id": "word-L0564",
+   "level": 564,
+   "answer": "STING"
+  },
+  {
+   "id": "word-L0565",
+   "level": 565,
+   "answer": "CHAMP"
+  },
+  {
+   "id": "word-L0566",
+   "level": 566,
+   "answer": "EXILE"
+  },
+  {
+   "id": "word-L0567",
+   "level": 567,
+   "answer": "DEPOT"
+  },
+  {
+   "id": "word-L0568",
+   "level": 568,
+   "answer": "NICHE"
+  },
+  {
+   "id": "word-L0569",
+   "level": 569,
+   "answer": "ALLEY"
+  },
+  {
+   "id": "word-L0570",
+   "level": 570,
+   "answer": "WOODY"
+  },
+  {
+   "id": "word-L0571",
+   "level": 571,
+   "answer": "NIECE"
+  },
+  {
+   "id": "word-L0572",
+   "level": 572,
+   "answer": "SYRUP"
+  },
+  {
+   "id": "word-L0573",
+   "level": 573,
+   "answer": "GUILD"
+  },
+  {
+   "id": "word-L0574",
+   "level": 574,
+   "answer": "STARE"
+  },
+  {
+   "id": "word-L0575",
+   "level": 575,
+   "answer": "OUNCE"
+  },
+  {
+   "id": "word-L0576",
+   "level": 576,
+   "answer": "SWEPT"
+  },
+  {
+   "id": "word-L0577",
+   "level": 577,
+   "answer": "STRAP"
+  },
+  {
+   "id": "word-L0578",
+   "level": 578,
+   "answer": "MIDST"
+  },
+  {
+   "id": "word-L0579",
+   "level": 579,
+   "answer": "BELLE"
+  },
+  {
+   "id": "word-L0580",
+   "level": 580,
+   "answer": "VEGAN"
+  },
+  {
+   "id": "word-L0581",
+   "level": 581,
+   "answer": "RISKY"
+  },
+  {
+   "id": "word-L0582",
+   "level": 582,
+   "answer": "BRAKE"
+  },
+  {
+   "id": "word-L0583",
+   "level": 583,
+   "answer": "BULLY"
+  },
+  {
+   "id": "word-L0584",
+   "level": 584,
+   "answer": "BLUNT"
+  },
+  {
+   "id": "word-L0585",
+   "level": 585,
+   "answer": "SHAFT"
+  },
+  {
+   "id": "word-L0586",
+   "level": 586,
+   "answer": "SIXTY"
+  },
+  {
+   "id": "word-L0587",
+   "level": 587,
+   "answer": "PASTE"
+  },
+  {
+   "id": "word-L0588",
+   "level": 588,
+   "answer": "METRE"
+  },
+  {
+   "id": "word-L0589",
+   "level": 589,
+   "answer": "STERN"
+  },
+  {
+   "id": "word-L0590",
+   "level": 590,
+   "answer": "ELBOW"
+  },
+  {
+   "id": "word-L0591",
+   "level": 591,
+   "answer": "TOWEL"
+  },
+  {
+   "id": "word-L0592",
+   "level": 592,
+   "answer": "TENTH"
+  },
+  {
+   "id": "word-L0593",
+   "level": 593,
+   "answer": "ABBEY"
+  },
+  {
+   "id": "word-L0594",
+   "level": 594,
+   "answer": "STUNT"
+  },
+  {
+   "id": "word-L0595",
+   "level": 595,
+   "answer": "DONOR"
+  },
+  {
+   "id": "word-L0596",
+   "level": 596,
+   "answer": "SIEGE"
+  },
+  {
+   "id": "word-L0597",
+   "level": 597,
+   "answer": "INTRO"
+  },
+  {
+   "id": "word-L0598",
+   "level": 598,
+   "answer": "SOBER"
+  },
+  {
+   "id": "word-L0599",
+   "level": 599,
+   "answer": "BRAVO"
+  },
+  {
+   "id": "word-L0600",
+   "level": 600,
+   "answer": "STIFF"
+  }
+ ]
+}

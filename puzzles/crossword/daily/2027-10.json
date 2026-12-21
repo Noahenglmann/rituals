@@ -1,0 +1,2789 @@
+{
+ "game": "crossword",
+ "kind": "daily",
+ "month": "2027-10",
+ "puzzles": [
+  {
+   "id": "crossword-2027-10-01",
+   "date": "2027-10-01",
+   "width": 7,
+   "height": 7,
+   "grid": [
+    "##PEAR#",
+    "#####U#",
+    "E#PAINT",
+    "A#L#D#E",
+    "SKATE#A",
+    "T#N#A#C",
+    "######H"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "PEAR",
+     "clue": "Fruit shaped like a light bulb"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 2,
+     "col": 2,
+     "answer": "PAINT",
+     "clue": "Use a brush on canvas"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "SKATE",
+     "clue": "Glide on ice"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 5,
+     "answer": "RUN",
+     "clue": "Jog"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "EAST",
+     "clue": "Where the sun rises"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 2,
+     "col": 2,
+     "answer": "PLAN",
+     "clue": "Strategy"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 4,
+     "answer": "IDEA",
+     "clue": "Lightbulb moment"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 6,
+     "answer": "TEACH",
+     "clue": "Instruct"
+    }
+   ],
+   "rituals_index": 84
+  },
+  {
+   "id": "crossword-2027-10-02",
+   "date": "2027-10-02",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "W##SHELF",
+    "I#R##A#R",
+    "SHIP#G#O",
+    "H#V##L#G",
+    "#BEAVER#",
+    "##R###O#",
+    "######S#",
+    "###LIME#"
+   ],
+   "entries": [
+    {
+     "num": 2,
+     "dir": "across",
+     "row": 0,
+     "col": 3,
+     "answer": "SHELF",
+     "clue": "Spot for books"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "SHIP",
+     "clue": "Ocean liner"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "BEAVER",
+     "clue": "Dam builder"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 7,
+     "col": 3,
+     "answer": "LIME",
+     "clue": "Margarita fruit"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "WISH",
+     "clue": "Birthday candle hope"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 5,
+     "answer": "EAGLE",
+     "clue": "Bald national bird"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 0,
+     "col": 7,
+     "answer": "FROG",
+     "clue": "Croaking pond hopper"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 1,
+     "col": 2,
+     "answer": "RIVER",
+     "clue": "Flowing stream"
+    },
+    {
+     "num": 8,
+     "dir": "down",
+     "row": 4,
+     "col": 6,
+     "answer": "ROSE",
+     "clue": "Valentine flower"
+    }
+   ],
+   "rituals_index": 85
+  },
+  {
+   "id": "crossword-2027-10-03",
+   "date": "2027-10-03",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "T##DRUM#",
+    "E#####O#",
+    "ANT#GIVE",
+    "#E#B##I#",
+    "#SQUARE#",
+    "#T#I####",
+    "##CLIMB#",
+    "###D####"
+   ],
+   "entries": [
+    {
+     "num": 2,
+     "dir": "across",
+     "row": 0,
+     "col": 3,
+     "answer": "DRUM",
+     "clue": "Percussion instrument"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "ANT",
+     "clue": "Picnic pest"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 2,
+     "col": 4,
+     "answer": "GIVE",
+     "clue": "Donate"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "SQUARE",
+     "clue": "Four-sided shape"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 6,
+     "col": 2,
+     "answer": "CLIMB",
+     "clue": "Scale a wall"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "TEA",
+     "clue": "Earl Grey, for one"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 6,
+     "answer": "MOVIE",
+     "clue": "Film"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 1,
+     "answer": "NEST",
+     "clue": "Bird's home"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 3,
+     "col": 3,
+     "answer": "BUILD",
+     "clue": "Construct"
+    }
+   ],
+   "rituals_index": 86
+  },
+  {
+   "id": "crossword-2027-10-04",
+   "date": "2027-10-04",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "##DANCE#",
+    "#Q###L##",
+    "MUG#SOUP",
+    "#I#S#S#I",
+    "#LATTE#L",
+    "#T#E#T#L",
+    "###W###O",
+    "####DRAW"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "DANCE",
+     "clue": "Move to music"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "MUG",
+     "clue": "Coffee cup with a handle"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 4,
+     "answer": "SOUP",
+     "clue": "Bowl of minestrone"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "LATTE",
+     "clue": "Espresso with steamed milk"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 7,
+     "col": 4,
+     "answer": "DRAW",
+     "clue": "Sketch"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 5,
+     "answer": "CLOSET",
+     "clue": "Place to hang clothes"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 1,
+     "col": 1,
+     "answer": "QUILT",
+     "clue": "Patchwork bed cover"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 7,
+     "answer": "PILLOW",
+     "clue": "Bed cushion"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 3,
+     "col": 3,
+     "answer": "STEW",
+     "clue": "Slow-cooked one-pot meal"
+    }
+   ],
+   "rituals_index": 87
+  },
+  {
+   "id": "crossword-2027-10-05",
+   "date": "2027-10-05",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "#PATH###",
+    "###R#K##",
+    "#COUSIN#",
+    "###S#T##",
+    "#MOTHER#",
+    "##P###E#",
+    "POEM#MAP",
+    "##N###D#"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 1,
+     "answer": "PATH",
+     "clue": "Trail"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 2,
+     "col": 1,
+     "answer": "COUSIN",
+     "clue": "Aunt's child"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "MOTHER",
+     "clue": "Mom"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 6,
+     "col": 0,
+     "answer": "POEM",
+     "clue": "Verse"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 6,
+     "col": 5,
+     "answer": "MAP",
+     "clue": "Atlas page"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "TRUST",
+     "clue": "Faith in someone"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 1,
+     "col": 5,
+     "answer": "KITE",
+     "clue": "Windy-day toy"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 4,
+     "col": 2,
+     "answer": "OPEN",
+     "clue": "Unlock"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 4,
+     "col": 6,
+     "answer": "READ",
+     "clue": "Enjoy a book"
+    }
+   ],
+   "rituals_index": 88
+  },
+  {
+   "id": "crossword-2027-10-06",
+   "date": "2027-10-06",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "##TOMATO",
+    "#####P#V",
+    "BABY#PIE",
+    "##R##L#N",
+    "SWEATER#",
+    "A#A#E###",
+    "L#DINNER",
+    "T###T###"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "TOMATO",
+     "clue": "Salsa base"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "BABY",
+     "clue": "Newborn"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 2,
+     "col": 5,
+     "answer": "PIE",
+     "clue": "Apple ___"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "SWEATER",
+     "clue": "Knit top"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 6,
+     "col": 2,
+     "answer": "DINNER",
+     "clue": "Evening meal"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 5,
+     "answer": "APPLE",
+     "clue": "Fruit that keeps the doctor away"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 7,
+     "answer": "OVEN",
+     "clue": "Baker's appliance"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 2,
+     "answer": "BREAD",
+     "clue": "Loaf from the bakery"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 4,
+     "col": 0,
+     "answer": "SALT",
+     "clue": "Shaker partner of pepper"
+    },
+    {
+     "num": 8,
+     "dir": "down",
+     "row": 4,
+     "col": 4,
+     "answer": "TENT",
+     "clue": "Camping shelter"
+    }
+   ],
+   "rituals_index": 89
+  },
+  {
+   "id": "crossword-2027-10-07",
+   "date": "2027-10-07",
+   "width": 8,
+   "height": 7,
+   "grid": [
+    "DESK####",
+    "##H#MINT",
+    "#TACO##U",
+    "##D#N##R",
+    "#TOWER#T",
+    "##W#Y##L",
+    "#####TOE"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "DESK",
+     "clue": "Writing table"
+    },
+    {
+     "num": 3,
+     "dir": "across",
+     "row": 1,
+     "col": 4,
+     "answer": "MINT",
+     "clue": "Fresh herb"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 1,
+     "answer": "TACO",
+     "clue": "Folded tortilla dish"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "TOWER",
+     "clue": "Tall structure"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 6,
+     "col": 5,
+     "answer": "TOE",
+     "clue": "Little piggy"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "SHADOW",
+     "clue": "Dark shape on the ground"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 1,
+     "col": 4,
+     "answer": "MONEY",
+     "clue": "Cash"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 1,
+     "col": 7,
+     "answer": "TURTLE",
+     "clue": "Slow shelled creature"
+    }
+   ],
+   "rituals_index": 90
+  },
+  {
+   "id": "crossword-2027-10-08",
+   "date": "2027-10-08",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "GREEN###",
+    "O#######",
+    "LLAMA###",
+    "F##O#OLD",
+    "#BROWN##",
+    "#O#S#EYE",
+    "#WEEK###",
+    "#L######"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "GREEN",
+     "clue": "Color of grass"
+    },
+    {
+     "num": 2,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "LLAMA",
+     "clue": "Andes pack animal"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 3,
+     "col": 5,
+     "answer": "OLD",
+     "clue": "Ancient"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "BROWN",
+     "clue": "Chocolate color"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 5,
+     "col": 5,
+     "answer": "EYE",
+     "clue": "Organ of sight"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 6,
+     "col": 1,
+     "answer": "WEEK",
+     "clue": "Seven days"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "GOLF",
+     "clue": "Sport with tees"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 2,
+     "col": 3,
+     "answer": "MOOSE",
+     "clue": "Antlered giant"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 3,
+     "col": 5,
+     "answer": "ONE",
+     "clue": "Single"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 4,
+     "col": 1,
+     "answer": "BOWL",
+     "clue": "Cereal holder"
+    }
+   ],
+   "rituals_index": 91
+  },
+  {
+   "id": "crossword-2027-10-09",
+   "date": "2027-10-09",
+   "width": 7,
+   "height": 8,
+   "grid": [
+    "J#DRESS",
+    "EYE###I",
+    "A#S#C#N",
+    "N#E#A#G",
+    "SPRING#",
+    "##T#Y#O",
+    "####OWL",
+    "#RAIN#D"
+   ],
+   "entries": [
+    {
+     "num": 2,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "DRESS",
+     "clue": "One-piece outfit"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "EYE",
+     "clue": "Organ of sight"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "SPRING",
+     "clue": "Season of blossoms"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 6,
+     "col": 4,
+     "answer": "OWL",
+     "clue": "Hooting night bird"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 7,
+     "col": 1,
+     "answer": "RAIN",
+     "clue": "Shower from the sky"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "JEANS",
+     "clue": "Denim pants"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "DESERT",
+     "clue": "Dry, sandy region"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 6,
+     "answer": "SING",
+     "clue": "Carry a tune"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 4,
+     "answer": "CANYON",
+     "clue": "Grand gorge"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 5,
+     "col": 6,
+     "answer": "OLD",
+     "clue": "Ancient"
+    }
+   ],
+   "rituals_index": 92
+  },
+  {
+   "id": "crossword-2027-10-10",
+   "date": "2027-10-10",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "####O#A#",
+    "#FLOWER#",
+    "#L##L#M#",
+    "#A#D#P##",
+    "#MEADOW#",
+    "#E#I#P#O",
+    "###S#PEN",
+    "LILY#Y#E"
+   ],
+   "entries": [
+    {
+     "num": 3,
+     "dir": "across",
+     "row": 1,
+     "col": 1,
+     "answer": "FLOWER",
+     "clue": "Bloom"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "MEADOW",
+     "clue": "Grassy field"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 6,
+     "col": 5,
+     "answer": "PEN",
+     "clue": "Ink writer"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 7,
+     "col": 0,
+     "answer": "LILY",
+     "clue": "Easter flower"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "OWL",
+     "clue": "Hooting night bird"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 6,
+     "answer": "ARM",
+     "clue": "Limb with an elbow"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 1,
+     "col": 1,
+     "answer": "FLAME",
+     "clue": "Candle's light"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 3,
+     "col": 3,
+     "answer": "DAISY",
+     "clue": "Petal-plucking flower"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 3,
+     "col": 5,
+     "answer": "POPPY",
+     "clue": "Red flower"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 5,
+     "col": 7,
+     "answer": "ONE",
+     "clue": "Single"
+    }
+   ],
+   "rituals_index": 93
+  },
+  {
+   "id": "crossword-2027-10-11",
+   "date": "2027-10-11",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "N##S####",
+    "ELEPHANT",
+    "W##A###O",
+    "#S#R#H#P",
+    "#PARROT#",
+    "#A#O#R#T",
+    "DRAW#S#W",
+    "#K##ZERO"
+   ],
+   "entries": [
+    {
+     "num": 3,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "ELEPHANT",
+     "clue": "Trunked giant"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "PARROT",
+     "clue": "Talking bird"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 6,
+     "col": 0,
+     "answer": "DRAW",
+     "clue": "Sketch"
+    },
+    {
+     "num": 10,
+     "dir": "across",
+     "row": 7,
+     "col": 4,
+     "answer": "ZERO",
+     "clue": "Nothing"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "NEW",
+     "clue": "Brand ___"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "SPARROW",
+     "clue": "Small brown songbird"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 1,
+     "col": 7,
+     "answer": "TOP",
+     "clue": "Highest point"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 3,
+     "col": 1,
+     "answer": "SPARK",
+     "clue": "Tiny flame starter"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 3,
+     "col": 5,
+     "answer": "HORSE",
+     "clue": "Stable animal"
+    },
+    {
+     "num": 8,
+     "dir": "down",
+     "row": 5,
+     "col": 7,
+     "answer": "TWO",
+     "clue": "Pair"
+    }
+   ],
+   "rituals_index": 94
+  },
+  {
+   "id": "crossword-2027-10-12",
+   "date": "2027-10-12",
+   "width": 7,
+   "height": 8,
+   "grid": [
+    "#CLOSE#",
+    "####H##",
+    "###HARP",
+    "#K##R##",
+    "LISTEN#",
+    "#N#R#A#",
+    "#DREAM#",
+    "###E#E#"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 1,
+     "answer": "CLOSE",
+     "clue": "Shut"
+    },
+    {
+     "num": 3,
+     "dir": "across",
+     "row": 2,
+     "col": 3,
+     "answer": "HARP",
+     "clue": "Angel's instrument"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "LISTEN",
+     "clue": "Pay attention with your ears"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 6,
+     "col": 1,
+     "answer": "DREAM",
+     "clue": "Night vision"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "SHARE",
+     "clue": "Split with a friend"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 3,
+     "col": 1,
+     "answer": "KIND",
+     "clue": "Nice"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 4,
+     "col": 3,
+     "answer": "TREE",
+     "clue": "Oak or maple"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 4,
+     "col": 5,
+     "answer": "NAME",
+     "clue": "What you're called"
+    }
+   ],
+   "rituals_index": 95
+  },
+  {
+   "id": "crossword-2027-10-13",
+   "date": "2027-10-13",
+   "width": 8,
+   "height": 7,
+   "grid": [
+    "#######M",
+    "#J###H#I",
+    "HAT#DOOR",
+    "#C#K#N#R",
+    "#KNIFE#O",
+    "#E#W#Y#R",
+    "ATTIC###"
+   ],
+   "entries": [
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "HAT",
+     "clue": "Beanie or beret"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 4,
+     "answer": "DOOR",
+     "clue": "Entrance with a knob"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "KNIFE",
+     "clue": "Butter spreader"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 6,
+     "col": 0,
+     "answer": "ATTIC",
+     "clue": "Space under the roof"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 7,
+     "answer": "MIRROR",
+     "clue": "Reflective glass"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 1,
+     "col": 1,
+     "answer": "JACKET",
+     "clue": "Light coat"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 1,
+     "col": 5,
+     "answer": "HONEY",
+     "clue": "Sweet stuff from a hive"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 3,
+     "col": 3,
+     "answer": "KIWI",
+     "clue": "Fuzzy green fruit"
+    }
+   ],
+   "rituals_index": 96
+  },
+  {
+   "id": "crossword-2027-10-14",
+   "date": "2027-10-14",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "#M#O###S",
+    "GARLIC#K",
+    "#P#D#H#I",
+    "##F##EAR",
+    "#JUICE#T",
+    "##N##S##",
+    "CANDLE##",
+    "##Y#####"
+   ],
+   "entries": [
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "GARLIC",
+     "clue": "Pungent bulb in many sauces"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 3,
+     "col": 5,
+     "answer": "EAR",
+     "clue": "Organ of hearing"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "JUICE",
+     "clue": "Orange drink at breakfast"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 6,
+     "col": 0,
+     "answer": "CANDLE",
+     "clue": "Wax light with a wick"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "MAP",
+     "clue": "Atlas page"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "OLD",
+     "clue": "Ancient"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 7,
+     "answer": "SKIRT",
+     "clue": "Lower garment with a hem"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 1,
+     "col": 5,
+     "answer": "CHEESE",
+     "clue": "Cheddar or brie"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 3,
+     "col": 2,
+     "answer": "FUNNY",
+     "clue": "Hilarious"
+    }
+   ],
+   "rituals_index": 97
+  },
+  {
+   "id": "crossword-2027-10-15",
+   "date": "2027-10-15",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "####ASH#",
+    "###G##E#",
+    "#SPIDER#",
+    "###R##B#",
+    "#PIANO#L",
+    "B##F#A#I",
+    "U##F#TOP",
+    "SLEEP###"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 4,
+     "answer": "ASH",
+     "clue": "Fire remnant"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 2,
+     "col": 1,
+     "answer": "SPIDER",
+     "clue": "Web spinner"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "PIANO",
+     "clue": "Instrument with 88 keys"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 6,
+     "col": 5,
+     "answer": "TOP",
+     "clue": "Highest point"
+    },
+    {
+     "num": 10,
+     "dir": "across",
+     "row": 7,
+     "col": 0,
+     "answer": "SLEEP",
+     "clue": "Rest at night"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 6,
+     "answer": "HERB",
+     "clue": "Parsley or sage"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 1,
+     "col": 3,
+     "answer": "GIRAFFE",
+     "clue": "Long-necked animal"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 4,
+     "col": 5,
+     "answer": "OAT",
+     "clue": "Porridge grain"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 4,
+     "col": 7,
+     "answer": "LIP",
+     "clue": "Kissing part"
+    },
+    {
+     "num": 8,
+     "dir": "down",
+     "row": 5,
+     "col": 0,
+     "answer": "BUS",
+     "clue": "School transport"
+    }
+   ],
+   "rituals_index": 98
+  },
+  {
+   "id": "crossword-2027-10-16",
+   "date": "2027-10-16",
+   "width": 8,
+   "height": 6,
+   "grid": [
+    "M###WAVE",
+    "O#M#A##M",
+    "SHELL##P",
+    "S#L#L##T",
+    "#TOWEL#Y",
+    "##N#T###"
+   ],
+   "entries": [
+    {
+     "num": 2,
+     "dir": "across",
+     "row": 0,
+     "col": 4,
+     "answer": "WAVE",
+     "clue": "Surfer's ride"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "SHELL",
+     "clue": "Seaside find"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "TOWEL",
+     "clue": "Bath drier"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "MOSS",
+     "clue": "Green growth on stones"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "WALLET",
+     "clue": "Billfold"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 7,
+     "answer": "EMPTY",
+     "clue": "Containing nothing"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 1,
+     "col": 2,
+     "answer": "MELON",
+     "clue": "Cantaloupe or honeydew"
+    }
+   ],
+   "rituals_index": 99
+  },
+  {
+   "id": "crossword-2027-10-17",
+   "date": "2027-10-17",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "##BRIGHT",
+    "##O##I##",
+    "NEW#CALM",
+    "###H#N#A",
+    "#HEART#R",
+    "#A#P###K",
+    "#R#PLANE",
+    "#D#Y###T"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "BRIGHT",
+     "clue": "Shining"
+    },
+    {
+     "num": 3,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "NEW",
+     "clue": "Brand ___"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 2,
+     "col": 4,
+     "answer": "CALM",
+     "clue": "Peaceful"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "HEART",
+     "clue": "Pumping organ"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 6,
+     "col": 3,
+     "answer": "PLANE",
+     "clue": "Jet"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "BOW",
+     "clue": "Ribbon knot"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 5,
+     "answer": "GIANT",
+     "clue": "Huge one"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 7,
+     "answer": "MARKET",
+     "clue": "Farmers' ___"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 3,
+     "col": 3,
+     "answer": "HAPPY",
+     "clue": "Joyful"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 4,
+     "col": 1,
+     "answer": "HARD",
+     "clue": "Like a rock"
+    }
+   ],
+   "rituals_index": 100
+  },
+  {
+   "id": "crossword-2027-10-18",
+   "date": "2027-10-18",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "R#FATHER",
+    "O#R####E",
+    "CLOUD##C",
+    "K#S##B#I",
+    "#STONE#P",
+    "#A###A#E",
+    "#N###C##",
+    "#DOLPHIN"
+   ],
+   "entries": [
+    {
+     "num": 2,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "FATHER",
+     "clue": "Dad"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "CLOUD",
+     "clue": "Cumulus, for one"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "STONE",
+     "clue": "Pebble, perhaps"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 7,
+     "col": 1,
+     "answer": "DOLPHIN",
+     "clue": "Smart sea mammal"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "ROCK",
+     "clue": "Stone"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "FROST",
+     "clue": "Morning chill on the lawn"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 7,
+     "answer": "RECIPE",
+     "clue": "Cooking instructions"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 3,
+     "col": 5,
+     "answer": "BEACH",
+     "clue": "Sandy shore"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 4,
+     "col": 1,
+     "answer": "SAND",
+     "clue": "Hourglass filler"
+    }
+   ],
+   "rituals_index": 101
+  },
+  {
+   "id": "crossword-2027-10-19",
+   "date": "2027-10-19",
+   "width": 7,
+   "height": 8,
+   "grid": [
+    "#HOUSE#",
+    "####H##",
+    "##CLIFF",
+    "####R##",
+    "#BOTTOM",
+    "W##A##O",
+    "E##X##T",
+    "BASIL#H"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 1,
+     "answer": "HOUSE",
+     "clue": "Home"
+    },
+    {
+     "num": 3,
+     "dir": "across",
+     "row": 2,
+     "col": 2,
+     "answer": "CLIFF",
+     "clue": "Steep rock face"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "BOTTOM",
+     "clue": "Lowest point"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 7,
+     "col": 0,
+     "answer": "BASIL",
+     "clue": "Pesto herb"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "SHIRT",
+     "clue": "Button-up top"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 4,
+     "col": 3,
+     "answer": "TAXI",
+     "clue": "Yellow cab"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 4,
+     "col": 6,
+     "answer": "MOTH",
+     "clue": "Flame-loving flier"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 5,
+     "col": 0,
+     "answer": "WEB",
+     "clue": "Spider's creation"
+    }
+   ],
+   "rituals_index": 102
+  },
+  {
+   "id": "crossword-2027-10-20",
+   "date": "2027-10-20",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "##CHESS#",
+    "###E#Q#A",
+    "#PENGUIN",
+    "#####I#T",
+    "#LIZARD#",
+    "#A###R#S",
+    "#K##NECK",
+    "FERN#L#I"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "CHESS",
+     "clue": "Game with a king and queen"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 1,
+     "answer": "PENGUIN",
+     "clue": "Tuxedoed bird"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "LIZARD",
+     "clue": "Gecko, for one"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 6,
+     "col": 4,
+     "answer": "NECK",
+     "clue": "Scarf spot"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 7,
+     "col": 0,
+     "answer": "FERN",
+     "clue": "Feathery forest plant"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "HEN",
+     "clue": "Egg layer"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 5,
+     "answer": "SQUIRREL",
+     "clue": "Acorn collector"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 1,
+     "col": 7,
+     "answer": "ANT",
+     "clue": "Picnic pest"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 4,
+     "col": 1,
+     "answer": "LAKE",
+     "clue": "Inland body of water"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 5,
+     "col": 7,
+     "answer": "SKI",
+     "clue": "Slope glider"
+    }
+   ],
+   "rituals_index": 103
+  },
+  {
+   "id": "crossword-2027-10-21",
+   "date": "2027-10-21",
+   "width": 7,
+   "height": 8,
+   "grid": [
+    "#MEADOW",
+    "####O##",
+    "N#SAGE#",
+    "O##L##L",
+    "THYME#O",
+    "E##O##V",
+    "#GENTLE",
+    "###D###"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 1,
+     "answer": "MEADOW",
+     "clue": "Grassy field"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 2,
+     "col": 2,
+     "answer": "SAGE",
+     "clue": "Wise herb"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "THYME",
+     "clue": "Herb that sounds like a clock word"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 6,
+     "col": 1,
+     "answer": "GENTLE",
+     "clue": "Soft and tender"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "DOG",
+     "clue": "Man's best friend"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "NOTE",
+     "clue": "Short message"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 3,
+     "answer": "ALMOND",
+     "clue": "Marzipan nut"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 3,
+     "col": 6,
+     "answer": "LOVE",
+     "clue": "Deep affection"
+    }
+   ],
+   "rituals_index": 104
+  },
+  {
+   "id": "crossword-2027-10-22",
+   "date": "2027-10-22",
+   "width": 7,
+   "height": 8,
+   "grid": [
+    "###O###",
+    "##GLASS",
+    "###D##C",
+    "##P#O#A",
+    "#BUTTER",
+    "##P#T#F",
+    "ZIPPER#",
+    "##Y#R##"
+   ],
+   "entries": [
+    {
+     "num": 2,
+     "dir": "across",
+     "row": 1,
+     "col": 2,
+     "answer": "GLASS",
+     "clue": "Drinking vessel"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "BUTTER",
+     "clue": "Spread for toast"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 6,
+     "col": 0,
+     "answer": "ZIPPER",
+     "clue": "Jacket fastener"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "OLD",
+     "clue": "Ancient"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 1,
+     "col": 6,
+     "answer": "SCARF",
+     "clue": "Winter neckwear"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 3,
+     "col": 2,
+     "answer": "PUPPY",
+     "clue": "Young dog"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 3,
+     "col": 4,
+     "answer": "OTTER",
+     "clue": "Playful river swimmer"
+    }
+   ],
+   "rituals_index": 105
+  },
+  {
+   "id": "crossword-2027-10-23",
+   "date": "2027-10-23",
+   "width": 7,
+   "height": 8,
+   "grid": [
+    "#SLOW##",
+    "#H#L###",
+    "CARDS##",
+    "#P#####",
+    "SECRET#",
+    "O#O#D##",
+    "N#I#G##",
+    "G#N#EAR"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 1,
+     "answer": "SLOW",
+     "clue": "Like a snail"
+    },
+    {
+     "num": 3,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "CARDS",
+     "clue": "Deck of 52"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "SECRET",
+     "clue": "Something you keep"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 7,
+     "col": 4,
+     "answer": "EAR",
+     "clue": "Organ of hearing"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "SHAPE",
+     "clue": "Circle or square"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "OLD",
+     "clue": "Ancient"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 4,
+     "col": 0,
+     "answer": "SONG",
+     "clue": "Tune"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 4,
+     "col": 2,
+     "answer": "COIN",
+     "clue": "Penny"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 4,
+     "col": 4,
+     "answer": "EDGE",
+     "clue": "Border"
+    }
+   ],
+   "rituals_index": 106
+  },
+  {
+   "id": "crossword-2027-10-24",
+   "date": "2027-10-24",
+   "width": 7,
+   "height": 8,
+   "grid": [
+    "SCHOOL#",
+    "E##A###",
+    "V##K###",
+    "E#C#S#B",
+    "NORTH#A",
+    "##A#EGG",
+    "TABLE##",
+    "####PIG"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "SCHOOL",
+     "clue": "Place to learn"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "NORTH",
+     "clue": "Compass direction up"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 5,
+     "col": 4,
+     "answer": "EGG",
+     "clue": "Omelet ingredient"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 6,
+     "col": 0,
+     "answer": "TABLE",
+     "clue": "Dining furniture"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 7,
+     "col": 4,
+     "answer": "PIG",
+     "clue": "Oinker"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "SEVEN",
+     "clue": "Days in a week"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "OAK",
+     "clue": "Tree from an acorn"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 3,
+     "col": 2,
+     "answer": "CRAB",
+     "clue": "Sideways walker"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 3,
+     "col": 4,
+     "answer": "SHEEP",
+     "clue": "Wool source"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 3,
+     "col": 6,
+     "answer": "BAG",
+     "clue": "Tote or purse"
+    }
+   ],
+   "rituals_index": 107
+  },
+  {
+   "id": "crossword-2027-10-25",
+   "date": "2027-10-25",
+   "width": 7,
+   "height": 8,
+   "grid": [
+    "#ORANGE",
+    "#####L#",
+    "##LEMON",
+    "#####B#",
+    "#WHALE#",
+    "#A##E#O",
+    "#L#BALL",
+    "SKI#F#D"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 1,
+     "answer": "ORANGE",
+     "clue": "Color between red and yellow"
+    },
+    {
+     "num": 3,
+     "dir": "across",
+     "row": 2,
+     "col": 2,
+     "answer": "LEMON",
+     "clue": "Sour yellow fruit"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "WHALE",
+     "clue": "Huge sea mammal"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 6,
+     "col": 3,
+     "answer": "BALL",
+     "clue": "Round toy"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 7,
+     "col": 0,
+     "answer": "SKI",
+     "clue": "Slope glider"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 5,
+     "answer": "GLOBE",
+     "clue": "Spinning world model"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 4,
+     "col": 1,
+     "answer": "WALK",
+     "clue": "Stroll"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 4,
+     "col": 4,
+     "answer": "LEAF",
+     "clue": "Fall foliage piece"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 5,
+     "col": 6,
+     "answer": "OLD",
+     "clue": "Ancient"
+    }
+   ],
+   "rituals_index": 108
+  },
+  {
+   "id": "crossword-2027-10-26",
+   "date": "2027-10-26",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "###K####",
+    "##PEACH#",
+    "#L#Y#I##",
+    "#O###TEN",
+    "#SILLY#O",
+    "#E#A###T",
+    "###T#BEE",
+    "QUIET###"
+   ],
+   "entries": [
+    {
+     "num": 2,
+     "dir": "across",
+     "row": 1,
+     "col": 2,
+     "answer": "PEACH",
+     "clue": "Fuzzy summer fruit"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 3,
+     "col": 5,
+     "answer": "TEN",
+     "clue": "Digits on two hands"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "SILLY",
+     "clue": "Goofy"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 6,
+     "col": 5,
+     "answer": "BEE",
+     "clue": "Honey maker"
+    },
+    {
+     "num": 10,
+     "dir": "across",
+     "row": 7,
+     "col": 0,
+     "answer": "QUIET",
+     "clue": "Hushed"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "KEY",
+     "clue": "Lock opener"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 1,
+     "col": 5,
+     "answer": "CITY",
+     "clue": "Big town"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 2,
+     "col": 1,
+     "answer": "LOSE",
+     "clue": "Come in last"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 3,
+     "col": 7,
+     "answer": "NOTE",
+     "clue": "Short message"
+    },
+    {
+     "num": 8,
+     "dir": "down",
+     "row": 4,
+     "col": 3,
+     "answer": "LATE",
+     "clue": "Tardy"
+    }
+   ],
+   "rituals_index": 109
+  },
+  {
+   "id": "crossword-2027-10-27",
+   "date": "2027-10-27",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "#SPICE##",
+    "##I#####",
+    "#PEAR#T#",
+    "#L####E#",
+    "VANILLA#",
+    "#T###I#A",
+    "FERN#PEN",
+    "#######T"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 1,
+     "answer": "SPICE",
+     "clue": "Cinnamon or nutmeg"
+    },
+    {
+     "num": 3,
+     "dir": "across",
+     "row": 2,
+     "col": 1,
+     "answer": "PEAR",
+     "clue": "Fruit shaped like a light bulb"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "VANILLA",
+     "clue": "Ice cream flavor"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 6,
+     "col": 0,
+     "answer": "FERN",
+     "clue": "Feathery forest plant"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 6,
+     "col": 5,
+     "answer": "PEN",
+     "clue": "Ink writer"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "PIE",
+     "clue": "Apple ___"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 2,
+     "col": 1,
+     "answer": "PLATE",
+     "clue": "Dinner dish"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 2,
+     "col": 6,
+     "answer": "TEA",
+     "clue": "Earl Grey, for one"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 4,
+     "col": 5,
+     "answer": "LIP",
+     "clue": "Kissing part"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 5,
+     "col": 7,
+     "answer": "ANT",
+     "clue": "Picnic pest"
+    }
+   ],
+   "rituals_index": 0
+  },
+  {
+   "id": "crossword-2027-10-28",
+   "date": "2027-10-28",
+   "width": 6,
+   "height": 7,
+   "grid": [
+    "PRICE#",
+    "L##A#C",
+    "U##K#A",
+    "MUSEUM",
+    "##A##E",
+    "WINTER",
+    "##D##A"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "PRICE",
+     "clue": "Cost"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "MUSEUM",
+     "clue": "Art gallery"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 5,
+     "col": 0,
+     "answer": "WINTER",
+     "clue": "Coldest season"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "PLUM",
+     "clue": "Purple fruit that becomes a prune"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "CAKE",
+     "clue": "Birthday dessert"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 1,
+     "col": 5,
+     "answer": "CAMERA",
+     "clue": "Picture taker"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 3,
+     "col": 2,
+     "answer": "SAND",
+     "clue": "Hourglass filler"
+    }
+   ],
+   "rituals_index": 1
+  },
+  {
+   "id": "crossword-2027-10-29",
+   "date": "2027-10-29",
+   "width": 6,
+   "height": 8,
+   "grid": [
+    "#F#R##",
+    "#L#OWL",
+    "COMB##",
+    "#W#I#S",
+    "PEANUT",
+    "#R###O",
+    "##YEAR",
+    "#####M"
+   ],
+   "entries": [
+    {
+     "num": 3,
+     "dir": "across",
+     "row": 1,
+     "col": 3,
+     "answer": "OWL",
+     "clue": "Hooting night bird"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "COMB",
+     "clue": "Toothed hair tool"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "PEANUT",
+     "clue": "Ballpark snack"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 6,
+     "col": 2,
+     "answer": "YEAR",
+     "clue": "Twelve months"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "FLOWER",
+     "clue": "Bloom"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "ROBIN",
+     "clue": "Red-breasted songbird"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 3,
+     "col": 5,
+     "answer": "STORM",
+     "clue": "Thunder and lightning event"
+    }
+   ],
+   "rituals_index": 2
+  },
+  {
+   "id": "crossword-2027-10-30",
+   "date": "2027-10-30",
+   "width": 7,
+   "height": 7,
+   "grid": [
+    "####Y##",
+    "##COOK#",
+    "##L#U#T",
+    "#CORNER",
+    "##S#G#U",
+    "TOE###S",
+    "###SOFT"
+   ],
+   "entries": [
+    {
+     "num": 2,
+     "dir": "across",
+     "row": 1,
+     "col": 2,
+     "answer": "COOK",
+     "clue": "Make dinner"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 3,
+     "col": 1,
+     "answer": "CORNER",
+     "clue": "Where two walls meet"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 5,
+     "col": 0,
+     "answer": "TOE",
+     "clue": "Little piggy"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 6,
+     "col": 3,
+     "answer": "SOFT",
+     "clue": "Like a pillow"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "YOUNG",
+     "clue": "Not old"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 1,
+     "col": 2,
+     "answer": "CLOSE",
+     "clue": "Shut"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 2,
+     "col": 6,
+     "answer": "TRUST",
+     "clue": "Faith in someone"
+    }
+   ],
+   "rituals_index": 3
+  },
+  {
+   "id": "crossword-2027-10-31",
+   "date": "2027-10-31",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "##POEM##",
+    "B####A##",
+    "O#HARP##",
+    "O###E#C#",
+    "THUNDER#",
+    "#E####E#",
+    "GRAY#OAK",
+    "#B####M#"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "POEM",
+     "clue": "Verse"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 2,
+     "col": 2,
+     "answer": "HARP",
+     "clue": "Angel's instrument"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "THUNDER",
+     "clue": "Boom after lightning"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 6,
+     "col": 0,
+     "answer": "GRAY",
+     "clue": "Elephant color"
+    },
+    {
+     "num": 10,
+     "dir": "across",
+     "row": 6,
+     "col": 5,
+     "answer": "OAK",
+     "clue": "Tree from an acorn"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 5,
+     "answer": "MAP",
+     "clue": "Atlas page"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 1,
+     "col": 0,
+     "answer": "BOOT",
+     "clue": "Rain shoe"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 4,
+     "answer": "RED",
+     "clue": "Color of a stop sign"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 3,
+     "col": 6,
+     "answer": "CREAM",
+     "clue": "Coffee whitener"
+    },
+    {
+     "num": 8,
+     "dir": "down",
+     "row": 4,
+     "col": 1,
+     "answer": "HERB",
+     "clue": "Parsley or sage"
+    }
+   ],
+   "rituals_index": 4
+  }
+ ]
+}

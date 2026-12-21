@@ -1,0 +1,187 @@
+{
+ "game": "word",
+ "kind": "daily",
+ "month": "2027-04",
+ "puzzles": [
+  {
+   "id": "word-2027-04-01",
+   "date": "2027-04-01",
+   "answer": "LATTE",
+   "rituals_index": 121
+  },
+  {
+   "id": "word-2027-04-02",
+   "date": "2027-04-02",
+   "answer": "LYRIC",
+   "rituals_index": 122
+  },
+  {
+   "id": "word-2027-04-03",
+   "date": "2027-04-03",
+   "answer": "DENIM",
+   "rituals_index": 123
+  },
+  {
+   "id": "word-2027-04-04",
+   "date": "2027-04-04",
+   "answer": "CLOUD",
+   "rituals_index": 124
+  },
+  {
+   "id": "word-2027-04-05",
+   "date": "2027-04-05",
+   "answer": "TORCH",
+   "rituals_index": 125
+  },
+  {
+   "id": "word-2027-04-06",
+   "date": "2027-04-06",
+   "answer": "LOYAL",
+   "rituals_index": 126
+  },
+  {
+   "id": "word-2027-04-07",
+   "date": "2027-04-07",
+   "answer": "LUCID",
+   "rituals_index": 127
+  },
+  {
+   "id": "word-2027-04-08",
+   "date": "2027-04-08",
+   "answer": "LEARN",
+   "rituals_index": 128
+  },
+  {
+   "id": "word-2027-04-09",
+   "date": "2027-04-09",
+   "answer": "COCOA",
+   "rituals_index": 129
+  },
+  {
+   "id": "word-2027-04-10",
+   "date": "2027-04-10",
+   "answer": "SQUID",
+   "rituals_index": 130
+  },
+  {
+   "id": "word-2027-04-11",
+   "date": "2027-04-11",
+   "answer": "MAIZE",
+   "rituals_index": 131
+  },
+  {
+   "id": "word-2027-04-12",
+   "date": "2027-04-12",
+   "answer": "CRAFT",
+   "rituals_index": 132
+  },
+  {
+   "id": "word-2027-04-13",
+   "date": "2027-04-13",
+   "answer": "PROSE",
+   "rituals_index": 133
+  },
+  {
+   "id": "word-2027-04-14",
+   "date": "2027-04-14",
+   "answer": "SILKY",
+   "rituals_index": 134
+  },
+  {
+   "id": "word-2027-04-15",
+   "date": "2027-04-15",
+   "answer": "DAISY",
+   "rituals_index": 135
+  },
+  {
+   "id": "word-2027-04-16",
+   "date": "2027-04-16",
+   "answer": "RIDGE",
+   "rituals_index": 136
+  },
+  {
+   "id": "word-2027-04-17",
+   "date": "2027-04-17",
+   "answer": "MERIT",
+   "rituals_index": 137
+  },
+  {
+   "id": "word-2027-04-18",
+   "date": "2027-04-18",
+   "answer": "SLOPE",
+   "rituals_index": 138
+  },
+  {
+   "id": "word-2027-04-19",
+   "date": "2027-04-19",
+   "answer": "STAGE",
+   "rituals_index": 139
+  },
+  {
+   "id": "word-2027-04-20",
+   "date": "2027-04-20",
+   "answer": "CHANT",
+   "rituals_index": 140
+  },
+  {
+   "id": "word-2027-04-21",
+   "date": "2027-04-21",
+   "answer": "KNOLL",
+   "rituals_index": 141
+  },
+  {
+   "id": "word-2027-04-22",
+   "date": "2027-04-22",
+   "answer": "MURAL",
+   "rituals_index": 142
+  },
+  {
+   "id": "word-2027-04-23",
+   "date": "2027-04-23",
+   "answer": "BERRY",
+   "rituals_index": 143
+  },
+  {
+   "id": "word-2027-04-24",
+   "date": "2027-04-24",
+   "answer": "VENUS",
+   "rituals_index": 144
+  },
+  {
+   "id": "word-2027-04-25",
+   "date": "2027-04-25",
+   "answer": "WALTZ",
+   "rituals_index": 145
+  },
+  {
+   "id": "word-2027-04-26",
+   "date": "2027-04-26",
+   "answer": "PARKA",
+   "rituals_index": 146
+  },
+  {
+   "id": "word-2027-04-27",
+   "date": "2027-04-27",
+   "answer": "GRASS",
+   "rituals_index": 147
+  },
+  {
+   "id": "word-2027-04-28",
+   "date": "2027-04-28",
+   "answer": "STOIC",
+   "rituals_index": 148
+  },
+  {
+   "id": "word-2027-04-29",
+   "date": "2027-04-29",
+   "answer": "SWIRL",
+   "rituals_index": 149
+  },
+  {
+   "id": "word-2027-04-30",
+   "date": "2027-04-30",
+   "answer": "CARGO",
+   "rituals_index": 150
+  }
+ ]
+}

@@ -1,0 +1,506 @@
+{
+ "game": "word",
+ "kind": "levels",
+ "puzzles": [
+  {
+   "id": "word-L0901",
+   "level": 901,
+   "answer": "HOVER"
+  },
+  {
+   "id": "word-L0902",
+   "level": 902,
+   "answer": "LATCH"
+  },
+  {
+   "id": "word-L0903",
+   "level": 903,
+   "answer": "TOXIN"
+  },
+  {
+   "id": "word-L0904",
+   "level": 904,
+   "answer": "DODGY"
+  },
+  {
+   "id": "word-L0905",
+   "level": 905,
+   "answer": "LIBEL"
+  },
+  {
+   "id": "word-L0906",
+   "level": 906,
+   "answer": "DONUT"
+  },
+  {
+   "id": "word-L0907",
+   "level": 907,
+   "answer": "ASSAY"
+  },
+  {
+   "id": "word-L0908",
+   "level": 908,
+   "answer": "ROWAN"
+  },
+  {
+   "id": "word-L0909",
+   "level": 909,
+   "answer": "PIGGY"
+  },
+  {
+   "id": "word-L0910",
+   "level": 910,
+   "answer": "TWEAK"
+  },
+  {
+   "id": "word-L0911",
+   "level": 911,
+   "answer": "SHRUG"
+  },
+  {
+   "id": "word-L0912",
+   "level": 912,
+   "answer": "GEMMA"
+  },
+  {
+   "id": "word-L0913",
+   "level": 913,
+   "answer": "SAVER"
+  },
+  {
+   "id": "word-L0914",
+   "level": 914,
+   "answer": "HELIX"
+  },
+  {
+   "id": "word-L0915",
+   "level": 915,
+   "answer": "BEECH"
+  },
+  {
+   "id": "word-L0916",
+   "level": 916,
+   "answer": "GODLY"
+  },
+  {
+   "id": "word-L0917",
+   "level": 917,
+   "answer": "SCUBA"
+  },
+  {
+   "id": "word-L0918",
+   "level": 918,
+   "answer": "BROOD"
+  },
+  {
+   "id": "word-L0919",
+   "level": 919,
+   "answer": "FRAIL"
+  },
+  {
+   "id": "word-L0920",
+   "level": 920,
+   "answer": "JUNTA"
+  },
+  {
+   "id": "word-L0921",
+   "level": 921,
+   "answer": "LEFTY"
+  },
+  {
+   "id": "word-L0922",
+   "level": 922,
+   "answer": "SAUNA"
+  },
+  {
+   "id": "word-L0923",
+   "level": 923,
+   "answer": "LOWLY"
+  },
+  {
+   "id": "word-L0924",
+   "level": 924,
+   "answer": "APRON"
+  },
+  {
+   "id": "word-L0925",
+   "level": 925,
+   "answer": "EVOKE"
+  },
+  {
+   "id": "word-L0926",
+   "level": 926,
+   "answer": "SHEEN"
+  },
+  {
+   "id": "word-L0927",
+   "level": 927,
+   "answer": "ADEPT"
+  },
+  {
+   "id": "word-L0928",
+   "level": 928,
+   "answer": "SMOKY"
+  },
+  {
+   "id": "word-L0929",
+   "level": 929,
+   "answer": "MANIC"
+  },
+  {
+   "id": "word-L0930",
+   "level": 930,
+   "answer": "GLOOM"
+  },
+  {
+   "id": "word-L0931",
+   "level": 931,
+   "answer": "TRUSS"
+  },
+  {
+   "id": "word-L0932",
+   "level": 932,
+   "answer": "EBONY"
+  },
+  {
+   "id": "word-L0933",
+   "level": 933,
+   "answer": "WHINE"
+  },
+  {
+   "id": "word-L0934",
+   "level": 934,
+   "answer": "LIMBO"
+  },
+  {
+   "id": "word-L0935",
+   "level": 935,
+   "answer": "BUGGY"
+  },
+  {
+   "id": "word-L0936",
+   "level": 936,
+   "answer": "BEIGE"
+  },
+  {
+   "id": "word-L0937",
+   "level": 937,
+   "answer": "MAMMA"
+  },
+  {
+   "id": "word-L0938",
+   "level": 938,
+   "answer": "SCRUM"
+  },
+  {
+   "id": "word-L0939",
+   "level": 939,
+   "answer": "GROIN"
+  },
+  {
+   "id": "word-L0940",
+   "level": 940,
+   "answer": "EERIE"
+  },
+  {
+   "id": "word-L0941",
+   "level": 941,
+   "answer": "ITCHY"
+  },
+  {
+   "id": "word-L0942",
+   "level": 942,
+   "answer": "ABORT"
+  },
+  {
+   "id": "word-L0943",
+   "level": 943,
+   "answer": "SLUMP"
+  },
+  {
+   "id": "word-L0944",
+   "level": 944,
+   "answer": "TAPER"
+  },
+  {
+   "id": "word-L0945",
+   "level": 945,
+   "answer": "WELCH"
+  },
+  {
+   "id": "word-L0946",
+   "level": 946,
+   "answer": "PHONY"
+  },
+  {
+   "id": "word-L0947",
+   "level": 947,
+   "answer": "STAIR"
+  },
+  {
+   "id": "word-L0948",
+   "level": 948,
+   "answer": "SNARE"
+  },
+  {
+   "id": "word-L0949",
+   "level": 949,
+   "answer": "HYDRA"
+  },
+  {
+   "id": "word-L0950",
+   "level": 950,
+   "answer": "FOLLY"
+  },
+  {
+   "id": "word-L0951",
+   "level": 951,
+   "answer": "LOUSY"
+  },
+  {
+   "id": "word-L0952",
+   "level": 952,
+   "answer": "AZURE"
+  },
+  {
+   "id": "word-L0953",
+   "level": 953,
+   "answer": "COUPE"
+  },
+  {
+   "id": "word-L0954",
+   "level": 954,
+   "answer": "OVERT"
+  },
+  {
+   "id": "word-L0955",
+   "level": 955,
+   "answer": "HEFTY"
+  },
+  {
+   "id": "word-L0956",
+   "level": 956,
+   "answer": "BISON"
+  },
+  {
+   "id": "word-L0957",
+   "level": 957,
+   "answer": "PRIMA"
+  },
+  {
+   "id": "word-L0958",
+   "level": 958,
+   "answer": "SYNOD"
+  },
+  {
+   "id": "word-L0959",
+   "level": 959,
+   "answer": "STONY"
+  },
+  {
+   "id": "word-L0960",
+   "level": 960,
+   "answer": "FROWN"
+  },
+  {
+   "id": "word-L0961",
+   "level": 961,
+   "answer": "EXERT"
+  },
+  {
+   "id": "word-L0962",
+   "level": 962,
+   "answer": "DOGGY"
+  },
+  {
+   "id": "word-L0963",
+   "level": 963,
+   "answer": "POLIO"
+  },
+  {
+   "id": "word-L0964",
+   "level": 964,
+   "answer": "SONAR"
+  },
+  {
+   "id": "word-L0965",
+   "level": 965,
+   "answer": "ETHOS"
+  },
+  {
+   "id": "word-L0966",
+   "level": 966,
+   "answer": "STUNG"
+  },
+  {
+   "id": "word-L0967",
+   "level": 967,
+   "answer": "SHRED"
+  },
+  {
+   "id": "word-L0968",
+   "level": 968,
+   "answer": "FITCH"
+  },
+  {
+   "id": "word-L0969",
+   "level": 969,
+   "answer": "GLARE"
+  },
+  {
+   "id": "word-L0970",
+   "level": 970,
+   "answer": "LOFTY"
+  },
+  {
+   "id": "word-L0971",
+   "level": 971,
+   "answer": "COMMA"
+  },
+  {
+   "id": "word-L0972",
+   "level": 972,
+   "answer": "LEACH"
+  },
+  {
+   "id": "word-L0973",
+   "level": 973,
+   "answer": "DANDY"
+  },
+  {
+   "id": "word-L0974",
+   "level": 974,
+   "answer": "DOGMA"
+  },
+  {
+   "id": "word-L0975",
+   "level": 975,
+   "answer": "VIPER"
+  },
+  {
+   "id": "word-L0976",
+   "level": 976,
+   "answer": "PORNO"
+  },
+  {
+   "id": "word-L0977",
+   "level": 977,
+   "answer": "SHIVA"
+  },
+  {
+   "id": "word-L0978",
+   "level": 978,
+   "answer": "SHITE"
+  },
+  {
+   "id": "word-L0979",
+   "level": 979,
+   "answer": "EMERY"
+  },
+  {
+   "id": "word-L0980",
+   "level": 980,
+   "answer": "GLIDE"
+  },
+  {
+   "id": "word-L0981",
+   "level": 981,
+   "answer": "SINUS"
+  },
+  {
+   "id": "word-L0982",
+   "level": 982,
+   "answer": "UNDUE"
+  },
+  {
+   "id": "word-L0983",
+   "level": 983,
+   "answer": "PIOUS"
+  },
+  {
+   "id": "word-L0984",
+   "level": 984,
+   "answer": "MISSY"
+  },
+  {
+   "id": "word-L0985",
+   "level": 985,
+   "answer": "ANGST"
+  },
+  {
+   "id": "word-L0986",
+   "level": 986,
+   "answer": "LIPID"
+  },
+  {
+   "id": "word-L0987",
+   "level": 987,
+   "answer": "EXPEL"
+  },
+  {
+   "id": "word-L0988",
+   "level": 988,
+   "answer": "DETOX"
+  },
+  {
+   "id": "word-L0989",
+   "level": 989,
+   "answer": "FUMES"
+  },
+  {
+   "id": "word-L0990",
+   "level": 990,
+   "answer": "PICKY"
+  },
+  {
+   "id": "word-L0991",
+   "level": 991,
+   "answer": "CRAZE"
+  },
+  {
+   "id": "word-L0992",
+   "level": 992,
+   "answer": "FISHY"
+  },
+  {
+   "id": "word-L0993",
+   "level": 993,
+   "answer": "TAMMY"
+  },
+  {
+   "id": "word-L0994",
+   "level": 994,
+   "answer": "INCUR"
+  },
+  {
+   "id": "word-L0995",
+   "level": 995,
+   "answer": "BULKY"
+  },
+  {
+   "id": "word-L0996",
+   "level": 996,
+   "answer": "CADET"
+  },
+  {
+   "id": "word-L0997",
+   "level": 997,
+   "answer": "FARCE"
+  },
+  {
+   "id": "word-L0998",
+   "level": 998,
+   "answer": "MACHO"
+  },
+  {
+   "id": "word-L0999",
+   "level": 999,
+   "answer": "POTTY"
+  },
+  {
+   "id": "word-L1000",
+   "level": 1000,
+   "answer": "HASTY"
+  }
+ ]
+}

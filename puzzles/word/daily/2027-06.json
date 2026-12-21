@@ -1,0 +1,187 @@
+{
+ "game": "word",
+ "kind": "daily",
+ "month": "2027-06",
+ "puzzles": [
+  {
+   "id": "word-2027-06-01",
+   "date": "2027-06-01",
+   "answer": "REALM",
+   "rituals_index": 182
+  },
+  {
+   "id": "word-2027-06-02",
+   "date": "2027-06-02",
+   "answer": "MELON",
+   "rituals_index": 183
+  },
+  {
+   "id": "word-2027-06-03",
+   "date": "2027-06-03",
+   "answer": "FLUTE",
+   "rituals_index": 184
+  },
+  {
+   "id": "word-2027-06-04",
+   "date": "2027-06-04",
+   "answer": "CLOVE",
+   "rituals_index": 185
+  },
+  {
+   "id": "word-2027-06-05",
+   "date": "2027-06-05",
+   "answer": "GOOSE",
+   "rituals_index": 186
+  },
+  {
+   "id": "word-2027-06-06",
+   "date": "2027-06-06",
+   "answer": "MERCY",
+   "rituals_index": 187
+  },
+  {
+   "id": "word-2027-06-07",
+   "date": "2027-06-07",
+   "answer": "PLAZA",
+   "rituals_index": 188
+  },
+  {
+   "id": "word-2027-06-08",
+   "date": "2027-06-08",
+   "answer": "ROOST",
+   "rituals_index": 189
+  },
+  {
+   "id": "word-2027-06-09",
+   "date": "2027-06-09",
+   "answer": "HAZEL",
+   "rituals_index": 190
+  },
+  {
+   "id": "word-2027-06-10",
+   "date": "2027-06-10",
+   "answer": "BLAZE",
+   "rituals_index": 191
+  },
+  {
+   "id": "word-2027-06-11",
+   "date": "2027-06-11",
+   "answer": "FEAST",
+   "rituals_index": 192
+  },
+  {
+   "id": "word-2027-06-12",
+   "date": "2027-06-12",
+   "answer": "KARMA",
+   "rituals_index": 193
+  },
+  {
+   "id": "word-2027-06-13",
+   "date": "2027-06-13",
+   "answer": "SQUAD",
+   "rituals_index": 194
+  },
+  {
+   "id": "word-2027-06-14",
+   "date": "2027-06-14",
+   "answer": "VALOR",
+   "rituals_index": 195
+  },
+  {
+   "id": "word-2027-06-15",
+   "date": "2027-06-15",
+   "answer": "ENJOY",
+   "rituals_index": 196
+  },
+  {
+   "id": "word-2027-06-16",
+   "date": "2027-06-16",
+   "answer": "HOLLY",
+   "rituals_index": 197
+  },
+  {
+   "id": "word-2027-06-17",
+   "date": "2027-06-17",
+   "answer": "LUNCH",
+   "rituals_index": 198
+  },
+  {
+   "id": "word-2027-06-18",
+   "date": "2027-06-18",
+   "answer": "CHORD",
+   "rituals_index": 199
+  },
+  {
+   "id": "word-2027-06-19",
+   "date": "2027-06-19",
+   "answer": "RADAR",
+   "rituals_index": 200
+  },
+  {
+   "id": "word-2027-06-20",
+   "date": "2027-06-20",
+   "answer": "TOPAZ",
+   "rituals_index": 201
+  },
+  {
+   "id": "word-2027-06-21",
+   "date": "2027-06-21",
+   "answer": "LABEL",
+   "rituals_index": 202
+  },
+  {
+   "id": "word-2027-06-22",
+   "date": "2027-06-22",
+   "answer": "MASON",
+   "rituals_index": 203
+  },
+  {
+   "id": "word-2027-06-23",
+   "date": "2027-06-23",
+   "answer": "POLKA",
+   "rituals_index": 204
+  },
+  {
+   "id": "word-2027-06-24",
+   "date": "2027-06-24",
+   "answer": "YIELD",
+   "rituals_index": 205
+  },
+  {
+   "id": "word-2027-06-25",
+   "date": "2027-06-25",
+   "answer": "VOICE",
+   "rituals_index": 206
+  },
+  {
+   "id": "word-2027-06-26",
+   "date": "2027-06-26",
+   "answer": "RELIC",
+   "rituals_index": 207
+  },
+  {
+   "id": "word-2027-06-27",
+   "date": "2027-06-27",
+   "answer": "MAPLE",
+   "rituals_index": 208
+  },
+  {
+   "id": "word-2027-06-28",
+   "date": "2027-06-28",
+   "answer": "NACHO",
+   "rituals_index": 209
+  },
+  {
+   "id": "word-2027-06-29",
+   "date": "2027-06-29",
+   "answer": "VAULT",
+   "rituals_index": 210
+  },
+  {
+   "id": "word-2027-06-30",
+   "date": "2027-06-30",
+   "answer": "AWAKE",
+   "rituals_index": 211
+  }
+ ]
+}

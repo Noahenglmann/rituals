@@ -1,0 +1,9200 @@
+{
+ "game": "crossword",
+ "kind": "levels",
+ "puzzles": [
+  {
+   "id": "crossword-L0801",
+   "level": 801,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##POT",
+    "#MANE",
+    "PASTA",
+    "INTO#",
+    "EYE##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "POT",
+     "clue": "Cooking vessel"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 1,
+     "answer": "MANE",
+     "clue": "Lion's hair"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "PASTA",
+     "clue": "Spaghetti"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "INTO",
+     "clue": "Inside of"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "EYE",
+     "clue": "You see with it"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "PASTE",
+     "clue": "Glue"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "ONTO",
+     "clue": "Upon"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "TEA",
+     "clue": "Hot drink in a cup"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 1,
+     "col": 1,
+     "answer": "MANY",
+     "clue": "Lots"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "PIE",
+     "clue": "Apple ___"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0802",
+   "level": 802,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##RID",
+    "#MENU",
+    "PEACE",
+    "EACH#",
+    "ANT##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "RID",
+     "clue": "Free of"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 1,
+     "answer": "MENU",
+     "clue": "List of dishes"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "PEACE",
+     "clue": "No war"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "EACH",
+     "clue": "Every one"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "ANT",
+     "clue": "Picnic pest"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "REACT",
+     "clue": "Respond"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "INCH",
+     "clue": "Small measure of length"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "DUE",
+     "clue": "Owed; expected"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 1,
+     "col": 1,
+     "answer": "MEAN",
+     "clue": "Not nice"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "PEA",
+     "clue": "Small green vegetable"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0803",
+   "level": 803,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##LAD",
+    "##AGO",
+    "RESET",
+    "ARE##",
+    "TAR##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "LAD",
+     "clue": "Young boy"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 2,
+     "answer": "AGO",
+     "clue": "In the past"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "RESET",
+     "clue": "Start over"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "ARE",
+     "clue": "We ___ here"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "TAR",
+     "clue": "Black road goo"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "LASER",
+     "clue": "Beam of light"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "AGE",
+     "clue": "How old you are"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "DOT",
+     "clue": "Tiny round mark"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "RAT",
+     "clue": "Large rodent"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 1,
+     "answer": "ERA",
+     "clue": "Long stretch of history"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0804",
+   "level": 804,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##WON",
+    "##OWE",
+    "ADULT",
+    "RUN##",
+    "COD##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "WON",
+     "clue": "Came first"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 2,
+     "answer": "OWE",
+     "clue": "Be in debt"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "ADULT",
+     "clue": "Grown-up"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "RUN",
+     "clue": "Go faster than a jog"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "COD",
+     "clue": "White fish"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "WOUND",
+     "clue": "Injury"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "OWL",
+     "clue": "Night bird that hoots"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "NET",
+     "clue": "Fishing mesh"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "ARC",
+     "clue": "Curved line"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 1,
+     "answer": "DUO",
+     "clue": "Pair of performers"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0805",
+   "level": 805,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##FRY",
+    "##LIE",
+    "ADAPT",
+    "RAM##",
+    "EYE##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "FRY",
+     "clue": "Cook in oil"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 2,
+     "answer": "LIE",
+     "clue": "Fib"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "ADAPT",
+     "clue": "Adjust"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "RAM",
+     "clue": "Male sheep"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "EYE",
+     "clue": "You see with it"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "FLAME",
+     "clue": "Fire"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "RIP",
+     "clue": "Tear"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "YET",
+     "clue": "Up to now"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "ARE",
+     "clue": "We ___ here"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 1,
+     "answer": "DAY",
+     "clue": "Sunrise to sunset"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0806",
+   "level": 806,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "ROW##",
+    "EAR##",
+    "DRIFT",
+    "##SEA",
+    "##TEN"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "ROW",
+     "clue": "Line of seats"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "EAR",
+     "clue": "You hear with it"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "DRIFT",
+     "clue": "Float along"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 3,
+     "col": 2,
+     "answer": "SEA",
+     "clue": "Big body of salt water"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 4,
+     "col": 2,
+     "answer": "TEN",
+     "clue": "One more than nine"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "RED",
+     "clue": "Colour of a stop sign"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "OAR",
+     "clue": "Rowing paddle"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "WRIST",
+     "clue": "Joint above the hand"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 3,
+     "answer": "FEE",
+     "clue": "Charge for a service"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 2,
+     "col": 4,
+     "answer": "TAN",
+     "clue": "Sun-kissed colour"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0807",
+   "level": 807,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##TIN",
+    "##ACE",
+    "ASSET",
+    "SET##",
+    "KEY##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "TIN",
+     "clue": "Metal can"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 2,
+     "answer": "ACE",
+     "clue": "Card that can be high or low"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "ASSET",
+     "clue": "Valuable thing"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "SET",
+     "clue": "Put in place"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "KEY",
+     "clue": "It opens a lock"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "TASTY",
+     "clue": "Delicious"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "ICE",
+     "clue": "Frozen water"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "NET",
+     "clue": "Fishing mesh"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "ASK",
+     "clue": "Pose a question"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 1,
+     "answer": "SEE",
+     "clue": "Look at"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0808",
+   "level": 808,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "MAP##",
+    "OWE##",
+    "MEDAL",
+    "##AGE",
+    "##LOT"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "MAP",
+     "clue": "Guide for a road trip"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "OWE",
+     "clue": "Be in debt"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "MEDAL",
+     "clue": "Gold, silver or bronze"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 3,
+     "col": 2,
+     "answer": "AGE",
+     "clue": "How old you are"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 4,
+     "col": 2,
+     "answer": "LOT",
+     "clue": "Parking area"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "MOM",
+     "clue": "Mother"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "AWE",
+     "clue": "Wonder and amazement"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "PEDAL",
+     "clue": "Bike part you push"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 3,
+     "answer": "AGO",
+     "clue": "In the past"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 2,
+     "col": 4,
+     "answer": "LET",
+     "clue": "Allow"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0809",
+   "level": 809,
+   "width": 4,
+   "height": 4,
+   "grid": [
+    "#NUN",
+    "DONE",
+    "EDIT",
+    "WET#"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 1,
+     "answer": "NUN",
+     "clue": "Sister in a convent"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "DONE",
+     "clue": "Finished"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "EDIT",
+     "clue": "Revise"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "WET",
+     "clue": "Soaked"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "NODE",
+     "clue": "Point on a network"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "UNIT",
+     "clue": "Single thing; measure"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "NET",
+     "clue": "Fishing mesh"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 1,
+     "col": 0,
+     "answer": "DEW",
+     "clue": "Morning moisture on grass"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0810",
+   "level": 810,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "PUP##",
+    "ASH##",
+    "LEAST",
+    "##SKI",
+    "##EYE"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "PUP",
+     "clue": "Young dog"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "ASH",
+     "clue": "What's left after a fire"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "LEAST",
+     "clue": "Smallest amount"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 3,
+     "col": 2,
+     "answer": "SKI",
+     "clue": "Glide down a slope"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 4,
+     "col": 2,
+     "answer": "EYE",
+     "clue": "You see with it"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "PAL",
+     "clue": "Buddy"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "USE",
+     "clue": "Make use of"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "PHASE",
+     "clue": "Stage"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 3,
+     "answer": "SKY",
+     "clue": "Where clouds float"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 2,
+     "col": 4,
+     "answer": "TIE",
+     "clue": "Necktie"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0811",
+   "level": 811,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##HUG",
+    "#MUSE",
+    "COMET",
+    "AVID#",
+    "BED##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "HUG",
+     "clue": "Warm embrace"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 1,
+     "answer": "MUSE",
+     "clue": "Inspiration"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "COMET",
+     "clue": "Space snowball with a tail"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "AVID",
+     "clue": "Keen"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "BED",
+     "clue": "Where you sleep"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "HUMID",
+     "clue": "Muggy"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "USED",
+     "clue": "Second-hand"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "GET",
+     "clue": "Receive"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 1,
+     "col": 1,
+     "answer": "MOVE",
+     "clue": "Change places"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "CAB",
+     "clue": "Taxi"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0812",
+   "level": 812,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##GAP",
+    "##ICE",
+    "SEVEN",
+    "AGE##",
+    "WON##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "GAP",
+     "clue": "Opening"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 2,
+     "answer": "ICE",
+     "clue": "Frozen water"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "SEVEN",
+     "clue": "Days in a week"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "AGE",
+     "clue": "How old you are"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "WON",
+     "clue": "Came first"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "GIVEN",
+     "clue": "Handed over"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "ACE",
+     "clue": "Card that can be high or low"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "PEN",
+     "clue": "Writing tool"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "SAW",
+     "clue": "Carpenter's tool"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 1,
+     "answer": "EGO",
+     "clue": "Sense of self-importance"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0813",
+   "level": 813,
+   "width": 4,
+   "height": 4,
+   "grid": [
+    "GYM#",
+    "LOAN",
+    "AUTO",
+    "DREW"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "GYM",
+     "clue": "Place to work out"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "LOAN",
+     "clue": "Money you borrow"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "AUTO",
+     "clue": "Car"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "DREW",
+     "clue": "Sketched"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "GLAD",
+     "clue": "Happy"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "YOUR",
+     "clue": "Belonging to you"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "MATE",
+     "clue": "Partner"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 1,
+     "col": 3,
+     "answer": "NOW",
+     "clue": "At this moment"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0814",
+   "level": 814,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##EVE",
+    "#TRAY",
+    "PHASE",
+    "EASE#",
+    "ATE##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "EVE",
+     "clue": "Night before a holiday"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 1,
+     "answer": "TRAY",
+     "clue": "Flat dish for carrying food"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "PHASE",
+     "clue": "Stage"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "EASE",
+     "clue": "Comfort; no difficulty"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "ATE",
+     "clue": "Had dinner"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "ERASE",
+     "clue": "Rub out"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "VASE",
+     "clue": "Flower holder"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "EYE",
+     "clue": "You see with it"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 1,
+     "col": 1,
+     "answer": "THAT",
+     "clue": "Not this"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "PEA",
+     "clue": "Small green vegetable"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0815",
+   "level": 815,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "FIT##",
+    "LOW##",
+    "UNITE",
+    "##SEA",
+    "##TAR"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "FIT",
+     "clue": "In good shape"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "LOW",
+     "clue": "Not high"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "UNITE",
+     "clue": "Join together"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 3,
+     "col": 2,
+     "answer": "SEA",
+     "clue": "Big body of salt water"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 4,
+     "col": 2,
+     "answer": "TAR",
+     "clue": "Black road goo"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "FLU",
+     "clue": "Winter bug"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "ION",
+     "clue": "Charged atom"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "TWIST",
+     "clue": "Turn"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 3,
+     "answer": "TEA",
+     "clue": "Hot drink in a cup"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 2,
+     "col": 4,
+     "answer": "EAR",
+     "clue": "You hear with it"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0816",
+   "level": 816,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##SON",
+    "##TWO",
+    "ADULT",
+    "ROD##",
+    "KEY##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "SON",
+     "clue": "Male child"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 2,
+     "answer": "TWO",
+     "clue": "One plus one"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "ADULT",
+     "clue": "Grown-up"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "ROD",
+     "clue": "Fishing pole"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "KEY",
+     "clue": "It opens a lock"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "STUDY",
+     "clue": "Learn"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "OWL",
+     "clue": "Night bird that hoots"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "NOT",
+     "clue": "In no way"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "ARK",
+     "clue": "Noah's boat"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 1,
+     "answer": "DOE",
+     "clue": "Female deer"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0817",
+   "level": 817,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##RIM",
+    "##ONE",
+    "COUNT",
+    "URN##",
+    "BED##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "RIM",
+     "clue": "Edge of a cup"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 2,
+     "answer": "ONE",
+     "clue": "Single digit before two"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "COUNT",
+     "clue": "Add up"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "URN",
+     "clue": "Big vase"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "BED",
+     "clue": "Where you sleep"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "ROUND",
+     "clue": "Shaped like a ball"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "INN",
+     "clue": "Small hotel"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "MET",
+     "clue": "Got to know"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "CUB",
+     "clue": "Young bear"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 1,
+     "answer": "ORE",
+     "clue": "Rock mined for metal"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0818",
+   "level": 818,
+   "width": 4,
+   "height": 4,
+   "grid": [
+    "#TAG",
+    "FIRE",
+    "IDEA",
+    "TEAR"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 1,
+     "answer": "TAG",
+     "clue": "Price label"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "FIRE",
+     "clue": "Flames"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "IDEA",
+     "clue": "Thought or plan"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "TEAR",
+     "clue": "Drop from your eye"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "TIDE",
+     "clue": "Ocean's rise and fall"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "AREA",
+     "clue": "Region"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "GEAR",
+     "clue": "Equipment"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 1,
+     "col": 0,
+     "answer": "FIT",
+     "clue": "In good shape"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0819",
+   "level": 819,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "POT##",
+    "EAR##",
+    "TRUST",
+    "##TEA",
+    "##HER"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "POT",
+     "clue": "Cooking vessel"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "EAR",
+     "clue": "You hear with it"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "TRUST",
+     "clue": "Believe in"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 3,
+     "col": 2,
+     "answer": "TEA",
+     "clue": "Hot drink in a cup"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 4,
+     "col": 2,
+     "answer": "HER",
+     "clue": "Not him"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "PET",
+     "clue": "Dog or cat at home"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "OAR",
+     "clue": "Rowing paddle"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "TRUTH",
+     "clue": "Not a lie"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 3,
+     "answer": "SEE",
+     "clue": "Look at"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 2,
+     "col": 4,
+     "answer": "TAR",
+     "clue": "Black road goo"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0820",
+   "level": 820,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##BAN",
+    "#SOLO",
+    "SHOOT",
+    "POSE#",
+    "APT##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "BAN",
+     "clue": "Forbid"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 1,
+     "answer": "SOLO",
+     "clue": "Alone"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "SHOOT",
+     "clue": "Fire"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "POSE",
+     "clue": "Strike a ___"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "APT",
+     "clue": "Fitting, suitable"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "BOOST",
+     "clue": "Lift"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "ALOE",
+     "clue": "Soothing plant gel"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "NOT",
+     "clue": "In no way"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 1,
+     "col": 1,
+     "answer": "SHOP",
+     "clue": "Store"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "SPA",
+     "clue": "Place to relax"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0821",
+   "level": 821,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##LAW",
+    "##EGO",
+    "SEVEN",
+    "ARE##",
+    "WAR##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "LAW",
+     "clue": "Rule of the land"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 2,
+     "answer": "EGO",
+     "clue": "Sense of self-importance"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "SEVEN",
+     "clue": "Days in a week"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "ARE",
+     "clue": "We ___ here"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "WAR",
+     "clue": "Armed conflict"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "LEVER",
+     "clue": "Bar for prying"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "AGE",
+     "clue": "How old you are"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "WON",
+     "clue": "Came first"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "SAW",
+     "clue": "Carpenter's tool"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 1,
+     "answer": "ERA",
+     "clue": "Long stretch of history"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0822",
+   "level": 822,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##SUM",
+    "##ORE",
+    "MOUNT",
+    "OWN##",
+    "BED##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "SUM",
+     "clue": "Total"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 2,
+     "answer": "ORE",
+     "clue": "Rock mined for metal"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "MOUNT",
+     "clue": "Get on a horse"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "OWN",
+     "clue": "Possess"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "BED",
+     "clue": "Where you sleep"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "SOUND",
+     "clue": "Noise"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "URN",
+     "clue": "Big vase"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "MET",
+     "clue": "Got to know"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "MOB",
+     "clue": "Unruly crowd"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 1,
+     "answer": "OWE",
+     "clue": "Be in debt"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0823",
+   "level": 823,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "OLD##",
+    "FORM#",
+    "FRIED",
+    "#DENY",
+    "##DUE"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "OLD",
+     "clue": "Not new"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "FORM",
+     "clue": "Shape"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "FRIED",
+     "clue": "Cooked in oil"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 3,
+     "col": 1,
+     "answer": "DENY",
+     "clue": "Say it isn't so"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 4,
+     "col": 2,
+     "answer": "DUE",
+     "clue": "Owed; expected"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "OFF",
+     "clue": "Not on"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "LORD",
+     "clue": "Noble"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "DRIED",
+     "clue": "Like raisins"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 1,
+     "col": 3,
+     "answer": "MENU",
+     "clue": "List of dishes"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 2,
+     "col": 4,
+     "answer": "DYE",
+     "clue": "Colour for fabric or hair"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0824",
+   "level": 824,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##MAT",
+    "##EGO",
+    "SCREW",
+    "EAR##",
+    "TRY##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "MAT",
+     "clue": "Doormat, say"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 2,
+     "answer": "EGO",
+     "clue": "Sense of self-importance"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "SCREW",
+     "clue": "Nail with threads"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "EAR",
+     "clue": "You hear with it"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "TRY",
+     "clue": "Make an attempt"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "MERRY",
+     "clue": "Cheerful"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "AGE",
+     "clue": "How old you are"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "TOW",
+     "clue": "Pull a car"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "SET",
+     "clue": "Put in place"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 1,
+     "answer": "CAR",
+     "clue": "Vehicle in the driveway"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0825",
+   "level": 825,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "PAN##",
+    "ERA##",
+    "NEVER",
+    "##AGO",
+    "##LOW"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "PAN",
+     "clue": "Frying ___"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "ERA",
+     "clue": "Long stretch of history"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "NEVER",
+     "clue": "Not ever"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 3,
+     "col": 2,
+     "answer": "AGO",
+     "clue": "In the past"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 4,
+     "col": 2,
+     "answer": "LOW",
+     "clue": "Not high"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "PEN",
+     "clue": "Writing tool"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "ARE",
+     "clue": "We ___ here"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "NAVAL",
+     "clue": "Of the navy"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 3,
+     "answer": "EGO",
+     "clue": "Sense of self-importance"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 2,
+     "col": 4,
+     "answer": "ROW",
+     "clue": "Line of seats"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0826",
+   "level": 826,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "LAD##",
+    "ALE##",
+    "PLANE",
+    "##LOG",
+    "##TWO"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "LAD",
+     "clue": "Young boy"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "ALE",
+     "clue": "Pub drink"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "PLANE",
+     "clue": "It flies at the airport"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 3,
+     "col": 2,
+     "answer": "LOG",
+     "clue": "Piece of firewood"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 4,
+     "col": 2,
+     "answer": "TWO",
+     "clue": "One plus one"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "LAP",
+     "clue": "One time around the track"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "ALL",
+     "clue": "Every one"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "DEALT",
+     "clue": "Handed out cards"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 3,
+     "answer": "NOW",
+     "clue": "At this moment"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 2,
+     "col": 4,
+     "answer": "EGO",
+     "clue": "Sense of self-importance"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0827",
+   "level": 827,
+   "width": 4,
+   "height": 4,
+   "grid": [
+    "FATE",
+    "LURE",
+    "ORAL",
+    "WAY#"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "FATE",
+     "clue": "Destiny"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "LURE",
+     "clue": "Fishing bait"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "ORAL",
+     "clue": "Spoken, not written"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "WAY",
+     "clue": "Path or method"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "FLOW",
+     "clue": "Stream along"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "AURA",
+     "clue": "Glow around a person"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "TRAY",
+     "clue": "Flat dish for carrying food"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "EEL",
+     "clue": "Snake-like fish"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0828",
+   "level": 828,
+   "width": 4,
+   "height": 4,
+   "grid": [
+    "#BIN",
+    "ALSO",
+    "GOLD",
+    "OWE#"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 1,
+     "answer": "BIN",
+     "clue": "Trash container"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "ALSO",
+     "clue": "As well"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "GOLD",
+     "clue": "Precious yellow metal"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "OWE",
+     "clue": "Be in debt"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "BLOW",
+     "clue": "Puff of air"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "ISLE",
+     "clue": "Small island"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "NOD",
+     "clue": "Say yes with your head"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 1,
+     "col": 0,
+     "answer": "AGO",
+     "clue": "In the past"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0829",
+   "level": 829,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "FED##",
+    "AVID#",
+    "RIGID",
+    "#LIME",
+    "##TEN"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "FED",
+     "clue": "Gave food to"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "AVID",
+     "clue": "Keen"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "RIGID",
+     "clue": "Stiff"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 3,
+     "col": 1,
+     "answer": "LIME",
+     "clue": "Green citrus fruit"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 4,
+     "col": 2,
+     "answer": "TEN",
+     "clue": "One more than nine"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "FAR",
+     "clue": "Not near"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "EVIL",
+     "clue": "Wicked"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "DIGIT",
+     "clue": "Single number"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 1,
+     "col": 3,
+     "answer": "DIME",
+     "clue": "Ten cents"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 2,
+     "col": 4,
+     "answer": "DEN",
+     "clue": "Lion's home"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0830",
+   "level": 830,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##DIM",
+    "#MADE",
+    "GUILT",
+    "ACRE#",
+    "SHY##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "DIM",
+     "clue": "Not bright"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 1,
+     "answer": "MADE",
+     "clue": "Built or created"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "GUILT",
+     "clue": "Feeling of having done wrong"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "ACRE",
+     "clue": "Farm area of 43,560 square feet"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "SHY",
+     "clue": "Timid"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "DAIRY",
+     "clue": "Milk products"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "IDLE",
+     "clue": "Not working"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "MET",
+     "clue": "Got to know"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 1,
+     "col": 1,
+     "answer": "MUCH",
+     "clue": "A lot"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "GAS",
+     "clue": "Fuel for a car"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0831",
+   "level": 831,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##RUN",
+    "##ORE",
+    "BLUNT",
+    "EAT##",
+    "DYE##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "RUN",
+     "clue": "Go faster than a jog"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 2,
+     "answer": "ORE",
+     "clue": "Rock mined for metal"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "BLUNT",
+     "clue": "Not sharp"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "EAT",
+     "clue": "Have a meal"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "DYE",
+     "clue": "Colour for fabric or hair"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "ROUTE",
+     "clue": "Way to go"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "URN",
+     "clue": "Big vase"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "NET",
+     "clue": "Fishing mesh"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "BED",
+     "clue": "Where you sleep"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 1,
+     "answer": "LAY",
+     "clue": "Put down"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0832",
+   "level": 832,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "YAM##",
+    "EVER#",
+    "TIDAL",
+    "#DATA",
+    "##LEG"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "YAM",
+     "clue": "Sweet potato"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "EVER",
+     "clue": "At any time"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "TIDAL",
+     "clue": "Of the tides"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 3,
+     "col": 1,
+     "answer": "DATA",
+     "clue": "Facts and figures"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 4,
+     "col": 2,
+     "answer": "LEG",
+     "clue": "Limb with a knee"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "YET",
+     "clue": "Up to now"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "AVID",
+     "clue": "Keen"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "MEDAL",
+     "clue": "Gold, silver or bronze"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 1,
+     "col": 3,
+     "answer": "RATE",
+     "clue": "Speed"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 2,
+     "col": 4,
+     "answer": "LAG",
+     "clue": "Fall behind"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0833",
+   "level": 833,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##ROB",
+    "##ALE",
+    "ASIDE",
+    "WAS##",
+    "EYE##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "ROB",
+     "clue": "Steal from"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 2,
+     "answer": "ALE",
+     "clue": "Pub drink"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "ASIDE",
+     "clue": "To one side"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "WAS",
+     "clue": "Used to be"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "EYE",
+     "clue": "You see with it"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "RAISE",
+     "clue": "Lift"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "OLD",
+     "clue": "Not new"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "BEE",
+     "clue": "Honey maker"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "AWE",
+     "clue": "Wonder and amazement"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 1,
+     "answer": "SAY",
+     "clue": "Speak"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0834",
+   "level": 834,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "JAM##",
+    "EGO##",
+    "TENSE",
+    "##TEA",
+    "##HAT"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "JAM",
+     "clue": "Fruit spread"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "EGO",
+     "clue": "Sense of self-importance"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "TENSE",
+     "clue": "Nervous"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 3,
+     "col": 2,
+     "answer": "TEA",
+     "clue": "Hot drink in a cup"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 4,
+     "col": 2,
+     "answer": "HAT",
+     "clue": "Head cover"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "JET",
+     "clue": "Fast plane"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "AGE",
+     "clue": "How old you are"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "MONTH",
+     "clue": "About four weeks"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 3,
+     "answer": "SEA",
+     "clue": "Big body of salt water"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 2,
+     "col": 4,
+     "answer": "EAT",
+     "clue": "Have a meal"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0835",
+   "level": 835,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##WIN",
+    "##ONE",
+    "HAUNT",
+    "URN##",
+    "BED##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "WIN",
+     "clue": "Come first"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 2,
+     "answer": "ONE",
+     "clue": "Single digit before two"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "HAUNT",
+     "clue": "Ghost's job"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "URN",
+     "clue": "Big vase"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "BED",
+     "clue": "Where you sleep"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "WOUND",
+     "clue": "Injury"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "INN",
+     "clue": "Small hotel"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "NET",
+     "clue": "Fishing mesh"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "HUB",
+     "clue": "Centre of a wheel"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 1,
+     "answer": "ARE",
+     "clue": "We ___ here"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0836",
+   "level": 836,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "ELF##",
+    "BULL#",
+    "BROOM",
+    "#EASE",
+    "##TEN"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "ELF",
+     "clue": "Santa's helper"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "BULL",
+     "clue": "Male cow"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "BROOM",
+     "clue": "Sweeper"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 3,
+     "col": 1,
+     "answer": "EASE",
+     "clue": "Comfort; no difficulty"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 4,
+     "col": 2,
+     "answer": "TEN",
+     "clue": "One more than nine"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "EBB",
+     "clue": "Go out, like the tide"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "LURE",
+     "clue": "Fishing bait"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "FLOAT",
+     "clue": "Stay on top of water"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 1,
+     "col": 3,
+     "answer": "LOSE",
+     "clue": "Not win"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 2,
+     "col": 4,
+     "answer": "MEN",
+     "clue": "Gentlemen"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0837",
+   "level": 837,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "COT##",
+    "AVID#",
+    "RADAR",
+    "#LATE",
+    "##LAD"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "COT",
+     "clue": "Camp bed"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "AVID",
+     "clue": "Keen"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "RADAR",
+     "clue": "Plane tracker"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 3,
+     "col": 1,
+     "answer": "LATE",
+     "clue": "Not on time"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 4,
+     "col": 2,
+     "answer": "LAD",
+     "clue": "Young boy"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "CAR",
+     "clue": "Vehicle in the driveway"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "OVAL",
+     "clue": "Egg shape"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "TIDAL",
+     "clue": "Of the tides"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 1,
+     "col": 3,
+     "answer": "DATA",
+     "clue": "Facts and figures"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 2,
+     "col": 4,
+     "answer": "RED",
+     "clue": "Colour of a stop sign"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0838",
+   "level": 838,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##FIG",
+    "##ONE",
+    "COUNT",
+    "URN##",
+    "BED##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "FIG",
+     "clue": "Sweet fruit"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 2,
+     "answer": "ONE",
+     "clue": "Single digit before two"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "COUNT",
+     "clue": "Add up"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "URN",
+     "clue": "Big vase"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "BED",
+     "clue": "Where you sleep"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "FOUND",
+     "clue": "Discovered"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "INN",
+     "clue": "Small hotel"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "GET",
+     "clue": "Receive"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "CUB",
+     "clue": "Young bear"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 1,
+     "answer": "ORE",
+     "clue": "Rock mined for metal"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0839",
+   "level": 839,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##FUR",
+    "#CANE",
+    "SOLID",
+    "PAST#",
+    "ALE##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "FUR",
+     "clue": "Animal coat"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 1,
+     "answer": "CANE",
+     "clue": "Walking stick"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "SOLID",
+     "clue": "Firm"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "PAST",
+     "clue": "Before now"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "ALE",
+     "clue": "Pub drink"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "FALSE",
+     "clue": "Not true"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "UNIT",
+     "clue": "Single thing; measure"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "RED",
+     "clue": "Colour of a stop sign"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 1,
+     "col": 1,
+     "answer": "COAL",
+     "clue": "Lump in a stocking"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "SPA",
+     "clue": "Place to relax"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0840",
+   "level": 840,
+   "width": 4,
+   "height": 4,
+   "grid": [
+    "#BID",
+    "DATA",
+    "OBEY",
+    "GYM#"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 1,
+     "answer": "BID",
+     "clue": "Offer at an auction"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "DATA",
+     "clue": "Facts and figures"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "OBEY",
+     "clue": "Follow orders"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "GYM",
+     "clue": "Place to work out"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "BABY",
+     "clue": "Newborn"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "ITEM",
+     "clue": "Thing on a list"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "DAY",
+     "clue": "Sunrise to sunset"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 1,
+     "col": 0,
+     "answer": "DOG",
+     "clue": "Man's best friend"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0841",
+   "level": 841,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##HIP",
+    "##ALE",
+    "ADULT",
+    "NUN##",
+    "YET##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "HIP",
+     "clue": "Joint below the waist"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 2,
+     "answer": "ALE",
+     "clue": "Pub drink"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "ADULT",
+     "clue": "Grown-up"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "NUN",
+     "clue": "Sister in a convent"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "YET",
+     "clue": "Up to now"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "HAUNT",
+     "clue": "Ghost's job"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "ILL",
+     "clue": "Sick"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "PET",
+     "clue": "Dog or cat at home"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "ANY",
+     "clue": "Even one"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 1,
+     "answer": "DUE",
+     "clue": "Owed; expected"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0842",
+   "level": 842,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##BOY",
+    "##LIE",
+    "ADULT",
+    "RUN##",
+    "MET##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "BOY",
+     "clue": "Young man"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 2,
+     "answer": "LIE",
+     "clue": "Fib"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "ADULT",
+     "clue": "Grown-up"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "RUN",
+     "clue": "Go faster than a jog"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "MET",
+     "clue": "Got to know"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "BLUNT",
+     "clue": "Not sharp"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "OIL",
+     "clue": "Olive ___"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "YET",
+     "clue": "Up to now"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "ARM",
+     "clue": "Limb with an elbow"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 1,
+     "answer": "DUE",
+     "clue": "Owed; expected"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0843",
+   "level": 843,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##BYE",
+    "##LAB",
+    "THUMB",
+    "WON##",
+    "OPT##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "BYE",
+     "clue": "See you later"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 2,
+     "answer": "LAB",
+     "clue": "Science room"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "THUMB",
+     "clue": "Short finger"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "WON",
+     "clue": "Came first"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "OPT",
+     "clue": "Choose"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "BLUNT",
+     "clue": "Not sharp"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "YAM",
+     "clue": "Sweet potato"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "EBB",
+     "clue": "Go out, like the tide"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "TWO",
+     "clue": "One plus one"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 1,
+     "answer": "HOP",
+     "clue": "Jump on one foot"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0844",
+   "level": 844,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##MUG",
+    "#GONE",
+    "FRUIT",
+    "EAST#",
+    "DYE##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "MUG",
+     "clue": "Coffee cup"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 1,
+     "answer": "GONE",
+     "clue": "Departed"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "FRUIT",
+     "clue": "Apple or pear"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "EAST",
+     "clue": "Where the sun rises"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "DYE",
+     "clue": "Colour for fabric or hair"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "MOUSE",
+     "clue": "Computer clicker"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "UNIT",
+     "clue": "Single thing; measure"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "GET",
+     "clue": "Receive"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 1,
+     "col": 1,
+     "answer": "GRAY",
+     "clue": "Colour of a rainy sky"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "FED",
+     "clue": "Gave food to"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0845",
+   "level": 845,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "FAT##",
+    "OWE##",
+    "READY",
+    "##CUE",
+    "##HOT"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "FAT",
+     "clue": "Not thin"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "OWE",
+     "clue": "Be in debt"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "READY",
+     "clue": "Prepared"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 3,
+     "col": 2,
+     "answer": "CUE",
+     "clue": "Pool stick"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 4,
+     "col": 2,
+     "answer": "HOT",
+     "clue": "Very warm"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "FOR",
+     "clue": "In favour of"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "AWE",
+     "clue": "Wonder and amazement"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "TEACH",
+     "clue": "Instruct"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 3,
+     "answer": "DUO",
+     "clue": "Pair of performers"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 2,
+     "col": 4,
+     "answer": "YET",
+     "clue": "Up to now"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0846",
+   "level": 846,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "MAY##",
+    "AGE##",
+    "TOAST",
+    "##SEE",
+    "##TAN"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "MAY",
+     "clue": "Spring month"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "AGE",
+     "clue": "How old you are"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "TOAST",
+     "clue": "Browned bread"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 3,
+     "col": 2,
+     "answer": "SEE",
+     "clue": "Look at"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 4,
+     "col": 2,
+     "answer": "TAN",
+     "clue": "Sun-kissed colour"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "MAT",
+     "clue": "Doormat, say"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "AGO",
+     "clue": "In the past"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "YEAST",
+     "clue": "Bread riser"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 3,
+     "answer": "SEA",
+     "clue": "Big body of salt water"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 2,
+     "col": 4,
+     "answer": "TEN",
+     "clue": "One more than nine"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0847",
+   "level": 847,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##TOY",
+    "##AWE",
+    "ASSET",
+    "NET##",
+    "DAY##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "TOY",
+     "clue": "Plaything"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 2,
+     "answer": "AWE",
+     "clue": "Wonder and amazement"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "ASSET",
+     "clue": "Valuable thing"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "NET",
+     "clue": "Fishing mesh"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "DAY",
+     "clue": "Sunrise to sunset"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "TASTY",
+     "clue": "Delicious"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "OWE",
+     "clue": "Be in debt"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "YET",
+     "clue": "Up to now"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "AND",
+     "clue": "Plus"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 1,
+     "answer": "SEA",
+     "clue": "Big body of salt water"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0848",
+   "level": 848,
+   "width": 4,
+   "height": 4,
+   "grid": [
+    "LID#",
+    "ODOR",
+    "ALSO",
+    "FEED"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "LID",
+     "clue": "Top of a jar"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "ODOR",
+     "clue": "Smell"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "ALSO",
+     "clue": "As well"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "FEED",
+     "clue": "Give food to"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "LOAF",
+     "clue": "Bread"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "IDLE",
+     "clue": "Not working"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "DOSE",
+     "clue": "Amount of medicine"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 1,
+     "col": 3,
+     "answer": "ROD",
+     "clue": "Fishing pole"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0849",
+   "level": 849,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##HID",
+    "#CARE",
+    "ELBOW",
+    "RAIN#",
+    "APT##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "HID",
+     "clue": "Stayed out of sight"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 1,
+     "answer": "CARE",
+     "clue": "Look after"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "ELBOW",
+     "clue": "Arm joint"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "RAIN",
+     "clue": "Drops from clouds"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "APT",
+     "clue": "Fitting, suitable"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "HABIT",
+     "clue": "Routine"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "IRON",
+     "clue": "Press clothes"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "DEW",
+     "clue": "Morning moisture on grass"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 1,
+     "col": 1,
+     "answer": "CLAP",
+     "clue": "Applaud"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "ERA",
+     "clue": "Long stretch of history"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0850",
+   "level": 850,
+   "width": 4,
+   "height": 4,
+   "grid": [
+    "#DIP",
+    "RODE",
+    "ISLE",
+    "DEER"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 1,
+     "answer": "DIP",
+     "clue": "Quick swim"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "RODE",
+     "clue": "Went on horseback"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "ISLE",
+     "clue": "Small island"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "DEER",
+     "clue": "Animal with antlers"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "DOSE",
+     "clue": "Amount of medicine"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "IDLE",
+     "clue": "Not working"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "PEER",
+     "clue": "Equal"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 1,
+     "col": 0,
+     "answer": "RID",
+     "clue": "Free of"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0851",
+   "level": 851,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##TIN",
+    "##ACE",
+    "RESET",
+    "EAT##",
+    "DRY##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "TIN",
+     "clue": "Metal can"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 2,
+     "answer": "ACE",
+     "clue": "Card that can be high or low"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "RESET",
+     "clue": "Start over"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "EAT",
+     "clue": "Have a meal"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "DRY",
+     "clue": "Not wet"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "TASTY",
+     "clue": "Delicious"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "ICE",
+     "clue": "Frozen water"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "NET",
+     "clue": "Fishing mesh"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "RED",
+     "clue": "Colour of a stop sign"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 1,
+     "answer": "EAR",
+     "clue": "You hear with it"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0852",
+   "level": 852,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##HUM",
+    "#HOSE",
+    "LINEN",
+    "AGED#",
+    "WHY##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "HUM",
+     "clue": "Sing with closed lips"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 1,
+     "answer": "HOSE",
+     "clue": "Garden watering tube"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "LINEN",
+     "clue": "Sheets and towels"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "AGED",
+     "clue": "Grew older, like fine cheese"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "WHY",
+     "clue": "For what reason?"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "HONEY",
+     "clue": "Bee's sweet product"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "USED",
+     "clue": "Second-hand"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "MEN",
+     "clue": "Gentlemen"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 1,
+     "col": 1,
+     "answer": "HIGH",
+     "clue": "Tall"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "LAW",
+     "clue": "Rule of the land"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0853",
+   "level": 853,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##AID",
+    "##SOY",
+    "SPINE",
+    "PAD##",
+    "ALE##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "AID",
+     "clue": "Help"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 2,
+     "answer": "SOY",
+     "clue": "___ sauce"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "SPINE",
+     "clue": "Backbone"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "PAD",
+     "clue": "Notebook"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "ALE",
+     "clue": "Pub drink"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "ASIDE",
+     "clue": "To one side"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "ION",
+     "clue": "Charged atom"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "DYE",
+     "clue": "Colour for fabric or hair"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "SPA",
+     "clue": "Place to relax"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 1,
+     "answer": "PAL",
+     "clue": "Buddy"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0854",
+   "level": 854,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "BOW##",
+    "EAR##",
+    "GRILL",
+    "##TOE",
+    "##EGG"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "BOW",
+     "clue": "Ribbon tied on a gift"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "EAR",
+     "clue": "You hear with it"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "GRILL",
+     "clue": "Barbecue"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 3,
+     "col": 2,
+     "answer": "TOE",
+     "clue": "One of ten on your feet"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 4,
+     "col": 2,
+     "answer": "EGG",
+     "clue": "Hen's product"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "BEG",
+     "clue": "Plead"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "OAR",
+     "clue": "Rowing paddle"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "WRITE",
+     "clue": "Put pen to paper"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 3,
+     "answer": "LOG",
+     "clue": "Piece of firewood"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 2,
+     "col": 4,
+     "answer": "LEG",
+     "clue": "Limb with a knee"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0855",
+   "level": 855,
+   "width": 4,
+   "height": 4,
+   "grid": [
+    "VAT#",
+    "ECHO",
+    "THEN",
+    "#EYE"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "VAT",
+     "clue": "Large tank"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "ECHO",
+     "clue": "Sound that comes back"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "THEN",
+     "clue": "Next"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 3,
+     "col": 1,
+     "answer": "EYE",
+     "clue": "You see with it"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "VET",
+     "clue": "Animal doctor"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "ACHE",
+     "clue": "Dull, lasting pain"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "THEY",
+     "clue": "Them, as the subject"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 1,
+     "col": 3,
+     "answer": "ONE",
+     "clue": "Single digit before two"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0856",
+   "level": 856,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "BET##",
+    "AGO##",
+    "GOOSE",
+    "##TEA",
+    "##HAT"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "BET",
+     "clue": "Wager"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "AGO",
+     "clue": "In the past"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "GOOSE",
+     "clue": "Honking bird"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 3,
+     "col": 2,
+     "answer": "TEA",
+     "clue": "Hot drink in a cup"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 4,
+     "col": 2,
+     "answer": "HAT",
+     "clue": "Head cover"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "BAG",
+     "clue": "Grocery carrier"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "EGO",
+     "clue": "Sense of self-importance"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "TOOTH",
+     "clue": "Biting part"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 3,
+     "answer": "SEA",
+     "clue": "Big body of salt water"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 2,
+     "col": 4,
+     "answer": "EAT",
+     "clue": "Have a meal"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0857",
+   "level": 857,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##CAP",
+    "##LIE",
+    "STERN",
+    "EAR##",
+    "ARK##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "CAP",
+     "clue": "Baseball hat"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 2,
+     "answer": "LIE",
+     "clue": "Fib"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "STERN",
+     "clue": "Strict"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "EAR",
+     "clue": "You hear with it"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "ARK",
+     "clue": "Noah's boat"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "CLERK",
+     "clue": "Shop worker"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "AIR",
+     "clue": "What we breathe"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "PEN",
+     "clue": "Writing tool"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "SEA",
+     "clue": "Big body of salt water"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 1,
+     "answer": "TAR",
+     "clue": "Black road goo"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0858",
+   "level": 858,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##JAW",
+    "#MUCH",
+    "FAIRY",
+    "ONCE#",
+    "RYE##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "JAW",
+     "clue": "Lower part of the face"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 1,
+     "answer": "MUCH",
+     "clue": "A lot"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "FAIRY",
+     "clue": "Tiny magical being"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "ONCE",
+     "clue": "One time"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "RYE",
+     "clue": "Grain for bread"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "JUICE",
+     "clue": "Orange drink"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "ACRE",
+     "clue": "Farm area of 43,560 square feet"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "WHY",
+     "clue": "For what reason?"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 1,
+     "col": 1,
+     "answer": "MANY",
+     "clue": "Lots"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "FOR",
+     "clue": "In favour of"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0859",
+   "level": 859,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "BIT##",
+    "ACE##",
+    "READY",
+    "##CUE",
+    "##HOT"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "BIT",
+     "clue": "Small piece"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "ACE",
+     "clue": "Card that can be high or low"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "READY",
+     "clue": "Prepared"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 3,
+     "col": 2,
+     "answer": "CUE",
+     "clue": "Pool stick"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 4,
+     "col": 2,
+     "answer": "HOT",
+     "clue": "Very warm"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "BAR",
+     "clue": "Place for a drink"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "ICE",
+     "clue": "Frozen water"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "TEACH",
+     "clue": "Instruct"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 3,
+     "answer": "DUO",
+     "clue": "Pair of performers"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 2,
+     "col": 4,
+     "answer": "YET",
+     "clue": "Up to now"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0860",
+   "level": 860,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "POD##",
+    "EAR##",
+    "TRASH",
+    "##WHO",
+    "##NEW"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "POD",
+     "clue": "Pea holder"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "EAR",
+     "clue": "You hear with it"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "TRASH",
+     "clue": "Garbage"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 3,
+     "col": 2,
+     "answer": "WHO",
+     "clue": "What person?"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 4,
+     "col": 2,
+     "answer": "NEW",
+     "clue": "Not old"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "PET",
+     "clue": "Dog or cat at home"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "OAR",
+     "clue": "Rowing paddle"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "DRAWN",
+     "clue": "Sketched"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 3,
+     "answer": "SHE",
+     "clue": "Her, as the subject"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 2,
+     "col": 4,
+     "answer": "HOW",
+     "clue": "In what way?"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0861",
+   "level": 861,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##MAD",
+    "##EGO",
+    "AGREE",
+    "DUG##",
+    "DYE##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "MAD",
+     "clue": "Angry"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 2,
+     "answer": "EGO",
+     "clue": "Sense of self-importance"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "AGREE",
+     "clue": "Say yes"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "DUG",
+     "clue": "Used a shovel"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "DYE",
+     "clue": "Colour for fabric or hair"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "MERGE",
+     "clue": "Join together"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "AGE",
+     "clue": "How old you are"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "DOE",
+     "clue": "Female deer"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "ADD",
+     "clue": "Find the sum"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 1,
+     "answer": "GUY",
+     "clue": "Fellow"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0862",
+   "level": 862,
+   "width": 4,
+   "height": 4,
+   "grid": [
+    "SKIN",
+    "PINE",
+    "ANTS",
+    "#DOT"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "SKIN",
+     "clue": "Body's outer layer"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "PINE",
+     "clue": "Evergreen tree"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "ANTS",
+     "clue": "Picnic pests"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 3,
+     "col": 1,
+     "answer": "DOT",
+     "clue": "Tiny round mark"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "SPA",
+     "clue": "Place to relax"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "KIND",
+     "clue": "Nice"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "INTO",
+     "clue": "Inside of"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "NEST",
+     "clue": "Bird's home"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0863",
+   "level": 863,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##PIN",
+    "##ONE",
+    "MOUNT",
+    "OWN##",
+    "BED##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "PIN",
+     "clue": "Sewing kit item"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 2,
+     "answer": "ONE",
+     "clue": "Single digit before two"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "MOUNT",
+     "clue": "Get on a horse"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "OWN",
+     "clue": "Possess"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "BED",
+     "clue": "Where you sleep"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "POUND",
+     "clue": "Sixteen ounces"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "INN",
+     "clue": "Small hotel"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "NET",
+     "clue": "Fishing mesh"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "MOB",
+     "clue": "Unruly crowd"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 1,
+     "answer": "OWE",
+     "clue": "Be in debt"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0864",
+   "level": 864,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "COD##",
+    "AIR##",
+    "PLACE",
+    "##MAN",
+    "##AND"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "COD",
+     "clue": "White fish"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "AIR",
+     "clue": "What we breathe"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "PLACE",
+     "clue": "Spot or location"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 3,
+     "col": 2,
+     "answer": "MAN",
+     "clue": "Adult male"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 4,
+     "col": 2,
+     "answer": "AND",
+     "clue": "Plus"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "CAP",
+     "clue": "Baseball hat"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "OIL",
+     "clue": "Olive ___"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "DRAMA",
+     "clue": "Theatre"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 3,
+     "answer": "CAN",
+     "clue": "Soup container"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 2,
+     "col": 4,
+     "answer": "END",
+     "clue": "Finish"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0865",
+   "level": 865,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##SIT",
+    "##TOO",
+    "RAINY",
+    "OWN##",
+    "BEG##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "SIT",
+     "clue": "Take a seat"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 2,
+     "answer": "TOO",
+     "clue": "Also"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "RAINY",
+     "clue": "Wet weather"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "OWN",
+     "clue": "Possess"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "BEG",
+     "clue": "Plead"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "STING",
+     "clue": "Bee's attack"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "ION",
+     "clue": "Charged atom"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "TOY",
+     "clue": "Plaything"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "ROB",
+     "clue": "Steal from"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 1,
+     "answer": "AWE",
+     "clue": "Wonder and amazement"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0866",
+   "level": 866,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "TIP##",
+    "ATOM#",
+    "BELOW",
+    "#MARE",
+    "##RED"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "TIP",
+     "clue": "Gratuity"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "ATOM",
+     "clue": "Tiny building block of matter"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "BELOW",
+     "clue": "Under"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 3,
+     "col": 1,
+     "answer": "MARE",
+     "clue": "Female horse"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 4,
+     "col": 2,
+     "answer": "RED",
+     "clue": "Colour of a stop sign"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "TAB",
+     "clue": "Bill at a bar"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "ITEM",
+     "clue": "Thing on a list"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "POLAR",
+     "clue": "Arctic"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 1,
+     "col": 3,
+     "answer": "MORE",
+     "clue": "Extra"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 2,
+     "col": 4,
+     "answer": "WED",
+     "clue": "Got married"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0867",
+   "level": 867,
+   "width": 4,
+   "height": 4,
+   "grid": [
+    "SAP#",
+    "ICON",
+    "PILE",
+    "#DEW"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "SAP",
+     "clue": "Tree juice"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "ICON",
+     "clue": "Symbol on a screen"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "PILE",
+     "clue": "Stack"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 3,
+     "col": 1,
+     "answer": "DEW",
+     "clue": "Morning moisture on grass"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "SIP",
+     "clue": "Small drink"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "ACID",
+     "clue": "Lemon juice, chemically"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "POLE",
+     "clue": "North or South ___"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 1,
+     "col": 3,
+     "answer": "NEW",
+     "clue": "Not old"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0868",
+   "level": 868,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "MAY##",
+    "ALE##",
+    "PLAZA",
+    "##SON",
+    "##TOY"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "MAY",
+     "clue": "Spring month"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "ALE",
+     "clue": "Pub drink"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "PLAZA",
+     "clue": "Town square"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 3,
+     "col": 2,
+     "answer": "SON",
+     "clue": "Male child"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 4,
+     "col": 2,
+     "answer": "TOY",
+     "clue": "Plaything"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "MAP",
+     "clue": "Guide for a road trip"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "ALL",
+     "clue": "Every one"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "YEAST",
+     "clue": "Bread riser"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 3,
+     "answer": "ZOO",
+     "clue": "Place with animals"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 2,
+     "col": 4,
+     "answer": "ANY",
+     "clue": "Even one"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0869",
+   "level": 869,
+   "width": 4,
+   "height": 4,
+   "grid": [
+    "ELF#",
+    "BEAM",
+    "BAKE",
+    "#DEN"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "ELF",
+     "clue": "Santa's helper"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "BEAM",
+     "clue": "Ray of light"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "BAKE",
+     "clue": "Cook in the oven"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 3,
+     "col": 1,
+     "answer": "DEN",
+     "clue": "Lion's home"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "EBB",
+     "clue": "Go out, like the tide"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "LEAD",
+     "clue": "Guide"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "FAKE",
+     "clue": "Not real"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 1,
+     "col": 3,
+     "answer": "MEN",
+     "clue": "Gentlemen"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0870",
+   "level": 870,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##BOY",
+    "#TUNA",
+    "TRICK",
+    "RULE#",
+    "YET##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "BOY",
+     "clue": "Young man"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 1,
+     "answer": "TUNA",
+     "clue": "Sandwich fish"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "TRICK",
+     "clue": "Magic act"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "RULE",
+     "clue": "Law"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "YET",
+     "clue": "Up to now"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "BUILT",
+     "clue": "Constructed"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "ONCE",
+     "clue": "One time"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "YAK",
+     "clue": "Shaggy ox"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 1,
+     "col": 1,
+     "answer": "TRUE",
+     "clue": "Not false"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "TRY",
+     "clue": "Make an attempt"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0871",
+   "level": 871,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##TAP",
+    "##EGO",
+    "SHEET",
+    "PIT##",
+    "ASH##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "TAP",
+     "clue": "Faucet"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 2,
+     "answer": "EGO",
+     "clue": "Sense of self-importance"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "SHEET",
+     "clue": "Bed cover"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "PIT",
+     "clue": "Hole in the ground"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "ASH",
+     "clue": "What's left after a fire"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "TEETH",
+     "clue": "What you brush"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "AGE",
+     "clue": "How old you are"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "POT",
+     "clue": "Cooking vessel"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "SPA",
+     "clue": "Place to relax"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 1,
+     "answer": "HIS",
+     "clue": "Not hers"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0872",
+   "level": 872,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "ODD##",
+    "FUR##",
+    "FEAST",
+    "##WHO",
+    "##NEW"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "ODD",
+     "clue": "Strange; not even"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "FUR",
+     "clue": "Animal coat"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "FEAST",
+     "clue": "Big meal"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 3,
+     "col": 2,
+     "answer": "WHO",
+     "clue": "What person?"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 4,
+     "col": 2,
+     "answer": "NEW",
+     "clue": "Not old"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "OFF",
+     "clue": "Not on"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "DUE",
+     "clue": "Owed; expected"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "DRAWN",
+     "clue": "Sketched"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 3,
+     "answer": "SHE",
+     "clue": "Her, as the subject"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 2,
+     "col": 4,
+     "answer": "TOW",
+     "clue": "Pull a car"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0873",
+   "level": 873,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##PAY",
+    "#DICE",
+    "TRAIT",
+    "HAND#",
+    "EGO##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "PAY",
+     "clue": "Wages"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 1,
+     "answer": "DICE",
+     "clue": "Cubes for a board game"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "TRAIT",
+     "clue": "Quality"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "HAND",
+     "clue": "It has five fingers"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "EGO",
+     "clue": "Sense of self-importance"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "PIANO",
+     "clue": "Instrument with keys"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "ACID",
+     "clue": "Lemon juice, chemically"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "YET",
+     "clue": "Up to now"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 1,
+     "col": 1,
+     "answer": "DRAG",
+     "clue": "Pull along"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "THE",
+     "clue": "Most common English word"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0874",
+   "level": 874,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##PUN",
+    "#WIPE",
+    "BELOW",
+    "IRON#",
+    "GET##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "PUN",
+     "clue": "Play on words"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 1,
+     "answer": "WIPE",
+     "clue": "Clean with a cloth"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "BELOW",
+     "clue": "Under"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "IRON",
+     "clue": "Press clothes"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "GET",
+     "clue": "Receive"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "PILOT",
+     "clue": "Plane flyer"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "UPON",
+     "clue": "On"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "NEW",
+     "clue": "Not old"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 1,
+     "col": 1,
+     "answer": "WERE",
+     "clue": "We ___ late"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "BIG",
+     "clue": "Large"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0875",
+   "level": 875,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##PUP",
+    "##ARE",
+    "SAINT",
+    "OWN##",
+    "NET##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "PUP",
+     "clue": "Young dog"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 2,
+     "answer": "ARE",
+     "clue": "We ___ here"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "SAINT",
+     "clue": "Holy person"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "OWN",
+     "clue": "Possess"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "NET",
+     "clue": "Fishing mesh"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "PAINT",
+     "clue": "Colour a wall"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "URN",
+     "clue": "Big vase"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "PET",
+     "clue": "Dog or cat at home"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "SON",
+     "clue": "Male child"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 1,
+     "answer": "AWE",
+     "clue": "Wonder and amazement"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0876",
+   "level": 876,
+   "width": 4,
+   "height": 4,
+   "grid": [
+    "#BAN",
+    "SOLO",
+    "PLOT",
+    "ATE#"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 1,
+     "answer": "BAN",
+     "clue": "Forbid"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "SOLO",
+     "clue": "Alone"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "PLOT",
+     "clue": "Story line"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "ATE",
+     "clue": "Had dinner"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "BOLT",
+     "clue": "Lightning strike"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "ALOE",
+     "clue": "Soothing plant gel"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "NOT",
+     "clue": "In no way"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 1,
+     "col": 0,
+     "answer": "SPA",
+     "clue": "Place to relax"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0877",
+   "level": 877,
+   "width": 4,
+   "height": 4,
+   "grid": [
+    "#CUP",
+    "WORE",
+    "EDGE",
+    "DEER"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 1,
+     "answer": "CUP",
+     "clue": "Mug"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "WORE",
+     "clue": "Had on"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "EDGE",
+     "clue": "Border"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "DEER",
+     "clue": "Animal with antlers"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "CODE",
+     "clue": "Secret message system"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "URGE",
+     "clue": "Strong desire"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "PEER",
+     "clue": "Equal"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 1,
+     "col": 0,
+     "answer": "WED",
+     "clue": "Got married"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0878",
+   "level": 878,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##WOW",
+    "#SODA",
+    "FAVOR",
+    "EVER#",
+    "DEN##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "WOW",
+     "clue": "Expression of amazement"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 1,
+     "answer": "SODA",
+     "clue": "Fizzy drink"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "FAVOR",
+     "clue": "Kind act"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "EVER",
+     "clue": "At any time"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "DEN",
+     "clue": "Lion's home"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "WOVEN",
+     "clue": "Made on a loom"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "ODOR",
+     "clue": "Smell"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "WAR",
+     "clue": "Armed conflict"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 1,
+     "col": 1,
+     "answer": "SAVE",
+     "clue": "Rescue"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "FED",
+     "clue": "Gave food to"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0879",
+   "level": 879,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##RUG",
+    "##ORE",
+    "COUNT",
+    "OWN##",
+    "WED##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "RUG",
+     "clue": "Floor covering"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 2,
+     "answer": "ORE",
+     "clue": "Rock mined for metal"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "COUNT",
+     "clue": "Add up"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "OWN",
+     "clue": "Possess"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "WED",
+     "clue": "Got married"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "ROUND",
+     "clue": "Shaped like a ball"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "URN",
+     "clue": "Big vase"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "GET",
+     "clue": "Receive"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "COW",
+     "clue": "Animal that moos"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 1,
+     "answer": "OWE",
+     "clue": "Be in debt"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0880",
+   "level": 880,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##LAY",
+    "#SAVE",
+    "BASIS",
+    "AGED#",
+    "TAR##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "LAY",
+     "clue": "Put down"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 1,
+     "answer": "SAVE",
+     "clue": "Rescue"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "BASIS",
+     "clue": "Foundation"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "AGED",
+     "clue": "Grew older, like fine cheese"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "TAR",
+     "clue": "Black road goo"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "LASER",
+     "clue": "Beam of light"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "AVID",
+     "clue": "Keen"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "YES",
+     "clue": "Not no"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 1,
+     "col": 1,
+     "answer": "SAGA",
+     "clue": "Long tale"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "BAT",
+     "clue": "Baseball club"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0881",
+   "level": 881,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##ROW",
+    "#SAKE",
+    "SALAD",
+    "UGLY#",
+    "MAY##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "ROW",
+     "clue": "Line of seats"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 1,
+     "answer": "SAKE",
+     "clue": "Benefit"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "SALAD",
+     "clue": "Leafy dish"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "UGLY",
+     "clue": "Not pretty"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "MAY",
+     "clue": "Spring month"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "RALLY",
+     "clue": "Gather"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "OKAY",
+     "clue": "All right"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "WED",
+     "clue": "Got married"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 1,
+     "col": 1,
+     "answer": "SAGA",
+     "clue": "Long tale"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "SUM",
+     "clue": "Total"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0882",
+   "level": 882,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##BUG",
+    "##ORE",
+    "HAUNT",
+    "OWN##",
+    "WED##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "BUG",
+     "clue": "Insect"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 2,
+     "answer": "ORE",
+     "clue": "Rock mined for metal"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "HAUNT",
+     "clue": "Ghost's job"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "OWN",
+     "clue": "Possess"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "WED",
+     "clue": "Got married"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "BOUND",
+     "clue": "Tied up"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "URN",
+     "clue": "Big vase"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "GET",
+     "clue": "Receive"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "HOW",
+     "clue": "In what way?"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 1,
+     "answer": "AWE",
+     "clue": "Wonder and amazement"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0883",
+   "level": 883,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "SLY##",
+    "PIE##",
+    "ADAPT",
+    "##SEE",
+    "##TAN"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "SLY",
+     "clue": "Cunning"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "PIE",
+     "clue": "Apple ___"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "ADAPT",
+     "clue": "Adjust"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 3,
+     "col": 2,
+     "answer": "SEE",
+     "clue": "Look at"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 4,
+     "col": 2,
+     "answer": "TAN",
+     "clue": "Sun-kissed colour"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "SPA",
+     "clue": "Place to relax"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "LID",
+     "clue": "Top of a jar"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "YEAST",
+     "clue": "Bread riser"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 3,
+     "answer": "PEA",
+     "clue": "Small green vegetable"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 2,
+     "col": 4,
+     "answer": "TEN",
+     "clue": "One more than nine"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0884",
+   "level": 884,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##PAN",
+    "#TALE",
+    "ARROW",
+    "CITE#",
+    "TOY##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "PAN",
+     "clue": "Frying ___"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 1,
+     "answer": "TALE",
+     "clue": "Story"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "ARROW",
+     "clue": "Bow's partner"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "CITE",
+     "clue": "Quote"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "TOY",
+     "clue": "Plaything"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "PARTY",
+     "clue": "Celebration"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "ALOE",
+     "clue": "Soothing plant gel"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "NEW",
+     "clue": "Not old"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 1,
+     "col": 1,
+     "answer": "TRIO",
+     "clue": "Group of three"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "ACT",
+     "clue": "Part of a play"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0885",
+   "level": 885,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##FAN",
+    "#SOLO",
+    "WORST",
+    "AUTO#",
+    "SPY##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "FAN",
+     "clue": "Supporter; cooler"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 1,
+     "answer": "SOLO",
+     "clue": "Alone"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "WORST",
+     "clue": "Least good"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "AUTO",
+     "clue": "Car"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "SPY",
+     "clue": "Secret agent"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "FORTY",
+     "clue": "Four tens"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "ALSO",
+     "clue": "As well"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "NOT",
+     "clue": "In no way"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 1,
+     "col": 1,
+     "answer": "SOUP",
+     "clue": "Hot bowl of broth"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "WAS",
+     "clue": "Used to be"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0886",
+   "level": 886,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##FIG",
+    "##ONE",
+    "MOUNT",
+    "OWN##",
+    "BED##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "FIG",
+     "clue": "Sweet fruit"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 2,
+     "answer": "ONE",
+     "clue": "Single digit before two"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "MOUNT",
+     "clue": "Get on a horse"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "OWN",
+     "clue": "Possess"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "BED",
+     "clue": "Where you sleep"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "FOUND",
+     "clue": "Discovered"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "INN",
+     "clue": "Small hotel"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "GET",
+     "clue": "Receive"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "MOB",
+     "clue": "Unruly crowd"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 1,
+     "answer": "OWE",
+     "clue": "Be in debt"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0887",
+   "level": 887,
+   "width": 4,
+   "height": 4,
+   "grid": [
+    "#MOP",
+    "COPE",
+    "OVEN",
+    "TEN#"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 1,
+     "answer": "MOP",
+     "clue": "Floor cleaner"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "COPE",
+     "clue": "Manage"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "OVEN",
+     "clue": "Kitchen appliance for baking"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "TEN",
+     "clue": "One more than nine"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "MOVE",
+     "clue": "Change places"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "OPEN",
+     "clue": "Not shut"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "PEN",
+     "clue": "Writing tool"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 1,
+     "col": 0,
+     "answer": "COT",
+     "clue": "Camp bed"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0888",
+   "level": 888,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "TAG##",
+    "ALL##",
+    "BEAST",
+    "##SIR",
+    "##SPY"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "TAG",
+     "clue": "Price label"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "ALL",
+     "clue": "Every one"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "BEAST",
+     "clue": "Monster"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 3,
+     "col": 2,
+     "answer": "SIR",
+     "clue": "Polite form of address"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 4,
+     "col": 2,
+     "answer": "SPY",
+     "clue": "Secret agent"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "TAB",
+     "clue": "Bill at a bar"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "ALE",
+     "clue": "Pub drink"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "GLASS",
+     "clue": "Window material"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 3,
+     "answer": "SIP",
+     "clue": "Small drink"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 2,
+     "col": 4,
+     "answer": "TRY",
+     "clue": "Make an attempt"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0889",
+   "level": 889,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "BIB##",
+    "ALL##",
+    "GLASS",
+    "##ZIP",
+    "##ERA"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "BIB",
+     "clue": "Baby's mealtime cover"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "ALL",
+     "clue": "Every one"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "GLASS",
+     "clue": "Window material"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 3,
+     "col": 2,
+     "answer": "ZIP",
+     "clue": "Close a jacket"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 4,
+     "col": 2,
+     "answer": "ERA",
+     "clue": "Long stretch of history"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "BAG",
+     "clue": "Grocery carrier"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "ILL",
+     "clue": "Sick"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "BLAZE",
+     "clue": "Big fire"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 3,
+     "answer": "SIR",
+     "clue": "Polite form of address"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 2,
+     "col": 4,
+     "answer": "SPA",
+     "clue": "Place to relax"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0890",
+   "level": 890,
+   "width": 4,
+   "height": 4,
+   "grid": [
+    "TIN#",
+    "ACID",
+    "GONE",
+    "#NEW"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "TIN",
+     "clue": "Metal can"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "ACID",
+     "clue": "Lemon juice, chemically"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "GONE",
+     "clue": "Departed"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 3,
+     "col": 1,
+     "answer": "NEW",
+     "clue": "Not old"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "TAG",
+     "clue": "Price label"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "ICON",
+     "clue": "Symbol on a screen"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "NINE",
+     "clue": "One less than ten"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 1,
+     "col": 3,
+     "answer": "DEW",
+     "clue": "Morning moisture on grass"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0891",
+   "level": 891,
+   "width": 4,
+   "height": 4,
+   "grid": [
+    "MESS",
+    "ACHE",
+    "SHOT",
+    "TOP#"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "MESS",
+     "clue": "Untidy state"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "ACHE",
+     "clue": "Dull, lasting pain"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "SHOT",
+     "clue": "Attempt"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "TOP",
+     "clue": "Highest point"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "MAST",
+     "clue": "Ship's pole for the sails"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "ECHO",
+     "clue": "Sound that comes back"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "SHOP",
+     "clue": "Store"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "SET",
+     "clue": "Put in place"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0892",
+   "level": 892,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "ELF##",
+    "BILL#",
+    "BLOOM",
+    "#YOGA",
+    "##DOT"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "ELF",
+     "clue": "Santa's helper"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "BILL",
+     "clue": "Invoice"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "BLOOM",
+     "clue": "Flower"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 3,
+     "col": 1,
+     "answer": "YOGA",
+     "clue": "Stretching practice"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 4,
+     "col": 2,
+     "answer": "DOT",
+     "clue": "Tiny round mark"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "EBB",
+     "clue": "Go out, like the tide"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "LILY",
+     "clue": "White flower"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "FLOOD",
+     "clue": "Overflow of water"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 1,
+     "col": 3,
+     "answer": "LOGO",
+     "clue": "Brand symbol"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 2,
+     "col": 4,
+     "answer": "MAT",
+     "clue": "Doormat, say"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0893",
+   "level": 893,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##GUM",
+    "#WINE",
+    "TRAIN",
+    "WANT#",
+    "OPT##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "GUM",
+     "clue": "Chewy treat"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 1,
+     "answer": "WINE",
+     "clue": "Vineyard product"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "TRAIN",
+     "clue": "Locomotive"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "WANT",
+     "clue": "Desire"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "OPT",
+     "clue": "Choose"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "GIANT",
+     "clue": "Huge"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "UNIT",
+     "clue": "Single thing; measure"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "MEN",
+     "clue": "Gentlemen"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 1,
+     "col": 1,
+     "answer": "WRAP",
+     "clue": "Cover a present"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "TWO",
+     "clue": "One plus one"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0894",
+   "level": 894,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##IVY",
+    "#TREE",
+    "BOOST",
+    "AUNT#",
+    "DRY##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "IVY",
+     "clue": "Climbing plant"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 1,
+     "answer": "TREE",
+     "clue": "Oak or maple"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "BOOST",
+     "clue": "Lift"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "AUNT",
+     "clue": "Your mother's sister"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "DRY",
+     "clue": "Not wet"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "IRONY",
+     "clue": "Opposite of what's expected"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "VEST",
+     "clue": "Sleeveless top"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "YET",
+     "clue": "Up to now"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 1,
+     "col": 1,
+     "answer": "TOUR",
+     "clue": "Trip around"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "BAD",
+     "clue": "Not good"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0895",
+   "level": 895,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "JOG##",
+    "OWL##",
+    "BEARD",
+    "##SIR",
+    "##SPY"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "JOG",
+     "clue": "Run slowly"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "OWL",
+     "clue": "Night bird that hoots"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "BEARD",
+     "clue": "Chin hair"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 3,
+     "col": 2,
+     "answer": "SIR",
+     "clue": "Polite form of address"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 4,
+     "col": 2,
+     "answer": "SPY",
+     "clue": "Secret agent"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "JOB",
+     "clue": "Work position"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "OWE",
+     "clue": "Be in debt"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "GLASS",
+     "clue": "Window material"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 3,
+     "answer": "RIP",
+     "clue": "Tear"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 2,
+     "col": 4,
+     "answer": "DRY",
+     "clue": "Not wet"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0896",
+   "level": 896,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "SAD##",
+    "ALE##",
+    "PLANE",
+    "##LOG",
+    "##TWO"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "SAD",
+     "clue": "Unhappy"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "ALE",
+     "clue": "Pub drink"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "PLANE",
+     "clue": "It flies at the airport"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 3,
+     "col": 2,
+     "answer": "LOG",
+     "clue": "Piece of firewood"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 4,
+     "col": 2,
+     "answer": "TWO",
+     "clue": "One plus one"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "SAP",
+     "clue": "Tree juice"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "ALL",
+     "clue": "Every one"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "DEALT",
+     "clue": "Handed out cards"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 3,
+     "answer": "NOW",
+     "clue": "At this moment"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 2,
+     "col": 4,
+     "answer": "EGO",
+     "clue": "Sense of self-importance"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0897",
+   "level": 897,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##GUT",
+    "#WISE",
+    "RAVEN",
+    "AGED#",
+    "PEN##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "GUT",
+     "clue": "Belly"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 1,
+     "answer": "WISE",
+     "clue": "Smart"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "RAVEN",
+     "clue": "Black bird"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "AGED",
+     "clue": "Grew older, like fine cheese"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "PEN",
+     "clue": "Writing tool"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "GIVEN",
+     "clue": "Handed over"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "USED",
+     "clue": "Second-hand"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "TEN",
+     "clue": "One more than nine"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 1,
+     "col": 1,
+     "answer": "WAGE",
+     "clue": "Pay"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "RAP",
+     "clue": "Knock"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0898",
+   "level": 898,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "##MAP",
+    "##ERA",
+    "PARTY",
+    "EGG##",
+    "TOE##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "MAP",
+     "clue": "Guide for a road trip"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 2,
+     "answer": "ERA",
+     "clue": "Long stretch of history"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "PARTY",
+     "clue": "Celebration"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "EGG",
+     "clue": "Hen's product"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "TOE",
+     "clue": "One of ten on your feet"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "MERGE",
+     "clue": "Join together"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "ART",
+     "clue": "Paintings and sculpture"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "PAY",
+     "clue": "Wages"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 0,
+     "answer": "PET",
+     "clue": "Dog or cat at home"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 1,
+     "answer": "AGO",
+     "clue": "In the past"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0899",
+   "level": 899,
+   "width": 4,
+   "height": 4,
+   "grid": [
+    "#BIB",
+    "LACE",
+    "IRON",
+    "TEND"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 1,
+     "answer": "BIB",
+     "clue": "Baby's mealtime cover"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "LACE",
+     "clue": "Shoelace"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "IRON",
+     "clue": "Press clothes"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "TEND",
+     "clue": "Look after"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "BARE",
+     "clue": "Uncovered"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "ICON",
+     "clue": "Symbol on a screen"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "BEND",
+     "clue": "Curve"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 1,
+     "col": 0,
+     "answer": "LIT",
+     "clue": "Turned on, like a lamp"
+    }
+   ]
+  },
+  {
+   "id": "crossword-L0900",
+   "level": 900,
+   "width": 5,
+   "height": 5,
+   "grid": [
+    "RAT##",
+    "AGO##",
+    "YEAST",
+    "##SEE",
+    "##TAN"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "RAT",
+     "clue": "Large rodent"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "AGO",
+     "clue": "In the past"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "YEAST",
+     "clue": "Bread riser"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 3,
+     "col": 2,
+     "answer": "SEE",
+     "clue": "Look at"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 4,
+     "col": 2,
+     "answer": "TAN",
+     "clue": "Sun-kissed colour"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "RAY",
+     "clue": "Beam of light"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "AGE",
+     "clue": "How old you are"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "TOAST",
+     "clue": "Browned bread"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 3,
+     "answer": "SEA",
+     "clue": "Big body of salt water"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 2,
+     "col": 4,
+     "answer": "TEN",
+     "clue": "One more than nine"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,506 @@
+{
+ "game": "word",
+ "kind": "levels",
+ "puzzles": [
+  {
+   "id": "word-L0101",
+   "level": 101,
+   "answer": "TOUGH"
+  },
+  {
+   "id": "word-L0102",
+   "level": 102,
+   "answer": "SCORE"
+  },
+  {
+   "id": "word-L0103",
+   "level": 103,
+   "answer": "CLICK"
+  },
+  {
+   "id": "word-L0104",
+   "level": 104,
+   "answer": "TRACK"
+  },
+  {
+   "id": "word-L0105",
+   "level": 105,
+   "answer": "QUICK"
+  },
+  {
+   "id": "word-L0106",
+   "level": 106,
+   "answer": "BUILT"
+  },
+  {
+   "id": "word-L0107",
+   "level": 107,
+   "answer": "OFFER"
+  },
+  {
+   "id": "word-L0108",
+   "level": 108,
+   "answer": "CLEAN"
+  },
+  {
+   "id": "word-L0109",
+   "level": 109,
+   "answer": "WORST"
+  },
+  {
+   "id": "word-L0110",
+   "level": 110,
+   "answer": "WRITE"
+  },
+  {
+   "id": "word-L0111",
+   "level": 111,
+   "answer": "HEAVY"
+  },
+  {
+   "id": "word-L0112",
+   "level": 112,
+   "answer": "FIFTH"
+  },
+  {
+   "id": "word-L0113",
+   "level": 113,
+   "answer": "COUNT"
+  },
+  {
+   "id": "word-L0114",
+   "level": 114,
+   "answer": "FULLY"
+  },
+  {
+   "id": "word-L0115",
+   "level": 115,
+   "answer": "GRADE"
+  },
+  {
+   "id": "word-L0116",
+   "level": 116,
+   "answer": "AWARE"
+  },
+  {
+   "id": "word-L0117",
+   "level": 117,
+   "answer": "CARRY"
+  },
+  {
+   "id": "word-L0118",
+   "level": 118,
+   "answer": "TITLE"
+  },
+  {
+   "id": "word-L0119",
+   "level": 119,
+   "answer": "APPLY"
+  },
+  {
+   "id": "word-L0120",
+   "level": 120,
+   "answer": "AGENT"
+  },
+  {
+   "id": "word-L0121",
+   "level": 121,
+   "answer": "VISIT"
+  },
+  {
+   "id": "word-L0122",
+   "level": 122,
+   "answer": "ALLOW"
+  },
+  {
+   "id": "word-L0123",
+   "level": 123,
+   "answer": "CIVIL"
+  },
+  {
+   "id": "word-L0124",
+   "level": 124,
+   "answer": "PRIOR"
+  },
+  {
+   "id": "word-L0125",
+   "level": 125,
+   "answer": "BEGIN"
+  },
+  {
+   "id": "word-L0126",
+   "level": 126,
+   "answer": "BASIS"
+  },
+  {
+   "id": "word-L0127",
+   "level": 127,
+   "answer": "SPEND"
+  },
+  {
+   "id": "word-L0128",
+   "level": 128,
+   "answer": "COLOR"
+  },
+  {
+   "id": "word-L0129",
+   "level": 129,
+   "answer": "AWARD"
+  },
+  {
+   "id": "word-L0130",
+   "level": 130,
+   "answer": "BUILD"
+  },
+  {
+   "id": "word-L0131",
+   "level": 131,
+   "answer": "BELOW"
+  },
+  {
+   "id": "word-L0132",
+   "level": 132,
+   "answer": "DRINK"
+  },
+  {
+   "id": "word-L0133",
+   "level": 133,
+   "answer": "CRIME"
+  },
+  {
+   "id": "word-L0134",
+   "level": 134,
+   "answer": "TOUCH"
+  },
+  {
+   "id": "word-L0135",
+   "level": 135,
+   "answer": "JUDGE"
+  },
+  {
+   "id": "word-L0136",
+   "level": 136,
+   "answer": "COACH"
+  },
+  {
+   "id": "word-L0137",
+   "level": 137,
+   "answer": "IMAGE"
+  },
+  {
+   "id": "word-L0138",
+   "level": 138,
+   "answer": "SMITH"
+  },
+  {
+   "id": "word-L0139",
+   "level": 139,
+   "answer": "WASTE"
+  },
+  {
+   "id": "word-L0140",
+   "level": 140,
+   "answer": "TRIAL"
+  },
+  {
+   "id": "word-L0141",
+   "level": 141,
+   "answer": "STOCK"
+  },
+  {
+   "id": "word-L0142",
+   "level": 142,
+   "answer": "ADULT"
+  },
+  {
+   "id": "word-L0143",
+   "level": 143,
+   "answer": "SPENT"
+  },
+  {
+   "id": "word-L0144",
+   "level": 144,
+   "answer": "RADIO"
+  },
+  {
+   "id": "word-L0145",
+   "level": 145,
+   "answer": "ALBUM"
+  },
+  {
+   "id": "word-L0146",
+   "level": 146,
+   "answer": "CLAIM"
+  },
+  {
+   "id": "word-L0147",
+   "level": 147,
+   "answer": "PHOTO"
+  },
+  {
+   "id": "word-L0148",
+   "level": 148,
+   "answer": "EXTRA"
+  },
+  {
+   "id": "word-L0149",
+   "level": 149,
+   "answer": "LABOR"
+  },
+  {
+   "id": "word-L0150",
+   "level": 150,
+   "answer": "BROWN"
+  },
+  {
+   "id": "word-L0151",
+   "level": 151,
+   "answer": "ENTER"
+  },
+  {
+   "id": "word-L0152",
+   "level": 152,
+   "answer": "APART"
+  },
+  {
+   "id": "word-L0153",
+   "level": 153,
+   "answer": "BIRTH"
+  },
+  {
+   "id": "word-L0154",
+   "level": 154,
+   "answer": "COVER"
+  },
+  {
+   "id": "word-L0155",
+   "level": 155,
+   "answer": "STICK"
+  },
+  {
+   "id": "word-L0156",
+   "level": 156,
+   "answer": "UNION"
+  },
+  {
+   "id": "word-L0157",
+   "level": 157,
+   "answer": "CATCH"
+  },
+  {
+   "id": "word-L0158",
+   "level": 158,
+   "answer": "SPEAK"
+  },
+  {
+   "id": "word-L0159",
+   "level": 159,
+   "answer": "GLASS"
+  },
+  {
+   "id": "word-L0160",
+   "level": 160,
+   "answer": "STORE"
+  },
+  {
+   "id": "word-L0161",
+   "level": 161,
+   "answer": "QUEEN"
+  },
+  {
+   "id": "word-L0162",
+   "level": 162,
+   "answer": "BLOOD"
+  },
+  {
+   "id": "word-L0163",
+   "level": 163,
+   "answer": "DOUBT"
+  },
+  {
+   "id": "word-L0164",
+   "level": 164,
+   "answer": "SCENE"
+  },
+  {
+   "id": "word-L0165",
+   "level": 165,
+   "answer": "TWICE"
+  },
+  {
+   "id": "word-L0166",
+   "level": 166,
+   "answer": "PRIME"
+  },
+  {
+   "id": "word-L0167",
+   "level": 167,
+   "answer": "WEIRD"
+  },
+  {
+   "id": "word-L0168",
+   "level": 168,
+   "answer": "STYLE"
+  },
+  {
+   "id": "word-L0169",
+   "level": 169,
+   "answer": "TRULY"
+  },
+  {
+   "id": "word-L0170",
+   "level": 170,
+   "answer": "BRAND"
+  },
+  {
+   "id": "word-L0171",
+   "level": 171,
+   "answer": "OWNER"
+  },
+  {
+   "id": "word-L0172",
+   "level": 172,
+   "answer": "BASIC"
+  },
+  {
+   "id": "word-L0173",
+   "level": 173,
+   "answer": "FUNNY"
+  },
+  {
+   "id": "word-L0174",
+   "level": 174,
+   "answer": "WORSE"
+  },
+  {
+   "id": "word-L0175",
+   "level": 175,
+   "answer": "PIECE"
+  },
+  {
+   "id": "word-L0176",
+   "level": 176,
+   "answer": "HOTEL"
+  },
+  {
+   "id": "word-L0177",
+   "level": 177,
+   "answer": "BLOCK"
+  },
+  {
+   "id": "word-L0178",
+   "level": 178,
+   "answer": "PROVE"
+  },
+  {
+   "id": "word-L0179",
+   "level": 179,
+   "answer": "LEGAL"
+  },
+  {
+   "id": "word-L0180",
+   "level": 180,
+   "answer": "OLDER"
+  },
+  {
+   "id": "word-L0181",
+   "level": 181,
+   "answer": "EIGHT"
+  },
+  {
+   "id": "word-L0182",
+   "level": 182,
+   "answer": "AVOID"
+  },
+  {
+   "id": "word-L0183",
+   "level": 183,
+   "answer": "THROW"
+  },
+  {
+   "id": "word-L0184",
+   "level": 184,
+   "answer": "DRESS"
+  },
+  {
+   "id": "word-L0185",
+   "level": 185,
+   "answer": "BRAIN"
+  },
+  {
+   "id": "word-L0186",
+   "level": 186,
+   "answer": "STAFF"
+  },
+  {
+   "id": "word-L0187",
+   "level": 187,
+   "answer": "AHEAD"
+  },
+  {
+   "id": "word-L0188",
+   "level": 188,
+   "answer": "CRAZY"
+  },
+  {
+   "id": "word-L0189",
+   "level": 189,
+   "answer": "TRAIN"
+  },
+  {
+   "id": "word-L0190",
+   "level": 190,
+   "answer": "WORRY"
+  },
+  {
+   "id": "word-L0191",
+   "level": 191,
+   "answer": "CROSS"
+  },
+  {
+   "id": "word-L0192",
+   "level": 192,
+   "answer": "FLOOR"
+  },
+  {
+   "id": "word-L0193",
+   "level": 193,
+   "answer": "HORSE"
+  },
+  {
+   "id": "word-L0194",
+   "level": 194,
+   "answer": "SMART"
+  },
+  {
+   "id": "word-L0195",
+   "level": 195,
+   "answer": "SUPER"
+  },
+  {
+   "id": "word-L0196",
+   "level": 196,
+   "answer": "DAILY"
+  },
+  {
+   "id": "word-L0197",
+   "level": 197,
+   "answer": "MOUTH"
+  },
+  {
+   "id": "word-L0198",
+   "level": 198,
+   "answer": "BROKE"
+  },
+  {
+   "id": "word-L0199",
+   "level": 199,
+   "answer": "SEVEN"
+  },
+  {
+   "id": "word-L0200",
+   "level": 200,
+   "answer": "SPEED"
+  }
+ ]
+}

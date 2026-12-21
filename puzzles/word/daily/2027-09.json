@@ -1,0 +1,187 @@
+{
+ "game": "word",
+ "kind": "daily",
+ "month": "2027-09",
+ "puzzles": [
+  {
+   "id": "word-2027-09-01",
+   "date": "2027-09-01",
+   "answer": "RISEN",
+   "rituals_index": 274
+  },
+  {
+   "id": "word-2027-09-02",
+   "date": "2027-09-02",
+   "answer": "SLEEP",
+   "rituals_index": 275
+  },
+  {
+   "id": "word-2027-09-03",
+   "date": "2027-09-03",
+   "answer": "SPELL",
+   "rituals_index": 276
+  },
+  {
+   "id": "word-2027-09-04",
+   "date": "2027-09-04",
+   "answer": "ZESTY",
+   "rituals_index": 277
+  },
+  {
+   "id": "word-2027-09-05",
+   "date": "2027-09-05",
+   "answer": "FANCY",
+   "rituals_index": 278
+  },
+  {
+   "id": "word-2027-09-06",
+   "date": "2027-09-06",
+   "answer": "CANDY",
+   "rituals_index": 279
+  },
+  {
+   "id": "word-2027-09-07",
+   "date": "2027-09-07",
+   "answer": "CELLO",
+   "rituals_index": 280
+  },
+  {
+   "id": "word-2027-09-08",
+   "date": "2027-09-08",
+   "answer": "DIARY",
+   "rituals_index": 281
+  },
+  {
+   "id": "word-2027-09-09",
+   "date": "2027-09-09",
+   "answer": "MANGO",
+   "rituals_index": 282
+  },
+  {
+   "id": "word-2027-09-10",
+   "date": "2027-09-10",
+   "answer": "YOUNG",
+   "rituals_index": 283
+  },
+  {
+   "id": "word-2027-09-11",
+   "date": "2027-09-11",
+   "answer": "GRAND",
+   "rituals_index": 284
+  },
+  {
+   "id": "word-2027-09-12",
+   "date": "2027-09-12",
+   "answer": "PEACH",
+   "rituals_index": 285
+  },
+  {
+   "id": "word-2027-09-13",
+   "date": "2027-09-13",
+   "answer": "SKIRT",
+   "rituals_index": 286
+  },
+  {
+   "id": "word-2027-09-14",
+   "date": "2027-09-14",
+   "answer": "JOKER",
+   "rituals_index": 287
+  },
+  {
+   "id": "word-2027-09-15",
+   "date": "2027-09-15",
+   "answer": "DITTY",
+   "rituals_index": 288
+  },
+  {
+   "id": "word-2027-09-16",
+   "date": "2027-09-16",
+   "answer": "HELLO",
+   "rituals_index": 289
+  },
+  {
+   "id": "word-2027-09-17",
+   "date": "2027-09-17",
+   "answer": "RAVEN",
+   "rituals_index": 290
+  },
+  {
+   "id": "word-2027-09-18",
+   "date": "2027-09-18",
+   "answer": "PAPER",
+   "rituals_index": 291
+  },
+  {
+   "id": "word-2027-09-19",
+   "date": "2027-09-19",
+   "answer": "CURVE",
+   "rituals_index": 292
+  },
+  {
+   "id": "word-2027-09-20",
+   "date": "2027-09-20",
+   "answer": "REGAL",
+   "rituals_index": 293
+  },
+  {
+   "id": "word-2027-09-21",
+   "date": "2027-09-21",
+   "answer": "DISCO",
+   "rituals_index": 294
+  },
+  {
+   "id": "word-2027-09-22",
+   "date": "2027-09-22",
+   "answer": "QUILT",
+   "rituals_index": 295
+  },
+  {
+   "id": "word-2027-09-23",
+   "date": "2027-09-23",
+   "answer": "MOUND",
+   "rituals_index": 296
+  },
+  {
+   "id": "word-2027-09-24",
+   "date": "2027-09-24",
+   "answer": "BREAD",
+   "rituals_index": 297
+  },
+  {
+   "id": "word-2027-09-25",
+   "date": "2027-09-25",
+   "answer": "CAMEL",
+   "rituals_index": 298
+  },
+  {
+   "id": "word-2027-09-26",
+   "date": "2027-09-26",
+   "answer": "VISTA",
+   "rituals_index": 299
+  },
+  {
+   "id": "word-2027-09-27",
+   "date": "2027-09-27",
+   "answer": "MOONS",
+   "rituals_index": 300
+  },
+  {
+   "id": "word-2027-09-28",
+   "date": "2027-09-28",
+   "answer": "EAGLE",
+   "rituals_index": 301
+  },
+  {
+   "id": "word-2027-09-29",
+   "date": "2027-09-29",
+   "answer": "BRIEF",
+   "rituals_index": 302
+  },
+  {
+   "id": "word-2027-09-30",
+   "date": "2027-09-30",
+   "answer": "AMAZE",
+   "rituals_index": 303
+  }
+ ]
+}

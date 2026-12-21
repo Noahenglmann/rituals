@@ -1,0 +1,506 @@
+{
+ "game": "word",
+ "kind": "levels",
+ "puzzles": [
+  {
+   "id": "word-L0201",
+   "level": 201,
+   "answer": "DEBUT"
+  },
+  {
+   "id": "word-L0202",
+   "level": 202,
+   "answer": "ROUTE"
+  },
+  {
+   "id": "word-L0203",
+   "level": 203,
+   "answer": "SOLID"
+  },
+  {
+   "id": "word-L0204",
+   "level": 204,
+   "answer": "CREAM"
+  },
+  {
+   "id": "word-L0205",
+   "level": 205,
+   "answer": "CHASE"
+  },
+  {
+   "id": "word-L0206",
+   "level": 206,
+   "answer": "BLIND"
+  },
+  {
+   "id": "word-L0207",
+   "level": 207,
+   "answer": "ADMIT"
+  },
+  {
+   "id": "word-L0208",
+   "level": 208,
+   "answer": "CABLE"
+  },
+  {
+   "id": "word-L0209",
+   "level": 209,
+   "answer": "PANTS"
+  },
+  {
+   "id": "word-L0210",
+   "level": 210,
+   "answer": "SHARP"
+  },
+  {
+   "id": "word-L0211",
+   "level": 211,
+   "answer": "SHOOT"
+  },
+  {
+   "id": "word-L0212",
+   "level": 212,
+   "answer": "OCCUR"
+  },
+  {
+   "id": "word-L0213",
+   "level": 213,
+   "answer": "STUCK"
+  },
+  {
+   "id": "word-L0214",
+   "level": 214,
+   "answer": "BROAD"
+  },
+  {
+   "id": "word-L0215",
+   "level": 215,
+   "answer": "EMAIL"
+  },
+  {
+   "id": "word-L0216",
+   "level": 216,
+   "answer": "SHAME"
+  },
+  {
+   "id": "word-L0217",
+   "level": 217,
+   "answer": "FAULT"
+  },
+  {
+   "id": "word-L0218",
+   "level": 218,
+   "answer": "GROSS"
+  },
+  {
+   "id": "word-L0219",
+   "level": 219,
+   "answer": "DRAMA"
+  },
+  {
+   "id": "word-L0220",
+   "level": 220,
+   "answer": "ENTRY"
+  },
+  {
+   "id": "word-L0221",
+   "level": 221,
+   "answer": "AUDIO"
+  },
+  {
+   "id": "word-L0222",
+   "level": 222,
+   "answer": "THICK"
+  },
+  {
+   "id": "word-L0223",
+   "level": 223,
+   "answer": "RURAL"
+  },
+  {
+   "id": "word-L0224",
+   "level": 224,
+   "answer": "PANEL"
+  },
+  {
+   "id": "word-L0225",
+   "level": 225,
+   "answer": "DRAFT"
+  },
+  {
+   "id": "word-L0226",
+   "level": 226,
+   "answer": "INDEX"
+  },
+  {
+   "id": "word-L0227",
+   "level": 227,
+   "answer": "AWFUL"
+  },
+  {
+   "id": "word-L0228",
+   "level": 228,
+   "answer": "CHEAP"
+  },
+  {
+   "id": "word-L0229",
+   "level": 229,
+   "answer": "CHAIN"
+  },
+  {
+   "id": "word-L0230",
+   "level": 230,
+   "answer": "REFER"
+  },
+  {
+   "id": "word-L0231",
+   "level": 231,
+   "answer": "ASIDE"
+  },
+  {
+   "id": "word-L0232",
+   "level": 232,
+   "answer": "PRIDE"
+  },
+  {
+   "id": "word-L0233",
+   "level": 233,
+   "answer": "BUNCH"
+  },
+  {
+   "id": "word-L0234",
+   "level": 234,
+   "answer": "SMELL"
+  },
+  {
+   "id": "word-L0235",
+   "level": 235,
+   "answer": "LOOSE"
+  },
+  {
+   "id": "word-L0236",
+   "level": 236,
+   "answer": "TIRED"
+  },
+  {
+   "id": "word-L0237",
+   "level": 237,
+   "answer": "CHEST"
+  },
+  {
+   "id": "word-L0238",
+   "level": 238,
+   "answer": "TOPIC"
+  },
+  {
+   "id": "word-L0239",
+   "level": 239,
+   "answer": "BLAME"
+  },
+  {
+   "id": "word-L0240",
+   "level": 240,
+   "answer": "SPOKE"
+  },
+  {
+   "id": "word-L0241",
+   "level": 241,
+   "answer": "MINOR"
+  },
+  {
+   "id": "word-L0242",
+   "level": 242,
+   "answer": "ENEMY"
+  },
+  {
+   "id": "word-L0243",
+   "level": 243,
+   "answer": "SHAPE"
+  },
+  {
+   "id": "word-L0244",
+   "level": 244,
+   "answer": "SHIFT"
+  },
+  {
+   "id": "word-L0245",
+   "level": 245,
+   "answer": "PHASE"
+  },
+  {
+   "id": "word-L0246",
+   "level": 246,
+   "answer": "MOTOR"
+  },
+  {
+   "id": "word-L0247",
+   "level": 247,
+   "answer": "GUEST"
+  },
+  {
+   "id": "word-L0248",
+   "level": 248,
+   "answer": "TRUCK"
+  },
+  {
+   "id": "word-L0249",
+   "level": 249,
+   "answer": "EXACT"
+  },
+  {
+   "id": "word-L0250",
+   "level": 250,
+   "answer": "FAVOR"
+  },
+  {
+   "id": "word-L0251",
+   "level": 251,
+   "answer": "SPORT"
+  },
+  {
+   "id": "word-L0252",
+   "level": 252,
+   "answer": "DEPTH"
+  },
+  {
+   "id": "word-L0253",
+   "level": 253,
+   "answer": "UNCLE"
+  },
+  {
+   "id": "word-L0254",
+   "level": 254,
+   "answer": "UPSET"
+  },
+  {
+   "id": "word-L0255",
+   "level": 255,
+   "answer": "GUARD"
+  },
+  {
+   "id": "word-L0256",
+   "level": 256,
+   "answer": "FALSE"
+  },
+  {
+   "id": "word-L0257",
+   "level": 257,
+   "answer": "YOUTH"
+  },
+  {
+   "id": "word-L0258",
+   "level": 258,
+   "answer": "LIMIT"
+  },
+  {
+   "id": "word-L0259",
+   "level": 259,
+   "answer": "EXIST"
+  },
+  {
+   "id": "word-L0260",
+   "level": 260,
+   "answer": "CROWD"
+  },
+  {
+   "id": "word-L0261",
+   "level": 261,
+   "answer": "SHIRT"
+  },
+  {
+   "id": "word-L0262",
+   "level": 262,
+   "answer": "WHEEL"
+  },
+  {
+   "id": "word-L0263",
+   "level": 263,
+   "answer": "FRANK"
+  },
+  {
+   "id": "word-L0264",
+   "level": 264,
+   "answer": "TEETH"
+  },
+  {
+   "id": "word-L0265",
+   "level": 265,
+   "answer": "MAYOR"
+  },
+  {
+   "id": "word-L0266",
+   "level": 266,
+   "answer": "UPPER"
+  },
+  {
+   "id": "word-L0267",
+   "level": 267,
+   "answer": "URBAN"
+  },
+  {
+   "id": "word-L0268",
+   "level": 268,
+   "answer": "CRASH"
+  },
+  {
+   "id": "word-L0269",
+   "level": 269,
+   "answer": "SHOCK"
+  },
+  {
+   "id": "word-L0270",
+   "level": 270,
+   "answer": "ANGRY"
+  },
+  {
+   "id": "word-L0271",
+   "level": 271,
+   "answer": "PLATE"
+  },
+  {
+   "id": "word-L0272",
+   "level": 272,
+   "answer": "STEEL"
+  },
+  {
+   "id": "word-L0273",
+   "level": 273,
+   "answer": "LYING"
+  },
+  {
+   "id": "word-L0274",
+   "level": 274,
+   "answer": "DRAWN"
+  },
+  {
+   "id": "word-L0275",
+   "level": 275,
+   "answer": "FLASH"
+  },
+  {
+   "id": "word-L0276",
+   "level": 276,
+   "answer": "DIRTY"
+  },
+  {
+   "id": "word-L0277",
+   "level": 277,
+   "answer": "JOINT"
+  },
+  {
+   "id": "word-L0278",
+   "level": 278,
+   "answer": "SWEAR"
+  },
+  {
+   "id": "word-L0279",
+   "level": 279,
+   "answer": "ROMAN"
+  },
+  {
+   "id": "word-L0280",
+   "level": 280,
+   "answer": "BADLY"
+  },
+  {
+   "id": "word-L0281",
+   "level": 281,
+   "answer": "INNER"
+  },
+  {
+   "id": "word-L0282",
+   "level": 282,
+   "answer": "ROUGH"
+  },
+  {
+   "id": "word-L0283",
+   "level": 283,
+   "answer": "ACTOR"
+  },
+  {
+   "id": "word-L0284",
+   "level": 284,
+   "answer": "THEME"
+  },
+  {
+   "id": "word-L0285",
+   "level": 285,
+   "answer": "PROOF"
+  },
+  {
+   "id": "word-L0286",
+   "level": 286,
+   "answer": "TIGHT"
+  },
+  {
+   "id": "word-L0287",
+   "level": 287,
+   "answer": "CHART"
+  },
+  {
+   "id": "word-L0288",
+   "level": 288,
+   "answer": "PLANE"
+  },
+  {
+   "id": "word-L0289",
+   "level": 289,
+   "answer": "SPLIT"
+  },
+  {
+   "id": "word-L0290",
+   "level": 290,
+   "answer": "ERROR"
+  },
+  {
+   "id": "word-L0291",
+   "level": 291,
+   "answer": "REPLY"
+  },
+  {
+   "id": "word-L0292",
+   "level": 292,
+   "answer": "QUOTE"
+  },
+  {
+   "id": "word-L0293",
+   "level": 293,
+   "answer": "GRANT"
+  },
+  {
+   "id": "word-L0294",
+   "level": 294,
+   "answer": "ARGUE"
+  },
+  {
+   "id": "word-L0295",
+   "level": 295,
+   "answer": "TRICK"
+  },
+  {
+   "id": "word-L0296",
+   "level": 296,
+   "answer": "GROWN"
+  },
+  {
+   "id": "word-L0297",
+   "level": 297,
+   "answer": "PRINT"
+  },
+  {
+   "id": "word-L0298",
+   "level": 298,
+   "answer": "NOISE"
+  },
+  {
+   "id": "word-L0299",
+   "level": 299,
+   "answer": "EMPTY"
+  },
+  {
+   "id": "word-L0300",
+   "level": 300,
+   "answer": "USUAL"
+  }
+ ]
+}

@@ -1,0 +1,506 @@
+{
+ "game": "word",
+ "kind": "levels",
+ "puzzles": [
+  {
+   "id": "word-L0301",
+   "level": 301,
+   "answer": "DELAY"
+  },
+  {
+   "id": "word-L0302",
+   "level": 302,
+   "answer": "STEAL"
+  },
+  {
+   "id": "word-L0303",
+   "level": 303,
+   "answer": "LOVER"
+  },
+  {
+   "id": "word-L0304",
+   "level": 304,
+   "answer": "BOOST"
+  },
+  {
+   "id": "word-L0305",
+   "level": 305,
+   "answer": "METRO"
+  },
+  {
+   "id": "word-L0306",
+   "level": 306,
+   "answer": "SADLY"
+  },
+  {
+   "id": "word-L0307",
+   "level": 307,
+   "answer": "ALARM"
+  },
+  {
+   "id": "word-L0308",
+   "level": 308,
+   "answer": "VIRUS"
+  },
+  {
+   "id": "word-L0309",
+   "level": 309,
+   "answer": "DOZEN"
+  },
+  {
+   "id": "word-L0310",
+   "level": 310,
+   "answer": "SUITE"
+  },
+  {
+   "id": "word-L0311",
+   "level": 311,
+   "answer": "PLAIN"
+  },
+  {
+   "id": "word-L0312",
+   "level": 312,
+   "answer": "SHEET"
+  },
+  {
+   "id": "word-L0313",
+   "level": 313,
+   "answer": "ANGER"
+  },
+  {
+   "id": "word-L0314",
+   "level": 314,
+   "answer": "OPERA"
+  },
+  {
+   "id": "word-L0315",
+   "level": 315,
+   "answer": "CHILL"
+  },
+  {
+   "id": "word-L0316",
+   "level": 316,
+   "answer": "RALLY"
+  },
+  {
+   "id": "word-L0317",
+   "level": 317,
+   "answer": "FORUM"
+  },
+  {
+   "id": "word-L0318",
+   "level": 318,
+   "answer": "CHAOS"
+  },
+  {
+   "id": "word-L0319",
+   "level": 319,
+   "answer": "SPRAY"
+  },
+  {
+   "id": "word-L0320",
+   "level": 320,
+   "answer": "ALIEN"
+  },
+  {
+   "id": "word-L0321",
+   "level": 321,
+   "answer": "LIVER"
+  },
+  {
+   "id": "word-L0322",
+   "level": 322,
+   "answer": "ASSET"
+  },
+  {
+   "id": "word-L0323",
+   "level": 323,
+   "answer": "GRAVE"
+  },
+  {
+   "id": "word-L0324",
+   "level": 324,
+   "answer": "FLESH"
+  },
+  {
+   "id": "word-L0325",
+   "level": 325,
+   "answer": "CLIMB"
+  },
+  {
+   "id": "word-L0326",
+   "level": 326,
+   "answer": "ANIME"
+  },
+  {
+   "id": "word-L0327",
+   "level": 327,
+   "answer": "SWORD"
+  },
+  {
+   "id": "word-L0328",
+   "level": 328,
+   "answer": "OUTER"
+  },
+  {
+   "id": "word-L0329",
+   "level": 329,
+   "answer": "PATCH"
+  },
+  {
+   "id": "word-L0330",
+   "level": 330,
+   "answer": "CRACK"
+  },
+  {
+   "id": "word-L0331",
+   "level": 331,
+   "answer": "ROBOT"
+  },
+  {
+   "id": "word-L0332",
+   "level": 332,
+   "answer": "HABIT"
+  },
+  {
+   "id": "word-L0333",
+   "level": 333,
+   "answer": "TRASH"
+  },
+  {
+   "id": "word-L0334",
+   "level": 334,
+   "answer": "ARENA"
+  },
+  {
+   "id": "word-L0335",
+   "level": 335,
+   "answer": "SOLVE"
+  },
+  {
+   "id": "word-L0336",
+   "level": 336,
+   "answer": "FLOOD"
+  },
+  {
+   "id": "word-L0337",
+   "level": 337,
+   "answer": "KNIFE"
+  },
+  {
+   "id": "word-L0338",
+   "level": 338,
+   "answer": "ALERT"
+  },
+  {
+   "id": "word-L0339",
+   "level": 339,
+   "answer": "VALID"
+  },
+  {
+   "id": "word-L0340",
+   "level": 340,
+   "answer": "FLUID"
+  },
+  {
+   "id": "word-L0341",
+   "level": 341,
+   "answer": "FENCE"
+  },
+  {
+   "id": "word-L0342",
+   "level": 342,
+   "answer": "BLESS"
+  },
+  {
+   "id": "word-L0343",
+   "level": 343,
+   "answer": "CANAL"
+  },
+  {
+   "id": "word-L0344",
+   "level": 344,
+   "answer": "FEVER"
+  },
+  {
+   "id": "word-L0345",
+   "level": 345,
+   "answer": "SCREW"
+  },
+  {
+   "id": "word-L0346",
+   "level": 346,
+   "answer": "WOUND"
+  },
+  {
+   "id": "word-L0347",
+   "level": 347,
+   "answer": "BLOWN"
+  },
+  {
+   "id": "word-L0348",
+   "level": 348,
+   "answer": "FORTH"
+  },
+  {
+   "id": "word-L0349",
+   "level": 349,
+   "answer": "BLAST"
+  },
+  {
+   "id": "word-L0350",
+   "level": 350,
+   "answer": "NEWLY"
+  },
+  {
+   "id": "word-L0351",
+   "level": 351,
+   "answer": "SKILL"
+  },
+  {
+   "id": "word-L0352",
+   "level": 352,
+   "answer": "MEDAL"
+  },
+  {
+   "id": "word-L0353",
+   "level": 353,
+   "answer": "TWIST"
+  },
+  {
+   "id": "word-L0354",
+   "level": 354,
+   "answer": "TRACE"
+  },
+  {
+   "id": "word-L0355",
+   "level": 355,
+   "answer": "BUDDY"
+  },
+  {
+   "id": "word-L0356",
+   "level": 356,
+   "answer": "RIFLE"
+  },
+  {
+   "id": "word-L0357",
+   "level": 357,
+   "answer": "LASER"
+  },
+  {
+   "id": "word-L0358",
+   "level": 358,
+   "answer": "FIFTY"
+  },
+  {
+   "id": "word-L0359",
+   "level": 359,
+   "answer": "FORTY"
+  },
+  {
+   "id": "word-L0360",
+   "level": 360,
+   "answer": "GHOST"
+  },
+  {
+   "id": "word-L0361",
+   "level": 361,
+   "answer": "INPUT"
+  },
+  {
+   "id": "word-L0362",
+   "level": 362,
+   "answer": "SCARY"
+  },
+  {
+   "id": "word-L0363",
+   "level": 363,
+   "answer": "NASTY"
+  },
+  {
+   "id": "word-L0364",
+   "level": 364,
+   "answer": "ALPHA"
+  },
+  {
+   "id": "word-L0365",
+   "level": 365,
+   "answer": "STRIP"
+  },
+  {
+   "id": "word-L0366",
+   "level": 366,
+   "answer": "SLIDE"
+  },
+  {
+   "id": "word-L0367",
+   "level": 367,
+   "answer": "PITCH"
+  },
+  {
+   "id": "word-L0368",
+   "level": 368,
+   "answer": "PANIC"
+  },
+  {
+   "id": "word-L0369",
+   "level": 369,
+   "answer": "MOUSE"
+  },
+  {
+   "id": "word-L0370",
+   "level": 370,
+   "answer": "BLADE"
+  },
+  {
+   "id": "word-L0371",
+   "level": 371,
+   "answer": "NURSE"
+  },
+  {
+   "id": "word-L0372",
+   "level": 372,
+   "answer": "FEWER"
+  },
+  {
+   "id": "word-L0373",
+   "level": 373,
+   "answer": "FRAUD"
+  },
+  {
+   "id": "word-L0374",
+   "level": 374,
+   "answer": "POUND"
+  },
+  {
+   "id": "word-L0375",
+   "level": 375,
+   "answer": "PUNCH"
+  },
+  {
+   "id": "word-L0376",
+   "level": 376,
+   "answer": "ELITE"
+  },
+  {
+   "id": "word-L0377",
+   "level": 377,
+   "answer": "SHAKE"
+  },
+  {
+   "id": "word-L0378",
+   "level": 378,
+   "answer": "ADOPT"
+  },
+  {
+   "id": "word-L0379",
+   "level": 379,
+   "answer": "SPARE"
+  },
+  {
+   "id": "word-L0380",
+   "level": 380,
+   "answer": "LOGIC"
+  },
+  {
+   "id": "word-L0381",
+   "level": 381,
+   "answer": "NERVE"
+  },
+  {
+   "id": "word-L0382",
+   "level": 382,
+   "answer": "VITAL"
+  },
+  {
+   "id": "word-L0383",
+   "level": 383,
+   "answer": "SIXTH"
+  },
+  {
+   "id": "word-L0384",
+   "level": 384,
+   "answer": "SWING"
+  },
+  {
+   "id": "word-L0385",
+   "level": 385,
+   "answer": "COMIC"
+  },
+  {
+   "id": "word-L0386",
+   "level": 386,
+   "answer": "SCOPE"
+  },
+  {
+   "id": "word-L0387",
+   "level": 387,
+   "answer": "STOLE"
+  },
+  {
+   "id": "word-L0388",
+   "level": 388,
+   "answer": "MAKER"
+  },
+  {
+   "id": "word-L0389",
+   "level": 389,
+   "answer": "ANGLE"
+  },
+  {
+   "id": "word-L0390",
+   "level": 390,
+   "answer": "RATIO"
+  },
+  {
+   "id": "word-L0391",
+   "level": 391,
+   "answer": "USAGE"
+  },
+  {
+   "id": "word-L0392",
+   "level": 392,
+   "answer": "VENUE"
+  },
+  {
+   "id": "word-L0393",
+   "level": 393,
+   "answer": "PIZZA"
+  },
+  {
+   "id": "word-L0394",
+   "level": 394,
+   "answer": "RUGBY"
+  },
+  {
+   "id": "word-L0395",
+   "level": 395,
+   "answer": "HENCE"
+  },
+  {
+   "id": "word-L0396",
+   "level": 396,
+   "answer": "SNAKE"
+  },
+  {
+   "id": "word-L0397",
+   "level": 397,
+   "answer": "DROVE"
+  },
+  {
+   "id": "word-L0398",
+   "level": 398,
+   "answer": "BEAST"
+  },
+  {
+   "id": "word-L0399",
+   "level": 399,
+   "answer": "KNOCK"
+  },
+  {
+   "id": "word-L0400",
+   "level": 400,
+   "answer": "MARRY"
+  }
+ ]
+}

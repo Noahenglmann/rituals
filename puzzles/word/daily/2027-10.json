@@ -1,0 +1,193 @@
+{
+ "game": "word",
+ "kind": "daily",
+ "month": "2027-10",
+ "puzzles": [
+  {
+   "id": "word-2027-10-01",
+   "date": "2027-10-01",
+   "answer": "TABLE",
+   "rituals_index": 304
+  },
+  {
+   "id": "word-2027-10-02",
+   "date": "2027-10-02",
+   "answer": "OASIS",
+   "rituals_index": 305
+  },
+  {
+   "id": "word-2027-10-03",
+   "date": "2027-10-03",
+   "answer": "WHALE",
+   "rituals_index": 306
+  },
+  {
+   "id": "word-2027-10-04",
+   "date": "2027-10-04",
+   "answer": "CHEER",
+   "rituals_index": 307
+  },
+  {
+   "id": "word-2027-10-05",
+   "date": "2027-10-05",
+   "answer": "WITTY",
+   "rituals_index": 308
+  },
+  {
+   "id": "word-2027-10-06",
+   "date": "2027-10-06",
+   "answer": "BANJO",
+   "rituals_index": 309
+  },
+  {
+   "id": "word-2027-10-07",
+   "date": "2027-10-07",
+   "answer": "GLEAM",
+   "rituals_index": 310
+  },
+  {
+   "id": "word-2027-10-08",
+   "date": "2027-10-08",
+   "answer": "ALTAR",
+   "rituals_index": 311
+  },
+  {
+   "id": "word-2027-10-09",
+   "date": "2027-10-09",
+   "answer": "FRUIT",
+   "rituals_index": 312
+  },
+  {
+   "id": "word-2027-10-10",
+   "date": "2027-10-10",
+   "answer": "ORBIT",
+   "rituals_index": 313
+  },
+  {
+   "id": "word-2027-10-11",
+   "date": "2027-10-11",
+   "answer": "FIZZY",
+   "rituals_index": 314
+  },
+  {
+   "id": "word-2027-10-12",
+   "date": "2027-10-12",
+   "answer": "SALTY",
+   "rituals_index": 315
+  },
+  {
+   "id": "word-2027-10-13",
+   "date": "2027-10-13",
+   "answer": "PETAL",
+   "rituals_index": 316
+  },
+  {
+   "id": "word-2027-10-14",
+   "date": "2027-10-14",
+   "answer": "RUMBA",
+   "rituals_index": 317
+  },
+  {
+   "id": "word-2027-10-15",
+   "date": "2027-10-15",
+   "answer": "CLIFF",
+   "rituals_index": 318
+  },
+  {
+   "id": "word-2027-10-16",
+   "date": "2027-10-16",
+   "answer": "STONE",
+   "rituals_index": 319
+  },
+  {
+   "id": "word-2027-10-17",
+   "date": "2027-10-17",
+   "answer": "SNAIL",
+   "rituals_index": 320
+  },
+  {
+   "id": "word-2027-10-18",
+   "date": "2027-10-18",
+   "answer": "ASTER",
+   "rituals_index": 321
+  },
+  {
+   "id": "word-2027-10-19",
+   "date": "2027-10-19",
+   "answer": "SALAD",
+   "rituals_index": 322
+  },
+  {
+   "id": "word-2027-10-20",
+   "date": "2027-10-20",
+   "answer": "GLINT",
+   "rituals_index": 323
+  },
+  {
+   "id": "word-2027-10-21",
+   "date": "2027-10-21",
+   "answer": "DAIRY",
+   "rituals_index": 324
+  },
+  {
+   "id": "word-2027-10-22",
+   "date": "2027-10-22",
+   "answer": "PENNY",
+   "rituals_index": 325
+  },
+  {
+   "id": "word-2027-10-23",
+   "date": "2027-10-23",
+   "answer": "NINJA",
+   "rituals_index": 326
+  },
+  {
+   "id": "word-2027-10-24",
+   "date": "2027-10-24",
+   "answer": "SMOKE",
+   "rituals_index": 327
+  },
+  {
+   "id": "word-2027-10-25",
+   "date": "2027-10-25",
+   "answer": "TWIRL",
+   "rituals_index": 328
+  },
+  {
+   "id": "word-2027-10-26",
+   "date": "2027-10-26",
+   "answer": "MOCHA",
+   "rituals_index": 329
+  },
+  {
+   "id": "word-2027-10-27",
+   "date": "2027-10-27",
+   "answer": "PARTY",
+   "rituals_index": 330
+  },
+  {
+   "id": "word-2027-10-28",
+   "date": "2027-10-28",
+   "answer": "GUIDE",
+   "rituals_index": 331
+  },
+  {
+   "id": "word-2027-10-29",
+   "date": "2027-10-29",
+   "answer": "DUSKY",
+   "rituals_index": 332
+  },
+  {
+   "id": "word-2027-10-30",
+   "date": "2027-10-30",
+   "answer": "SWIFT",
+   "rituals_index": 333
+  },
+  {
+   "id": "word-2027-10-31",
+   "date": "2027-10-31",
+   "answer": "FORGE",
+   "rituals_index": 334
+  }
+ ]
+}

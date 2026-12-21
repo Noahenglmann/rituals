@@ -1,0 +1,193 @@
+{
+ "game": "word",
+ "kind": "daily",
+ "month": "2027-12",
+ "puzzles": [
+  {
+   "id": "word-2027-12-01",
+   "date": "2027-12-01",
+   "answer": "RAINY",
+   "rituals_index": 365
+  },
+  {
+   "id": "word-2027-12-02",
+   "date": "2027-12-02",
+   "answer": "PLUSH",
+   "rituals_index": 366
+  },
+  {
+   "id": "word-2027-12-03",
+   "date": "2027-12-03",
+   "answer": "SLOTH",
+   "rituals_index": 367
+  },
+  {
+   "id": "word-2027-12-04",
+   "date": "2027-12-04",
+   "answer": "SIGHT",
+   "rituals_index": 368
+  },
+  {
+   "id": "word-2027-12-05",
+   "date": "2027-12-05",
+   "answer": "BROOK",
+   "rituals_index": 369
+  },
+  {
+   "id": "word-2027-12-06",
+   "date": "2027-12-06",
+   "answer": "FRAME",
+   "rituals_index": 370
+  },
+  {
+   "id": "word-2027-12-07",
+   "date": "2027-12-07",
+   "answer": "RIVER",
+   "rituals_index": 371
+  },
+  {
+   "id": "word-2027-12-08",
+   "date": "2027-12-08",
+   "answer": "WHISK",
+   "rituals_index": 372
+  },
+  {
+   "id": "word-2027-12-09",
+   "date": "2027-12-09",
+   "answer": "PLANK",
+   "rituals_index": 373
+  },
+  {
+   "id": "word-2027-12-10",
+   "date": "2027-12-10",
+   "answer": "OCEAN",
+   "rituals_index": 374
+  },
+  {
+   "id": "word-2027-12-11",
+   "date": "2027-12-11",
+   "answer": "BASIL",
+   "rituals_index": 375
+  },
+  {
+   "id": "word-2027-12-12",
+   "date": "2027-12-12",
+   "answer": "TASTE",
+   "rituals_index": 376
+  },
+  {
+   "id": "word-2027-12-13",
+   "date": "2027-12-13",
+   "answer": "BIRCH",
+   "rituals_index": 377
+  },
+  {
+   "id": "word-2027-12-14",
+   "date": "2027-12-14",
+   "answer": "REACH",
+   "rituals_index": 378
+  },
+  {
+   "id": "word-2027-12-15",
+   "date": "2027-12-15",
+   "answer": "JELLY",
+   "rituals_index": 379
+  },
+  {
+   "id": "word-2027-12-16",
+   "date": "2027-12-16",
+   "answer": "FLUFF",
+   "rituals_index": 380
+  },
+  {
+   "id": "word-2027-12-17",
+   "date": "2027-12-17",
+   "answer": "TOTEM",
+   "rituals_index": 381
+  },
+  {
+   "id": "word-2027-12-18",
+   "date": "2027-12-18",
+   "answer": "GNOME",
+   "rituals_index": 382
+  },
+  {
+   "id": "word-2027-12-19",
+   "date": "2027-12-19",
+   "answer": "SPADE",
+   "rituals_index": 383
+  },
+  {
+   "id": "word-2027-12-20",
+   "date": "2027-12-20",
+   "answer": "OZONE",
+   "rituals_index": 384
+  },
+  {
+   "id": "word-2027-12-21",
+   "date": "2027-12-21",
+   "answer": "FAIRY",
+   "rituals_index": 385
+  },
+  {
+   "id": "word-2027-12-22",
+   "date": "2027-12-22",
+   "answer": "SUGAR",
+   "rituals_index": 386
+  },
+  {
+   "id": "word-2027-12-23",
+   "date": "2027-12-23",
+   "answer": "ROUGE",
+   "rituals_index": 387
+  },
+  {
+   "id": "word-2027-12-24",
+   "date": "2027-12-24",
+   "answer": "SPACE",
+   "rituals_index": 388
+  },
+  {
+   "id": "word-2027-12-25",
+   "date": "2027-12-25",
+   "answer": "GROVE",
+   "rituals_index": 389
+  },
+  {
+   "id": "word-2027-12-26",
+   "date": "2027-12-26",
+   "answer": "VERSE",
+   "rituals_index": 390
+  },
+  {
+   "id": "word-2027-12-27",
+   "date": "2027-12-27",
+   "answer": "MOSSY",
+   "rituals_index": 391
+  },
+  {
+   "id": "word-2027-12-28",
+   "date": "2027-12-28",
+   "answer": "TOAST",
+   "rituals_index": 392
+  },
+  {
+   "id": "word-2027-12-29",
+   "date": "2027-12-29",
+   "answer": "MUSIC",
+   "rituals_index": 393
+  },
+  {
+   "id": "word-2027-12-30",
+   "date": "2027-12-30",
+   "answer": "BOOTH",
+   "rituals_index": 394
+  },
+  {
+   "id": "word-2027-12-31",
+   "date": "2027-12-31",
+   "answer": "CLASP",
+   "rituals_index": 395
+  }
+ ]
+}

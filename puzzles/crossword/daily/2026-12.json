@@ -1,0 +1,2784 @@
+{
+ "game": "crossword",
+ "kind": "daily",
+ "month": "2026-12",
+ "puzzles": [
+  {
+   "id": "crossword-2026-12-01",
+   "date": "2026-12-01",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "#SPICE##",
+    "##I#####",
+    "#PEAR#T#",
+    "#L####E#",
+    "VANILLA#",
+    "#T###I#A",
+    "FERN#PEN",
+    "#######T"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 1,
+     "answer": "SPICE",
+     "clue": "Cinnamon or nutmeg"
+    },
+    {
+     "num": 3,
+     "dir": "across",
+     "row": 2,
+     "col": 1,
+     "answer": "PEAR",
+     "clue": "Fruit shaped like a light bulb"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "VANILLA",
+     "clue": "Ice cream flavor"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 6,
+     "col": 0,
+     "answer": "FERN",
+     "clue": "Feathery forest plant"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 6,
+     "col": 5,
+     "answer": "PEN",
+     "clue": "Ink writer"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "PIE",
+     "clue": "Apple ___"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 2,
+     "col": 1,
+     "answer": "PLATE",
+     "clue": "Dinner dish"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 2,
+     "col": 6,
+     "answer": "TEA",
+     "clue": "Earl Grey, for one"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 4,
+     "col": 5,
+     "answer": "LIP",
+     "clue": "Kissing part"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 5,
+     "col": 7,
+     "answer": "ANT",
+     "clue": "Picnic pest"
+    }
+   ],
+   "rituals_index": 0
+  },
+  {
+   "id": "crossword-2026-12-02",
+   "date": "2026-12-02",
+   "width": 6,
+   "height": 7,
+   "grid": [
+    "PRICE#",
+    "L##A#C",
+    "U##K#A",
+    "MUSEUM",
+    "##A##E",
+    "WINTER",
+    "##D##A"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "PRICE",
+     "clue": "Cost"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 3,
+     "col": 0,
+     "answer": "MUSEUM",
+     "clue": "Art gallery"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 5,
+     "col": 0,
+     "answer": "WINTER",
+     "clue": "Coldest season"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "PLUM",
+     "clue": "Purple fruit that becomes a prune"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "CAKE",
+     "clue": "Birthday dessert"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 1,
+     "col": 5,
+     "answer": "CAMERA",
+     "clue": "Picture taker"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 3,
+     "col": 2,
+     "answer": "SAND",
+     "clue": "Hourglass filler"
+    }
+   ],
+   "rituals_index": 1
+  },
+  {
+   "id": "crossword-2026-12-03",
+   "date": "2026-12-03",
+   "width": 6,
+   "height": 8,
+   "grid": [
+    "#F#R##",
+    "#L#OWL",
+    "COMB##",
+    "#W#I#S",
+    "PEANUT",
+    "#R###O",
+    "##YEAR",
+    "#####M"
+   ],
+   "entries": [
+    {
+     "num": 3,
+     "dir": "across",
+     "row": 1,
+     "col": 3,
+     "answer": "OWL",
+     "clue": "Hooting night bird"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "COMB",
+     "clue": "Toothed hair tool"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "PEANUT",
+     "clue": "Ballpark snack"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 6,
+     "col": 2,
+     "answer": "YEAR",
+     "clue": "Twelve months"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "FLOWER",
+     "clue": "Bloom"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "ROBIN",
+     "clue": "Red-breasted songbird"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 3,
+     "col": 5,
+     "answer": "STORM",
+     "clue": "Thunder and lightning event"
+    }
+   ],
+   "rituals_index": 2
+  },
+  {
+   "id": "crossword-2026-12-04",
+   "date": "2026-12-04",
+   "width": 7,
+   "height": 7,
+   "grid": [
+    "####Y##",
+    "##COOK#",
+    "##L#U#T",
+    "#CORNER",
+    "##S#G#U",
+    "TOE###S",
+    "###SOFT"
+   ],
+   "entries": [
+    {
+     "num": 2,
+     "dir": "across",
+     "row": 1,
+     "col": 2,
+     "answer": "COOK",
+     "clue": "Make dinner"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 3,
+     "col": 1,
+     "answer": "CORNER",
+     "clue": "Where two walls meet"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 5,
+     "col": 0,
+     "answer": "TOE",
+     "clue": "Little piggy"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 6,
+     "col": 3,
+     "answer": "SOFT",
+     "clue": "Like a pillow"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "YOUNG",
+     "clue": "Not old"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 1,
+     "col": 2,
+     "answer": "CLOSE",
+     "clue": "Shut"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 2,
+     "col": 6,
+     "answer": "TRUST",
+     "clue": "Faith in someone"
+    }
+   ],
+   "rituals_index": 3
+  },
+  {
+   "id": "crossword-2026-12-05",
+   "date": "2026-12-05",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "##POEM##",
+    "B####A##",
+    "O#HARP##",
+    "O###E#C#",
+    "THUNDER#",
+    "#E####E#",
+    "GRAY#OAK",
+    "#B####M#"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "POEM",
+     "clue": "Verse"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 2,
+     "col": 2,
+     "answer": "HARP",
+     "clue": "Angel's instrument"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "THUNDER",
+     "clue": "Boom after lightning"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 6,
+     "col": 0,
+     "answer": "GRAY",
+     "clue": "Elephant color"
+    },
+    {
+     "num": 10,
+     "dir": "across",
+     "row": 6,
+     "col": 5,
+     "answer": "OAK",
+     "clue": "Tree from an acorn"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 5,
+     "answer": "MAP",
+     "clue": "Atlas page"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 1,
+     "col": 0,
+     "answer": "BOOT",
+     "clue": "Rain shoe"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 4,
+     "answer": "RED",
+     "clue": "Color of a stop sign"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 3,
+     "col": 6,
+     "answer": "CREAM",
+     "clue": "Coffee whitener"
+    },
+    {
+     "num": 8,
+     "dir": "down",
+     "row": 4,
+     "col": 1,
+     "answer": "HERB",
+     "clue": "Parsley or sage"
+    }
+   ],
+   "rituals_index": 4
+  },
+  {
+   "id": "crossword-2026-12-06",
+   "date": "2026-12-06",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "SING###W",
+    "H###SALE",
+    "OCEAN##E",
+    "W###A##D",
+    "#JUICE##",
+    "#U##K###",
+    "#M######",
+    "#POPPY##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "SING",
+     "clue": "Carry a tune"
+    },
+    {
+     "num": 3,
+     "dir": "across",
+     "row": 1,
+     "col": 4,
+     "answer": "SALE",
+     "clue": "Discount event"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "OCEAN",
+     "clue": "Atlantic or Pacific"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "JUICE",
+     "clue": "Orange drink at breakfast"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 7,
+     "col": 1,
+     "answer": "POPPY",
+     "clue": "Red flower"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "SHOW",
+     "clue": "TV program"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 7,
+     "answer": "WEED",
+     "clue": "Unwanted garden plant"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 1,
+     "col": 4,
+     "answer": "SNACK",
+     "clue": "Light bite"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 4,
+     "col": 1,
+     "answer": "JUMP",
+     "clue": "Leap"
+    }
+   ],
+   "rituals_index": 5
+  },
+  {
+   "id": "crossword-2026-12-07",
+   "date": "2026-12-07",
+   "width": 7,
+   "height": 6,
+   "grid": [
+    "#SOAP##",
+    "##N###M",
+    "#PEBBLE",
+    "#L#E##L",
+    "SALAD#O",
+    "#Y#N##N"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 1,
+     "answer": "SOAP",
+     "clue": "Bar in the shower"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 2,
+     "col": 1,
+     "answer": "PEBBLE",
+     "clue": "Small stone"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "SALAD",
+     "clue": "Bowl of greens"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "ONE",
+     "clue": "Single"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 1,
+     "col": 6,
+     "answer": "MELON",
+     "clue": "Cantaloupe or honeydew"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 2,
+     "col": 1,
+     "answer": "PLAY",
+     "clue": "Have fun"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 3,
+     "answer": "BEAN",
+     "clue": "Lima or kidney"
+    }
+   ],
+   "rituals_index": 6
+  },
+  {
+   "id": "crossword-2026-12-08",
+   "date": "2026-12-08",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "##WATCH#",
+    "###R#H##",
+    "###M#ASH",
+    "##S##L#O",
+    "#SHARK#M",
+    "T#E####E",
+    "OWL#####",
+    "E#LAMP##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "WATCH",
+     "clue": "Wrist timepiece"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 2,
+     "col": 5,
+     "answer": "ASH",
+     "clue": "Fire remnant"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "SHARK",
+     "clue": "Ocean predator with fins"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 6,
+     "col": 0,
+     "answer": "OWL",
+     "clue": "Hooting night bird"
+    },
+    {
+     "num": 10,
+     "dir": "across",
+     "row": 7,
+     "col": 2,
+     "answer": "LAMP",
+     "clue": "Bedside light"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "ARM",
+     "clue": "Limb with an elbow"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 5,
+     "answer": "CHALK",
+     "clue": "Blackboard writer"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 7,
+     "answer": "HOME",
+     "clue": "Where the heart is"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 3,
+     "col": 2,
+     "answer": "SHELL",
+     "clue": "Seaside find"
+    },
+    {
+     "num": 8,
+     "dir": "down",
+     "row": 5,
+     "col": 0,
+     "answer": "TOE",
+     "clue": "Little piggy"
+    }
+   ],
+   "rituals_index": 7
+  },
+  {
+   "id": "crossword-2026-12-09",
+   "date": "2026-12-09",
+   "width": 7,
+   "height": 8,
+   "grid": [
+    "#P####W",
+    "HAT#G#E",
+    "#R#BLUE",
+    "#R##U#K",
+    "POCKET#",
+    "#T###A#",
+    "#####P#",
+    "#SOCCER"
+   ],
+   "entries": [
+    {
+     "num": 3,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "HAT",
+     "clue": "Beanie or beret"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 3,
+     "answer": "BLUE",
+     "clue": "Color of the sky"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "POCKET",
+     "clue": "Place for keys on pants"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 7,
+     "col": 1,
+     "answer": "SOCCER",
+     "clue": "Football outside the US"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "PARROT",
+     "clue": "Talking bird"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 6,
+     "answer": "WEEK",
+     "clue": "Seven days"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 1,
+     "col": 4,
+     "answer": "GLUE",
+     "clue": "Sticky craft supply"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 4,
+     "col": 5,
+     "answer": "TAPE",
+     "clue": "Sticky roll"
+    }
+   ],
+   "rituals_index": 8
+  },
+  {
+   "id": "crossword-2026-12-10",
+   "date": "2026-12-10",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "#PANCAKE",
+    "#####P#D",
+    "SAD##PIG",
+    "##R##L#E",
+    "#MARKET#",
+    "##W#E#E#",
+    "##E#Y#N#",
+    "CORN####"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 1,
+     "answer": "PANCAKE",
+     "clue": "Flapjack"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "SAD",
+     "clue": "Down in the dumps"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 2,
+     "col": 5,
+     "answer": "PIG",
+     "clue": "Oinker"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "MARKET",
+     "clue": "Farmers' ___"
+    },
+    {
+     "num": 10,
+     "dir": "across",
+     "row": 7,
+     "col": 0,
+     "answer": "CORN",
+     "clue": "Cob vegetable"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 5,
+     "answer": "APPLE",
+     "clue": "Fruit that keeps the doctor away"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 7,
+     "answer": "EDGE",
+     "clue": "Border"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 2,
+     "answer": "DRAWER",
+     "clue": "Sliding storage in a desk"
+    },
+    {
+     "num": 8,
+     "dir": "down",
+     "row": 4,
+     "col": 4,
+     "answer": "KEY",
+     "clue": "Lock opener"
+    },
+    {
+     "num": 9,
+     "dir": "down",
+     "row": 4,
+     "col": 6,
+     "answer": "TEN",
+     "clue": "Digits on two hands"
+    }
+   ],
+   "rituals_index": 9
+  },
+  {
+   "id": "crossword-2026-12-11",
+   "date": "2026-12-11",
+   "width": 7,
+   "height": 6,
+   "grid": [
+    "BRIGHT#",
+    "A###I##",
+    "G#C#V##",
+    "#DOZEN#",
+    "##I##E#",
+    "##NORTH"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "BRIGHT",
+     "clue": "Shining"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 3,
+     "col": 1,
+     "answer": "DOZEN",
+     "clue": "Twelve"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 5,
+     "col": 2,
+     "answer": "NORTH",
+     "clue": "Compass direction up"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "BAG",
+     "clue": "Tote or purse"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "HIVE",
+     "clue": "Bee's home"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 2,
+     "col": 2,
+     "answer": "COIN",
+     "clue": "Penny"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 3,
+     "col": 5,
+     "answer": "NET",
+     "clue": "Tennis divider"
+    }
+   ],
+   "rituals_index": 10
+  },
+  {
+   "id": "crossword-2026-12-12",
+   "date": "2026-12-12",
+   "width": 7,
+   "height": 8,
+   "grid": [
+    "##CAR#B",
+    "###T##R",
+    "###TAKE",
+    "#T#I##E",
+    "PORCH#Z",
+    "#W##ICE",
+    "NEW#K##",
+    "#L#TEAM"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "CAR",
+     "clue": "Automobile"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 2,
+     "col": 3,
+     "answer": "TAKE",
+     "clue": "Grab"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "PORCH",
+     "clue": "Front-of-house deck"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 5,
+     "col": 4,
+     "answer": "ICE",
+     "clue": "Frozen water"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 6,
+     "col": 0,
+     "answer": "NEW",
+     "clue": "Brand ___"
+    },
+    {
+     "num": 10,
+     "dir": "across",
+     "row": 7,
+     "col": 3,
+     "answer": "TEAM",
+     "clue": "Group of players"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "ATTIC",
+     "clue": "Space under the roof"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 6,
+     "answer": "BREEZE",
+     "clue": "Gentle wind"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 3,
+     "col": 1,
+     "answer": "TOWEL",
+     "clue": "Bath drier"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 4,
+     "col": 4,
+     "answer": "HIKE",
+     "clue": "Long nature walk"
+    }
+   ],
+   "rituals_index": 11
+  },
+  {
+   "id": "crossword-2026-12-13",
+   "date": "2026-12-13",
+   "width": 8,
+   "height": 7,
+   "grid": [
+    "BEE#POND",
+    "##Y#U##R",
+    "#DEER##E",
+    "####P##S",
+    "#BUILD#S",
+    "#I##E###",
+    "EGG#####"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "BEE",
+     "clue": "Honey maker"
+    },
+    {
+     "num": 3,
+     "dir": "across",
+     "row": 0,
+     "col": 4,
+     "answer": "POND",
+     "clue": "Small lake"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 1,
+     "answer": "DEER",
+     "clue": "Doe or buck"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "BUILD",
+     "clue": "Construct"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 6,
+     "col": 0,
+     "answer": "EGG",
+     "clue": "Omelet ingredient"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "EYE",
+     "clue": "Organ of sight"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "PURPLE",
+     "clue": "Grape color"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 0,
+     "col": 7,
+     "answer": "DRESS",
+     "clue": "One-piece outfit"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 4,
+     "col": 1,
+     "answer": "BIG",
+     "clue": "Large"
+    }
+   ],
+   "rituals_index": 12
+  },
+  {
+   "id": "crossword-2026-12-14",
+   "date": "2026-12-14",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "#######S",
+    "#D##SWAN",
+    "SODA#A#O",
+    "#O###V#W",
+    "PRETZEL#",
+    "I##R##I#",
+    "N##E##P#",
+    "K#LEAF##"
+   ],
+   "entries": [
+    {
+     "num": 3,
+     "dir": "across",
+     "row": 1,
+     "col": 4,
+     "answer": "SWAN",
+     "clue": "Graceful white bird"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "SODA",
+     "clue": "Fizzy drink"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "PRETZEL",
+     "clue": "Twisted snack"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 7,
+     "col": 2,
+     "answer": "LEAF",
+     "clue": "Fall foliage piece"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 7,
+     "answer": "SNOW",
+     "clue": "Winter flakes"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 1,
+     "col": 1,
+     "answer": "DOOR",
+     "clue": "Entrance with a knob"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 1,
+     "col": 5,
+     "answer": "WAVE",
+     "clue": "Surfer's ride"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 4,
+     "col": 0,
+     "answer": "PINK",
+     "clue": "Flamingo color"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 4,
+     "col": 3,
+     "answer": "TREE",
+     "clue": "Oak or maple"
+    },
+    {
+     "num": 8,
+     "dir": "down",
+     "row": 4,
+     "col": 6,
+     "answer": "LIP",
+     "clue": "Kissing part"
+    }
+   ],
+   "rituals_index": 13
+  },
+  {
+   "id": "crossword-2026-12-15",
+   "date": "2026-12-15",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "###BLUE#",
+    "#G#E##Y#",
+    "FIVE##E#",
+    "#F######",
+    "#THYME#C",
+    "#####A#A",
+    "###BUS#M",
+    "#####TOP"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 3,
+     "answer": "BLUE",
+     "clue": "Color of the sky"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "FIVE",
+     "clue": "Fingers on a hand"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "THYME",
+     "clue": "Herb that sounds like a clock word"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 6,
+     "col": 3,
+     "answer": "BUS",
+     "clue": "School transport"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 7,
+     "col": 5,
+     "answer": "TOP",
+     "clue": "Highest point"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "BEE",
+     "clue": "Honey maker"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 6,
+     "answer": "EYE",
+     "clue": "Organ of sight"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 1,
+     "col": 1,
+     "answer": "GIFT",
+     "clue": "Present"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 4,
+     "col": 5,
+     "answer": "EAST",
+     "clue": "Where the sun rises"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 4,
+     "col": 7,
+     "answer": "CAMP",
+     "clue": "Summer getaway"
+    }
+   ],
+   "rituals_index": 14
+  },
+  {
+   "id": "crossword-2026-12-16",
+   "date": "2026-12-16",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "###GOOSE",
+    "##A#L###",
+    "#PUDDLE#",
+    "##T#####",
+    "#SUMMER#",
+    "A#M#I#O#",
+    "RUN#SOCK",
+    "M###T#K#"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 3,
+     "answer": "GOOSE",
+     "clue": "Honking bird"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 2,
+     "col": 1,
+     "answer": "PUDDLE",
+     "clue": "Rainy-day splash spot"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "SUMMER",
+     "clue": "Beach season"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 6,
+     "col": 0,
+     "answer": "RUN",
+     "clue": "Jog"
+    },
+    {
+     "num": 10,
+     "dir": "across",
+     "row": 6,
+     "col": 4,
+     "answer": "SOCK",
+     "clue": "Foot warmer"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "OLD",
+     "clue": "Ancient"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 1,
+     "col": 2,
+     "answer": "AUTUMN",
+     "clue": "Fall"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 4,
+     "col": 4,
+     "answer": "MIST",
+     "clue": "Light fog"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 4,
+     "col": 6,
+     "answer": "ROCK",
+     "clue": "Stone"
+    },
+    {
+     "num": 8,
+     "dir": "down",
+     "row": 5,
+     "col": 0,
+     "answer": "ARM",
+     "clue": "Limb with an elbow"
+    }
+   ],
+   "rituals_index": 15
+  },
+  {
+   "id": "crossword-2026-12-17",
+   "date": "2026-12-17",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "LEARN###",
+    "E######B",
+    "FOG#CAVE",
+    "T#R#H##A",
+    "#WATER#V",
+    "##N#S##E",
+    "##NEST#R",
+    "IVY#####"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "LEARN",
+     "clue": "Study"
+    },
+    {
+     "num": 3,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "FOG",
+     "clue": "Thick mist"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 4,
+     "answer": "CAVE",
+     "clue": "Bat's home"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "WATER",
+     "clue": "H2O"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 6,
+     "col": 2,
+     "answer": "NEST",
+     "clue": "Bird's home"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 7,
+     "col": 0,
+     "answer": "IVY",
+     "clue": "Climbing vine"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "LEFT",
+     "clue": "Not right"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 1,
+     "col": 7,
+     "answer": "BEAVER",
+     "clue": "Dam builder"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 2,
+     "col": 2,
+     "answer": "GRANNY",
+     "clue": "Grandma"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 4,
+     "answer": "CHESS",
+     "clue": "Game with a king and queen"
+    }
+   ],
+   "rituals_index": 16
+  },
+  {
+   "id": "crossword-2026-12-18",
+   "date": "2026-12-18",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "RIGHT###",
+    "I#######",
+    "CAFE##C#",
+    "E#O###L#",
+    "#PUZZLE#",
+    "##R###V#",
+    "####OPEN",
+    "######R#"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "RIGHT",
+     "clue": "Correct"
+    },
+    {
+     "num": 2,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "CAFE",
+     "clue": "Coffee shop"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "PUZZLE",
+     "clue": "Jigsaw, for one"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 6,
+     "col": 4,
+     "answer": "OPEN",
+     "clue": "Unlock"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "RICE",
+     "clue": "Grain in sushi"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 2,
+     "col": 2,
+     "answer": "FOUR",
+     "clue": "Quartet"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 2,
+     "col": 6,
+     "answer": "CLEVER",
+     "clue": "Smart"
+    }
+   ],
+   "rituals_index": 17
+  },
+  {
+   "id": "crossword-2026-12-19",
+   "date": "2026-12-19",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "GREEN###",
+    "##A#####",
+    "PURSE###",
+    "###L###P",
+    "#CLOCK#E",
+    "#A#W#I#A",
+    "#T###W#C",
+    "##FINISH"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "GREEN",
+     "clue": "Color of grass"
+    },
+    {
+     "num": 3,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "PURSE",
+     "clue": "Handbag"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "CLOCK",
+     "clue": "Timekeeper on the wall"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 7,
+     "col": 2,
+     "answer": "FINISH",
+     "clue": "Complete"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "EAR",
+     "clue": "Organ of hearing"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 2,
+     "col": 3,
+     "answer": "SLOW",
+     "clue": "Like a snail"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 3,
+     "col": 7,
+     "answer": "PEACH",
+     "clue": "Fuzzy summer fruit"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 4,
+     "col": 1,
+     "answer": "CAT",
+     "clue": "Purring pet"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 4,
+     "col": 5,
+     "answer": "KIWI",
+     "clue": "Fuzzy green fruit"
+    }
+   ],
+   "rituals_index": 18
+  },
+  {
+   "id": "crossword-2026-12-20",
+   "date": "2026-12-20",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "TWO###J#",
+    "#I#FLOOR",
+    "ONE###U#",
+    "#D##S#R#",
+    "DOLPHIN#",
+    "#W##A#E#",
+    "##PUPPY#",
+    "####E###"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "TWO",
+     "clue": "Pair"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 3,
+     "answer": "FLOOR",
+     "clue": "Surface underfoot"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "ONE",
+     "clue": "Single"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "DOLPHIN",
+     "clue": "Smart sea mammal"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 6,
+     "col": 2,
+     "answer": "PUPPY",
+     "clue": "Young dog"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "WINDOW",
+     "clue": "Pane in the wall"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 6,
+     "answer": "JOURNEY",
+     "clue": "Long trip"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 3,
+     "col": 4,
+     "answer": "SHAPE",
+     "clue": "Circle or square"
+    }
+   ],
+   "rituals_index": 19
+  },
+  {
+   "id": "crossword-2026-12-21",
+   "date": "2026-12-21",
+   "width": 7,
+   "height": 7,
+   "grid": [
+    "##LATE#",
+    "####R#J",
+    "##D#A#O",
+    "#FAMILY",
+    "O#N#N##",
+    "L#C####",
+    "DREAM##"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "LATE",
+     "clue": "Tardy"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 3,
+     "col": 1,
+     "answer": "FAMILY",
+     "clue": "Parents and kids"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 6,
+     "col": 0,
+     "answer": "DREAM",
+     "clue": "Night vision"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "TRAIN",
+     "clue": "Locomotive"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 1,
+     "col": 6,
+     "answer": "JOY",
+     "clue": "Delight"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 2,
+     "col": 2,
+     "answer": "DANCE",
+     "clue": "Move to music"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 4,
+     "col": 0,
+     "answer": "OLD",
+     "clue": "Ancient"
+    }
+   ],
+   "rituals_index": 20
+  },
+  {
+   "id": "crossword-2026-12-22",
+   "date": "2026-12-22",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "SLIDE###",
+    "A##O#B##",
+    "L##TEACH",
+    "T#E##K#E",
+    "#SMILE#A",
+    "##P####R",
+    "CITY#NUT",
+    "##Y#####"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "SLIDE",
+     "clue": "Playground chute"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 2,
+     "col": 3,
+     "answer": "TEACH",
+     "clue": "Instruct"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "SMILE",
+     "clue": "Happy expression"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 6,
+     "col": 0,
+     "answer": "CITY",
+     "clue": "Big town"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 6,
+     "col": 5,
+     "answer": "NUT",
+     "clue": "Almond or walnut"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "SALT",
+     "clue": "Shaker partner of pepper"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "DOT",
+     "clue": "Small spot"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 1,
+     "col": 5,
+     "answer": "BAKE",
+     "clue": "Make bread in an oven"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 7,
+     "answer": "HEART",
+     "clue": "Pumping organ"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 3,
+     "col": 2,
+     "answer": "EMPTY",
+     "clue": "Containing nothing"
+    }
+   ],
+   "rituals_index": 21
+  },
+  {
+   "id": "crossword-2026-12-23",
+   "date": "2026-12-23",
+   "width": 8,
+   "height": 6,
+   "grid": [
+    "CARD#WEB",
+    "A######O",
+    "LIME#FOX",
+    "M#I##A##",
+    "#GLASS##",
+    "##K##TOY"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "CARD",
+     "clue": "Birthday greeting"
+    },
+    {
+     "num": 2,
+     "dir": "across",
+     "row": 0,
+     "col": 5,
+     "answer": "WEB",
+     "clue": "Spider's creation"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "LIME",
+     "clue": "Margarita fruit"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 2,
+     "col": 5,
+     "answer": "FOX",
+     "clue": "Sly animal"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "GLASS",
+     "clue": "Drinking vessel"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 5,
+     "col": 5,
+     "answer": "TOY",
+     "clue": "Plaything"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "CALM",
+     "clue": "Peaceful"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 7,
+     "answer": "BOX",
+     "clue": "Cardboard container"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 2,
+     "answer": "MILK",
+     "clue": "Cookie dunker"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 5,
+     "answer": "FAST",
+     "clue": "Speedy"
+    }
+   ],
+   "rituals_index": 22
+  },
+  {
+   "id": "crossword-2026-12-24",
+   "date": "2026-12-24",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "##S#A##P",
+    "SQUIRREL",
+    "K#S#M##A",
+    "I#H##J#N",
+    "#ZIPPER#",
+    "###E#A##",
+    "###A#N##",
+    "#FOREST#"
+   ],
+   "entries": [
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 0,
+     "answer": "SQUIRREL",
+     "clue": "Acorn collector"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "ZIPPER",
+     "clue": "Jacket fastener"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 7,
+     "col": 1,
+     "answer": "FOREST",
+     "clue": "Woods"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 2,
+     "answer": "SUSHI",
+     "clue": "Japanese rolls"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "ARM",
+     "clue": "Limb with an elbow"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 7,
+     "answer": "PLAN",
+     "clue": "Strategy"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 1,
+     "col": 0,
+     "answer": "SKI",
+     "clue": "Slope glider"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 3,
+     "col": 5,
+     "answer": "JEANS",
+     "clue": "Denim pants"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 4,
+     "col": 3,
+     "answer": "PEAR",
+     "clue": "Fruit shaped like a light bulb"
+    }
+   ],
+   "rituals_index": 23
+  },
+  {
+   "id": "crossword-2026-12-25",
+   "date": "2026-12-25",
+   "width": 7,
+   "height": 8,
+   "grid": [
+    "H##TOWN",
+    "O####O#",
+    "TRAVEL#",
+    "#O#I#F#",
+    "COCOA##",
+    "#F#L#J#",
+    "###I#O#",
+    "#HONEY#"
+   ],
+   "entries": [
+    {
+     "num": 2,
+     "dir": "across",
+     "row": 0,
+     "col": 3,
+     "answer": "TOWN",
+     "clue": "Small city"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "TRAVEL",
+     "clue": "Go places"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "COCOA",
+     "clue": "Hot chocolate powder"
+    },
+    {
+     "num": 9,
+     "dir": "across",
+     "row": 7,
+     "col": 1,
+     "answer": "HONEY",
+     "clue": "Sweet stuff from a hive"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "HOT",
+     "clue": "Scorching"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 5,
+     "answer": "WOLF",
+     "clue": "Howling canine"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 1,
+     "answer": "ROOF",
+     "clue": "Top of a house"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 3,
+     "answer": "VIOLIN",
+     "clue": "Fiddle"
+    },
+    {
+     "num": 8,
+     "dir": "down",
+     "row": 5,
+     "col": 5,
+     "answer": "JOY",
+     "clue": "Delight"
+    }
+   ],
+   "rituals_index": 24
+  },
+  {
+   "id": "crossword-2026-12-26",
+   "date": "2026-12-26",
+   "width": 8,
+   "height": 7,
+   "grid": [
+    "##AUNT##",
+    "#M###OAT",
+    "#O#M#F#A",
+    "#SCARF#C",
+    "#S#P#E#O",
+    "###L#E##",
+    "GAME####"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 2,
+     "answer": "AUNT",
+     "clue": "Parent's sister"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 1,
+     "col": 5,
+     "answer": "OAT",
+     "clue": "Porridge grain"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 3,
+     "col": 1,
+     "answer": "SCARF",
+     "clue": "Winter neckwear"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 6,
+     "col": 0,
+     "answer": "GAME",
+     "clue": "Board ___"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 5,
+     "answer": "TOFFEE",
+     "clue": "Buttery candy"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 1,
+     "col": 1,
+     "answer": "MOSS",
+     "clue": "Green growth on stones"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 1,
+     "col": 7,
+     "answer": "TACO",
+     "clue": "Folded tortilla dish"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 3,
+     "answer": "MAPLE",
+     "clue": "Syrup tree"
+    }
+   ],
+   "rituals_index": 25
+  },
+  {
+   "id": "crossword-2026-12-27",
+   "date": "2026-12-27",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "BOX#####",
+    "O##W####",
+    "WISH#W##",
+    "L##I#A#B",
+    "#HOTEL#E",
+    "#A#E#L#I",
+    "WIN##E#G",
+    "#R#LATTE"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "BOX",
+     "clue": "Cardboard container"
+    },
+    {
+     "num": 3,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "WISH",
+     "clue": "Birthday candle hope"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "HOTEL",
+     "clue": "Place to stay on a trip"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 6,
+     "col": 0,
+     "answer": "WIN",
+     "clue": "Come in first"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 7,
+     "col": 3,
+     "answer": "LATTE",
+     "clue": "Espresso with steamed milk"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "BOWL",
+     "clue": "Cereal holder"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 1,
+     "col": 3,
+     "answer": "WHITE",
+     "clue": "Snow's color"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 2,
+     "col": 5,
+     "answer": "WALLET",
+     "clue": "Billfold"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 3,
+     "col": 7,
+     "answer": "BEIGE",
+     "clue": "Sandy neutral color"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 4,
+     "col": 1,
+     "answer": "HAIR",
+     "clue": "Locks"
+    }
+   ],
+   "rituals_index": 26
+  },
+  {
+   "id": "crossword-2026-12-28",
+   "date": "2026-12-28",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "#B#ONION",
+    "#U##A##E",
+    "#SHIP##C",
+    "##O##D#K",
+    "#GUITAR#",
+    "P#S##R##",
+    "IDEA#K##",
+    "E#######"
+   ],
+   "entries": [
+    {
+     "num": 2,
+     "dir": "across",
+     "row": 0,
+     "col": 3,
+     "answer": "ONION",
+     "clue": "Bulb that can make you cry"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 1,
+     "answer": "SHIP",
+     "clue": "Ocean liner"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "GUITAR",
+     "clue": "Six-string instrument"
+    },
+    {
+     "num": 10,
+     "dir": "across",
+     "row": 6,
+     "col": 0,
+     "answer": "IDEA",
+     "clue": "Lightbulb moment"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 1,
+     "answer": "BUS",
+     "clue": "School transport"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "NAP",
+     "clue": "Afternoon snooze"
+    },
+    {
+     "num": 4,
+     "dir": "down",
+     "row": 0,
+     "col": 7,
+     "answer": "NECK",
+     "clue": "Scarf spot"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 2,
+     "col": 2,
+     "answer": "HOUSE",
+     "clue": "Home"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 3,
+     "col": 5,
+     "answer": "DARK",
+     "clue": "Lights-off"
+    },
+    {
+     "num": 9,
+     "dir": "down",
+     "row": 5,
+     "col": 0,
+     "answer": "PIE",
+     "clue": "Apple ___"
+    }
+   ],
+   "rituals_index": 27
+  },
+  {
+   "id": "crossword-2026-12-29",
+   "date": "2026-12-29",
+   "width": 7,
+   "height": 8,
+   "grid": [
+    "###COW#",
+    "#C#A#O#",
+    "BUTTER#",
+    "#R###D#",
+    "TRUCK#G",
+    "#Y#R##O",
+    "##BASIL",
+    "###B##F"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 3,
+     "answer": "COW",
+     "clue": "Dairy animal"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "BUTTER",
+     "clue": "Spread for toast"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 4,
+     "col": 0,
+     "answer": "TRUCK",
+     "clue": "Big hauler"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 6,
+     "col": 2,
+     "answer": "BASIL",
+     "clue": "Pesto herb"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "CAT",
+     "clue": "Purring pet"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 5,
+     "answer": "WORD",
+     "clue": "Unit of language"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 1,
+     "col": 1,
+     "answer": "CURRY",
+     "clue": "Spicy dish with rice"
+    },
+    {
+     "num": 6,
+     "dir": "down",
+     "row": 4,
+     "col": 3,
+     "answer": "CRAB",
+     "clue": "Sideways walker"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 4,
+     "col": 6,
+     "answer": "GOLF",
+     "clue": "Sport with tees"
+    }
+   ],
+   "rituals_index": 28
+  },
+  {
+   "id": "crossword-2026-12-30",
+   "date": "2026-12-30",
+   "width": 8,
+   "height": 8,
+   "grid": [
+    "###OLD##",
+    "#W#W###T",
+    "BALL#COW",
+    "#R###L#O",
+    "#MUFFIN#",
+    "###U#M##",
+    "##GLOBE#",
+    "###L####"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 3,
+     "answer": "OLD",
+     "clue": "Ancient"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 2,
+     "col": 0,
+     "answer": "BALL",
+     "clue": "Round toy"
+    },
+    {
+     "num": 5,
+     "dir": "across",
+     "row": 2,
+     "col": 5,
+     "answer": "COW",
+     "clue": "Dairy animal"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "MUFFIN",
+     "clue": "Blueberry breakfast bake"
+    },
+    {
+     "num": 8,
+     "dir": "across",
+     "row": 6,
+     "col": 2,
+     "answer": "GLOBE",
+     "clue": "Spinning world model"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 3,
+     "answer": "OWL",
+     "clue": "Hooting night bird"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 1,
+     "col": 1,
+     "answer": "WARM",
+     "clue": "Toasty"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 1,
+     "col": 7,
+     "answer": "TWO",
+     "clue": "Pair"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 2,
+     "col": 5,
+     "answer": "CLIMB",
+     "clue": "Scale a wall"
+    },
+    {
+     "num": 7,
+     "dir": "down",
+     "row": 4,
+     "col": 3,
+     "answer": "FULL",
+     "clue": "Stuffed"
+    }
+   ],
+   "rituals_index": 29
+  },
+  {
+   "id": "crossword-2026-12-31",
+   "date": "2026-12-31",
+   "width": 8,
+   "height": 7,
+   "grid": [
+    "KITTEN#T",
+    "I###A##U",
+    "T###GOAL",
+    "E#G#L##I",
+    "#MONEY#P",
+    "##L#####",
+    "##DOG###"
+   ],
+   "entries": [
+    {
+     "num": 1,
+     "dir": "across",
+     "row": 0,
+     "col": 0,
+     "answer": "KITTEN",
+     "clue": "Young cat"
+    },
+    {
+     "num": 4,
+     "dir": "across",
+     "row": 2,
+     "col": 4,
+     "answer": "GOAL",
+     "clue": "Soccer score"
+    },
+    {
+     "num": 6,
+     "dir": "across",
+     "row": 4,
+     "col": 1,
+     "answer": "MONEY",
+     "clue": "Cash"
+    },
+    {
+     "num": 7,
+     "dir": "across",
+     "row": 6,
+     "col": 2,
+     "answer": "DOG",
+     "clue": "Man's best friend"
+    },
+    {
+     "num": 1,
+     "dir": "down",
+     "row": 0,
+     "col": 0,
+     "answer": "KITE",
+     "clue": "Windy-day toy"
+    },
+    {
+     "num": 2,
+     "dir": "down",
+     "row": 0,
+     "col": 4,
+     "answer": "EAGLE",
+     "clue": "Bald national bird"
+    },
+    {
+     "num": 3,
+     "dir": "down",
+     "row": 0,
+     "col": 7,
+     "answer": "TULIP",
+     "clue": "Spring bulb flower"
+    },
+    {
+     "num": 5,
+     "dir": "down",
+     "row": 3,
+     "col": 2,
+     "answer": "GOLD",
+     "clue": "Olympic first prize"
+    }
+   ],
+   "rituals_index": 30
+  }
+ ]
+}

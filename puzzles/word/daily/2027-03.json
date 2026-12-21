@@ -1,0 +1,193 @@
+{
+ "game": "word",
+ "kind": "daily",
+ "month": "2027-03",
+ "puzzles": [
+  {
+   "id": "word-2027-03-01",
+   "date": "2027-03-01",
+   "answer": "SLEEK",
+   "rituals_index": 90
+  },
+  {
+   "id": "word-2027-03-02",
+   "date": "2027-03-02",
+   "answer": "BROOM",
+   "rituals_index": 91
+  },
+  {
+   "id": "word-2027-03-03",
+   "date": "2027-03-03",
+   "answer": "HOUSE",
+   "rituals_index": 92
+  },
+  {
+   "id": "word-2027-03-04",
+   "date": "2027-03-04",
+   "answer": "EAGER",
+   "rituals_index": 93
+  },
+  {
+   "id": "word-2027-03-05",
+   "date": "2027-03-05",
+   "answer": "WEAVE",
+   "rituals_index": 94
+  },
+  {
+   "id": "word-2027-03-06",
+   "date": "2027-03-06",
+   "answer": "ENACT",
+   "rituals_index": 95
+  },
+  {
+   "id": "word-2027-03-07",
+   "date": "2027-03-07",
+   "answer": "WOVEN",
+   "rituals_index": 96
+  },
+  {
+   "id": "word-2027-03-08",
+   "date": "2027-03-08",
+   "answer": "WINDY",
+   "rituals_index": 97
+  },
+  {
+   "id": "word-2027-03-09",
+   "date": "2027-03-09",
+   "answer": "JAZZY",
+   "rituals_index": 98
+  },
+  {
+   "id": "word-2027-03-10",
+   "date": "2027-03-10",
+   "answer": "QUIRK",
+   "rituals_index": 99
+  },
+  {
+   "id": "word-2027-03-11",
+   "date": "2027-03-11",
+   "answer": "TEDDY",
+   "rituals_index": 100
+  },
+  {
+   "id": "word-2027-03-12",
+   "date": "2027-03-12",
+   "answer": "TUNIC",
+   "rituals_index": 101
+  },
+  {
+   "id": "word-2027-03-13",
+   "date": "2027-03-13",
+   "answer": "PIANO",
+   "rituals_index": 102
+  },
+  {
+   "id": "word-2027-03-14",
+   "date": "2027-03-14",
+   "answer": "PIXIE",
+   "rituals_index": 103
+  },
+  {
+   "id": "word-2027-03-15",
+   "date": "2027-03-15",
+   "answer": "FIELD",
+   "rituals_index": 104
+  },
+  {
+   "id": "word-2027-03-16",
+   "date": "2027-03-16",
+   "answer": "SPIRE",
+   "rituals_index": 105
+  },
+  {
+   "id": "word-2027-03-17",
+   "date": "2027-03-17",
+   "answer": "PECAN",
+   "rituals_index": 106
+  },
+  {
+   "id": "word-2027-03-18",
+   "date": "2027-03-18",
+   "answer": "GLADE",
+   "rituals_index": 107
+  },
+  {
+   "id": "word-2027-03-19",
+   "date": "2027-03-19",
+   "answer": "LAYER",
+   "rituals_index": 108
+  },
+  {
+   "id": "word-2027-03-20",
+   "date": "2027-03-20",
+   "answer": "SUNNY",
+   "rituals_index": 109
+  },
+  {
+   "id": "word-2027-03-21",
+   "date": "2027-03-21",
+   "answer": "ANGEL",
+   "rituals_index": 110
+  },
+  {
+   "id": "word-2027-03-22",
+   "date": "2027-03-22",
+   "answer": "PROUD",
+   "rituals_index": 111
+  },
+  {
+   "id": "word-2027-03-23",
+   "date": "2027-03-23",
+   "answer": "PLANT",
+   "rituals_index": 112
+  },
+  {
+   "id": "word-2027-03-24",
+   "date": "2027-03-24",
+   "answer": "TRAIL",
+   "rituals_index": 113
+  },
+  {
+   "id": "word-2027-03-25",
+   "date": "2027-03-25",
+   "answer": "PEACE",
+   "rituals_index": 114
+  },
+  {
+   "id": "word-2027-03-26",
+   "date": "2027-03-26",
+   "answer": "GRAVY",
+   "rituals_index": 115
+  },
+  {
+   "id": "word-2027-03-27",
+   "date": "2027-03-27",
+   "answer": "MAGIC",
+   "rituals_index": 116
+  },
+  {
+   "id": "word-2027-03-28",
+   "date": "2027-03-28",
+   "answer": "CHAIR",
+   "rituals_index": 117
+  },
+  {
+   "id": "word-2027-03-29",
+   "date": "2027-03-29",
+   "answer": "GLORY",
+   "rituals_index": 118
+  },
+  {
+   "id": "word-2027-03-30",
+   "date": "2027-03-30",
+   "answer": "PURSE",
+   "rituals_index": 119
+  },
+  {
+   "id": "word-2027-03-31",
+   "date": "2027-03-31",
+   "answer": "CYCLE",
+   "rituals_index": 120
+  }
+ ]
+}

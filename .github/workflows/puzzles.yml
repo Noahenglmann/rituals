@@ -1,0 +1,37 @@
+# Keeps puzzles/ (the shared puzzle files the Sticky and other apps read) in step with Rituals.
+# Any change to the Word, Crossword or Honeycomb lists in content/js rebuilds the daily files and index.json.
+# It also runs on 1 January, so the daily files always reach the end of next year.
+name: Puzzles
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'content/js/words.js'
+      - 'content/js/cross-data.js'
+      - 'content/js/hive-data.js'
+      - 'puzzles/**'
+      - '.github/workflows/puzzles.yml'
+  schedule:
+    - cron: '0 8 1 1 *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: puzzles
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node puzzles/tools/export.js
+      - run: node puzzles/tools/check.js
+      - name: Commit if anything changed
+        run: |
+          git add puzzles
+          if git diff --cached --quiet; then echo "Already up to date"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Puzzles: rebuild from Rituals"
+          git push

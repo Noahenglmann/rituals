@@ -1,0 +1,193 @@
+{
+ "game": "word",
+ "kind": "daily",
+ "month": "2026-12",
+ "puzzles": [
+  {
+   "id": "word-2026-12-01",
+   "date": "2026-12-01",
+   "answer": "LUNAR",
+   "rituals_index": 0
+  },
+  {
+   "id": "word-2026-12-02",
+   "date": "2026-12-02",
+   "answer": "GRACE",
+   "rituals_index": 1
+  },
+  {
+   "id": "word-2026-12-03",
+   "date": "2026-12-03",
+   "answer": "GIDDY",
+   "rituals_index": 2
+  },
+  {
+   "id": "word-2026-12-04",
+   "date": "2026-12-04",
+   "answer": "HUMOR",
+   "rituals_index": 3
+  },
+  {
+   "id": "word-2026-12-05",
+   "date": "2026-12-05",
+   "answer": "SCARF",
+   "rituals_index": 4
+  },
+  {
+   "id": "word-2026-12-06",
+   "date": "2026-12-06",
+   "answer": "GLAZE",
+   "rituals_index": 5
+  },
+  {
+   "id": "word-2026-12-07",
+   "date": "2026-12-07",
+   "answer": "ADORE",
+   "rituals_index": 6
+  },
+  {
+   "id": "word-2026-12-08",
+   "date": "2026-12-08",
+   "answer": "CHIME",
+   "rituals_index": 7
+  },
+  {
+   "id": "word-2026-12-09",
+   "date": "2026-12-09",
+   "answer": "CORAL",
+   "rituals_index": 8
+  },
+  {
+   "id": "word-2026-12-10",
+   "date": "2026-12-10",
+   "answer": "ARISE",
+   "rituals_index": 9
+  },
+  {
+   "id": "word-2026-12-11",
+   "date": "2026-12-11",
+   "answer": "PATIO",
+   "rituals_index": 10
+  },
+  {
+   "id": "word-2026-12-12",
+   "date": "2026-12-12",
+   "answer": "TREAT",
+   "rituals_index": 11
+  },
+  {
+   "id": "word-2026-12-13",
+   "date": "2026-12-13",
+   "answer": "PANDA",
+   "rituals_index": 12
+  },
+  {
+   "id": "word-2026-12-14",
+   "date": "2026-12-14",
+   "answer": "BRAVE",
+   "rituals_index": 13
+  },
+  {
+   "id": "word-2026-12-15",
+   "date": "2026-12-15",
+   "answer": "JUMPY",
+   "rituals_index": 14
+  },
+  {
+   "id": "word-2026-12-16",
+   "date": "2026-12-16",
+   "answer": "HERON",
+   "rituals_index": 15
+  },
+  {
+   "id": "word-2026-12-17",
+   "date": "2026-12-17",
+   "answer": "ESSAY",
+   "rituals_index": 16
+  },
+  {
+   "id": "word-2026-12-18",
+   "date": "2026-12-18",
+   "answer": "STARS",
+   "rituals_index": 17
+  },
+  {
+   "id": "word-2026-12-19",
+   "date": "2026-12-19",
+   "answer": "BALMY",
+   "rituals_index": 18
+  },
+  {
+   "id": "word-2026-12-20",
+   "date": "2026-12-20",
+   "answer": "LODGE",
+   "rituals_index": 19
+  },
+  {
+   "id": "word-2026-12-21",
+   "date": "2026-12-21",
+   "answer": "ROVER",
+   "rituals_index": 20
+  },
+  {
+   "id": "word-2026-12-22",
+   "date": "2026-12-22",
+   "answer": "STEAM",
+   "rituals_index": 21
+  },
+  {
+   "id": "word-2026-12-23",
+   "date": "2026-12-23",
+   "answer": "SPICY",
+   "rituals_index": 22
+  },
+  {
+   "id": "word-2026-12-24",
+   "date": "2026-12-24",
+   "answer": "GENIE",
+   "rituals_index": 23
+  },
+  {
+   "id": "word-2026-12-25",
+   "date": "2026-12-25",
+   "answer": "BLISS",
+   "rituals_index": 24
+  },
+  {
+   "id": "word-2026-12-26",
+   "date": "2026-12-26",
+   "answer": "LASSO",
+   "rituals_index": 25
+  },
+  {
+   "id": "word-2026-12-27",
+   "date": "2026-12-27",
+   "answer": "FLEET",
+   "rituals_index": 26
+  },
+  {
+   "id": "word-2026-12-28",
+   "date": "2026-12-28",
+   "answer": "YUMMY",
+   "rituals_index": 27
+  },
+  {
+   "id": "word-2026-12-29",
+   "date": "2026-12-29",
+   "answer": "UNITE",
+   "rituals_index": 28
+  },
+  {
+   "id": "word-2026-12-30",
+   "date": "2026-12-30",
+   "answer": "MINTY",
+   "rituals_index": 29
+  },
+  {
+   "id": "word-2026-12-31",
+   "date": "2026-12-31",
+   "answer": "RELAX",
+   "rituals_index": 30
+  }
+ ]
+}

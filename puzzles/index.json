@@ -1,0 +1,249 @@
+{
+ "name": "Rituals and Nook puzzles",
+ "about": "Every puzzle from Noah's apps in one place: Rituals (Mac), Nook (the Sticky) and any other app. Read SCHEMA.md.",
+ "schema_version": 1,
+ "base_url": "https://raw.githubusercontent.com/Noahenglmann/rituals/main/puzzles/",
+ "how_to_pick": {
+  "level": "Level N is line N of <game>/levels.txt, or entry N of the levels files (100 per file).",
+  "daily": "Use the local date: <game>/daily/YYYY-MM.json, the entry with that date, or the daily.txt line starting with it.",
+  "after_the_last_day": "Wrap: entry (days since daily.from) mod daily.count. Rituals itself wraps its lists the same way.",
+  "check_for_changes": "Compare index.json \"version\" with the one you saved; download again when it changes."
+ },
+ "version": "98cc8136c6db",
+ "games": {
+  "word": {
+   "title": "Word",
+   "about": "Guess the five-letter word in six tries. Daily = Rituals' Word. Nook calls it Five.",
+   "levels": {
+    "count": 1000,
+    "per_file": 100,
+    "files": [
+     "word/levels/0001-0100.json",
+     "word/levels/0101-0200.json",
+     "word/levels/0201-0300.json",
+     "word/levels/0301-0400.json",
+     "word/levels/0401-0500.json",
+     "word/levels/0501-0600.json",
+     "word/levels/0601-0700.json",
+     "word/levels/0701-0800.json",
+     "word/levels/0801-0900.json",
+     "word/levels/0901-1000.json"
+    ],
+    "text": "word/levels.txt"
+   },
+   "daily": {
+    "from": "2026-12-01",
+    "to": "2027-12-31",
+    "count": 396,
+    "files": [
+     "word/daily/2026-12.json",
+     "word/daily/2027-01.json",
+     "word/daily/2027-02.json",
+     "word/daily/2027-03.json",
+     "word/daily/2027-04.json",
+     "word/daily/2027-05.json",
+     "word/daily/2027-06.json",
+     "word/daily/2027-07.json",
+     "word/daily/2027-08.json",
+     "word/daily/2027-09.json",
+     "word/daily/2027-10.json",
+     "word/daily/2027-11.json",
+     "word/daily/2027-12.json"
+    ],
+    "text": "word/daily.txt",
+    "source": "rituals"
+   },
+   "allowed": {
+    "file": "word/allowed.txt",
+    "count": 12654
+   },
+   "rituals": {
+    "file": "content/js/words.js",
+    "start": "2026-12-01",
+    "answers": 460
+   }
+  },
+  "crossword": {
+   "title": "Crossword",
+   "about": "Daily = Rituals' mini crossword (up to 8x8, any shape). Levels are 4x4 and 5x5.",
+   "levels": {
+    "count": 1000,
+    "per_file": 100,
+    "files": [
+     "crossword/levels/0001-0100.json",
+     "crossword/levels/0101-0200.json",
+     "crossword/levels/0201-0300.json",
+     "crossword/levels/0301-0400.json",
+     "crossword/levels/0401-0500.json",
+     "crossword/levels/0501-0600.json",
+     "crossword/levels/0601-0700.json",
+     "crossword/levels/0701-0800.json",
+     "crossword/levels/0801-0900.json",
+     "crossword/levels/0901-1000.json"
+    ],
+    "text": "crossword/levels.txt"
+   },
+   "daily": {
+    "from": "2026-12-01",
+    "to": "2027-12-31",
+    "count": 396,
+    "files": [
+     "crossword/daily/2026-12.json",
+     "crossword/daily/2027-01.json",
+     "crossword/daily/2027-02.json",
+     "crossword/daily/2027-03.json",
+     "crossword/daily/2027-04.json",
+     "crossword/daily/2027-05.json",
+     "crossword/daily/2027-06.json",
+     "crossword/daily/2027-07.json",
+     "crossword/daily/2027-08.json",
+     "crossword/daily/2027-09.json",
+     "crossword/daily/2027-10.json",
+     "crossword/daily/2027-11.json",
+     "crossword/daily/2027-12.json"
+    ],
+    "text": "crossword/daily.txt",
+    "source": "rituals"
+   },
+   "rituals": {
+    "file": "content/js/cross-data.js",
+    "start": "2026-12-01",
+    "puzzles": 110
+   }
+  },
+  "honeycomb": {
+   "title": "Honeycomb",
+   "about": "Make words of 4+ letters from seven letters; every word uses the centre letter.",
+   "levels": {
+    "count": 1000,
+    "per_file": 100,
+    "files": [
+     "honeycomb/levels/0001-0100.json",
+     "honeycomb/levels/0101-0200.json",
+     "honeycomb/levels/0201-0300.json",
+     "honeycomb/levels/0301-0400.json",
+     "honeycomb/levels/0401-0500.json",
+     "honeycomb/levels/0501-0600.json",
+     "honeycomb/levels/0601-0700.json",
+     "honeycomb/levels/0701-0800.json",
+     "honeycomb/levels/0801-0900.json",
+     "honeycomb/levels/0901-1000.json"
+    ],
+    "text": "honeycomb/levels.txt"
+   },
+   "daily": {
+    "from": "2026-12-01",
+    "to": "2027-12-31",
+    "count": 396,
+    "files": [
+     "honeycomb/daily/2026-12.json",
+     "honeycomb/daily/2027-01.json",
+     "honeycomb/daily/2027-02.json",
+     "honeycomb/daily/2027-03.json",
+     "honeycomb/daily/2027-04.json",
+     "honeycomb/daily/2027-05.json",
+     "honeycomb/daily/2027-06.json",
+     "honeycomb/daily/2027-07.json",
+     "honeycomb/daily/2027-08.json",
+     "honeycomb/daily/2027-09.json",
+     "honeycomb/daily/2027-10.json",
+     "honeycomb/daily/2027-11.json",
+     "honeycomb/daily/2027-12.json"
+    ],
+    "text": "honeycomb/daily.txt",
+    "source": "rituals"
+   },
+   "rituals": {
+    "file": "content/js/hive-data.js",
+    "start": "2026-12-01",
+    "puzzles": 110
+   }
+  },
+  "sudoku": {
+   "title": "Sudoku",
+   "about": "Classic 9x9 with one solution. Daily gets harder through the week.",
+   "levels": {
+    "count": 1000,
+    "per_file": 100,
+    "files": [
+     "sudoku/levels/0001-0100.json",
+     "sudoku/levels/0101-0200.json",
+     "sudoku/levels/0201-0300.json",
+     "sudoku/levels/0301-0400.json",
+     "sudoku/levels/0401-0500.json",
+     "sudoku/levels/0501-0600.json",
+     "sudoku/levels/0601-0700.json",
+     "sudoku/levels/0701-0800.json",
+     "sudoku/levels/0801-0900.json",
+     "sudoku/levels/0901-1000.json"
+    ],
+    "text": "sudoku/levels.txt"
+   },
+   "daily": {
+    "from": "2026-12-01",
+    "to": "2027-12-31",
+    "count": 396,
+    "files": [
+     "sudoku/daily/2026-12.json",
+     "sudoku/daily/2027-01.json",
+     "sudoku/daily/2027-02.json",
+     "sudoku/daily/2027-03.json",
+     "sudoku/daily/2027-04.json",
+     "sudoku/daily/2027-05.json",
+     "sudoku/daily/2027-06.json",
+     "sudoku/daily/2027-07.json",
+     "sudoku/daily/2027-08.json",
+     "sudoku/daily/2027-09.json",
+     "sudoku/daily/2027-10.json",
+     "sudoku/daily/2027-11.json",
+     "sudoku/daily/2027-12.json"
+    ],
+    "text": "sudoku/daily.txt",
+    "source": "generated"
+   }
+  },
+  "minesweeper": {
+   "title": "Minesweeper",
+   "about": "Clear the board from the start cell without guessing.",
+   "levels": {
+    "count": 1000,
+    "per_file": 100,
+    "files": [
+     "minesweeper/levels/0001-0100.json",
+     "minesweeper/levels/0101-0200.json",
+     "minesweeper/levels/0201-0300.json",
+     "minesweeper/levels/0301-0400.json",
+     "minesweeper/levels/0401-0500.json",
+     "minesweeper/levels/0501-0600.json",
+     "minesweeper/levels/0601-0700.json",
+     "minesweeper/levels/0701-0800.json",
+     "minesweeper/levels/0801-0900.json",
+     "minesweeper/levels/0901-1000.json"
+    ],
+    "text": "minesweeper/levels.txt"
+   },
+   "daily": {
+    "from": "2026-12-01",
+    "to": "2027-12-31",
+    "count": 396,
+    "files": [
+     "minesweeper/daily/2026-12.json",
+     "minesweeper/daily/2027-01.json",
+     "minesweeper/daily/2027-02.json",
+     "minesweeper/daily/2027-03.json",
+     "minesweeper/daily/2027-04.json",
+     "minesweeper/daily/2027-05.json",
+     "minesweeper/daily/2027-06.json",
+     "minesweeper/daily/2027-07.json",
+     "minesweeper/daily/2027-08.json",
+     "minesweeper/daily/2027-09.json",
+     "minesweeper/daily/2027-10.json",
+     "minesweeper/daily/2027-11.json",
+     "minesweeper/daily/2027-12.json"
+    ],
+    "text": "minesweeper/daily.txt",
+    "source": "generated"
+   }
+  }
+ }
+}

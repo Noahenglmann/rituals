@@ -1,0 +1,175 @@
+{
+ "game": "word",
+ "kind": "daily",
+ "month": "2027-02",
+ "puzzles": [
+  {
+   "id": "word-2027-02-01",
+   "date": "2027-02-01",
+   "answer": "FIERY",
+   "rituals_index": 62
+  },
+  {
+   "id": "word-2027-02-02",
+   "date": "2027-02-02",
+   "answer": "WATER",
+   "rituals_index": 63
+  },
+  {
+   "id": "word-2027-02-03",
+   "date": "2027-02-03",
+   "answer": "CABIN",
+   "rituals_index": 64
+  },
+  {
+   "id": "word-2027-02-04",
+   "date": "2027-02-04",
+   "answer": "TASTY",
+   "rituals_index": 65
+  },
+  {
+   "id": "word-2027-02-05",
+   "date": "2027-02-05",
+   "answer": "HEART",
+   "rituals_index": 66
+  },
+  {
+   "id": "word-2027-02-06",
+   "date": "2027-02-06",
+   "answer": "NORTH",
+   "rituals_index": 67
+  },
+  {
+   "id": "word-2027-02-07",
+   "date": "2027-02-07",
+   "answer": "SHINE",
+   "rituals_index": 68
+  },
+  {
+   "id": "word-2027-02-08",
+   "date": "2027-02-08",
+   "answer": "BOUND",
+   "rituals_index": 69
+  },
+  {
+   "id": "word-2027-02-09",
+   "date": "2027-02-09",
+   "answer": "QUIET",
+   "rituals_index": 70
+  },
+  {
+   "id": "word-2027-02-10",
+   "date": "2027-02-10",
+   "answer": "HINGE",
+   "rituals_index": 71
+  },
+  {
+   "id": "word-2027-02-11",
+   "date": "2027-02-11",
+   "answer": "EARLY",
+   "rituals_index": 72
+  },
+  {
+   "id": "word-2027-02-12",
+   "date": "2027-02-12",
+   "answer": "CANOE",
+   "rituals_index": 73
+  },
+  {
+   "id": "word-2027-02-13",
+   "date": "2027-02-13",
+   "answer": "FUDGE",
+   "rituals_index": 74
+  },
+  {
+   "id": "word-2027-02-14",
+   "date": "2027-02-14",
+   "answer": "POPPY",
+   "rituals_index": 75
+  },
+  {
+   "id": "word-2027-02-15",
+   "date": "2027-02-15",
+   "answer": "SHAWL",
+   "rituals_index": 76
+  },
+  {
+   "id": "word-2027-02-16",
+   "date": "2027-02-16",
+   "answer": "BRICK",
+   "rituals_index": 77
+  },
+  {
+   "id": "word-2027-02-17",
+   "date": "2027-02-17",
+   "answer": "SNOWY",
+   "rituals_index": 78
+  },
+  {
+   "id": "word-2027-02-18",
+   "date": "2027-02-18",
+   "answer": "CIDER",
+   "rituals_index": 79
+  },
+  {
+   "id": "word-2027-02-19",
+   "date": "2027-02-19",
+   "answer": "KAYAK",
+   "rituals_index": 80
+  },
+  {
+   "id": "word-2027-02-20",
+   "date": "2027-02-20",
+   "answer": "TIDAL",
+   "rituals_index": 81
+  },
+  {
+   "id": "word-2027-02-21",
+   "date": "2027-02-21",
+   "answer": "QUART",
+   "rituals_index": 82
+  },
+  {
+   "id": "word-2027-02-22",
+   "date": "2027-02-22",
+   "answer": "BUNNY",
+   "rituals_index": 83
+  },
+  {
+   "id": "word-2027-02-23",
+   "date": "2027-02-23",
+   "answer": "HATCH",
+   "rituals_index": 84
+  },
+  {
+   "id": "word-2027-02-24",
+   "date": "2027-02-24",
+   "answer": "CAPER",
+   "rituals_index": 85
+  },
+  {
+   "id": "word-2027-02-25",
+   "date": "2027-02-25",
+   "answer": "MARSH",
+   "rituals_index": 86
+  },
+  {
+   "id": "word-2027-02-26",
+   "date": "2027-02-26",
+   "answer": "EARTH",
+   "rituals_index": 87
+  },
+  {
+   "id": "word-2027-02-27",
+   "date": "2027-02-27",
+   "answer": "WAGON",
+   "rituals_index": 88
+  },
+  {
+   "id": "word-2027-02-28",
+   "date": "2027-02-28",
+   "answer": "RIVAL",
+   "rituals_index": 89
+  }
+ ]
+}
