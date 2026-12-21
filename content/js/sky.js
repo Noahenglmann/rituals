@@ -50,16 +50,18 @@
     if (P().away || paused || !running) { running = false; return; }
     timer = setTimeout(() => { if (running) requestAnimationFrame(frame); }, Math.max(0, gap() - 8));
     last = now;
-    drift(now);
+    const isReal = real();
+    if (!isReal) drift(now);
     { const k = 1 - Math.pow(0.96, gap() / 41); mx += (tmx - mx) * k; my += (tmy - my) * k; }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
     const t = now / 1000;
     const A = window.Sky && Sky.ambient;
-    if (A && A.moon) drawBodies();
+    if (isReal) RealSky.frame(ctx, W, H, now, mx, my);
+    else if (A && A.moon) drawBodies();
     const vis = A ? A.starVis : 1, newMoon = A && A.moon ? 1 - A.moon.illum : 0.5;
     let fill = '';
-    for (const s of stars) {
+    if (!isReal) for (const s of stars) {
       // faint stars disappear first as the sky brightens or the moon is full
       const sv = s.r > 1.2 ? Math.min(1, vis * 1.3) : vis * (0.75 + 0.35 * newMoon);
       if (sv < 0.04) continue;
@@ -92,29 +94,22 @@
       ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(m.x - m.vx * 9, m.y - m.vy * 9); ctx.stroke();
     }
   }
+  // she chooses between the real sky (realsky.js) and this dreamy one in Settings
+  const real = () => window.RealSky && RealSky.on;
   resize(); start();
 
   // ---------- astronomy ----------
-  const SYNODIC = 29.530588853;
-  const NEW_MOON = Date.UTC(2000, 0, 6, 18, 14) / 86400000;
   const SIGNS = ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'];
   const SIGN_GLYPH = ['', '', '', '', '', '', '', '', '', '', '', ''];
   function moon(date = new Date()) {
-    const days = date.getTime() / 86400000;
-    const age = (((days - NEW_MOON) % SYNODIC) + SYNODIC) % SYNODIC;
-    const phase = age / SYNODIC; // 0 new, 0.5 full
+    const phase = Astro.phase(date); // 0 new, 0.5 full: the true angle between the moon and the sun
     const illum = (1 - Math.cos(phase * 2 * Math.PI)) / 2;
     const waxing = phase < 0.5;
     const name = illum < 0.03 ? 'New Moon' : illum > 0.97 ? 'Full Moon' : Math.abs(illum - 0.5) < 0.04 ? (waxing ? 'First Quarter' : 'Last Quarter')
       : (waxing ? 'Waxing ' : 'Waning ') + (illum < 0.5 ? 'Crescent' : 'Gibbous');
-    // moon's ecliptic longitude (good to a degree or so)
-    const d = days - 10957.5; // days since J2000
-    const rad = Math.PI / 180;
-    const L = 218.316 + 13.176396 * d, M = 134.963 + 13.064993 * d;
-    const lon = (((L + 6.289 * Math.sin(M * rad)) % 360) + 360) % 360;
+    const lon = Astro.moonEcl(date).lon;
     const sign = Math.floor(lon / 30);
-    const toFull = ((0.5 - phase + 1) % 1) * SYNODIC;
-    const toNew = ((1 - phase) % 1) * SYNODIC;
+    const toFull = Astro.daysTo(0.5, date), toNew = Astro.daysTo(0, date), age = -Astro.daysTo(0, date, -1);
     return { phase, illum, name, age, sign: SIGNS[sign], signGlyph: SIGN_GLYPH[sign], toFull, toNew };
   }
   function sunSign(date = new Date()) {
@@ -193,27 +188,26 @@
   const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
   const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
   const css = (c) => `rgb(${c[0]},${c[1]},${c[2]})`;
-  // palettes: [deep, mid, top glow]
+  // palettes: [deep, mid, top glow]; night and day come from her colour scheme (theme.js)
   const PAL = {
-    night: ['#041019', '#0a2236', '#0d3a44'].map(hex),
     dawn: ['#07121f', '#1a2747', '#3d4f70'].map(hex),
-    day: ['#082232', '#0f3f55', '#1b6878'].map(hex),
     dusk: ['#070f1f', '#1d1c40', '#47355c'].map(hex),
   };
   const ambient = { sunAlt: -30, day: 0, twilight: 0, night: 1, rising: true, moon: null, moonAlt: -10, moonHa: 0, starVis: 1 };
   let lastTod = '';
   function updateAmbient() {
     const now = clock();
-    const s = sunPos(now), m = moon(now), mp = moonPos(now, m);
+    const R = real() ? RealSky.look(now) : null, T = B.theme.sky(!!R);
+    const s = R ? R.sun : sunPos(now), m = moon(now), mp = R ? { alt: R.moon.alt, ha: 0 } : moonPos(now, m);
     const day = smooth(-2, 12, s.alt);                 // full daylight once the sun is well up
     const night = 1 - smooth(-14, -4, s.alt);           // proper dark below about -12°
     const twilight = clamp(1 - day - night);            // the glowing in-between
     const warm = twilight * (1 - smooth(6, 14, s.alt)); // dawn/dusk colour strongest around sunrise/sunset
     const edge = s.rising ? PAL.dawn : PAL.dusk;
     const cols = [0, 1, 2].map((i) => {
-      let c = PAL.night[i];
+      let c = T.night[i];
       c = mix(c, edge[i], clamp(twilight * 1.2));
-      c = mix(c, PAL.day[i], day);
+      c = mix(c, T.day[i], day);
       return c;
     });
     const moonUp = smooth(-2, 8, mp.alt);
@@ -287,5 +281,6 @@
   }
   setTimeout(updateAmbient, 0); setInterval(updateAmbient, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) updateAmbient(); });
-  window.Sky = { pause(b) { paused = !!b; if (!paused) start(); }, moon, sunSign, drawMoon, ambient, now: () => clock(), preview(d) { clock = d ? () => new Date(d) : () => new Date(); updateAmbient(); } };
+  document.addEventListener('theme:change', updateAmbient);
+  window.Sky = { refresh: updateAmbient, pause(b) { paused = !!b; if (!paused) start(); }, moon, sunSign, drawMoon, ambient, now: () => clock(), preview(d) { clock = d ? () => new Date(d) : () => new Date(); updateAmbient(); if (window.RealSky) RealSky.repaint(); } };
 })();
