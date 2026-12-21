@@ -25,7 +25,8 @@
     return `<div class="sp-sec sp-fx ${X.playing ? '' : 'off'}">
         <div class="sp-row"><span class="sp-t">Effects</span><button class="switch ${X.playing ? 'on' : ''}" data-fxsw aria-label="Effects"></button></div>
         <div class="sp-row sp-sub"><span>Amount</span>${slider('data-fxvol', X.vol, 'Effects amount')}</div>
-        <div class="sp-list">${X.list.map((t) => `<button class="sp-opt ${X.playing && X.has(t.id) ? 'on' : ''}" data-fx="${esc(t.id)}" title="${esc(t.note || '')}">${esc(t.title)}</button>`).join('')}</div></div>`;
+        <div class="sp-list fx-list">${FxChips.html(X)}</div>
+        <div class="fx-hint">Drag an effect, or swipe two fingers over it, to set how much. Tap to turn it on or off.</div></div>`;
   }
   function changed() {
     const F = window.Focus || {};
@@ -60,7 +61,11 @@
     if (fv) fv.addEventListener('input', () => { fill(fv); X.setVol(+fv.value); });
     const fs = panel.querySelector('[data-fxsw]');
     if (fs) fs.addEventListener('click', () => { if (X.playing) X.stop(); else if (!X.start()) X.toggle(X.list[0].id); changed(); });
-    panel.querySelectorAll('[data-fx]').forEach((b) => b.addEventListener('click', () => { X.toggle(b.dataset.fx); changed(); }));
+    const fxSec = panel.querySelector('.sp-fx');
+    if (fxSec) FxChips.bind(fxSec, X, () => {
+      fxSec.classList.toggle('off', !X.playing);
+      const sw = fxSec.querySelector('[data-fxsw]'); if (sw) sw.classList.toggle('on', X.playing);
+    }, () => { B.Store.set('fxOn', X.playing); B.Store.set('focusMusic', !!(F.Tracks && F.Tracks.playing) || !!(F.Freqs && F.Freqs.playing) || X.playing); });
     panel.querySelectorAll('[data-pick]').forEach((b) => b.addEventListener('click', () => {
       const x = L(b.dataset.pick);
       if (x.playing && x.cur === b.dataset.file) x.stop(); else x.pick(b.dataset.file);

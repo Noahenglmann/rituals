@@ -193,7 +193,97 @@ def wind():
     return stereo(*out)
 
 
-EFFECTS = {'vinyl': vinyl, 'rain': rain, 'fireplace': fireplace, 'ocean': ocean, 'night': night, 'chimes': chimes, 'wind': wind}
+def stream():
+    # a little brook over stones: a moving wash plus lots of tiny bubbles
+    out = []
+    for _ in range(2):
+        ch = shaped(mul(pink, lp(3000), hp(250))) * 0.22 * (0.8 + 0.2 * slow(0.6))
+        for _ in range(int(DUR * 45)):
+            n = int(SR * rng.uniform(0.015, 0.045)); tt = np.arange(n) / SR
+            f0 = rng.uniform(350, 1300)
+            ph = TWO * np.cumsum(f0 * (1 + tt * rng.uniform(4, 14))) / SR     # a bubble rises in pitch as it pops
+            place(ch, np.sin(ph) * np.exp(-tt / (n / SR / 3)) * np.minimum(1, tt / 0.002), rng.integers(N), rng.uniform(0.03, 0.12))
+        out.append(ch)
+    return stereo(*out)
+
+
+def thunder():
+    # a gentle rain with thunder rolling far away now and then
+    out = [shaped(mul(pink, lp(4500), hp(400))) * 0.14 for _ in range(2)]
+    for at in [3.0, 21.0, 39.5, 52.0]:
+        n = int(SR * 9); tt = np.arange(n) / SR
+        env = (1 - np.exp(-tt / 0.5)) * np.exp(-tt / 2.6) * (0.6 + 0.4 * slow(0.5, n)[:n])
+        for k, ch in enumerate(out):
+            roll = shaped(mul(brown, lp(160, 3), hp(25)), n) * env
+            place(ch, roll, int((at + 0.05 * k) * SR), rng.uniform(0.7, 0.95))
+    return stereo(*out)
+
+
+def birdsong():
+    # a few birds in the morning, not too close
+    out = [shaped(mul(pink, lp(800), hp(80))) * 0.05 for _ in range(2)]
+    birds = [(2600, 3600, 0.09, 4, 6.0, 0.3), (3200, 2400, 0.06, 6, 8.5, 0.75), (2000, 2900, 0.14, 3, 11.0, 0.55)]
+    for lo, hi, ln, notes, every, pan in birds:
+        t = rng.uniform(0, every)
+        while t < DUR:
+            for k in range(rng.integers(max(2, notes - 1), notes + 2)):
+                n = int(SR * ln * rng.uniform(0.8, 1.2)); tt = np.arange(n) / SR
+                f = np.linspace(lo, hi, n) * rng.uniform(0.95, 1.05) * (1 + 0.04 * np.sin(TWO * 30 * tt))
+                g = np.sin(TWO * np.cumsum(f) / SR) * np.hanning(n)
+                at = int((t + k * ln * 1.4) * SR) % N; v = rng.uniform(0.05, 0.1)
+                place(out[0], g, at, v * (1 - pan)); place(out[1], g, at, v * pan)
+            t += every * rng.uniform(0.7, 1.3)
+    return stereo(*[np.fft.irfft(np.fft.rfft(c) * lp(6000)(np.maximum(np.fft.rfftfreq(N, 1 / SR), 1)), N) for c in out])
+
+
+def purr():
+    # a cat purring on your lap: a soft rumble, a little louder breathing out than in
+    breath = 2.0
+    x = (T / breath) % 1.0
+    env = np.where(x < 0.42, 0.55 * np.sin(np.pi * x / 0.42), np.sin(np.pi * (x - 0.42) / 0.58))
+    rate = np.where(x < 0.42, 23.0, 26.0)
+    buzz = 0.5 + 0.5 * np.sin(TWO * np.cumsum(rate) / SR)
+    body = shaped(mul(brown, lp(350, 3), hp(30)))
+    ch = body * (buzz ** 2) * (0.15 + 0.85 * env)
+    return stereo(ch, np.roll(ch, int(0.004 * SR)))
+
+
+def bowl():
+    # a singing bowl, struck softly every 15 s and left to ring
+    out = [shaped(mul(pink, lp(500), hp(60))) * 0.02 for _ in range(2)]
+    f = 220.0
+    parts = [(1.0, 1.0, 9.0), (2.71, 0.45, 5.0), (5.15, 0.18, 2.5), (8.4, 0.06, 1.2)]
+    n = int(SR * 15); tt = np.arange(n) / SR
+    for k in range(4):
+        g = sum(a * np.sin(TWO * q(f * r) * tt) * np.exp(-tt / d) for r, a, d in parts)
+        g += 0.25 * np.sin(TWO * q(f + 0.5) * tt) * np.exp(-tt / 9.0)        # the gentle, slow shimmer of a real bowl
+        g *= np.minimum(1, tt / 0.003)
+        for c, ch in enumerate(out): place(ch, g, int((k * 15 + 0.6 + 0.01 * c) * SR), 0.3)
+    return stereo(*out)
+
+
+def q(x):
+    return round(x * DUR) / DUR
+
+
+def clock():
+    # an old wooden clock on the wall: tick, tock
+    out = [shaped(mul(pink, lp(600), hp(60))) * 0.03 for _ in range(2)]
+    for k in range(DUR):
+        g = click(0.03, 2600 if k % 2 == 0 else 2150, 0.004, 1.6)
+        n = len(g); tt = np.arange(n) / SR
+        g = g + 0.5 * np.sin(TWO * (900 if k % 2 == 0 else 780) * tt) * np.exp(-tt / 0.01)     # the wooden case
+        for c, ch in enumerate(out): place(ch, g, int((k + 0.0008 * c) * SR), 0.22)
+    return stereo(*out)
+
+
+def hush():
+    # a deep, soft hush (brown noise): covers other sounds without drawing attention
+    return stereo(shaped(mul(brown, lp(700), hp(30))), shaped(mul(brown, lp(700), hp(30))))
+
+
+EFFECTS = {'vinyl': vinyl, 'rain': rain, 'fireplace': fireplace, 'ocean': ocean, 'night': night, 'chimes': chimes, 'wind': wind,
+           'stream': stream, 'thunder': thunder, 'birdsong': birdsong, 'purr': purr, 'bowl': bowl, 'clock': clock, 'hush': hush}
 
 
 def lufs(pcm):
@@ -204,7 +294,8 @@ def lufs(pcm):
 
 def main():
     out_dir = sys.argv[1]
-    names = sys.argv[2:] or list(EFFECTS)
+    # Record is a real recording now (Epidemic Sound, "Vinyl Crackle 02", looped); name it to remake the synth one
+    names = sys.argv[2:] or [n for n in EFFECTS if n != 'vinyl']
     os.makedirs(out_dir, exist_ok=True)
     for name in names:
         st = EFFECTS[name]().astype(np.float32)
