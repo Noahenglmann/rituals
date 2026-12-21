@@ -206,11 +206,14 @@
       });
       // hovering only lifts it up (CSS); it sings only when she taps it
       // as the card's lines fade in (see .sb-card in stones.css), each one rings like glass
-      let glassT = [], lastGlass = 0;
+      // they play whenever the card actually comes up: only skipped if it's still showing from a moment ago
+      let glassT = [];
       badge.addEventListener('mouseenter', () => {
-        if (badge.classList.contains('waiting') || Date.now() - lastGlass < 1500) return;
+        if (badge.classList.contains('waiting')) return;
+        const card = badge.querySelector('.sb-card');
+        if (card && parseFloat(getComputedStyle(card).opacity) > 0.35) return;
         glassT.forEach(clearTimeout);
-        glassT = [300, 440, 580, 720, 860].map((ms, i) => setTimeout(() => { lastGlass = Date.now(); Sound.glassLine(i); }, ms));
+        glassT = [300, 440, 580, 720, 860].map((ms, i) => setTimeout(() => Sound.glassLine(i), ms));
       });
       badge.addEventListener('mouseleave', () => { glassT.forEach(clearTimeout); glassT = []; });
     }
