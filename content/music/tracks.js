@@ -37,13 +37,21 @@ window.STONE_FREQS = {
   'selenite': { file: 'stone-selenite.mp3', hz: 285, note: 'Renewal, cleansing and reset' },
 };
 // Effects: soft sounds that play over the music (content/effects, made with tools/gen-effects.py).
-// She can stack any of them; one Amount slider sets how loud they all are.
+// She can stack any of them; each has its own level, and one Amount slider sets how loud they all are.
+// Record is a real vinyl recording (Epidemic Sound, "Vinyl Crackle 02", looped); the rest are made from scratch.
 window.EFFECTS = [
-  { id: 'vinyl', file: 'vinyl.mp3', title: 'Record', note: 'The warm crackle and hiss of a record' },
-  { id: 'rain', file: 'rain.mp3', title: 'Rain', note: 'Soft, steady rain' },
-  { id: 'fireplace', file: 'fireplace.mp3', title: 'Fireplace', note: 'A crackling wood fire' },
-  { id: 'ocean', file: 'ocean.mp3', title: 'Ocean', note: 'Slow waves rolling in' },
-  { id: 'night', file: 'night.mp3', title: 'Night', note: 'Warm night air and distant crickets' },
-  { id: 'chimes', file: 'chimes.mp3', title: 'Wind chimes', note: 'Chimes far off in a light breeze' },
-  { id: 'wind', file: 'wind.mp3', title: 'Breeze', note: 'A soft breeze through the trees' },
+  { id: 'vinyl', c: '#f0b37a', file: 'vinyl.mp3', title: 'Record', note: 'The warm crackle and hiss of a record' },
+  { id: 'rain', c: '#8fb8ff', file: 'rain.mp3', title: 'Rain', note: 'Soft, steady rain' },
+  { id: 'fireplace', c: '#ff9a5a', file: 'fireplace.mp3', title: 'Fireplace', note: 'A crackling wood fire' },
+  { id: 'ocean', c: '#5fd4d0', file: 'ocean.mp3', title: 'Ocean', note: 'Slow waves rolling in' },
+  { id: 'night', c: '#a99bff', file: 'night.mp3', title: 'Night', note: 'Warm night air and distant crickets' },
+  { id: 'chimes', c: '#f6d27b', file: 'chimes.mp3', title: 'Wind chimes', note: 'Chimes far off in a light breeze' },
+  { id: 'wind', c: '#9fe8c4', file: 'wind.mp3', title: 'Breeze', note: 'A soft breeze through the trees' },
+  { id: 'stream', c: '#7fd8f0', file: 'stream.mp3', title: 'Stream', note: 'A little brook over stones' },
+  { id: 'thunder', c: '#b6a8e8', file: 'thunder.mp3', title: 'Thunder', note: 'Gentle rain with thunder far away' },
+  { id: 'birdsong', c: '#b8e07a', file: 'birdsong.mp3', title: 'Birdsong', note: 'A few birds in the morning' },
+  { id: 'purr', c: '#f5a9c0', file: 'purr.mp3', title: 'Purring cat', note: 'A cat purring on your lap' },
+  { id: 'bowl', c: '#e8c06a', file: 'bowl.mp3', title: 'Singing bowl', note: 'A bowl struck softly and left to ring' },
+  { id: 'clock', c: '#d9a77a', file: 'clock.mp3', title: 'Clock', note: 'An old wooden clock on the wall' },
+  { id: 'hush', c: '#c9b8a8', file: 'hush.mp3', title: 'Hush', note: 'A deep, soft hush that covers other sounds' },
 ];

@@ -88,12 +88,18 @@
   }
   const Tracks = Layer('music', 'MUSIC', 'music'), Freqs = Layer('frequencies', 'FREQUENCIES', 'freq');
   // Effects (content/effects, listed in window.EFFECTS): soft sounds over the music that she can stack.
-  // They loop gaplessly through Web Audio; one Amount sets how loud they all are.
+  // Each has its own level (0 = off), set by dragging its button; one Amount sets how loud they all are.
+  // They loop gaplessly through Web Audio.
   function EffectsLayer() {
     let ac = null, master = null, playing = false, duckT = null;
-    let sel = Store.get('fxPick', []), vol = Store.get('fxVol', 0.5);
+    let vol = Store.get('fxVol', 0.5);
+    let lv = Store.get('fxLv', null);
+    if (!lv) { lv = {}; for (const id of Store.get('fxPick', [])) lv[id] = 0.6; }   // from the first version: on = 0.6
+    const last = Store.get('fxLast', {});
     const nodes = {}, bufs = {};
     const list = () => window.EFFECTS || [];
+    const known = (id) => list().some((t) => t.id === id);
+    const on = () => Object.keys(lv).filter((id) => lv[id] > 0.001 && known(id));
     function ctx() {
       if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); master = ac.createGain(); master.gain.value = vol; master.connect(ac.destination); }
       if (ac.state === 'suspended') ac.resume().catch(() => {});
@@ -109,37 +115,46 @@
         x.onerror = () => res(null); x.send();
       }));
     }
+    // levels feel even to the ear: the gain follows the square of the slider
+    const gainOf = (v) => v * v;
     async function startOne(id) {
-      if (nodes[id]) return;
+      if (nodes[id]) { nodes[id].g.gain.setTargetAtTime(gainOf(lv[id] || 0), ctx().currentTime, 0.06); return; }
       const a = ctx(), g = a.createGain(); g.gain.value = 0; g.connect(master);
       const n = (nodes[id] = { g, src: null });
       const b = await load(id);
       if (!b || nodes[id] !== n) { if (nodes[id] === n) delete nodes[id]; g.disconnect(); return; }
       const s = a.createBufferSource(); s.buffer = b; s.loop = true; s.connect(g);
       s.start(0, Math.random() * b.duration); n.src = s;
-      g.gain.setTargetAtTime(1, a.currentTime, 0.45);
+      g.gain.setTargetAtTime(gainOf(lv[id] || 0), a.currentTime, 0.45);
     }
     function stopOne(id, ms = 900) {
       const n = nodes[id]; if (!n) return; delete nodes[id];
       const a = ctx(); n.g.gain.cancelScheduledValues(a.currentTime); n.g.gain.setTargetAtTime(0, a.currentTime, ms / 4000);
       setTimeout(() => { try { if (n.src) n.src.stop(); } catch (e) {} n.g.disconnect(); }, ms + 300);
     }
-    const save = () => Store.set('fxPick', sel);
+    let saveT = null;
+    const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { Store.set('fxLv', lv); Store.set('fxLast', last); Store.set('fxOn', playing); }, 250); };
     function to(v, ms) { if (!master) return; const a = ctx(); master.gain.cancelScheduledValues(a.currentTime); master.gain.setTargetAtTime(v, a.currentTime, ms / 4000); }
     return {
       get list() { return list(); },
-      get sel() { return sel.slice(); },
+      get sel() { return on(); },
       get playing() { return playing; },
       get vol() { return vol; },
-      has(id) { return sel.includes(id); },
-      // tapping an effect adds it to the mix (and turns Effects on), tapping it again takes it out
-      toggle(id) {
-        if (playing && sel.includes(id)) { sel = sel.filter((x) => x !== id); save(); stopOne(id); if (!sel.length) playing = false; return; }
-        if (!sel.includes(id)) { sel = sel.concat(id); save(); }
-        if (!playing) this.start(); else startOne(id);
+      has(id) { return (lv[id] || 0) > 0.001; },
+      level(id) { return lv[id] || 0; },
+      // dragging an effect sets its level; above zero it plays (and turns Effects on), at zero it stops
+      setLevel(id, v) {
+        v = Math.max(0, Math.min(1, v)); lv[id] = v;
+        if (v > 0.001) {
+          last[id] = v;
+          if (!playing) { playing = true; to(vol, 300); on().forEach(startOne); } else startOne(id);
+        } else { stopOne(id, 500); if (!on().length) playing = false; }
+        save();
       },
-      start() { sel = sel.filter((id) => list().some((t) => t.id === id)); if (!sel.length) return false; playing = true; to(vol, 300); sel.forEach(startOne); return true; },
-      stop(ms = 900) { if (!playing) return; playing = false; Object.keys(nodes).forEach((id) => stopOne(id, ms)); },
+      // a tap: off goes back to where she last had it (or 60%), on goes off
+      toggle(id) { this.setLevel(id, this.has(id) && playing ? 0 : last[id] || 0.6); },
+      start() { if (!on().length) return false; playing = true; to(vol, 300); on().forEach(startOne); save(); return true; },
+      stop(ms = 900) { if (!playing) return; playing = false; Object.keys(nodes).forEach((id) => stopOne(id, ms)); save(); },
       duck(level, ms) { if (!playing) return; clearTimeout(duckT); to(vol * level, 2500); duckT = setTimeout(() => { if (playing) to(vol, 4000); }, 2500 + ms); },
       setVol(v) { vol = v; Store.set('fxVol', v); if (master) master.gain.setTargetAtTime(v, ctx().currentTime, 0.05); },
     };
@@ -1328,7 +1343,7 @@
     // effects sit in their own column to the right; she can stack several
     const fxCol = () => (Fx.list.length ? `<div class="mx-col mx-fx"><div class="mx-sec"><div class="mx-h"><span>Effects</span>
         <input type="range" class="wr-vol" data-fxvol min="0" max="1" step="0.01" value="${Fx.vol}" title="Amount"></div>
-      <div class="mx-list"><button class="mx-opt ${!Fx.playing ? 'on' : ''}" data-fx="">Off</button>${Fx.list.map((t) => `<button class="mx-opt ${Fx.playing && Fx.has(t.id) ? 'on' : ''}" data-fx="${esc(t.id)}" title="${esc(t.note || t.title)}">${esc(t.title)}</button>`).join('')}</div></div></div>` : '');
+      <div class="mx-list fx-list">${FxChips.html(Fx)}</div></div></div>` : '');
     box.className = 'wr-music' + (on ? ' on' : '');
     box.innerHTML = `<button class="wr-rb ${on ? 'on' : ''}" id="wrMusicBtn" title="${on && now.length ? 'Playing: ' + esc(now.join(' + ')) : 'Focus music and frequencies'}">${I('music')}</button>
       ${mixOpen ? `<div class="wr-mix"><div class="mx-col">${layer(Tracks, 'Writing music', 't', 'Songs are on their way in a little update.')}${layer(Freqs, 'Frequencies', 'f', 'Frequencies are on their way in a little update.')}</div>${fxCol()}</div>` : ''}`;
@@ -1340,11 +1355,8 @@
       setTimeout(paintMusic, 50);
     }));
     box.querySelectorAll('[data-vol]').forEach((v) => v.addEventListener('input', () => (v.dataset.vol === 't' ? Tracks : Freqs).setVol(+v.value)));
-    box.querySelectorAll('[data-fx]').forEach((b) => b.addEventListener('click', () => {
-      if (b.dataset.fx) Fx.toggle(b.dataset.fx); else Fx.stop();
-      Store.set('fxOn', Fx.playing); Store.set('focusMusic', Music.playing);
-      setTimeout(paintMusic, 50);
-    }));
+    const fxBox = box.querySelector('.mx-fx');
+    if (fxBox) FxChips.bind(fxBox, Fx, null, () => { Store.set('fxOn', Fx.playing); Store.set('focusMusic', Music.playing); });
     box.querySelectorAll('[data-fxvol]').forEach((v) => v.addEventListener('input', () => Fx.setVol(+v.value)));
   }
   document.addEventListener('click', (e) => { if (mixOpen && e.target.isConnected && !e.target.closest('#wrMusic')) { mixOpen = false; paintMusic(); } });
