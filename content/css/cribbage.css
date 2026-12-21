@@ -4,13 +4,13 @@
 .cb-board svg { width: 100%; height: auto; display: block; }
 .cb-board .hole { fill: rgba(255, 255, 255, 0.13); }
 .cb-board .hole.five { fill: rgba(255, 255, 255, 0.2); }
-.cb-board .lane-me { stroke: rgba(143, 240, 200, 0.12); }
+.cb-board .lane-me { stroke: rgba(var(--mint-rgb), 0.12); }
 .cb-board .lane-ai { stroke: rgba(140, 200, 255, 0.12); }
 .cb-board .score-me, .cb-board .score-ai { font-family: var(--serif); font-size: 36px; }
 .cb-board .score-me { fill: var(--mint2); }
 .cb-board .score-ai { fill: var(--lav2); }
 .cb-board .lbl { font-family: var(--sans); font-size: 11px; letter-spacing: 0.18em; fill: var(--faint); text-transform: uppercase; }
-.cb-board .peg-me { fill: #c6fbe4; filter: url(#glowMe); }
+.cb-board .peg-me { fill: var(--mint2); filter: url(#glowMe); }
 .cb-board .peg-ai { fill: #cfe6ff; filter: url(#glowAi); }
 .cb-board .peg-back { opacity: 0.45; }
 
@@ -50,7 +50,7 @@
 
 .float-pts {
   position: fixed; z-index: 30; pointer-events: none; font-family: var(--serif); font-size: 30px; font-style: italic;
-  color: var(--mint2); text-shadow: 0 0 20px rgba(143, 240, 200, 0.7); animation: floatUp 1.8s var(--ease) forwards; white-space: nowrap;
+  color: var(--mint2); text-shadow: 0 0 20px rgba(var(--mint-rgb), 0.7); animation: floatUp 1.8s var(--ease) forwards; white-space: nowrap;
   transform: translateX(-50%);
 }
 .float-pts.ai { color: var(--lav2); text-shadow: 0 0 20px rgba(140, 200, 255, 0.7); }

@@ -134,12 +134,13 @@
         <div class="actions">${cur && cur.id === s.id ? '<button class="btn ghost" data-close>Close</button><button class="btn ghost" id="sdLet">Set it down</button>' : `<button class="btn ghost" data-close>Not today</button><button class="btn" id="sdHold">Hold this stone today</button>`}</div>
       </div>`);
     const h = box.querySelector('#sdHold'); if (h) h.addEventListener('click', () => hold(s, box.querySelector('.sd-pic .stone-pic')));
-    const l = box.querySelector('#sdLet'); if (l) l.addEventListener('click', () => { B.Store.set('stone', null); timeStop(); B.closeModal(); Sound.soft(); paintBadge(); refreshHome(); });
+    const l = box.querySelector('#sdLet'); if (l) l.addEventListener('click', () => { B.Store.set('stone', null); timeStop(); document.dispatchEvent(new Event('stone:change')); B.closeModal(); Sound.soft(); paintBadge(); refreshHome(); });
   }
 
   // Selecting a stone: it lifts out of the card and floats up to the top right, where it stays all day.
   function hold(s, fromEl) {
     B.Store.set('stone', { day: today(), id: s.id });
+    document.dispatchEvent(new Event('stone:change'));
     timeStart(s.id);
     // every stone she holds is kept for the day, in the order she picked them up
     { const log = B.Store.get('stoneLog', {}), t = today(); const day = [].concat(log[t] || []).filter((x) => x !== s.id); day.push(s.id); log[t] = day; B.Store.set('stoneLog', log); }
@@ -204,6 +205,14 @@
         pic.classList.remove('ring'); void pic.offsetWidth; pic.classList.add('ring');
       });
       // hovering only lifts it up (CSS); it sings only when she taps it
+      // as the card's lines fade in (see .sb-card in stones.css), each one rings like glass
+      let glassT = [], lastGlass = 0;
+      badge.addEventListener('mouseenter', () => {
+        if (badge.classList.contains('waiting') || Date.now() - lastGlass < 1500) return;
+        glassT.forEach(clearTimeout);
+        glassT = [300, 440, 580, 720, 860].map((ms, i) => setTimeout(() => { lastGlass = Date.now(); Sound.glassLine(i); }, ms));
+      });
+      badge.addEventListener('mouseleave', () => { glassT.forEach(clearTimeout); glassT = []; });
     }
     // already showing this stone: leave it be, so its glow keeps breathing without a restart
     if (!hidden && badge.dataset.id === s.id && badge.dataset.pic === String(!!HAS[s.id])) return;

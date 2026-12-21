@@ -1,5 +1,6 @@
 /* Focus sound for the writing page.
    MUSIC: songs in content/music.  FREQUENCIES: background frequencies in content/frequencies.
+   STONE_FREQS (below): a frequency for each stone.
    Each entry: { file: 'name.mp3', title: 'Shown name', note: 'optional short description' } */
 window.MUSIC = [
   { file: 'moonlit-thoughts.mp3', title: 'Moonlit Thoughts', note: 'Felt piano and soft chimes, for reflective, late-night writing' },
@@ -16,4 +17,33 @@ window.FREQUENCIES = [
   { file: 'clarity-741hz.mp3', title: 'Clarity · 741 Hz', note: 'Creative expression and insight' },
   { file: 'higher-self-852hz.mp3', title: 'Higher Self · 852 Hz', note: 'Intuition and awareness' },
   { file: 'cosmic-connection-963hz.mp3', title: 'Cosmic Connection · 963 Hz', note: 'Unity and contemplation' },
+];
+// One frequency per stone. Whichever stone she's holding today shows at the top of Frequencies, in its colours.
+// Made with tools/gen-freq.py. Solfeggio tones follow each stone's chakra; a few use Hans Cousto's
+// "cosmic octave" tones for the planet or moon the stone is tied to.
+window.STONE_FREQS = {
+  'clear-quartz': { file: 'stone-clear-quartz.mp3', hz: 963, note: 'Crown, the master healer' },
+  'rose-quartz': { file: 'heartspace-639hz.mp3', hz: 639, note: 'Heart, love and compassion' },
+  'amethyst': { file: 'stone-amethyst.mp3', hz: 852, note: 'Third eye, a quiet mind' },
+  'citrine': { file: 'stone-citrine.mp3', hz: 528, note: 'Solar plexus, sunshine and plenty' },
+  'black-tourmaline': { file: 'stone-black-tourmaline.mp3', hz: 174, note: 'The deepest solfeggio tone, safety and foundation' },
+  'green-aventurine': { file: 'stone-green-aventurine.mp3', hz: 183.58, note: 'Jupiter, the planet of luck' },
+  'tigers-eye': { file: 'stone-tigers-eye.mp3', hz: 144.72, note: 'Mars, the planet of courage' },
+  'carnelian': { file: 'stone-carnelian.mp3', hz: 417, note: 'Sacral, creativity and change' },
+  'lapis-lazuli': { file: 'clarity-741hz.mp3', hz: 741, note: 'Throat, speaking your truth' },
+  'moonstone': { file: 'stone-moonstone.mp3', hz: 210.42, note: 'The new moon, fresh starts' },
+  'smoky-quartz': { file: 'stone-smoky-quartz.mp3', hz: 396, note: 'Root, releasing fear and letting go' },
+  'hematite': { file: 'stone-hematite.mp3', hz: 136.1, note: 'The Earth tone (Om), grounding' },
+  'selenite': { file: 'stone-selenite.mp3', hz: 285, note: 'Renewal, cleansing and reset' },
+};
+// Effects: soft sounds that play over the music (content/effects, made with tools/gen-effects.py).
+// She can stack any of them; one Amount slider sets how loud they all are.
+window.EFFECTS = [
+  { id: 'vinyl', file: 'vinyl.mp3', title: 'Record', note: 'The warm crackle and hiss of a record' },
+  { id: 'rain', file: 'rain.mp3', title: 'Rain', note: 'Soft, steady rain' },
+  { id: 'fireplace', file: 'fireplace.mp3', title: 'Fireplace', note: 'A crackling wood fire' },
+  { id: 'ocean', file: 'ocean.mp3', title: 'Ocean', note: 'Slow waves rolling in' },
+  { id: 'night', file: 'night.mp3', title: 'Night', note: 'Warm night air and distant crickets' },
+  { id: 'chimes', file: 'chimes.mp3', title: 'Wind chimes', note: 'Chimes far off in a light breeze' },
+  { id: 'wind', file: 'wind.mp3', title: 'Breeze', note: 'A soft breeze through the trees' },
 ];
