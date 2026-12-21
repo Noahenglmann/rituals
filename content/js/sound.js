@@ -34,7 +34,7 @@
   }
   // Recorded sounds: content/sounds/<name>.mp3. Each one that exists replaces the built-in synth version.
   const BUF = {};
-  const FILES = ['ui-tap', 'nav-wordle', 'nav-blackjack', 'nav-cribbage', 'nav-music', 'nav-settings', 'ui-soft', 'chime', 'sparkle', 'win', 'singing-bowl', 'key-1', 'key-2', 'key-3', 'key-4', 'key-5', 'pen-stroke', 'card-deal', 'card-flip', 'chip', 'peg',
+  const FILES = ['ui-tap', 'nav-wordle', 'nav-blackjack', 'nav-cribbage', 'nav-music', 'nav-settings', 'stone-text-1', 'stone-text-2', 'stone-text-3', 'stone-text-4', 'stone-text-5', 'ui-soft', 'chime', 'sparkle', 'win', 'singing-bowl', 'key-1', 'key-2', 'key-3', 'key-4', 'key-5', 'pen-stroke', 'card-deal', 'card-flip', 'chip', 'peg',
     'burn', 'stone-hold', 'lighter-open', 'lighter-light', 'lighter-close', 'lighter-flick2', 'lighter-flick4', 'lighter-flick5', 'paper-magic', 'paper-rustle', 'moon-open',
     'stone-clear-quartz', 'stone-rose-quartz', 'stone-amethyst', 'stone-citrine', 'stone-black-tourmaline', 'stone-green-aventurine',
     'stone-tigers-eye', 'stone-carnelian', 'stone-lapis-lazuli', 'stone-moonstone', 'stone-smoky-quartz', 'stone-hematite', 'stone-selenite',
@@ -80,6 +80,8 @@
       kLast = kNote;
       if (sample('key-' + kNote, { vol: 0.42 })) return; tone(PENT[kNote + 1], { dur: 0.5, vol: 0.04, type: 'triangle' });
     },
+    // the stone's card fading in, line by line: soft rising glass tinks (Kenney Interface Sounds, CC0)
+    glassLine(i) { sample('stone-text-' + (1 + (i % 5)), { vol: 0.55 }); },
     // opening Daily Writing: a pen moving across paper
     pen() { sample('pen-stroke', { vol: 0.8 }); },
     card() { if (sample('card-deal')) return; noise({ dur: 0.07, vol: 0.16, freq: 1800, q: 0.6 }); tone(180, { dur: 0.08, vol: 0.05 }); },
