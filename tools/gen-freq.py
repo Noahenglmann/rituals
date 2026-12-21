@@ -1,44 +1,56 @@
 #!/usr/bin/env python3
 """Make a soft, relaxing frequency drone for content/frequencies.
 
-The named frequency (e.g. 639 Hz) stays in the sound, but quietly. Most of the body sits one and
-two octaves below it, where tones feel warm instead of piercing. On top: a gentle 6 Hz binaural
-shimmer (left and right ears a few Hz apart, best on headphones), a slow ~10 s breathing swell,
-and a quiet low "ocean" noise bed. No bright harmonics. Every part repeats a whole number of times
-in the track, so it loops without a seam.
+The named frequency (e.g. 639 Hz) stays in the sound, but quietly. Most of the body sits an octave or
+two below it (low frequencies stay where they are), where tones feel warm instead of piercing. Under
+it, a quiet low "ocean" noise bed. The tone is steady: no pitch drift, no binaural beat unless asked
+for, and only a barely-there 15 s swell (noah found the first version's wobble too much). No bright
+harmonics. Every part repeats a whole number of times in the track, so it loops without a seam.
 
+    python3 tools/gen-freq.py <hz> <out.mp3> [binaural beat Hz, default 0] [seconds per breath, default 15]
     python3 tools/gen-freq.py 639 content/frequencies/heartspace-639hz.mp3
 """
-import subprocess, sys
+import re, subprocess, sys
 import numpy as np
 
 SR, DUR = 44100, 180
-BEAT = 6.0          # Hz difference between ears (theta, calm)
-BREATH = 1 / 10     # one swell every 10 s
+LUFS = -27.0        # loudness of the other drones
 
 
-def drone(f):
+def q(x):
+    # round to a whole number of cycles in the track, so it loops without a seam (< 0.003 Hz off)
+    return round(x * DUR) / DUR
+
+
+def drone(f, beat=0.0, breath=15.0):
+    """beat: Hz difference between the ears. breath: seconds per swell (should divide 180)."""
     n = SR * DUR
     t = np.arange(n) / SR
     rng = np.random.default_rng(int(f))
     two = 2 * np.pi
+    BEAT, BREATH = q(beat), q(1 / breath)
+    # the body sits in the warm range (an octave or two below a high frequency; low ones stay put)
+    body = f
+    while body > 380: body /= 2
 
-    def tone(freq, amp, beat=0.0, drift=0.0):
-        # left at freq, right at freq + beat; a slow tremble keeps it alive, all loop-exact
+    def tone(freq, amp, beat=0.0):
+        # left at freq, right at freq + beat (0 = steady); loop-exact
         ph = rng.uniform(0, two)
-        wob = drift * np.sin(two * (1 / 30) * t + ph)
+        wob = 0.0   # no pitch drift: noah found any wobble too much
+        freq = q(freq)
         l = amp * np.sin(two * freq * t + ph + wob)
         r = amp * np.sin(two * (freq + beat) * t + ph + wob)
         return l, r
 
-    swell = 0.82 + 0.18 * np.sin(two * BREATH * t - np.pi / 2)     # 0.64..1.0, breath-slow
-    swell2 = 0.85 + 0.15 * np.sin(two * (1 / 45) * t)               # slower tide under it
+    swell = 0.94 + 0.06 * np.sin(two * BREATH * t - np.pi / 2)     # a barely-there slow breath
+    swell2 = 0.95 + 0.05 * np.sin(two * (1 / 45) * t)               # slower tide under it
     parts = [
-        tone(f / 4, 0.32, BEAT, 0.4),   # deep warm root
-        tone(f / 2, 0.42, BEAT, 0.3),   # main body
-        tone(f, 0.10, 0, 0.2),          # the named frequency, soft
-        tone(f * 3 / 4, 0.07, 0, 0.5),  # a quiet fifth below for colour
+        tone(body / 2, 0.32, BEAT),  # deep warm root
+        tone(body, 0.42, BEAT),      # main body
+        tone(body * 3 / 2, 0.07), # a quiet fifth above the body for colour
     ]
+    # the named frequency itself, soft (for low ones, a soft octave above so laptop speakers carry it)
+    parts.append(tone(f, 0.10) if f != body else tone(f * 2, 0.06))
     L = sum(p[0] for p in parts) * swell
     R = sum(p[1] for p in parts) * swell
 
@@ -54,13 +66,23 @@ def drone(f):
     R = R + 0.10 * bed() * swell2
 
     st = np.stack([L, R], 1)
-    st *= 10 ** (-29 / 20) / np.sqrt((st ** 2).mean())   # about -27 LUFS, like the other drones
-    return np.clip(st, -1, 1).astype(np.float32)
+    st *= 10 ** (-29 / 20) / np.sqrt((st ** 2).mean())
+    return st.astype(np.float32)
+
+
+def lufs(pcm):
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-',
+                        '-af', 'ebur128', '-f', 'null', '-'], input=pcm, capture_output=True, check=True)
+    return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', r.stderr.decode())[-1])
 
 
 def main():
     f, out = float(sys.argv[1]), sys.argv[2]
-    pcm = drone(f).tobytes()
+    beat = float(sys.argv[3]) if len(sys.argv) > 3 else 0.0
+    breath = float(sys.argv[4]) if len(sys.argv) > 4 else 15.0
+    st = drone(f, beat, breath)
+    st = np.clip(st * 10 ** ((LUFS - lufs(st.tobytes())) / 20), -1, 1).astype(np.float32)
+    pcm = st.tobytes()
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-',
                     '-c:a', 'libmp3lame', '-b:a', '96k', out], input=pcm, check=True)
 
