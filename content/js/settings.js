@@ -12,8 +12,8 @@
         <h1>Settings</h1>
         <div class="glass set-card">
           <h3>Games in the top bar</h3>
-          <p>Turn off anything you don’t play. It disappears from the top bar and from Today, and your progress is kept if you turn it back on.</p>
-          ${games.map((g) => `<div class="set-row"><div class="g"><span>${g.glyph}</span><span>${esc(g.title)}</span></div><button class="switch ${hidden.includes(g.id) ? '' : 'on'}" data-g="${g.id}" aria-label="Show ${esc(g.title)}"></button></div>`).join('')}
+          <p>Drag a game up or down to put it where you like. Turn off anything you don’t play: it disappears from the top bar and from Today, and your progress is kept if you turn it back on.</p>
+          <div class="dl-list" id="setGames">${B.ordered(games).map((g) => `<div class="set-row dl-row ${hidden.includes(g.id) ? 'off' : ''}" data-id="${g.id}"><div class="g"><span class="dl-grip" aria-hidden="true"><i></i><i></i><i></i></span><span>${g.glyph}</span><span>${esc(g.title)}</span></div><button class="switch ${hidden.includes(g.id) ? '' : 'on'}" data-g="${g.id}" aria-label="Show ${esc(g.title)}"></button></div>`).join('')}</div>
         </div>
         <div class="glass set-card">
           <h3>Sound</h3>
@@ -31,9 +31,14 @@
       const next = h.includes(id) ? h.filter((x) => x !== id) : h.concat(id);
       if (next.length >= games.length) { B.toast('Keep at least one game on ✦'); Sound.soft(); return; }
       Store.set('hiddenGames', next);
-      b.classList.toggle('on', !next.includes(id));
+      b.classList.toggle('on', !next.includes(id)); b.closest('.set-row').classList.toggle('off', next.includes(id));
       Sound.tap(); B.applyNav();
     }));
+    B.dragList(el.querySelector('#setGames'), { onDrop(ids) {
+      Store.set('gameOrder', ids); B.applyNav();
+      if (window.Sound) Sound.chime && Sound.chime(1);
+      B.toast('Saved. The top bar follows your order ✦', 1800);
+    } });
     el.querySelector('#setSound').addEventListener('click', (e) => {
       Sound.toggle(); e.currentTarget.classList.toggle('on', Sound.on);
       document.getElementById('soundToggle').classList.toggle('off', !Sound.on);

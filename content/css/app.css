@@ -483,3 +483,21 @@ body.app-still *, body.app-still *::before, body.app-still *::after { animation-
 .mini-mines i { width: 18px; height: 18px; border-radius: 4px; background: rgba(255, 255, 255, 0.06); color: #8fd0ff; font: 800 11px/18px var(--sans); text-align: center; font-style: normal; }
 .mini-mines i.q { background: linear-gradient(160deg, rgba(198, 228, 255, 0.36), rgba(111, 180, 255, 0.2)); }
 .mini-mines i.f::after { content: ''; display: block; width: 6px; height: 6px; margin: 6px auto; border-radius: 50%; background: #ffd27a; box-shadow: 0 0 8px #ffd27a; }
+/* Settings: the games list she sorts by dragging */
+.dl-list { position: relative; }
+.dl-row { position: relative; z-index: 1; background: transparent; border-radius: 14px; cursor: grab; user-select: none; touch-action: none;
+  transition: transform 0.32s var(--spring), background 0.25s, box-shadow 0.25s, opacity 0.25s; }
+.dl-row:hover { background: rgba(255, 255, 255, 0.035); }
+.dl-row.off .g { opacity: 0.5; }
+.dl-grip { display: inline-flex !important; flex-direction: column; gap: 3px; width: 14px !important; padding: 0 2px; opacity: 0.35; transition: opacity 0.2s; }
+.dl-grip i { display: block; height: 2px; border-radius: 2px; background: currentColor; }
+.dl-row:hover .dl-grip { opacity: 0.8; }
+.dl-active { cursor: grabbing; }
+.dl-active .dl-row { cursor: grabbing; }
+.dl-row.dl-lift { z-index: 5; transition: background 0.25s, box-shadow 0.25s; background: rgba(20, 58, 74, 0.96); border-top-color: transparent;
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(143, 240, 200, 0.4), 0 0 26px -6px rgba(143, 240, 200, 0.45); }
+.dl-row.dl-lift .dl-grip { opacity: 1; color: var(--mint2); }
+.dl-row.dl-settle { transition: transform 0.26s var(--ease), box-shadow 0.26s, background 0.26s; }
+.dl-row.dl-landed { animation: dlLand 0.6s var(--ease); }
+@keyframes dlLand { 0% { background: rgba(143, 240, 200, 0.16); } 100% { background: transparent; } }
+.dl-list .set-row.dl-row { padding-left: 10px; padding-right: 10px; }

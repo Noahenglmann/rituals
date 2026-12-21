@@ -35,6 +35,7 @@
   B.applyNav = () => {
     const hidden = B.Store.get('hiddenGames', []);
     nav.querySelectorAll('button[data-view]').forEach((b) => b.classList.toggle('hidden', hidden.includes(b.dataset.view)));
+    B.orderNav();
     placeGlow();
   };
   // a tab fills in once she's done (or played) that one today

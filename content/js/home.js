@@ -111,7 +111,7 @@
         ${window.Stones ? Stones.section() : ''}
         <div class="section-title"><h2>Today’s little rituals</h2></div>
         <div class="cards">
-          ${GAMES.filter((g) => !B.Store.get('hiddenGames', []).includes(g.id)).map((g) => {
+          ${B.ordered(GAMES, undefined, true).filter((g) => !B.Store.get('hiddenGames', []).includes(g.id)).map((g) => {
             const st = (B.views[g.id] && B.views[g.id].status) ? B.views[g.id].status() : { text: '', done: false };
             return `<button class="glass game-card" data-go="${g.id}">
               <div class="mini mini-${g.id}" aria-hidden="true">${preview(g.id)}</div>
