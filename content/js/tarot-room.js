@@ -224,7 +224,7 @@
     if (more && !spread.open) c.x = 1;
     r.cards.push(c); order.splice(order.indexOf(x), 1);
     const im = new Image(); if (Tarot.has(d, c.c)) im.src = Tarot.src(d, c.c);
-    add(c, from); need--; Sound.tarot('slide');
+    add(c, from); need--; Sound.tarot('deal');
   }
   function take(b, auto) {
     if (!need || (busy && !auto) || !fan.includes(b)) return;
@@ -263,10 +263,12 @@
   function flip(i, last) {
     const it = items[i]; if (!it || it.x.up) return;
     it.x.up = 1; it.el.classList.add('up'); it.el.setAttribute('aria-label', `${it.x.p}, ${CARDS[it.x.c].name}${it.x.r ? ' reversed' : ''}`);
-    Sound.flip(i); Tarot.save(r); if (r.cards.filter((c) => c.up).length === 1) B.played('tarot');
+    Sound.tarot('turn'); Tarot.save(r); if (r.cards.filter((c) => c.up).length === 1) B.played('tarot');
     if (last !== false) { foot(); }
     if (last === true) choose(sel < 0 ? 0 : sel);
-    if (CARDS[it.x.c].major) later(() => { if (it.el.isConnected) { it.el.classList.add('glint'); setTimeout(() => it.el.classList.remove('glint'), 1400); } }, 380);
+    const all = items.length > 1 && items.every((x) => x.x.up);
+    if (all) later(() => Sound.tarot('complete'), 520);
+    if (CARDS[it.x.c].major) later(() => { if (it.el.isConnected) { if (!all && last === undefined) Sound.tarot('reveal'); it.el.classList.add('glint'); setTimeout(() => it.el.classList.remove('glint'), 1400); } }, 380);
   }
   function turn(i) { flip(i); later(() => choose(i), 420); }
   function choose(i, quiet) {
@@ -285,8 +287,8 @@
     if (!T.some((t) => t[0] === tab)) tab = 'card';
     P.innerHTML = `<div class="rm-tabs">${T.map(([k, n]) => `<button data-p="${k}" class="${k === tab ? 'on' : ''}">${n}${k === 'notes' && r.note ? '<i></i>' : ''}</button>`).join('')}</div><div class="rm-body">${({ card: cardText, all: allText, notes: noteText })[tab]()}</div>`;
     P.querySelectorAll('[data-p]').forEach((b) => b.addEventListener('click', () => { Sound.tap(); tabTo(b.dataset.p); }));
-    P.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => { Sound.tap(); choose(+b.dataset.go); }));
-    const z = P.querySelector('#rmZoom'); if (z) z.addEventListener('click', () => { Sound.card(); const x = items[sel].x; Tarot.showCard(x.c, { r: x.r, deck: d.id }); });
+    P.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => { Sound.tarot('swap'); choose(+b.dataset.go); }));
+    const z = P.querySelector('#rmZoom'); if (z) z.addEventListener('click', () => { Sound.tarot('swap'); const x = items[sel].x; Tarot.showCard(x.c, { r: x.r, deck: d.id }); });
     const n = P.querySelector('#rmNote'); if (n) { n.addEventListener('input', () => { r.note = n.value; keepNote(); }); }
     const qi = P.querySelector('#rmQ'); if (qi) qi.addEventListener('input', () => { r.q = qi.value; $('.rm-q').textContent = r.q; keepNote(); });
     const s = P.querySelector('#rmStar'); if (s) s.addEventListener('click', () => { r.star = !r.star; Tarot.save(r); Sound.tap(); panel(true); });
@@ -345,7 +347,7 @@
   function reskin(id) {
     if (id === d.id) return;
     const before = new Set(Tarot.pool(d).map((x) => x.c));
-    d = Tarot.deckOf(id); r.deck = d.id; Tarot.put('deck', d.id); deckName(); Sound.flip();
+    d = Tarot.deckOf(id); r.deck = d.id; Tarot.put('deck', d.id); deckName(); Sound.tarot('swap');
     pile.forEach((c) => { c.innerHTML = `<img src="${Tarot.back(d)}" alt="" draggable="false">`; });
     fan.forEach((c) => { c.innerHTML = `<i><img src="${Tarot.back(d, true)}" alt="" draggable="false"></i>`; });
     items.forEach((x) => { x.el.querySelector('.tc-back').innerHTML = `<img src="${Tarot.back(d)}" alt="" draggable="false">`; x.el.querySelector('.tc-face').innerHTML = Tarot.face(d, x.x.c); });

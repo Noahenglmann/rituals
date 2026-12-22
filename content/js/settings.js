@@ -102,7 +102,7 @@
         </div>
         ${info ? `<div class="glass set-card">
           <h3>About</h3>
-          <p>Rituals ${esc(info.contentVersion || '')} · made with love.<br>Your writing is saved in Documents › Daily Writing.<br>Real sky: Yale Bright Star Catalogue, NASA Deep Star Maps, cities from GeoNames. Card sounds: Kenney.</p>
+          <p>Rituals ${esc(info.contentVersion || '')} · made with love.<br>Your writing is saved in Documents › Daily Writing.<br>Real sky: Yale Bright Star Catalogue, NASA Deep Star Maps, cities from GeoNames. Card sounds: Epidemic Sound, Kenney.</p>
           <button class="btn ghost small" id="setFolder">Show my writing folder</button>
         </div>` : ''}
       </div>`;
