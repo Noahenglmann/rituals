@@ -43,7 +43,11 @@
   const deck = () => deckOf(set().deck);
   const has = (d, c) => (d.missing === 'minors' ? c.startsWith('major') : !d.missing.includes(c));
   const src = (d, c, small) => `${base}${d.id}/${small ? 't/' : ''}${c}.webp`;
-  const back = (d, small) => (d.back ? src(d, 'back', small) : 'img/tarot-back.svg');
+  const info = (d) => (window.TarotDecks || {})[d.id] || d.info || null;
+  const back = (d, small) => (d.back && !(info(d) || {}).noBack ? src(d, 'back', small) : 'img/tarot-back.svg');
+  // the round "i" that opens the story of a deck
+  const infoBtn = (d) => (info(d) ? `<button class="tr-i" data-about="${d.id}" title="About this deck" aria-label="About ${esc(d.name)}">${I('info')}</button>` : '');
+  const wireInfo = (box) => box.querySelectorAll('[data-about]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); aboutDeck(b.dataset.about); }));
   // a card face. A deck that has lost this card shows a plain one with its name instead
   function face(d, id, small) {
     const c = CARDS[id];
@@ -138,8 +142,8 @@
         <div class="glass tr-ask">
           <div class="eyebrow">Ask the cards</div>
           <textarea id="trQ" rows="2" maxlength="300" placeholder="What’s on your mind? You can leave this empty too." spellcheck="true">${esc(q)}</textarea>
-          <button class="tr-deckrow" id="trDeck" title="Change deck"><span class="tr-fan">${['major-17', 'major-18', 'major-19'].filter((c) => has(d, c)).map((c) => mini(d, c)).join('')}</span>
-            <span class="tr-deckt"><b>${esc(d.name)}</b><span>${esc([d.by, d.year].filter(Boolean).join(', '))}</span></span><span class="tr-chg">Change deck</span></button>
+          <div class="tr-deckline"><button class="tr-deckrow" id="trDeck" title="Change deck"><span class="tr-fan">${['major-17', 'major-18', 'major-19'].filter((c) => has(d, c)).map((c) => mini(d, c)).join('')}</span>
+            <span class="tr-deckt"><b>${esc(d.name)}</b><span>${esc([d.by, d.year].filter(Boolean).join(', '))}</span></span><span class="tr-chg">Change deck</span></button>${infoBtn(d)}</div>
           <div class="tr-opts">
             ${opt('rev', 'Reversed cards', 'Cards can land upside down', s.rev)}
             ${opt('majors', 'Major cards only', 'Just the 22 big ones', s.majors)}
@@ -150,9 +154,10 @@
       ${open ? `<button class="glass tr-resume" id="trResume">${I('history')}<span><b>You have cards still face down</b><span>${esc(open.name)}, ${esc(when(open))}</span></span><span class="tr-chg">Turn them over</span></button>` : ''}
       ${groups.map(([g, name]) => `<div class="tr-g"><h2>${name}</h2><div class="tr-spreads">${all.filter((x) => x.group === g).map((x) => `
         <button class="glass tr-sp ${x.moon === m.name ? 'tonight' : ''}" data-s="${esc(x.id)}">${plan(x)}<span class="tr-spt"><b>${esc(x.name)}</b><span>${esc(x.sub)}</span></span>${x.moon === m.name ? '<em>Tonight</em>' : ''}${x.mine ? `<i class="tr-edit" data-edit="${esc(x.id)}" title="Edit">${I('pencil')}</i>` : ''}</button>`).join('')}
-        ${g === 'own' ? `<button class="glass tr-sp tr-new" id="trNew"><span class="tr-plus">${I('plus')}</span><span class="tr-spt"><b>Make a spread</b><span>Name the cards yourself.</span></span></button>` : ''}</div></div>`).join('')}`;
+        ${g === 'own' ? `<button class="glass tr-sp tr-new" id="trNew"><span class="tr-plus">${I('plus')}</span><span class="tr-spt"><b>Make a spread</b><span>Name the cards and put them where you like.</span></span></button>` : ''}</div></div>`).join('')}`;
     paintDay();
     const ta = box.querySelector('#trQ'); ta.addEventListener('input', () => { q = ta.value; });
+    wireInfo(box);
     box.querySelector('#trDeck').addEventListener('click', () => { Sound.tap(); go('decks'); });
     box.querySelectorAll('[data-opt]').forEach((b) => b.addEventListener('click', () => { const k = b.dataset.opt, v = !set()[k]; put(k, v); b.querySelector('.switch').classList.toggle('on', v); b.setAttribute('aria-pressed', v); Sound.tap(); }));
     box.querySelectorAll('[data-edit]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); Sound.tap(); editSpread(b.dataset.edit); }));
@@ -194,23 +199,73 @@
   // ---- making a spread ----
   function editSpread(id) {
     const list = Store.get('tarotSpreads', []), s = list.find((x) => x.id === id) || { id: 'my-' + Date.now(), name: '', pos: ['', '', ''] };
-    let pos = s.pos.slice();
+    let pos = s.pos.slice(), xy = s.xy && s.xy.length === pos.length ? s.xy.map((p) => p.slice()) : null, moving = false;
     B.modal(`<h2>${id ? 'Edit your spread' : 'Make a spread'}</h2><input class="tr-in" id="spName" maxlength="40" placeholder="Name, like Sunday check-in" value="${esc(s.name)}">
-      <div class="tr-poslist" id="spPos"></div><button class="btn ghost small" id="spAdd">${I('plus')}Add a card</button>
+      <div class="tr-poslist" id="spPos"></div><div id="spBoard" hidden></div>
+      <div class="sp-row"><button class="btn ghost small" id="spAdd">${I('plus')}Add a card</button><button class="btn ghost small" id="spMove"></button></div>
       <div class="actions"><button class="btn" id="spSave">Save</button>${id ? '<button class="btn ghost" id="spDel">Delete</button>' : ''}<button class="btn ghost" data-close>Cancel</button></div>`, { dismiss: false });
     const M = document.getElementById('modal'), P = M.querySelector('#spPos');
     const paint = (focus) => {
       P.innerHTML = pos.map((p, i) => `<div class="tr-posrow"><span>${i + 1}</span><input class="tr-in" data-i="${i}" maxlength="40" placeholder="${['What I feel', 'What I need', 'What comes next'][i] || 'What this card is for'}" value="${esc(p)}">${pos.length > 1 ? `<button data-x="${i}" aria-label="Remove">${I('x')}</button>` : ''}</div>`).join('');
       P.querySelectorAll('input').forEach((n) => { n.addEventListener('input', () => { pos[+n.dataset.i] = n.value; }); n.addEventListener('keydown', (e) => { if (e.key === 'Enter') add(); }); });
-      P.querySelectorAll('[data-x]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); pos.splice(+b.dataset.x, 1); paint(); }));
+      P.querySelectorAll('[data-x]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); pos.splice(+b.dataset.x, 1); if (xy) xy.splice(+b.dataset.x, 1); paint(); }));
       M.querySelector('#spAdd').disabled = pos.length >= 12;
       if (focus) P.querySelector('input[data-i="' + (pos.length - 1) + '"]').focus();
     };
-    const add = () => { if (pos.length < 12) { pos.push(''); paint(true); } };
-    paint();
+    const add = () => { if (pos.length < 12) { if (xy) xy.push(free()); pos.push(''); if (moving) board(); else paint(true); M.querySelector('#spAdd').disabled = pos.length >= 12; } };
+    // Moving the cards: a small table where she drags each one where she'd like it. It snaps to quarters of a card.
+    // A tap turns a card sideways
+    const COLS = 7, ROWS = 4, E = M.querySelector('#spBoard'), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), snap = (v) => Math.round(v * 4) / 4;
+    const taken = (x, y, but) => xy.some((p, k) => k !== but && Math.abs(p[0] - x) < 0.9 && Math.abs(p[1] - y) < 0.9);
+    const free = () => { for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) if (!taken(x, y)) return [x, y, 0]; return [0, 0, 0]; };
+    const inRows = () => {
+      const L = TarotSpreads.lay(pos.length), w = Math.max(...L.map((p) => p[0])), h = Math.max(...L.map((p) => p[1]));
+      return L.map((p) => [snap(p[0] + (COLS - 1 - w) / 2), snap(p[1] + (ROWS - 1 - h) / 2), 0]);
+    };
+    function board() {
+      E.innerHTML = `<p class="sp-tip">Drag each card where you’d like it. Tap to turn one sideways.</p><div class="sp-table">${pos.map((p, i) => `<button class="sp-c" data-i="${i}" aria-label="${esc(p.trim() || `Card ${i + 1}`)}"><i>${i + 1}</i><span>${esc(p.trim() || `Card ${i + 1}`)}</span></button>`).join('')}</div><button class="tr-link" id="spRows">Put them back in rows</button>`;
+      const T = E.querySelector('.sp-table'), els = [...T.children];
+      const put1 = (i, x = xy[i][0], y = xy[i][1]) => { const n = els[i]; n.style.left = x / COLS * 100 + '%'; n.style.top = y / ROWS * 100 + '%'; n.classList.toggle('lies', !!xy[i][2]); };
+      els.forEach((n, i) => {
+        put1(i);
+        let g = null;
+        const turnIt = () => { xy[i][2] = xy[i][2] ? 0 : 1; put1(i); Sound.tarot('turn'); };
+        n.addEventListener('pointerdown', (e) => { if (e.button) return; n.setPointerCapture(e.pointerId); els.forEach((o) => { o.style.zIndex = o === n ? 9 : ''; }); g = { x: e.clientX, y: e.clientY, at: xy[i].slice(), far: false }; });
+        n.addEventListener('pointermove', (e) => {
+          if (!g) return; const dx = e.clientX - g.x, dy = e.clientY - g.y;
+          if (!g.far && Math.hypot(dx, dy) < 5) return;
+          g.far = true; n.classList.add('held');
+          g.now = [clamp(g.at[0] + dx / T.clientWidth * COLS, 0, COLS - 1), clamp(g.at[1] + dy / T.clientHeight * ROWS, 0, ROWS - 1)]; put1(i, ...g.now);
+        });
+        const end = (e) => {
+          if (!g) return; const was = g; g = null; n.classList.remove('held');
+          if (!was.far) { if (e.type === 'pointerup') turnIt(); return; }
+          let [x, y] = was.now.map(snap);
+          // never exactly on top of another card, or one of them would vanish
+          if (xy.some((p, k) => k !== i && p[0] === x && p[1] === y && !p[2] === !xy[i][2])) x += x < COLS - 1 ? 0.25 : -0.25;
+          xy[i][0] = x; xy[i][1] = y; put1(i); Sound.tarot('place');
+        };
+        n.addEventListener('pointerup', end); n.addEventListener('pointercancel', end);
+        n.addEventListener('keydown', (e) => {
+          const k = { ArrowLeft: [-0.25, 0], ArrowRight: [0.25, 0], ArrowUp: [0, -0.25], ArrowDown: [0, 0.25] }[e.key];
+          if (k) { xy[i][0] = clamp(xy[i][0] + k[0], 0, COLS - 1); xy[i][1] = clamp(xy[i][1] + k[1], 0, ROWS - 1); put1(i); } else if (e.key === 'Enter' || e.key === ' ') turnIt(); else return;
+          e.preventDefault(); e.stopPropagation();
+        });
+      });
+      E.querySelector('#spRows').addEventListener('click', () => { xy = inRows(); xy.forEach((p, i) => put1(i)); Sound.tarot('swap'); });
+    }
+    const swap = (on) => {
+      moving = on; if (on && !xy) xy = inRows();
+      P.hidden = on; E.hidden = !on; M.querySelector('#spMove').innerHTML = on ? `${I('pencil')}Name the cards` : `${I('hand')}Move the cards`;
+      if (on) board(); else paint();
+    };
+    swap(false);
+    M.querySelector('#spMove').addEventListener('click', () => { Sound.tap(); swap(!moving); });
     M.querySelector('#spAdd').addEventListener('click', add);
     M.querySelector('#spSave').addEventListener('click', () => {
       const n = { id: s.id, name: M.querySelector('#spName').value.trim() || 'My spread', pos: pos.map((p, i) => p.trim() || `Card ${i + 1}`) };
+      // the same as plain rows? Then leave it to follow the rows if she adds cards later
+      if (xy && JSON.stringify(xy) !== JSON.stringify(inRows())) n.xy = xy;
       const l = Store.get('tarotSpreads', []), i = l.findIndex((x) => x.id === n.id); if (i < 0) l.push(n); else l[i] = n;
       Store.set('tarotSpreads', l); B.closeModal(); Sound.chime(1); body();
     });
@@ -224,11 +279,12 @@
     box.innerHTML = `${PACK.v < PACK_V && api && api.packs ? '<button class="glass tr-resume" id="trNewer"><span><b>There are new decks</b><span>Bring them in whenever you like.</span></span><span class="tr-chg">Get them</span></button>' : ''}<div class="tr-decks">${decks().map((d) => {
       const show = ['major-19', 'major-17', 'cups-02', 'major-18', 'major-03'].filter((c) => has(d, c)).slice(0, 3), n = d.missing === 'minors' ? 22 : 78 - d.missing.length;
       return `<div class="glass tr-dk ${d.id === cur ? 'on' : ''}"><button class="tr-dkpics" data-see="${d.id}" title="See every card" style="--ar:${d.ar}">${show.map((c) => mini(d, c)).join('')}</button>
-        <h3>${esc(d.name)}</h3><div class="tr-dkby">${esc([d.by, d.year].filter(Boolean).join(', '))}</div><p>${esc(d.about)}</p>
+        <div class="tr-dkh"><h3>${esc(d.name)}</h3>${infoBtn(d)}</div><div class="tr-dkby">${esc([d.by, d.year].filter(Boolean).join(', '))}</div><p>${esc((info(d) || {}).short || d.about)}</p>
         <div class="tr-dkb"><button class="btn small ${d.id === cur ? '' : 'ghost'}" data-use="${d.id}">${d.id === cur ? I('check') + 'Your deck' : 'Use this deck'}</button><button class="tr-link" data-see="${d.id}">See all ${n}</button></div>
         <div class="tr-credit">${esc(d.credit)}</div></div>`; }).join('')}</div>`;
     box.querySelectorAll('[data-use]').forEach((b) => b.addEventListener('click', () => { put('deck', b.dataset.use); Sound.tarot('swap'); pageDecks(box); }));
     box.querySelectorAll('[data-see]').forEach((b) => b.addEventListener('click', () => { Sound.tap(); lib = b.dataset.see; go('cards'); }));
+    wireInfo(box);
     const nw = box.querySelector('#trNewer'); if (nw) nw.addEventListener('click', () => { Sound.tap(); download(); });
   }
   function go(t) { tab = t; render(); el.scrollTop = 0; }
@@ -269,7 +325,8 @@
           <div class="tz-way"><button data-w="0" class="${rev ? '' : 'on'}">Upright</button><button data-w="1" class="${rev ? 'on' : ''}">Reversed</button></div>
           ${meaning(c, rev)}
           <div class="tz-facts">${facts(c)}</div>${n ? `<p class="tz-n">You’ve drawn this card ${n === 1 ? 'once' : n === 2 ? 'twice' : n + ' times'}.</p>` : ''}</div></div>
-        <div class="tz-decks"><div class="eyebrow">In every deck</div><div class="tz-row">${decks().filter((x) => has(x, id)).map((x) => `<button data-d="${x.id}" class="${x.id === d.id ? 'on' : ''}" title="${esc(x.name)}">${mini(x, id)}</button>`).join('')}</div></div>`;
+        <div class="tz-decks"><div class="tz-dn"><span class="eyebrow">In every deck</span><b>${esc(d.name)}</b>${infoBtn(d)}</div><div class="tz-row">${decks().filter((x) => has(x, id)).map((x) => `<button data-d="${x.id}" class="${x.id === d.id ? 'on' : ''}" title="${esc(x.name)}">${mini(x, id)}</button>`).join('')}</div></div>`;
+      wireInfo(v);
       v.querySelectorAll('[data-z]').forEach((b) => b.addEventListener('click', () => { if (b.dataset.z === 'x') shut(); else step(+b.dataset.z); }));
       v.querySelectorAll('[data-w]').forEach((b) => b.addEventListener('click', () => { rev = b.dataset.w === '1'; Sound.tap(); const y = v.querySelector('.tz-t').scrollTop; paint(); v.querySelector('.tz-t').scrollTop = y; }));
       v.querySelectorAll('[data-d]').forEach((b) => b.addEventListener('click', () => { d = deckOf(b.dataset.d); Sound.tarot('swap'); const x = v.querySelector('.tz-row').scrollLeft; paint(); v.querySelector('.tz-row').scrollLeft = x; }));
@@ -281,6 +338,27 @@
     v.addEventListener('click', (e) => { if (e.target === v) shut(); });
     paint();
     const on = v.querySelector('.tz-row .on'); if (on) v.querySelector('.tz-row').scrollLeft = on.offsetLeft - 200;
+    requestAnimationFrame(() => requestAnimationFrame(() => v.classList.add('show')));
+  }
+  // about a deck: its story, a few facts, and some cards worth finding
+  let shutAbout = null;
+  function aboutDeck(id) {
+    const d = deckOf(id), x = info(d); if (!x || shutAbout) return;
+    Sound.tarot('swap');
+    const v = document.createElement('div'); v.className = 'da'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-label', `About ${d.name}`);
+    const look = (x.look || []).filter(([c]) => has(d, c)), fan = look.slice(0, 2).map(([c]) => c);
+    v.innerHTML = `<div class="da-box"><button class="da-x" aria-label="Close">${I('x')}</button>
+      <div class="da-top"><div class="da-fan">${fan[0] ? mini(d, fan[0]) : ''}<span class="tm" style="--ar:${d.ar}"><img src="${back(d)}" alt="" draggable="false"></span>${fan[1] ? mini(d, fan[1]) : ''}</div>
+        <div class="da-h"><div class="eyebrow">About this deck</div><h2>${esc(d.name)}</h2><dl>${x.facts.map(([k, t]) => `<div><dt>${esc(k)}</dt><dd>${esc(t)}</dd></div>`).join('')}</dl></div></div>
+      ${x.story.map((p) => `<p>${esc(p)}</p>`).join('')}
+      ${look.length ? `<h3>Look out for</h3><div class="da-look">${look.map(([c, t]) => `<div>${mini(d, c)}<b>${esc(CARDS[c].name)}</b><span>${esc(t)}</span></div>`).join('')}</div>` : ''}
+      <div class="tr-credit">${esc(d.credit)}</div></div>`;
+    document.body.appendChild(v);
+    const key = (e) => { e.stopImmediatePropagation(); if (e.key === 'Escape') { e.preventDefault(); shut(); } };
+    const shut = () => { window.removeEventListener('keydown', key, true); shutAbout = null; v.classList.remove('show'); setTimeout(() => v.remove(), 300); };
+    shutAbout = shut;
+    window.addEventListener('keydown', key, true);   // on window, so Escape closes this and not the room behind it
+    v.addEventListener('click', (e) => { if (e.target === v || e.target.closest('.da-x')) shut(); });
     requestAnimationFrame(() => requestAnimationFrame(() => v.classList.add('show')));
   }
   const meaning = (c, rev) => `<div class="tr-ks">${chips(rev ? c.kRev : c.kUp)}</div><p class="tr-say">${esc(rev ? c.rev : c.up)}</p>
@@ -348,7 +426,7 @@
     },
     onKey(e) { if (tab === 'read' && e.key === ' ' && !daily()) { const c = document.getElementById('trDayCard'); if (c) { e.preventDefault(); c.click(); } } },
   };
-  window.Tarot = { set, put, decks, deckOf, deck, has, src, back, face, mini, rnd, shuffled, pool, daily, log, save, drop, meaning, facts, chips, showCard, toPage, when, plan, add, hide, isOn, download,
+  window.Tarot = { set, put, decks, deckOf, deck, has, src, back, face, mini, rnd, shuffled, pool, daily, log, save, drop, meaning, facts, chips, showCard, aboutDeck, infoBtn, wireInfo, toPage, when, plan, add, hide, isOn, download,
     get state() { return state; }, get closeCard() { return close; } };
   find().then(() => setTimeout(ask, 900));
 })();

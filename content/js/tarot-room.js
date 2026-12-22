@@ -16,7 +16,7 @@
       <div class="rm-stage" id="rmStage"></div>
       <div class="rm-foot" id="rmFoot"></div>
       <aside class="rm-panel" id="rmPanel"></aside>
-      <button class="rm-deck" id="rmDeck"><i></i><span></span></button>
+      <div class="rm-deck"><button id="rmDeck"><i></i><span></span></button><div id="rmInfo"></div></div>
       <div class="rm-pop" id="rmPop"></div>
       <div class="br-music glass rm-music" id="rmMusic"></div>`;
     document.body.appendChild(room); document.body.classList.add('in-room');
@@ -338,8 +338,9 @@
   // ---- changing the deck, even in the middle of a reading: the same cards, painted differently ----
   // The deck she's reading with lies face down in the bottom right corner; tapping it opens all the others
   const deckName = () => {
-    const b = $('#rmDeck'); b.style.setProperty('--ar', d.ar); b.title = 'Change deck'; b.setAttribute('aria-label', `${d.name}. Change deck`);
+    const b = $('#rmDeck'); b.parentNode.style.setProperty('--ar', d.ar); b.title = 'Change deck'; b.setAttribute('aria-label', `${d.name}. Change deck`);
     b.querySelector('i').innerHTML = `<img src="${Tarot.back(d, true)}" alt="" draggable="false">`; b.querySelector('span').textContent = d.name;
+    $('#rmInfo').innerHTML = Tarot.infoBtn(d); Tarot.wireInfo($('#rmInfo'));
   };
   function pop() {
     const P = $('#rmPop'); if (P.classList.contains('show')) return P.classList.remove('show');
