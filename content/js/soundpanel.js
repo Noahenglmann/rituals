@@ -58,7 +58,7 @@
     }));
     const X = F.Fx;
     const fv = panel.querySelector('[data-fxvol]');
-    if (fv) fv.addEventListener('input', () => { fill(fv); X.setVol(+fv.value); });
+    if (fv) fv.addEventListener('input', () => { fill(fv); X.setVol(+fv.value); Sound.stepTone('fxAmount', +fv.value); });
     const fs = panel.querySelector('[data-fxsw]');
     if (fs) fs.addEventListener('click', () => { if (X.playing) X.stop(); else if (!X.start()) X.toggle(X.list[0].id); changed(); });
     const fxSec = panel.querySelector('.sp-fx');
