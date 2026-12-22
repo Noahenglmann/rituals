@@ -29,6 +29,9 @@
     { id: 'writing', title: 'Daily Page', glyph: '✎', sub: 'Write 300 words today. Good or bad, you wrote.', orb: 'radial-gradient(circle at 35% 35%, #d7fff6, #2bc4c9 45%, transparent 70%)' },
   ];
 
+  // not a game: shown on Today once she has added it
+  const TAROT = { id: 'tarot', title: 'Tarot', glyph: '❖', sub: 'A card for the day, and readings for any question.' };
+
   // a small, quiet preview of each game for the corner of its card
   function preview(id) {
     const V = B.views[id] || {};
@@ -49,6 +52,12 @@
     }
     if (id === 'blackjack') return `<div class="mc"><span class="c1">A<em>♠</em></span><span class="c2">K<em class="red">♥</em></span></div>`;
     if (id === 'sets') return `<svg class="ms" viewBox="0 0 120 90"><path d="M14 64 L40 40 L66 52 L94 18 L108 46" /><circle cx="14" cy="64" r="3"/><circle cx="40" cy="40" r="2.4"/><circle cx="66" cy="52" r="3.4"/><circle cx="94" cy="18" r="2.6"/><circle cx="108" cy="46" r="2"/></svg>`;
+    if (id === 'tarot') {
+      const x = Tarot.daily();
+      if (Tarot.state !== 'ready') return '';
+      if (x) return Tarot.mini(Tarot.deckOf(x.deck), x.c, x.r);
+      return `<span class="mt" style="--ar:${Tarot.deck().ar}"><img src="${Tarot.back(Tarot.deck(), true)}" alt=""></span>`.repeat(2);
+    }
     if (id === 'writing') {
       const n = V.todayWords ? V.todayWords() : 0, lines = 7, full = Math.min(lines, Math.ceil((n / 300) * lines));
       return `<div class="mp">${Array.from({ length: lines }, (_, i) => `<i class="${i < full ? 'on' : ''}" style="width:${[86, 92, 70, 88, 80, 90, 54][i]}%"></i>`).join('')}</div>`;
@@ -111,7 +120,7 @@
         ${window.Stones ? Stones.section() : ''}
         <div class="section-title"><h2>Today’s little rituals</h2></div>
         <div class="cards">
-          ${GAMES.filter((g) => !B.Store.get('hiddenGames', []).includes(g.id)).map((g) => {
+          ${B.ordered(GAMES, undefined, true).filter((g) => !B.Store.get('hiddenGames', []).includes(g.id)).concat(window.Tarot && Tarot.isOn() ? [TAROT] : []).map((g) => {
             const st = (B.views[g.id] && B.views[g.id].status) ? B.views[g.id].status() : { text: '', done: false };
             return `<button class="glass game-card" data-go="${g.id}">
               <div class="mini mini-${g.id}" aria-hidden="true">${preview(g.id)}</div>
@@ -137,6 +146,9 @@
 
   // the real moon arrives a moment after the app opens: swap it in
   document.addEventListener('moon:ready', () => { const c = document.getElementById('homeMoon'); if (c) Sky.drawMoon(c, Sky.moon(new Date()).phase, 150); });
+
+  // the little card on Today needs her decks
+  document.addEventListener('tarot:pack', () => { const c = document.querySelector('#view-home .mini-tarot'); if (c) c.innerHTML = preview('tarot'); });
 
   function breathe() { if (window.Breath) Breath.open(); }
 

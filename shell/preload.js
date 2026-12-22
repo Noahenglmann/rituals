@@ -20,6 +20,12 @@ contextBridge.exposeInMainWorld('bubsy', {
     install: (manifest) => ipcRenderer.invoke('update:install', manifest),
     onProgress: (cb) => ipcRenderer.on('update:progress', (e, p) => cb(p)),
   },
+  // big extras (the tarot decks) that live outside the app's own content, so updates never fetch them again
+  packs: {
+    status: (name) => ipcRenderer.invoke('packs:status', name),
+    get: (name) => ipcRenderer.invoke('packs:get', name),
+    onProgress: (cb) => ipcRenderer.on('packs:progress', (e, name, p) => cb(name, p)),
+  },
   info: () => ipcRenderer.invoke('app:info'),
   touchbar: {
     set: (p) => ipcRenderer.send('touchbar', p),

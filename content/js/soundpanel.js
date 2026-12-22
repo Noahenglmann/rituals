@@ -73,13 +73,18 @@
     }));
   }
   function paintBtn() { btn.classList.toggle('off', !Sound.on); btn.classList.toggle('on', open); }
-  function place() { const r = btn.getBoundingClientRect(); panel.style.top = Math.round(r.bottom + 10) + 'px'; panel.style.right = Math.max(14, Math.round(innerWidth - r.right - 120)) + 'px'; }
+  // above the music bar of a full-screen room, or under the button in the top bar
+  let above = null;
+  function place() {
+    panel.classList.toggle('in-room', !!above); panel.style.bottom = panel.style.left = '';
+    if (above) { const a = above.getBoundingClientRect(), w = panel.offsetWidth; panel.style.top = 'auto'; panel.style.right = 'auto'; panel.style.bottom = Math.round(innerHeight - a.top + 12) + 'px'; panel.style.left = Math.round(Math.max(14, Math.min(innerWidth - w - 14, a.left + a.width / 2 - w / 2))) + 'px'; return; }
+    const r = btn.getBoundingClientRect(); panel.style.top = Math.round(r.bottom + 10) + 'px'; panel.style.right = Math.max(14, Math.round(innerWidth - r.right - 120)) + 'px'; }
   function setOpen(b) { if (b !== open) Sound.panel(b); open = b; if (open) { paint(); place(); } panel.classList.toggle('show', open); paintBtn(); }
   btn.title = 'Sound';
-  btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!open); });
+  btn.addEventListener('click', (e) => { e.stopPropagation(); if (!open) above = null; setOpen(!open); });
   document.addEventListener('click', (e) => { if (open && e.target.isConnected && !e.target.closest('#soundPanel')) setOpen(false); });
   document.addEventListener('keydown', (e) => { if (open && e.key === 'Escape') setOpen(false); });
   document.addEventListener('sound:change', () => { if (open) paint(); });
   paintBtn();
-  window.SoundPanel = { paintBtn };
+  window.SoundPanel = { paintBtn, get open() { return open; }, close() { setOpen(false); }, toggleAbove(el) { if (!open) above = el; setOpen(!open); } };
 })();

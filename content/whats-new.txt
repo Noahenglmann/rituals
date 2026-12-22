@@ -1,6 +1,9 @@
 Here's what's new:
+• A tarot reader, if you'd like one: sixteen decks, a quiet full screen room with your music, and your past readings kept
 • Two new games: Sudoku and Minesweeper, each with a new puzzle every day
 • A thousand levels each for Word, Crossword, Honeycomb, Sudoku and Minesweeper. Tap Levels in any of them
 • Blackjack and Cribbage keep a calendar of your games, with your high score in gold
+• Your calendar shows when you stopped to breathe, for how long and which rhythm
+• Put your games in any order: drag them in Settings and the top bar, Today and the Touch Bar follow
 • Twelve handwriting fonts for your Daily Page
 • Softer scrollbars, and the games sit in the middle of the window

@@ -4,6 +4,7 @@ const { app, BrowserWindow, ipcMain, shell, Menu, nativeTheme, TouchBar, nativeI
 const path = require('path');
 const fs = require('fs');
 const os = require('os');
+const { pathToFileURL } = require('url');
 const updater = require('./updater');
 
 app.setName('Rituals');
@@ -198,6 +199,21 @@ ipcMain.handle('update:install', async (e, manifest) => {
   if (res.type === 'content') { setTimeout(() => loadContent(), 600); }
   if (res.type === 'app') { setTimeout(() => app.exit(0), 400); }
   return res;
+});
+// ---------- extras she can add (the tarot decks): <userData>/packs/<name> ----------
+const PACKS = ['tarot'];
+const packDir = (name) => path.join(USER(), 'packs', name);
+ipcMain.handle('packs:status', (e, name) => {
+  if (!PACKS.includes(name)) return { ready: false };
+  const dir = packDir(name);
+  return { ready: fs.existsSync(path.join(dir, 'pack.js')), url: pathToFileURL(dir).href + '/' };
+});
+const getting = {};
+ipcMain.handle('packs:get', (e, name) => {
+  if (!PACKS.includes(name)) throw new Error('Unknown pack');
+  const send = (p) => { if (win && !win.isDestroyed()) win.webContents.send('packs:progress', name, p); };
+  if (!getting[name]) getting[name] = updater.getPack(name, packDir(name), send).finally(() => { delete getting[name]; });
+  return getting[name];
 });
 ipcMain.handle('app:info', () => ({
   shellVersion: app.getVersion(),

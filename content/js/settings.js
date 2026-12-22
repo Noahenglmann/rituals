@@ -63,6 +63,9 @@
     const el = document.getElementById('view-settings');
     const hidden = Store.get('hiddenGames', []);
     const games = B.views.home.GAMES;
+    // Breathe can go in the top bar too: it opens the breathing room. It stays out until she switches it on.
+    const BR = { id: 'breathe', glyph: '≈', title: 'Breathe', note: 'Opens the breathing room' };
+    const isOff = (id) => (id === 'breathe' ? !Store.get('breatheTab', false) : hidden.includes(id));
     const info = api ? await api.info() : null;
     el.innerHTML = `
       <div class="set">
@@ -85,8 +88,13 @@
         </div>
         <div class="glass set-card">
           <h3>Games in the top bar</h3>
-          <p>Turn off anything you don’t play. It disappears from the top bar and from Today, and your progress is kept if you turn it back on.</p>
-          ${games.map((g) => `<div class="set-row"><div class="g"><span>${g.glyph}</span><span>${esc(g.title)}</span></div><button class="switch ${hidden.includes(g.id) ? '' : 'on'}" data-g="${g.id}" aria-label="Show ${esc(g.title)}"></button></div>`).join('')}
+          <p>Drag a game up or down to put it where you like. Turn off anything you don’t play: it disappears from the top bar and from Today, and your progress is kept if you turn it back on.</p>
+          <div class="dl-list" id="setGames">${B.ordered([BR].concat(games)).map((g) => `<div class="set-row dl-row ${isOff(g.id) ? 'off' : ''}" data-id="${g.id}"><div class="g"><span class="dl-grip" aria-hidden="true"><i></i><i></i><i></i></span><span>${g.glyph}</span><span>${esc(g.title)}${g.note ? `<em class="set-note">${esc(g.note)}</em>` : ''}</span></div><button class="switch ${isOff(g.id) ? '' : 'on'}" data-g="${g.id}" aria-label="Show ${esc(g.title)}"></button></div>`).join('')}</div>
+        </div>
+        <div class="glass set-card">
+          <h3>Tarot</h3>
+          <p>A card for every day and readings for any question. It sits beside Daily Page. Turning it off keeps your readings and notes.</p>
+          <div class="set-row"><div class="g"><span>❖</span><span>Tarot reader</span></div><button class="switch ${Tarot.isOn() ? 'on' : ''}" id="setTarot" aria-label="Tarot reader"></button></div>
         </div>
         <div class="glass set-card">
           <h3>Sound</h3>
@@ -94,20 +102,31 @@
         </div>
         ${info ? `<div class="glass set-card">
           <h3>About</h3>
-          <p>Rituals ${esc(info.contentVersion || '')} · made with love.<br>Your writing is saved in Documents › Daily Writing.<br>Real sky: Yale Bright Star Catalogue, NASA Deep Star Maps, cities from GeoNames.</p>
+          <p>Rituals ${esc(info.contentVersion || '')} · made with love.<br>Your writing is saved in Documents › Daily Writing.<br>Real sky: Yale Bright Star Catalogue, NASA Deep Star Maps, cities from GeoNames. Card sounds: Kenney.</p>
           <button class="btn ghost small" id="setFolder">Show my writing folder</button>
         </div>` : ''}
       </div>`;
     looks(el);
     el.querySelectorAll('[data-g]').forEach((b) => b.addEventListener('click', () => {
-      const h = Store.get('hiddenGames', []);
       const id = b.dataset.g;
+      if (id === 'breathe') {
+        const on = !Store.get('breatheTab', false); Store.set('breatheTab', on);
+        b.classList.toggle('on', on); b.closest('.set-row').classList.toggle('off', !on);
+        Sound.tap(); B.applyNav(); if (on) B.toast('Breathe is in the top bar ✦', 1800); return;
+      }
+      const h = Store.get('hiddenGames', []);
       const next = h.includes(id) ? h.filter((x) => x !== id) : h.concat(id);
       if (next.length >= games.length) { B.toast('Keep at least one game on ✦'); Sound.soft(); return; }
       Store.set('hiddenGames', next);
-      b.classList.toggle('on', !next.includes(id));
+      b.classList.toggle('on', !next.includes(id)); b.closest('.set-row').classList.toggle('off', next.includes(id));
       Sound.tap(); B.applyNav();
     }));
+    B.dragList(el.querySelector('#setGames'), { onDrop(ids) {
+      Store.set('gameOrder', ids); B.applyNav();
+      if (window.Sound) Sound.chime && Sound.chime(1);
+      B.toast('Saved. The top bar follows your order ✦', 1800);
+    } });
+    el.querySelector('#setTarot').addEventListener('click', (e) => { const on = !Tarot.isOn(); e.currentTarget.classList.toggle('on', on); Sound.tap(); if (on) Tarot.add(false); else Tarot.hide(); });
     el.querySelector('#setSound').addEventListener('click', (e) => {
       Sound.toggle(); e.currentTarget.classList.toggle('on', Sound.on);
       document.getElementById('soundToggle').classList.toggle('off', !Sound.on);
