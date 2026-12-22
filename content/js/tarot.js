@@ -173,11 +173,11 @@
       if (daily()) return showCard(daily().c, { r: daily().r, deck: daily().deck });
       const y = drawDaily(), im = new Image();
       b.querySelector('.tc-face').innerHTML = face(d, y.c); b.classList.toggle('rev', !!y.r);
-      Sound.flip();
+      Sound.tarot('turn');
       const turn = () => { requestAnimationFrame(() => requestAnimationFrame(() => b.classList.add('up'))); };
       im.onload = im.onerror = turn; im.src = has(d, y.c) ? src(d, y.c) : back(d);
       const t = box.querySelector('.tr-dayt'); t.classList.add('swap');
-      setTimeout(() => { t.innerHTML = dayText(y, CARDS[y.c]); t.classList.remove('swap'); wire(); Sound.chime(2); }, 520);
+      setTimeout(() => { t.innerHTML = dayText(y, CARDS[y.c]); t.classList.remove('swap'); wire(); Sound.tarot('reveal'); }, 520);
     });
     const wire = () => {
       const m = box.querySelector('#trDayMore'); if (m) m.addEventListener('click', () => { const y = daily(); Sound.tap(); showCard(y.c, { r: y.r, deck: y.deck }); });
@@ -227,7 +227,7 @@
         <h3>${esc(d.name)}</h3><div class="tr-dkby">${esc([d.by, d.year].filter(Boolean).join(', '))}</div><p>${esc(d.about)}</p>
         <div class="tr-dkb"><button class="btn small ${d.id === cur ? '' : 'ghost'}" data-use="${d.id}">${d.id === cur ? I('check') + 'Your deck' : 'Use this deck'}</button><button class="tr-link" data-see="${d.id}">See all ${n}</button></div>
         <div class="tr-credit">${esc(d.credit)}</div></div>`; }).join('')}</div>`;
-    box.querySelectorAll('[data-use]').forEach((b) => b.addEventListener('click', () => { put('deck', b.dataset.use); Sound.flip(); pageDecks(box); }));
+    box.querySelectorAll('[data-use]').forEach((b) => b.addEventListener('click', () => { put('deck', b.dataset.use); Sound.tarot('swap'); pageDecks(box); }));
     box.querySelectorAll('[data-see]').forEach((b) => b.addEventListener('click', () => { Sound.tap(); lib = b.dataset.see; go('cards'); }));
     const nw = box.querySelector('#trNewer'); if (nw) nw.addEventListener('click', () => { Sound.tap(); download(); });
   }
@@ -245,7 +245,7 @@
       const L = LIST.filter((c) => (suit === 'all' || c.suit === suit) && (!t || [c.name, c.rank, c.element, c.sky, ...c.kUp, ...c.kRev].join(' ').toLowerCase().includes(t)));
       box.querySelector('#trNote').textContent = suit === 'all' ? '' : `${SUITS[suit].name}: ${SUITS[suit].about}.`;
       box.querySelector('#trGrid').innerHTML = L.map((c) => { const n = seenOf(c.id); return `<button class="tr-cell" data-c="${c.id}">${mini(d, c.id)}<b>${esc(c.name)}</b>${n ? `<span>Drawn ${n === 1 ? 'once' : n === 2 ? 'twice' : n + ' times'}</span>` : ''}</button>`; }).join('') || '<p class="tr-none">No card by that name. Try a feeling, like hope or rest.</p>';
-      box.querySelectorAll('[data-c]').forEach((b) => b.addEventListener('click', () => { Sound.card(); showCard(b.dataset.c, { deck: d.id, list: L.map((c) => c.id) }); }));
+      box.querySelectorAll('[data-c]').forEach((b) => b.addEventListener('click', () => { Sound.tarot('swap'); showCard(b.dataset.c, { deck: d.id, list: L.map((c) => c.id) }); }));
     };
     grid();
     const f = box.querySelector('#trFind'); f.addEventListener('input', () => { find1 = f.value; grid(); });
@@ -259,7 +259,7 @@
     if (close) close(true);
     const v = document.createElement('div'); v.className = 'tz'; document.body.appendChild(v); document.body.classList.add('tz-on');
     let d = deckOf(dk || set().deck), rev = !!r;
-    const step = (n) => { if (!list || list.length < 2) return; id = list[(list.indexOf(id) + n + list.length) % list.length]; rev = false; Sound.card(); paint(); };
+    const step = (n) => { if (!list || list.length < 2) return; id = list[(list.indexOf(id) + n + list.length) % list.length]; rev = false; Sound.tarot('swap'); paint(); };
     function paint() {
       const c = CARDS[id], n = seenOf(id);
       v.innerHTML = `<button class="mv-x" data-z="x" aria-label="Close">${I('x')}</button>
@@ -272,7 +272,7 @@
         <div class="tz-decks"><div class="eyebrow">In every deck</div><div class="tz-row">${decks().filter((x) => has(x, id)).map((x) => `<button data-d="${x.id}" class="${x.id === d.id ? 'on' : ''}" title="${esc(x.name)}">${mini(x, id)}</button>`).join('')}</div></div>`;
       v.querySelectorAll('[data-z]').forEach((b) => b.addEventListener('click', () => { if (b.dataset.z === 'x') shut(); else step(+b.dataset.z); }));
       v.querySelectorAll('[data-w]').forEach((b) => b.addEventListener('click', () => { rev = b.dataset.w === '1'; Sound.tap(); const y = v.querySelector('.tz-t').scrollTop; paint(); v.querySelector('.tz-t').scrollTop = y; }));
-      v.querySelectorAll('[data-d]').forEach((b) => b.addEventListener('click', () => { d = deckOf(b.dataset.d); Sound.card(); const x = v.querySelector('.tz-row').scrollLeft; paint(); v.querySelector('.tz-row').scrollLeft = x; }));
+      v.querySelectorAll('[data-d]').forEach((b) => b.addEventListener('click', () => { d = deckOf(b.dataset.d); Sound.tarot('swap'); const x = v.querySelector('.tz-row').scrollLeft; paint(); v.querySelector('.tz-row').scrollLeft = x; }));
     }
     const key = (e) => { if (e.key === 'Escape') shut(); else if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1); else return; e.stopPropagation(); e.preventDefault(); };
     function shut(now) { document.removeEventListener('keydown', key, true); close = null; document.body.classList.remove('tz-on'); v.classList.remove('show'); setTimeout(() => v.remove(), now ? 0 : 350); }
@@ -317,7 +317,7 @@
     list();
     const f = box.querySelector('#trPast'); f.addEventListener('input', () => { past = f.value; list(); });
     box.querySelector('#trStar').addEventListener('click', (e) => { star = !star; e.currentTarget.classList.toggle('on', star); Sound.tap(); list(); });
-    box.querySelectorAll('.tr-topc [data-c]').forEach((b) => b.addEventListener('click', () => { Sound.card(); showCard(b.dataset.c); }));
+    box.querySelectorAll('.tr-topc [data-c]').forEach((b) => b.addEventListener('click', () => { Sound.tarot('swap'); showCard(b.dataset.c); }));
   }
 
   document.addEventListener('tarot:pack', () => { if (el && el.classList.contains('active')) body(); });
