@@ -592,3 +592,10 @@ body.app-still *, body.app-still *::before, body.app-still *::after { animation-
   box-shadow: 0 0 16px 1px color-mix(in srgb, var(--c) 70%, transparent);
   transition: opacity 0.14s linear; will-change: opacity; }
 .fxc.off .fxc-glow { display: none; }
+/* Breathe in the top bar, and the small note under its name in Settings */
+.set-note { display: inline; margin-left: 8px; font-style: normal; font-size: 12.5px; color: var(--faint); }
+/* when she has many tabs on, the top bar tightens step by step until it fits the window (main.js fitNav) */
+.nav.fit1 button { padding: 8px 9px; gap: 5px; font-size: 12.5px; }
+.nav.fit2 button { padding: 8px 7px; }
+.nav.fit2 button .ico { display: none; }
+.nav.fit3 button { padding: 7px 6px; font-size: 12px; }

@@ -2,7 +2,7 @@
 (function () {
   const tb = B.api && B.api.touchbar;
   if (!tb) return;
-  const ICON = { home: 'sun', wordle: 'sparkle', crossword: 'grid-3x3', hive: 'hexagon', sudoku: 'hash', mines: 'bomb', cribbage: 'peg', blackjack: 'spade', sets: 'sparkles', writing: 'pen-line' };
+  const ICON = { home: 'sun', wordle: 'sparkle', crossword: 'grid-3x3', breathe: 'waves', hive: 'hexagon', sudoku: 'hash', mines: 'bomb', cribbage: 'peg', blackjack: 'spade', sets: 'sparkles', writing: 'pen-line' };
   const cache = {};
   // draw an SVG (or image file) into a PNG the Touch Bar can show
   function toPng(src, size, key) {
@@ -112,6 +112,7 @@
       else { B.go('home'); setTimeout(() => { const el = document.getElementById('stoneSection'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 300); }
       return;
     }
+    if (id === 'breathe') { if (window.Breath) Breath.open(); return; }
     B.go(id);
   });
   setTimeout(push, 800);

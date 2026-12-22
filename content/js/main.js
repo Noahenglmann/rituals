@@ -11,6 +11,11 @@
     glow.style.left = b.offsetLeft + 'px';
     glow.style.width = b.offsetWidth + 'px';
   }
+  // tighten the top bar a step at a time until it fits inside the window
+  function fitNav() {
+    nav.classList.remove('fit1', 'fit2', 'fit3');
+    for (const c of ['fit1', 'fit2', 'fit3']) { if (nav.offsetWidth <= innerWidth - 24) break; nav.classList.add(c); }
+  }
   function go(view) {
     if (!document.getElementById('view-' + view)) return;
     if (view === 'writing' && current !== 'writing') Sound.pen();
@@ -30,12 +35,19 @@
   B.go = go;
   B.current = () => current;
 
-  nav.querySelectorAll('button[data-view]').forEach((b) => b.addEventListener('click', () => { Sound.nav(b.dataset.view); go(b.dataset.view); }));
+  nav.querySelectorAll('button[data-view]').forEach((b) => b.addEventListener('click', () => {
+    // Breathe isn't a page: it opens the full-screen breathing room over wherever she is
+    if (b.dataset.view === 'breathe') { if (window.Breath) Breath.open(); return; }
+    Sound.nav(b.dataset.view); go(b.dataset.view);
+  }));
   // games she has switched off in Settings stay out of the top bar
   B.applyNav = () => {
     const hidden = B.Store.get('hiddenGames', []);
     nav.querySelectorAll('button[data-view]').forEach((b) => b.classList.toggle('hidden', hidden.includes(b.dataset.view)));
+    // Breathe is a tab only once she adds it in Settings
+    { const br = nav.querySelector('button[data-view="breathe"]'); if (br) br.classList.toggle('hidden', !B.Store.get('breatheTab', false)); }
     B.orderNav();
+    fitNav();
     placeGlow();
   };
   // a tab fills in once she's done (or played) that one today
@@ -51,7 +63,7 @@
   B.applyNav();
   const sb = document.getElementById('settingsBtn');
   sb.addEventListener('click', () => { Sound.nav('settings'); go(current === 'settings' ? 'home' : 'settings'); });
-  window.addEventListener('resize', placeGlow);
+  window.addEventListener('resize', () => { fitNav(); placeGlow(); });
 
   document.addEventListener('keydown', (e) => {
     if (document.getElementById('modalBack').classList.contains('show')) return;

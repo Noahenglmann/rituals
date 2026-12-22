@@ -5,7 +5,7 @@
   // a list sorted by her order; anything new goes where it was in the original list
   // Until she sorts them, the top bar's own order (Daily Page, then the games) is the order; Today keeps its
   // cards as they are (pass keep) until then.
-  const NAV = ['writing', 'wordle', 'crossword', 'hive', 'sudoku', 'mines', 'cribbage', 'blackjack', 'sets'];
+  const NAV = ['writing', 'breathe', 'wordle', 'crossword', 'hive', 'sudoku', 'mines', 'cribbage', 'blackjack', 'sets'];
   B.ordered = function (list, id = (x) => x.id, keep = false) {
     const mine = Store.get('gameOrder', []);
     if (!mine.length && keep) return list.slice();
