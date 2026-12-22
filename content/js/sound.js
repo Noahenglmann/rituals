@@ -56,6 +56,14 @@
     return { src, g, a };
   }
   setTimeout(() => { try { loadSamples(); } catch {} }, 600);
+  // C major pentatonic, C4 to C6
+  const LEVEL = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
+  const STEP = {};
+  function levelNote(f, v) {
+    tone(f, { dur: 0.55, vol: v, attack: 0.004 });
+    tone(f * 2, { dur: 0.22, vol: v * 0.22, attack: 0.002 });
+    tone(f * 5.4, { dur: 0.06, vol: v * 0.05, attack: 0.001 });   // the little tine 'tick' of a kalimba
+  }
   let kNote = 3, kLast = 0;
   const PENT = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.5];
   const Sound = {
@@ -84,6 +92,21 @@
     glassLine(i) { sample('stone-text-' + (1 + (i % 5)), { vol: 0.55 }); },
     // the sound panel: the kalimba arpeggio, a fourth higher as it opens and at home pitch as it closes
     panel(open) { if (sample(open ? 'nav-music' : 'nav-music-close')) return; this.tap(); },
+    // adjusting an effect or the Amount: a soft kalimba-like note that climbs a pentatonic scale with the
+    // level, one note each time it crosses a step, so dragging feels like playing a little instrument
+    stepTone(key, v) {
+      const i = Math.round(Math.max(0, Math.min(1, v)) * (LEVEL.length - 1)), now = performance.now(), st = STEP[key] || (STEP[key] = { i: -1, t: 0 });
+      if (i === st.i || now - st.t < 40) return;
+      const up = i > st.i; st.i = i; st.t = now;
+      levelNote(LEVEL[i], up ? 0.05 : 0.04);
+    },
+    // a tap turning an effect on (rising) or off (falling)
+    stepToggle(key, on, v) {
+      const i = Math.round(Math.max(0, Math.min(1, v)) * (LEVEL.length - 1));
+      const a = Math.max(0, i - 2);
+      (on ? [a, i] : [i, a]).forEach((k, n) => setTimeout(() => levelNote(LEVEL[k], 0.045), n * 70));
+      STEP[key] = { i: on ? i : 0, t: performance.now() };
+    },
     // opening Daily Writing: a pen moving across paper
     pen() { sample('pen-stroke', { vol: 0.8 }); },
     card() { if (sample('card-deal')) return; noise({ dur: 0.07, vol: 0.16, freq: 1800, q: 0.6 }); tone(180, { dur: 0.08, vol: 0.05 }); },

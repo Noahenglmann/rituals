@@ -565,7 +565,7 @@ body.app-still *, body.app-still *::before, body.app-still *::after { animation-
 .fxc-fill { position: absolute; inset: 0; right: auto; width: calc(var(--lv) * 100%); z-index: -1; border-radius: inherit;
   background: linear-gradient(90deg, color-mix(in srgb, var(--c) 16%, transparent), color-mix(in srgb, var(--c) calc(28% + var(--lv) * 30%), transparent));
   box-shadow: 4px 0 10px -4px color-mix(in srgb, var(--c) 70%, transparent);
-  transition: width 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  transition: width 0.3s cubic-bezier(0.3, 1.08, 0.5, 1); }
 .fxc-t { position: relative; text-shadow: 0 0 calc(var(--lv) * 10px) color-mix(in srgb, var(--c) calc(var(--lv) * 80%), transparent); }
 .fxc.off { opacity: 0.62; }
 .fxc.off .fxc-fill { box-shadow: none; }
@@ -573,7 +573,7 @@ body.app-still *, body.app-still *::before, body.app-still *::after { animation-
 .fxc.press { transform: scale(0.96); }
 .fxc.dragging { cursor: grabbing; transition: box-shadow 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
 .fxc.dragging .fxc-fill { transition: width 0.06s linear; }
-.fxc.spring { transition: box-shadow 0.35s ease, border-color 0.35s ease, color 0.35s ease, transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.fxc.spring { transition: box-shadow 0.35s ease, border-color 0.35s ease, color 0.35s ease, transform 0.32s cubic-bezier(0.3, 1.12, 0.5, 1); }
 .fxc.flare { animation: fxFlare 0.7s ease-out; }
 .fxc.fade { animation: fxFade 0.6s ease-out; }
 @keyframes fxFlare { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--c) 70%, transparent); } 35% { box-shadow: 0 0 26px 4px color-mix(in srgb, var(--c) 65%, transparent); } }
@@ -582,3 +582,13 @@ body.app-still *, body.app-still *::before, body.app-still *::after { animation-
 .sp-fx.off .fx-list { opacity: 1; }
 .fx-hint { margin-top: 10px; font-size: 11px; line-height: 1.4; color: var(--faint); }
 .wr-rail .mx-fx .fxc { font-size: 12.5px; }
+/* the glow that breathes with each effect's own sound: a separate .fxc-glow layer whose opacity
+   js/fxchips.js sets directly ~10 times a second (no CSS variables, so only that one layer changes) */
+.fxc { overflow: visible; }
+.fxc-fill { width: auto; right: 0; background-repeat: no-repeat; background-size: calc(var(--lv) * 100%) 100%; overflow: hidden; box-shadow: none;
+  transition: background-size 0.3s cubic-bezier(0.3, 1.08, 0.5, 1); }
+.fxc.dragging .fxc-fill { transition: background-size 0.06s linear; }
+.fxc-glow { position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; z-index: -2; opacity: 0;
+  box-shadow: 0 0 16px 1px color-mix(in srgb, var(--c) 70%, transparent);
+  transition: opacity 0.14s linear; will-change: opacity; }
+.fxc.off .fxc-glow { display: none; }
