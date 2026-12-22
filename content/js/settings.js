@@ -92,12 +92,17 @@
           <div class="dl-list" id="setGames">${B.ordered([BR].concat(games)).map((g) => `<div class="set-row dl-row ${isOff(g.id) ? 'off' : ''}" data-id="${g.id}"><div class="g"><span class="dl-grip" aria-hidden="true"><i></i><i></i><i></i></span><span>${g.glyph}</span><span>${esc(g.title)}${g.note ? `<em class="set-note">${esc(g.note)}</em>` : ''}</span></div><button class="switch ${isOff(g.id) ? '' : 'on'}" data-g="${g.id}" aria-label="Show ${esc(g.title)}"></button></div>`).join('')}</div>
         </div>
         <div class="glass set-card">
+          <h3>Tarot</h3>
+          <p>A card for every day and readings for any question. It sits beside Daily Page. Turning it off keeps your readings and notes.</p>
+          <div class="set-row"><div class="g"><span>❖</span><span>Tarot reader</span></div><button class="switch ${Tarot.isOn() ? 'on' : ''}" id="setTarot" aria-label="Tarot reader"></button></div>
+        </div>
+        <div class="glass set-card">
           <h3>Sound</h3>
           <div class="set-row"><div class="g"><span>♪</span><span>Gentle sounds and chimes</span></div><button class="switch ${Sound.on ? 'on' : ''}" id="setSound"></button></div>
         </div>
         ${info ? `<div class="glass set-card">
           <h3>About</h3>
-          <p>Rituals ${esc(info.contentVersion || '')} · made with love.<br>Your writing is saved in Documents › Daily Writing.<br>Real sky: Yale Bright Star Catalogue, NASA Deep Star Maps, cities from GeoNames.</p>
+          <p>Rituals ${esc(info.contentVersion || '')} · made with love.<br>Your writing is saved in Documents › Daily Writing.<br>Real sky: Yale Bright Star Catalogue, NASA Deep Star Maps, cities from GeoNames. Card sounds: Kenney.</p>
           <button class="btn ghost small" id="setFolder">Show my writing folder</button>
         </div>` : ''}
       </div>`;
@@ -121,6 +126,7 @@
       if (window.Sound) Sound.chime && Sound.chime(1);
       B.toast('Saved. The top bar follows your order ✦', 1800);
     } });
+    el.querySelector('#setTarot').addEventListener('click', (e) => { const on = !Tarot.isOn(); e.currentTarget.classList.toggle('on', on); Sound.tap(); if (on) Tarot.add(false); else Tarot.hide(); });
     el.querySelector('#setSound').addEventListener('click', (e) => {
       Sound.toggle(); e.currentTarget.classList.toggle('on', Sound.on);
       document.getElementById('soundToggle').classList.toggle('off', !Sound.on);

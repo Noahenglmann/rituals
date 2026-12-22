@@ -13,19 +13,21 @@
     const at = (x) => { const i = order.indexOf(id(x)); return i < 0 ? 1000 + list.indexOf(x) : i; };
     return list.slice().sort((a, b) => at(a) - at(b));
   };
-  // put the top bar's tabs in her order: Today first, then the rest. The divider sits after Daily Page when
-  // it leads (as it always has), otherwise straight after Today.
+  // put the top bar's tabs in her order: Today first, then the rest. Tarot isn't a game, so it stays up front with
+  // Daily Page: the divider sits after the two of them. If she has moved Daily Page in among the games, the divider
+  // comes after Tarot, or straight after Today.
   B.orderNav = function () {
     const nav = document.getElementById('nav'); if (!nav) return;
-    const btns = [...nav.querySelectorAll('button[data-view]')].filter((b) => b.dataset.view !== 'home');
+    const btns = [...nav.querySelectorAll('button[data-view]')].filter((b) => b.dataset.view !== 'home' && b.dataset.view !== 'tarot');
+    const tarot = nav.querySelector('button[data-view="tarot"]');
     const seps = nav.querySelectorAll('.nav-sep'), first = seps[0], second = seps[1];
     if (!first || !second) return;
     const sorted = B.ordered(btns, (b) => b.dataset.view);
     const home = nav.querySelector('button[data-view="home"]');
-    let after = home;
-    const lead = sorted.find((b) => !b.classList.contains('hidden'));
-    if (!(lead && lead.dataset.view === 'writing')) { after.after(first); after = first; }
-    sorted.forEach((b, i) => { after.after(b); after = b; if (b === lead && lead.dataset.view === 'writing') { after.after(first); after = first; } });
+    const lead = sorted.find((b) => !b.classList.contains('hidden')), page = lead && lead.dataset.view === 'writing' ? lead : null;
+    const front = [home, page, tarot].filter(Boolean), rest = sorted.filter((b) => b !== page);
+    let after = null;
+    for (const x of [...front, first, ...rest]) { if (after) after.after(x); after = x; }
     after.after(second);   // the sound and settings buttons stay last
   };
 

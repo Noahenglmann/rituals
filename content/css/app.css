@@ -282,14 +282,13 @@ svg.i-sparkle { width: 0.72em; height: 0.72em; vertical-align: -0.02em; }
 /* No browser focus rings: on clipped shapes (like the honeycomb hexes) they show as stray lines. */
 button, button:focus, button:focus-visible, [tabindex]:focus { outline: none; }
 
-/* smaller windows and screens: keep the nav clear of the buttons in the corner */
-@media (max-width: 1120px) {
-  .nav button { padding: 8px 9px; gap: 5px; font-size: 12.5px; }
-}
-@media (max-width: 1000px) {
-  .nav button { padding: 8px 7px; }
-  .nav button .ico { display: none; }
-}
+/* smaller windows: main.js adds these one at a time until the top bar fits clear of the window's own buttons.
+   First tighter, then the games lose their icons, then the games are icons only (their names show on hover) */
+.nav.fit1 button { padding: 8px 9px; gap: 5px; font-size: 12.5px; }
+.nav.fit2 button { padding: 8px 7px; }
+.nav.fit2:not(.fit3) button[data-view]:not(.nav-home):not(.nav-page) .ico { display: none; }
+.nav.fit3 button[data-view]:not(.nav-home):not(.nav-page):not(.active) .ico + span { display: none; }
+.nav.fit3 button { padding: 8px 9px; }
 
 /* sound panel under the music button */
 .sound-toggle.on { color: var(--on); background: linear-gradient(135deg, var(--mint2), var(--mint) 45%, var(--sky)); opacity: 1; text-decoration: none; }
@@ -335,7 +334,6 @@ button, button:focus, button:focus-visible, [tabindex]:focus { outline: none; }
 .nav .nav-home .ico { color: #ffd98a; opacity: 1; filter: drop-shadow(0 0 6px rgba(255, 217, 138, 0.55)); }
 .nav .nav-home.active .ico { color: #6b4a00; filter: none; }
 .nav .nav-home.active ~ .nav-glow { background: linear-gradient(135deg, #fff1c4, #ffd98a 40%, var(--mint2)); box-shadow: 0 0 26px rgba(255, 217, 138, 0.5); }
-@media (max-width: 1000px) { .nav .nav-home .ico { display: inline; } }
 /* a tab she has finished (or played) today fills in softly */
 .nav button[data-view].done:not(.active) { color: var(--ink); background: linear-gradient(135deg, rgba(var(--mint-rgb), 0.2), rgba(120, 200, 255, 0.16)); box-shadow: inset 0 0 0 1px rgba(var(--mint-rgb), 0.32); }
 .nav button[data-view].done:not(.active) .ico { color: var(--mint2); }

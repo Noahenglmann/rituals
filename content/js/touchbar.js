@@ -2,7 +2,7 @@
 (function () {
   const tb = B.api && B.api.touchbar;
   if (!tb) return;
-  const ICON = { home: 'sun', wordle: 'sparkle', crossword: 'grid-3x3', breathe: 'waves', hive: 'hexagon', sudoku: 'hash', mines: 'bomb', cribbage: 'peg', blackjack: 'spade', sets: 'sparkles', writing: 'pen-line' };
+  const ICON = { home: 'sun', wordle: 'sparkle', crossword: 'grid-3x3', hive: 'hexagon', sudoku: 'hash', mines: 'bomb', cribbage: 'peg', blackjack: 'spade', sets: 'sparkles', writing: 'pen-line', tarot: 'tarot', breathe: 'waves' };
   const cache = {};
   // draw an SVG (or image file) into a PNG the Touch Bar can show
   function toPng(src, size, key) {
@@ -38,6 +38,7 @@
   const ACTIONS = {
     home: [['#breatheBtn', 'Breathe', 'waves']],
     writing: [['.lt-peek.on', 'Burn', 'flame', WARM], ['#wrPromptBtn', null, 'sparkle'], ['#wrTBtn', 'Timer', 'timer'], ['#wrFs', 'Full screen', 'maximize-2'], ['#wrPages', 'Pages', 'pen-line']],
+    tarot: [['#rmShuf', 'Shuffle', 'shuffle'], ['#rmCut', 'Cut', 'scissors'], ['#rmGo', null, 'sparkles', GO], ['#rmDeal', null, 'hand', GO], ['#rmAll', 'Turn them all', 'refresh-cw', GO], ['#rmMore', 'Draw one more', 'plus'], ['.br-m-play', 'Music', 'music']],
     blackjack: [['#bjDeal', 'Deal', 'play', GO], ['#bjClear', 'Clear', 'x'], ['#bjHit', 'Hit', 'hand', GO], ['#bjStand', 'Stand', 'square'], ['#bjDouble', 'Double', 'coins'], ['#bjSplit', 'Split', 'arrow-left-right'], ['#bjAgain', 'Next hand', 'refresh-cw', GO], ['#bjHint', 'Tip', 'wand-sparkles']],
     cribbage: [['#toCrib', 'Send to crib', 'check', GO], ['#again2', 'Play again', 'refresh-cw', GO]],
     crossword: [['#cwCheck', 'Check', 'check'], ['#cwReveal', 'Reveal', 'wand-sparkles']],

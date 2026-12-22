@@ -1,14 +1,15 @@
 // Checks GitHub Releases for a newer Rituals and installs it when she says yes.
 //
-// Every release carries three files:
+// Every release carries these files:
 //   manifest.json            { version, minShell, notes }
 //   content.zip              the games and writing app (swapped in place, no restart)
+//   pack-tarot.zip           the tarot decks, fetched only if she adds the tarot reader
 //   Rituals-mac-x64.zip / -arm64.zip  the whole Mac app (only when minShell goes up)
 const { net } = require('electron');
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
-const { spawn, execFileSync } = require('child_process');
+const { spawn, execFile, execFileSync } = require('child_process');
 const AdmZip = require('adm-zip');
 
 const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), 'utf8'));
@@ -99,6 +100,28 @@ open "$APP"
   return { type: 'app', version: m.version };
 }
 
+// An extra she asked for. It is unpacked beside the old one and swapped in only when complete.
+async function getPack(name, dest, onProgress) {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'rituals-pack-'));
+  const next = dest + '.new';
+  try {
+    const zip = path.join(tmp, 'pack.zip');
+    await download(`${base()}/pack-${name}.zip`, zip, (p) => onProgress && onProgress(p * 0.95));
+    fs.rmSync(next, { recursive: true, force: true });
+    fs.mkdirSync(next, { recursive: true });
+    if (process.platform === 'darwin') await new Promise((ok, no) => execFile('/usr/bin/ditto', ['-x', '-k', zip, next], (err) => (err ? no(err) : ok())));
+    else new AdmZip(zip).extractAllTo(next, true);
+    if (!fs.existsSync(path.join(next, 'pack.js'))) throw new Error('The download looked incomplete, so it was skipped.');
+    fs.rmSync(dest, { recursive: true, force: true });
+    fs.renameSync(next, dest);
+    onProgress && onProgress(1);
+    return true;
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+    fs.rmSync(next, { recursive: true, force: true });
+  }
+}
+
 function cleanupOld(dir, keep) {
   try {
     for (const f of fs.readdirSync(dir)) {
@@ -107,4 +130,4 @@ function cleanupOld(dir, keep) {
   } catch {}
 }
 
-module.exports = { check, install, newer };
+module.exports = { check, install, getPack, newer };
