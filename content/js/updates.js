@@ -1,9 +1,5 @@
 /* When there's a new version on GitHub, ask her (nicely) if she'd like it. */
 (function () {
-  const api = B.api;
-  if (!api || !api.update) return;
-  let asking = false, snoozedUntil = 0;
-
   // whats-new.txt: plain lines become paragraphs, lines starting with "•" or "-" become a bullet list
   function notesHtml(notes) {
     if (!notes) return '<p>A little update for Rituals is ready.</p>';
@@ -18,6 +14,11 @@
     endList();
     return out;
   }
+  B.notesHtml = notesHtml;   // Settings shows them too
+
+  const api = B.api;
+  if (!api || !api.update) return;
+  let asking = false, snoozedUntil = 0;
 
   async function check() {
     if (asking || Date.now() < snoozedUntil) return;
