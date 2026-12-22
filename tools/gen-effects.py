@@ -317,7 +317,7 @@ def main():
     # Record is a real recording now (Epidemic Sound, "Vinyl Crackle 02", looped); name it to remake the synth one
     names = sys.argv[2:] or [n for n in EFFECTS if n != 'vinyl']
     os.makedirs(out_dir, exist_ok=True)
-    if 'strikes' in names or not sys.argv[2:]:
+    if 'strikes' in names:   # the app now uses real recorded strikes (Epidemic Sound); name 'strikes' to remake synth ones
         names = [n for n in names if n != 'strikes']
         for k in (1, 2, 3):
             st = strike(100 + k).astype(np.float32)

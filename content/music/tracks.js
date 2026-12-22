@@ -49,7 +49,7 @@ window.EFFECTS = [
   { id: 'wind', c: '#9fe8c4', file: 'wind.mp3', title: 'Breeze', note: 'A soft breeze through the trees' },
   { id: 'stream', c: '#7fd8f0', file: 'stream.mp3', title: 'Stream', note: 'A little brook over stones' },
   { id: 'thunder', c: '#b6a8e8', file: 'thunder.mp3', title: 'Thunder', note: 'Gentle rain with thunder far away, and now and then a big strike',
-    // now and then (every few minutes, at random) one of these plays over the loop
+    // now and then (every few minutes, at random) one of these real recorded strikes (Epidemic Sound) plays over the loop
     rare: { files: ['thunder-strike-1.mp3', 'thunder-strike-2.mp3', 'thunder-strike-3.mp3'], every: [100, 420] } },
   { id: 'birdsong', c: '#b8e07a', file: 'birdsong.mp3', title: 'Birdsong', note: 'A few birds in the morning' },
   { id: 'purr', c: '#f5a9c0', file: 'purr.mp3', title: 'Purring cat', note: 'A cat purring on your lap' },
