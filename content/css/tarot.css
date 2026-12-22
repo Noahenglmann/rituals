@@ -192,12 +192,15 @@ body.in-room .toast { z-index: 80; } body.in-room .modal-back { z-index: 78; }
 .pc, .fc, .rm .tc, .slot { position: absolute; left: 0; top: 0; }
 .pc { cursor: pointer; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 7px rgba(0, 0, 0, 0.35); transition: transform 0.6s var(--ease), opacity 0.45s; } .pc img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .cutting .pc:hover { filter: brightness(1.12); }
-.fc { padding: 0; transition: transform 0.75s var(--ease), opacity 0.6s; } .fc i { display: block; width: 100%; height: 100%; border-radius: 7px; overflow: hidden; box-shadow: -2px 1px 6px rgba(0, 0, 0, 0.45); transition: transform 0.3s var(--spring); } .fc img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.fc:hover i { transform: translateY(-26px); }
+.fc { padding: 0; transition: transform 0.75s var(--ease), opacity 0.6s; } /* each card keeps its own layer: otherwise lifting one makes the whole fan repaint and the lift gets skipped */
+.fc i { display: block; width: 100%; height: 100%; border-radius: 7px; box-shadow: -2px 1px 6px rgba(0, 0, 0, 0.45); transition: transform 0.3s var(--spring), box-shadow 0.2s; will-change: transform; } .fc img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 7px; }
+.fc:hover i { transform: translateY(-26px); box-shadow: 0 0 0 1.5px var(--mint), 0 0 20px rgba(var(--mint-rgb), 0.4); }
 .rm .tc { padding: 0; perspective: 1100px; transition: transform 0.75s var(--ease), width 0.75s var(--ease), height 0.75s var(--ease); }
 .rm .tc .tc-in { transition: transform 0.85s cubic-bezier(0.3, 0.9, 0.3, 1); }
-.rm .tc:not(.up):hover .tc-in { transform: translateY(-5px); transition-duration: 0.3s; }
-.rm .tc.up:hover .tc-in { transform: translateY(-4px) rotateY(180deg); transition-duration: 0.3s; }
+.rm .tc:not(.up):hover .tc-in { transform: translateY(-9px); transition-duration: 0.3s; }
+.rm .tc.up:hover .tc-in { transform: translateY(-9px) rotateY(180deg); transition-duration: 0.3s; }
+.rm .tc .tc-back, .rm .tc .tc-face { transition: box-shadow 0.2s; }
+.rm .tc:hover .tc-back, .rm .tc:not(.sel):hover .tc-face { box-shadow: 0 0 0 1.5px rgba(var(--mint-rgb), 0.8), 0 0 24px rgba(var(--mint-rgb), 0.32); }
 .tc-lab { position: absolute; top: calc(100% + 9px); left: 50%; transform: translateX(-50%); width: 122%; text-align: center; font: 500 16px/1.15 var(--serif); color: rgba(226, 246, 244, 0.8); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tiny .tc-lab { font-size: 13.5px; top: calc(100% + 6px); width: max-content; max-width: 150px; } .turned .tc-lab { display: none; }
 .rm .tc.sel .tc-face { box-shadow: 0 0 0 2px var(--mint), 0 0 34px rgba(var(--mint-rgb), 0.45); } .rm .tc.sel .tc-lab { color: var(--mint2); }
