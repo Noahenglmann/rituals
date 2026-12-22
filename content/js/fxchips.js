@@ -93,5 +93,35 @@
     });
   }
 
-  window.FxChips = { html, bind };
+  // Each button glows softly with its own sound: brighter on a wave, a crackle or a chime, dimmer between.
+  // Measured against that effect's own average, so quiet ones shimmer too. Runs at ~20 fps only while a
+  // button is on screen and the app is in use (power.js sets body.app-away / app-still), else it rests.
+  const follow = {};
+  let ticking = false, lastT = 0;
+  function visibleChips() {
+    return [...document.querySelectorAll('.fxc.on')].filter((b) => b.offsetParent && !b.closest('.sp:not(.show)'));
+  }
+  function frame(t) {
+    const X = window.Focus && Focus.Fx, chips = X && X.playing ? visibleChips() : [];
+    const rest = document.hidden || document.body.classList.contains('app-away') || document.body.classList.contains('app-still');
+    if (!chips.length || rest) {
+      document.querySelectorAll('.fxc[style*="--pulse"]').forEach((b) => b.style.removeProperty('--pulse'));
+      ticking = false; return;
+    }
+    requestAnimationFrame(frame);
+    if (t - lastT < 50) return;
+    lastT = t;
+    for (const b of chips) {
+      const id = b.dataset.fxc, r = X.rms(id), f = follow[id] || (follow[id] = { avg: r || 0.01, p: 0 });
+      f.avg = f.avg * 0.985 + r * 0.015;
+      const target = Math.max(0, Math.min(1, (r / Math.max(f.avg, 1e-4) - 0.55) / 1.3));
+      f.p += (target - f.p) * (target > f.p ? 0.55 : 0.12);       // quick to brighten, slow to fade
+      b.style.setProperty('--pulse', f.p.toFixed(3));
+    }
+  }
+  function wake() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+  setInterval(wake, 1000);             // picks the glow back up when the panel opens or she comes back
+  document.addEventListener('sound:change', wake);
+
+  window.FxChips = { html, bind, wake };
 })();

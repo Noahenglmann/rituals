@@ -124,13 +124,15 @@
       const b = await load(id);
       if (!b || nodes[id] !== n) { if (nodes[id] === n) delete nodes[id]; g.disconnect(); return; }
       const s = a.createBufferSource(); s.buffer = b; s.loop = true; s.connect(g);
+      // a small meter on the raw sound, so its button can glow with it (js/fxchips.js)
+      const an = a.createAnalyser(); an.fftSize = 512; an.smoothingTimeConstant = 0; s.connect(an); n.an = an;
       s.start(0, Math.random() * b.duration); n.src = s;
       g.gain.setTargetAtTime(gainOf(lv[id] || 0), a.currentTime, 0.45);
     }
     function stopOne(id, ms = 900) {
       const n = nodes[id]; if (!n) return; delete nodes[id];
       const a = ctx(); n.g.gain.cancelScheduledValues(a.currentTime); n.g.gain.setTargetAtTime(0, a.currentTime, ms / 4000);
-      setTimeout(() => { try { if (n.src) n.src.stop(); } catch (e) {} n.g.disconnect(); }, ms + 300);
+      setTimeout(() => { try { if (n.src) n.src.stop(); } catch (e) {} n.g.disconnect(); if (n.an) n.an.disconnect(); }, ms + 300);
     }
     let saveT = null;
     const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { Store.set('fxLv', lv); Store.set('fxLast', last); Store.set('fxOn', playing); }, 250); };
@@ -141,6 +143,14 @@
       get playing() { return playing; },
       get vol() { return vol; },
       has(id) { return (lv[id] || 0) > 0.001; },
+      // how loud an effect is right now (root mean square of its raw sound), or 0 if it isn't playing
+      rms(id) {
+        const n = nodes[id]; if (!n || !n.an) return 0;
+        const buf = n.buf || (n.buf = new Float32Array(n.an.fftSize));
+        n.an.getFloatTimeDomainData(buf);
+        let t = 0; for (let i = 0; i < buf.length; i++) t += buf[i] * buf[i];
+        return Math.sqrt(t / buf.length);
+      },
       level(id) { return lv[id] || 0; },
       // dragging an effect sets its level; above zero it plays (and turns Effects on), at zero it stops
       setLevel(id, v) {
