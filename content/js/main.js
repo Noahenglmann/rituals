@@ -11,6 +11,13 @@
     glow.style.left = b.offsetLeft + 'px';
     glow.style.width = b.offsetWidth + 'px';
   }
+  // the top bar takes as much room as it needs, but stays clear of the window's close buttons
+  function fitNav() {
+    const room = innerWidth - 2 * (innerHeight >= screen.height ? 12 : 80);
+    nav.classList.remove('fit1', 'fit2', 'fit3');
+    for (const c of ['fit1', 'fit2', 'fit3']) { if (nav.offsetWidth <= room) break; nav.classList.add(c); }
+    placeGlow();
+  }
   function go(view) {
     if (!document.getElementById('view-' + view)) return;
     if (view === 'writing' && current !== 'writing') Sound.pen();
@@ -18,6 +25,7 @@
     if (prev && prev.onHide && current !== view) prev.onHide();
     current = view;
     nav.querySelectorAll('button[data-view]').forEach((b) => b.classList.toggle('active', b.dataset.view === view));
+    if (nav.classList.contains('fit3')) fitNav();
     document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === 'view-' + view));
     placeGlow();
     glow.style.opacity = view === 'settings' ? '0' : '1';
@@ -34,9 +42,9 @@
   // games she has switched off in Settings stay out of the top bar
   B.applyNav = () => {
     const hidden = B.Store.get('hiddenGames', []);
-    nav.querySelectorAll('button[data-view]').forEach((b) => b.classList.toggle('hidden', hidden.includes(b.dataset.view)));
+    nav.querySelectorAll('button[data-view]').forEach((b) => b.classList.toggle('hidden', b.dataset.view === 'tarot' ? !Tarot.isOn() : hidden.includes(b.dataset.view)));
     B.orderNav();
-    placeGlow();
+    fitNav();
   };
   // a tab fills in once she's done (or played) that one today
   B.paintDone = () => {
@@ -48,10 +56,11 @@
     });
   };
   document.addEventListener('played', () => B.paintDone());
+  nav.querySelectorAll('button[data-view]').forEach((b) => { b.title = b.textContent.trim(); });
   B.applyNav();
   const sb = document.getElementById('settingsBtn');
   sb.addEventListener('click', () => { Sound.nav('settings'); go(current === 'settings' ? 'home' : 'settings'); });
-  window.addEventListener('resize', placeGlow);
+  window.addEventListener('resize', fitNav);
 
   document.addEventListener('keydown', (e) => {
     if (document.getElementById('modalBack').classList.contains('show')) return;
@@ -72,7 +81,7 @@
   document.addEventListener('click', () => { clearTimeout(doneT); doneT = setTimeout(B.paintDone, 600); });
 
   // Start on Today each time the app opens: the simplest place to begin.
-  document.fonts.ready.then(() => { go('home'); });
+  document.fonts.ready.then(() => { fitNav(); go('home'); });
   go('home');
-  setTimeout(placeGlow, 50);
+  setTimeout(fitNav, 50);
 })();

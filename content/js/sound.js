@@ -36,6 +36,8 @@
   const BUF = {};
   const FILES = ['ui-tap', 'nav-wordle', 'nav-blackjack', 'nav-cribbage', 'nav-music', 'nav-music-close', 'nav-settings', 'stone-text-1', 'stone-text-2', 'stone-text-3', 'stone-text-4', 'stone-text-5', 'ui-soft', 'chime', 'sparkle', 'win', 'singing-bowl', 'key-1', 'key-2', 'key-3', 'key-4', 'key-5', 'pen-stroke', 'card-deal', 'card-flip', 'chip', 'peg',
     'burn', 'stone-hold', 'lighter-open', 'lighter-light', 'lighter-close', 'lighter-flick2', 'lighter-flick4', 'lighter-flick5', 'paper-magic', 'paper-rustle', 'moon-open',
+    // tarot cards: Casino Audio by Kenney (kenney.nl), CC0
+    'tarot-shuffle', 'tarot-fan', 'tarot-slide-1', 'tarot-slide-2', 'tarot-slide-3', 'tarot-slide-4', 'tarot-cut', 'tarot-place',
     'stone-clear-quartz', 'stone-rose-quartz', 'stone-amethyst', 'stone-citrine', 'stone-black-tourmaline', 'stone-green-aventurine',
     'stone-tigers-eye', 'stone-carnelian', 'stone-lapis-lazuli', 'stone-moonstone', 'stone-smoky-quartz', 'stone-hematite', 'stone-selenite',
     ...['clear-quartz', 'rose-quartz', 'amethyst', 'citrine', 'black-tourmaline', 'green-aventurine', 'tigers-eye', 'carnelian', 'lapis-lazuli', 'moonstone', 'smoky-quartz', 'hematite', 'selenite'].map((id) => 'stone-tone-' + id)];
@@ -56,6 +58,7 @@
     return { src, g, a };
   }
   setTimeout(() => { try { loadSamples(); } catch {} }, 600);
+  let slideN = 0;
   let kNote = 3, kLast = 0;
   const PENT = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.5];
   const Sound = {
@@ -87,6 +90,11 @@
     // opening Daily Writing: a pen moving across paper
     pen() { sample('pen-stroke', { vol: 0.8 }); },
     card() { if (sample('card-deal')) return; noise({ dur: 0.07, vol: 0.16, freq: 1800, q: 0.6 }); tone(180, { dur: 0.08, vol: 0.05 }); },
+    // real cards for the tarot room: 'shuffle', 'fan', 'slide' (one of four, never the same twice), 'cut', 'place'
+    tarot(name) {
+      if (name === 'slide') { slideN = (slideN + 1 + Math.floor(Math.random() * 3)) % 4; name += '-' + (slideN + 1); }
+      if (!sample('tarot-' + name)) this.card();
+    },
     flip(i = 0) { if (sample('card-flip')) return; tone(PENT[i % PENT.length], { dur: 0.35, vol: 0.07, delay: 0, type: 'triangle' }); noise({ dur: 0.03, vol: 0.05, freq: 5000 }); },
     peg() { if (sample('peg')) return; tone(1400, { dur: 0.09, vol: 0.06, type: 'triangle' }); noise({ dur: 0.04, vol: 0.1, freq: 900, q: 2 }); },
     chime(n = 1) { if (sample('chime')) return; for (let i = 0; i < Math.min(n, 6); i++) tone(PENT[(i * 2) % PENT.length] * 1, { dur: 1.2, vol: 0.09, delay: i * 0.07 }); },

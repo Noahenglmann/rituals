@@ -15,6 +15,7 @@
     { id: 'blackjack', name: 'Blackjack', c: '#ff9ab6', icon: 'spade' },
     { id: 'sets', name: 'Constellations', c: '#7fe0ff', icon: 'star' },
     { id: 'breathe', name: 'Breathing', c: '#a9e8ff', icon: 'waves' },
+    { id: 'tarot', name: 'Tarot', c: '#e2b8ff', icon: 'tarot' },
     { id: 'writing', name: 'Daily Page', c: '#f3d89a', icon: 'pen-line' },
   ];
   const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
@@ -41,8 +42,16 @@
     if (log.sets) out.push({ id: 'sets', text: plural(log.sets, 'game') });
     const br = breathOf(d);
     if (br) out.push({ id: 'breathe', text: br.text });
+    const tr = tarotOf(d);
+    if (tr) out.push({ id: 'tarot', text: tr });
     if (words[d]) out.push({ id: 'writing', text: plural(words[d], 'word') });
     return out;
+  }
+  // her card of the day, and how many readings she did
+  function tarotOf(d) {
+    const x = (Store.get('tarotDaily', {}))[d], n = Store.get('tarotLog', []).filter((r) => r.d === d).length;
+    const card = x && window.TarotCards && TarotCards.CARDS[x.c];
+    return [card && card.name, n && plural(n, 'reading')].filter(Boolean).join(' · ');
   }
   const active = (d) => dayOf(d).length > 0;
   // her breathing that day: how long, how many breaths, which rhythms
@@ -61,7 +70,7 @@
     const cur = B.streak(active);
     // the longest run, over every day she has any record for
     const keys = new Set([...Object.keys(Store.get('wordle', {})), ...Object.keys(Store.get('cross', {})), ...Object.keys(Store.get('hive', {})), ...Object.keys(Store.get('sudoku', {})), ...Object.keys(Store.get('mines', {})),
-      ...Object.keys(Store.get('playLog', {})), ...Object.keys(Store.get('breaths', {})), ...Object.keys(words)].filter((k) => /^\d{4}-\d\d-\d\d$/.test(k) && active(k)));
+      ...Object.keys(Store.get('playLog', {})), ...Object.keys(Store.get('breaths', {})), ...Object.keys(Store.get('tarotDaily', {})), ...Store.get('tarotLog', []).map((r) => r.d), ...Object.keys(words)].filter((k) => /^\d{4}-\d\d-\d\d$/.test(k) && active(k)));
     let best = 0;
     keys.forEach((k) => { if (keys.has(Dates.add(k, -1))) return; let n = 0, x = k; while (keys.has(x)) { n++; x = Dates.add(x, 1); } best = Math.max(best, n); });
     return { cur, best: Math.max(best, cur) };
@@ -112,7 +121,7 @@
           <button class="cal-arr next" data-m="1" aria-label="Next month" ${atNow ? 'disabled' : ''}>${I('arrow-right')}</button></div>
         <div class="cal-stats">${stats()}</div>
         <div class="cal-grid ${fresh ? 'fresh' : ''}">${cells()}</div>
-        <div class="cal-key">${GAMES.map((g) => `<span><i style="--c:${g.c}"></i>${esc(g.name)}</span>`).join('')}</div>
+        <div class="cal-key">${GAMES.filter((g) => g.id !== 'tarot' || (window.Tarot && Tarot.isOn())).map((g) => `<span><i style="--c:${g.c}"></i>${esc(g.name)}</span>`).join('')}</div>
       </div>
       <div class="cal-right" id="calDay"></div>`;
     box.querySelectorAll('.cal-arr').forEach((b) => b.addEventListener('click', () => {
