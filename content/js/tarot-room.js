@@ -12,10 +12,11 @@
   function build() {
     room = document.createElement('div'); room.className = 'rm'; tok = {};
     room.innerHTML = `<div class="rm-top"><div class="rm-title"><div class="eyebrow">${esc(spread.name)}</div><div class="rm-q">${esc(r.q)}</div></div>
-        <div class="rm-tools"><button class="rm-b" id="rmDeck" title="Change deck">${I('layers')}<span></span></button><button class="rm-b ic" id="rmFull" title="Full screen" aria-label="Full screen">${I('maximize-2')}</button><button class="rm-b ic" id="rmX" title="Close" aria-label="Close">${I('x')}</button></div></div>
+        <div class="rm-tools"><button class="rm-b ic" id="rmFull" title="Full screen" aria-label="Full screen">${I('maximize-2')}</button><button class="rm-b ic" id="rmX" title="Close" aria-label="Close">${I('x')}</button></div></div>
       <div class="rm-stage" id="rmStage"></div>
       <div class="rm-foot" id="rmFoot"></div>
       <aside class="rm-panel" id="rmPanel"></aside>
+      <div class="rm-deck"><button id="rmDeck"><i></i><span></span></button><div id="rmInfo"></div></div>
       <div class="rm-pop" id="rmPop"></div>
       <div class="br-music glass rm-music" id="rmMusic"></div>`;
     document.body.appendChild(room); document.body.classList.add('in-room');
@@ -335,7 +336,12 @@
   }
 
   // ---- changing the deck, even in the middle of a reading: the same cards, painted differently ----
-  const deckName = () => { $('#rmDeck span').textContent = d.name; };
+  // The deck she's reading with lies face down in the bottom right corner; tapping it opens all the others
+  const deckName = () => {
+    const b = $('#rmDeck'); b.parentNode.style.setProperty('--ar', d.ar); b.title = 'Change deck'; b.setAttribute('aria-label', `${d.name}. Change deck`);
+    b.querySelector('i').innerHTML = `<img src="${Tarot.back(d, true)}" alt="" draggable="false">`; b.querySelector('span').textContent = d.name;
+    $('#rmInfo').innerHTML = Tarot.infoBtn(d); Tarot.wireInfo($('#rmInfo'));
+  };
   function pop() {
     const P = $('#rmPop'); if (P.classList.contains('show')) return P.classList.remove('show');
     const c = (items.find((x) => x.x.up) || { x: { c: 'major-17' } }).x.c;
@@ -348,6 +354,7 @@
     if (id === d.id) return;
     const before = new Set(Tarot.pool(d).map((x) => x.c));
     d = Tarot.deckOf(id); r.deck = d.id; Tarot.put('deck', d.id); deckName(); Sound.tarot('swap');
+    $('#rmDeck i').animate([{ transform: 'rotateY(90deg)' }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.8,.3,1)' });
     pile.forEach((c) => { c.innerHTML = `<img src="${Tarot.back(d)}" alt="" draggable="false">`; });
     fan.forEach((c) => { c.innerHTML = `<i><img src="${Tarot.back(d, true)}" alt="" draggable="false"></i>`; });
     items.forEach((x) => { x.el.querySelector('.tc-back').innerHTML = `<img src="${Tarot.back(d)}" alt="" draggable="false">`; x.el.querySelector('.tc-face').innerHTML = Tarot.face(d, x.x.c); });

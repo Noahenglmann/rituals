@@ -29,14 +29,15 @@
     { id: 'year', name: 'The year ahead', group: 'time', sub: 'Twelve months, and one card for them all.', months: true, pos: [['The year', 'The thread running through all of it.', -0.3, 0.5]].concat(Array.from({ length: 12 }, (_, i) => ['Month ' + (i + 1), 'The mood of that month.', 1 + (i % 6), Math.floor(i / 6)])) },
     { id: 'open', name: 'Open table', group: 'own', sub: 'No plan. Draw one card, then another.', open: true, pos: [['First card', 'Whatever comes.', 0, 0]] },
   ];
-  // her own spreads (Store 'tarotSpreads'): [{ id, name, pos: ['What I feel', …] }], laid out in rows
+  // her own spreads (Store 'tarotSpreads'): [{ id, name, pos: ['What I feel', …], xy }], laid out in rows, or where she
+  // put them: xy is [[column, row, 1 if turned sideways], …], one for each card
   const rows = (n) => (n <= 5 ? [n] : n <= 12 ? [Math.ceil(n / 2), Math.floor(n / 2)] : [Math.ceil(n / 3), Math.ceil((n - Math.ceil(n / 3)) / 2), Math.floor((n - Math.ceil(n / 3)) / 2)]);
   function lay(n) {
     const R = rows(n), wide = Math.max(...R), out = [];
     R.forEach((k, r) => { for (let i = 0; i < k; i++) out.push([(wide - k) / 2 + i, r]); });
     return out;
   }
-  const own = () => B.Store.get('tarotSpreads', []).map((s) => { const L = lay(s.pos.length); return { id: s.id, name: s.name, group: 'own', mine: true, sub: `${s.pos.length} card${s.pos.length === 1 ? '' : 's'}, your way.`, pos: s.pos.map((p, i) => [p, '', L[i][0], L[i][1]]) }; });
+  const own = () => B.Store.get('tarotSpreads', []).map((s) => { const L = s.xy && s.xy.length === s.pos.length ? s.xy : lay(s.pos.length); return { id: s.id, name: s.name, group: 'own', mine: true, sub: `${s.pos.length} card${s.pos.length === 1 ? '' : 's'}, your way.`, pos: s.pos.map((p, i) => [p, '', L[i][0], L[i][1], L[i][2] || 0]) }; });
   function get(id) {
     const s = S.find((x) => x.id === id) || own().find((x) => x.id === id);
     if (!s) return null;

@@ -448,9 +448,9 @@ body.modal-on main, body.modal-on .nav, body.modal-on .stone-badge { filter: blu
 .mp-d.locked { opacity: 0.3; cursor: not-allowed; }
 .mp-d.before { opacity: 0.12; cursor: default; }
 .btn.small.on { color: var(--mint2); border-color: rgba(var(--mint-rgb), 0.45); background: rgba(var(--mint-rgb), 0.12); }
-.modal .up-list { text-align: left; margin: 0 auto 18px; padding: 0 0 0 4px; max-width: 420px; list-style: none; color: var(--muted); line-height: 1.5; }
-.modal .up-list li { position: relative; padding-left: 20px; margin: 0 0 7px; }
-.modal .up-list li::before { content: ""; position: absolute; left: 3px; top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: var(--mint2, #8fe3c8); box-shadow: 0 0 8px rgba(143, 227, 200, 0.7); }
+.modal .up-list, .set-new .up-list { text-align: left; margin: 0 auto 18px; padding: 0 0 0 4px; max-width: 420px; list-style: none; color: var(--muted); line-height: 1.5; }
+.modal .up-list li, .set-new .up-list li { position: relative; padding-left: 20px; margin: 0 0 7px; }
+.modal .up-list li::before, .set-new .up-list li::before { content: ""; position: absolute; left: 3px; top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: var(--mint2, #8fe3c8); box-shadow: 0 0 8px rgba(143, 227, 200, 0.7); }
 /* the real stars behind the moon, and the words about what she's seeing */
 .mv-stars { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 1.6s ease 0.4s; }
 .mv-stars.in { opacity: 1; }
@@ -592,3 +592,5 @@ body.app-still *, body.app-still *::before, body.app-still *::after { animation-
 .fxc.off .fxc-glow { display: none; }
 /* Breathe in the top bar, and the small note under its name in Settings */
 .set-note { display: inline; margin-left: 8px; font-style: normal; font-size: 12.5px; color: var(--faint); }
+/* Settings: what's new in this version */
+.set-new .up-list { margin: 12px 0 0; max-width: none; }
