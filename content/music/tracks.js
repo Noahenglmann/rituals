@@ -45,7 +45,7 @@ window.EFFECTS = [
   { id: 'fireplace', c: '#ff9a5a', file: 'fireplace.mp3', title: 'Fireplace', note: 'A crackling wood fire' },
   { id: 'ocean', c: '#5fd4d0', file: 'ocean.mp3', title: 'Ocean', note: 'Slow waves rolling in' },
   { id: 'night', c: '#a99bff', file: 'night.mp3', title: 'Night', note: 'Warm night air and distant crickets' },
-  { id: 'chimes', c: '#f6d27b', file: 'chimes.mp3', title: 'Wind chimes', note: 'Koshi chimes, soft and slow' },
+  { id: 'chimes', c: '#f6d27b', file: 'chimes.mp3', title: 'Wind chimes', note: 'Chimes far off in a light breeze' },
   { id: 'wind', c: '#9fe8c4', file: 'wind.mp3', title: 'Breeze', note: 'A soft breeze through the trees' },
   { id: 'stream', c: '#7fd8f0', file: 'stream.mp3', title: 'Stream', note: 'A little brook over stones' },
   { id: 'thunder', c: '#b6a8e8', file: 'thunder.mp3', title: 'Thunder', note: 'Gentle rain with thunder far away, and now and then a big strike',
