@@ -105,9 +105,9 @@
       if (ac.state === 'suspended') ac.resume().catch(() => {});
       return ac;
     }
-    function load(id) {
+    function load(id, file) {
       if (bufs[id]) return bufs[id];
-      const t = list().find((x) => x.id === id);
+      const t = file ? { file } : list().find((x) => x.id === id);
       return (bufs[id] = new Promise((res) => {
         if (!t) return res(null);
         const x = new XMLHttpRequest(); x.open('GET', 'effects/' + encodeURI(t.file)); x.responseType = 'arraybuffer';
@@ -128,9 +128,30 @@
       const an = a.createAnalyser(); an.fftSize = 512; an.smoothingTimeConstant = 0; s.connect(an); n.an = an;
       s.start(0, Math.random() * b.duration); n.src = s;
       g.gain.setTargetAtTime(gainOf(lv[id] || 0), a.currentTime, 0.45);
+      scheduleRare(id);
+    }
+    // rare one-off sounds over an effect (a big thunder strike): a random wait between every[0] and every[1] seconds
+    const rareT = {};
+    function scheduleRare(id) {
+      const t = list().find((x) => x.id === id);
+      if (!t || !t.rare || rareT[id]) return;
+      const [lo, hi] = t.rare.every;
+      rareT[id] = setTimeout(async () => {
+        rareT[id] = null;
+        if (!playing || !nodes[id]) return;
+        const f = t.rare.files[Math.floor(Math.random() * t.rare.files.length)];
+        const b = await load(id + ':' + f, f);
+        if (b && playing && nodes[id]) {
+          const a = ctx(), g = a.createGain(), s = a.createBufferSource();
+          g.gain.value = gainOf(lv[id] || 0); s.buffer = b; s.connect(g); g.connect(master); s.start();
+          s.onended = () => g.disconnect();
+        }
+        scheduleRare(id);
+      }, (lo + Math.random() * (hi - lo)) * 1000);
     }
     function stopOne(id, ms = 900) {
       const n = nodes[id]; if (!n) return; delete nodes[id];
+      clearTimeout(rareT[id]); rareT[id] = null;
       const a = ctx(); n.g.gain.cancelScheduledValues(a.currentTime); n.g.gain.setTargetAtTime(0, a.currentTime, ms / 4000);
       setTimeout(() => { try { if (n.src) n.src.stop(); } catch (e) {} n.g.disconnect(); if (n.an) n.an.disconnect(); }, ms + 300);
     }

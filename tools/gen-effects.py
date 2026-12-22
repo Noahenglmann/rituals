@@ -282,6 +282,26 @@ def hush():
     return stereo(shaped(mul(brown, lp(700), hp(30))), shaped(mul(brown, lp(700), hp(30))))
 
 
+def strike(seed):
+    """one big, rare lightning strike: a close crack that splits into crackles, then a long heavy rumble.
+    Played now and then over Thunder by the app (not part of its loop)."""
+    r = np.random.default_rng(seed)
+    n = int(SR * 11); tt = np.arange(n) / SR
+    out = []
+    for side in range(2):
+        crack = shaped(mul(pink, hp(300), lp(9000)), n) * np.exp(-tt / 0.07) * (tt < 0.6)
+        crackle = np.zeros(n)
+        for _ in range(40):
+            at = int(r.exponential(0.25) * SR) % int(SR * 1.2)
+            place(crackle, click(0.01, r.uniform(800, 4000), 0.003), at, r.uniform(0.1, 0.4) * np.exp(-at / SR / 0.5))
+        body = shaped(mul(brown, lp(220, 3), hp(22)), n)
+        env = (1 - np.exp(-tt / 0.12)) * np.exp(-tt / 3.2) * (0.65 + 0.35 * np.clip(slow(0.4, n)[:n] * 2, -1, 1))
+        x = 0.9 * crack + 0.5 * crackle + 1.1 * body * env
+        x *= np.minimum(1, (n - np.arange(n)) / (SR * 1.5))     # tail fades to silence
+        out.append(np.roll(x, int(side * 0.004 * SR)))
+    return stereo(*out)
+
+
 EFFECTS = {'vinyl': vinyl, 'rain': rain, 'fireplace': fireplace, 'ocean': ocean, 'night': night, 'chimes': chimes, 'wind': wind,
            'stream': stream, 'thunder': thunder, 'birdsong': birdsong, 'purr': purr, 'bowl': bowl, 'clock': clock, 'hush': hush}
 
@@ -297,6 +317,15 @@ def main():
     # Record is a real recording now (Epidemic Sound, "Vinyl Crackle 02", looped); name it to remake the synth one
     names = sys.argv[2:] or [n for n in EFFECTS if n != 'vinyl']
     os.makedirs(out_dir, exist_ok=True)
+    if 'strikes' in names or not sys.argv[2:]:
+        names = [n for n in names if n != 'strikes']
+        for k in (1, 2, 3):
+            st = strike(100 + k).astype(np.float32)
+            st *= np.float32(10 ** ((LUFS + 5 - lufs(st.tobytes())) / 20))
+            st = np.float32(0.85) * np.tanh(st / np.float32(0.85))
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-',
+                            '-c:a', 'libmp3lame', '-b:a', '96k', os.path.join(out_dir, f'thunder-strike-{k}.mp3')], input=st.tobytes(), check=True)
+            print('strike', k, 'ok')
     for name in names:
         st = EFFECTS[name]().astype(np.float32)
         target = LUFS - 3 if name == 'vinyl' else LUFS   # crackle reads louder than its measured level
