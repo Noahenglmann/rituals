@@ -314,8 +314,8 @@ def lufs(pcm):
 
 def main():
     out_dir = sys.argv[1]
-    # Record is a real recording now (Epidemic Sound, "Vinyl Crackle 02", looped); name it to remake the synth one
-    names = sys.argv[2:] or [n for n in EFFECTS if n != 'vinyl']
+    # Record and Wind chimes are real recordings now (Epidemic Sound "Vinyl Crackle 02" and Koshi Aria chimes, looped); name them to remake the synth ones
+    names = sys.argv[2:] or [n for n in EFFECTS if n not in ('vinyl', 'chimes')]
     os.makedirs(out_dir, exist_ok=True)
     if 'strikes' in names:   # the app now uses real recorded strikes (Epidemic Sound); name 'strikes' to remake synth ones
         names = [n for n in names if n != 'strikes']

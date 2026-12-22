@@ -189,6 +189,29 @@
     setTimeout(() => el.remove(), 6800);
   }
 
+  // the card's frequency switch: plays this stone's frequency, the same one as in Music > Frequencies
+  const sFreq = (s) => s && (window.STONE_FREQS || {})[s.id];
+  const freqOn = (s) => { const f = sFreq(s), F = window.Focus && Focus.Freqs; return !!(f && F && F.playing && F.cur === f.file); };
+  function freqBtn(s) {
+    const f = sFreq(s); if (!f) return '<span></span>';
+    return `<button class="sb-freq" aria-pressed="false"><i class="sb-freq-sw"></i>${String(f.hz).replace(/\.0+$/, '')} Hz</button>`;
+  }
+  function syncFreq() {
+    const b = document.querySelector('#stoneBadge .sb-freq'); if (!b) return;
+    const on = freqOn(held()); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
+    b.title = on ? 'Turn this stone’s frequency off' : 'Play this stone’s frequency';
+  }
+  function toggleFreq(s) {
+    const f = sFreq(s), F = window.Focus && Focus.Freqs; if (!f || !F) return;
+    const on = !freqOn(s);
+    F.pick(on ? f.file : null);
+    if (Sound.stepToggle) Sound.stepToggle('stoneFreq', on, 0.6);
+    B.Store.set('focusMusic', F.playing || Focus.Tracks.playing || Focus.Fx.playing);
+    syncFreq();
+    document.dispatchEvent(new Event('sound:change'));
+  }
+  document.addEventListener('sound:change', syncFreq);
+
   function paintBadge(hidden) {
     let badge = document.getElementById('stoneBadge');
     const s = held();
@@ -199,6 +222,7 @@
       badge.addEventListener('click', (e) => {
         const x = held(); if (!x) return;
         if (e.target.closest('.sb-more')) { detail(x); return; }
+        if (e.target.closest('.sb-freq')) { toggleFreq(x); return; }
         if (!e.target.closest('.sb-stone')) return;
         Sound.stoneTone(x.id, HZ[x.note] || 330);
         const pic = badge.querySelector('.sb-stone');
@@ -209,6 +233,7 @@
       // they play whenever the card actually comes up: only skipped if it's still showing from a moment ago
       let glassT = [];
       badge.addEventListener('mouseenter', () => {
+        syncFreq();
         if (badge.classList.contains('waiting')) return;
         const card = badge.querySelector('.sb-card');
         if (card && parseFloat(getComputedStyle(card).opacity) > 0.35) return;
@@ -225,7 +250,8 @@
     badge.innerHTML = `<button class="sb-stone" aria-label="${B.esc(s.name)}">${pic(s)}</button>
       <div class="sb-card glass"><div class="sb-halo"></div><div class="eyebrow">${B.esc(s.intention)}</div><h4>${B.esc(s.name)}</h4>
         <p class="sb-line">“${B.esc(s.line)}”</p><p>${B.esc(s.use)}</p>
-        <div class="sb-foot"><span>Tap the stone to hear it again</span><button class="sb-more">Read more</button></div></div>`;
+        <div class="sb-foot">${freqBtn(s)}<button class="sb-more">Read more</button></div></div>`;
+    syncFreq();
     if (hidden) setTimeout(() => badge.classList.remove('waiting'), 1550);
   }
 
