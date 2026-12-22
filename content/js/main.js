@@ -38,11 +38,16 @@
   B.go = go;
   B.current = () => current;
 
-  nav.querySelectorAll('button[data-view]').forEach((b) => b.addEventListener('click', () => { Sound.nav(b.dataset.view); go(b.dataset.view); }));
+  nav.querySelectorAll('button[data-view]').forEach((b) => b.addEventListener('click', () => {
+    // Breathe isn't a page: it opens the full-screen breathing room over wherever she is
+    if (b.dataset.view === 'breathe') { if (window.Breath) Breath.open(); return; }
+    Sound.nav(b.dataset.view); go(b.dataset.view);
+  }));
   // games she has switched off in Settings stay out of the top bar
   B.applyNav = () => {
     const hidden = B.Store.get('hiddenGames', []);
-    nav.querySelectorAll('button[data-view]').forEach((b) => b.classList.toggle('hidden', b.dataset.view === 'tarot' ? !Tarot.isOn() : hidden.includes(b.dataset.view)));
+    // Tarot and Breathe are tabs only once she adds them
+    nav.querySelectorAll('button[data-view]').forEach((b) => b.classList.toggle('hidden', b.dataset.view === 'tarot' ? !Tarot.isOn() : b.dataset.view === 'breathe' ? !B.Store.get('breatheTab', false) : hidden.includes(b.dataset.view)));
     B.orderNav();
     fitNav();
   };

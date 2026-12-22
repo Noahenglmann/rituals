@@ -63,6 +63,9 @@
     const el = document.getElementById('view-settings');
     const hidden = Store.get('hiddenGames', []);
     const games = B.views.home.GAMES;
+    // Breathe can go in the top bar too: it opens the breathing room. It stays out until she switches it on.
+    const BR = { id: 'breathe', glyph: '≈', title: 'Breathe', note: 'Opens the breathing room' };
+    const isOff = (id) => (id === 'breathe' ? !Store.get('breatheTab', false) : hidden.includes(id));
     const info = api ? await api.info() : null;
     el.innerHTML = `
       <div class="set">
@@ -86,7 +89,7 @@
         <div class="glass set-card">
           <h3>Games in the top bar</h3>
           <p>Drag a game up or down to put it where you like. Turn off anything you don’t play: it disappears from the top bar and from Today, and your progress is kept if you turn it back on.</p>
-          <div class="dl-list" id="setGames">${B.ordered(games).map((g) => `<div class="set-row dl-row ${hidden.includes(g.id) ? 'off' : ''}" data-id="${g.id}"><div class="g"><span class="dl-grip" aria-hidden="true"><i></i><i></i><i></i></span><span>${g.glyph}</span><span>${esc(g.title)}</span></div><button class="switch ${hidden.includes(g.id) ? '' : 'on'}" data-g="${g.id}" aria-label="Show ${esc(g.title)}"></button></div>`).join('')}</div>
+          <div class="dl-list" id="setGames">${B.ordered([BR].concat(games)).map((g) => `<div class="set-row dl-row ${isOff(g.id) ? 'off' : ''}" data-id="${g.id}"><div class="g"><span class="dl-grip" aria-hidden="true"><i></i><i></i><i></i></span><span>${g.glyph}</span><span>${esc(g.title)}${g.note ? `<em class="set-note">${esc(g.note)}</em>` : ''}</span></div><button class="switch ${isOff(g.id) ? '' : 'on'}" data-g="${g.id}" aria-label="Show ${esc(g.title)}"></button></div>`).join('')}</div>
         </div>
         <div class="glass set-card">
           <h3>Tarot</h3>
@@ -105,8 +108,13 @@
       </div>`;
     looks(el);
     el.querySelectorAll('[data-g]').forEach((b) => b.addEventListener('click', () => {
-      const h = Store.get('hiddenGames', []);
       const id = b.dataset.g;
+      if (id === 'breathe') {
+        const on = !Store.get('breatheTab', false); Store.set('breatheTab', on);
+        b.classList.toggle('on', on); b.closest('.set-row').classList.toggle('off', !on);
+        Sound.tap(); B.applyNav(); if (on) B.toast('Breathe is in the top bar ✦', 1800); return;
+      }
+      const h = Store.get('hiddenGames', []);
       const next = h.includes(id) ? h.filter((x) => x !== id) : h.concat(id);
       if (next.length >= games.length) { B.toast('Keep at least one game on ✦'); Sound.soft(); return; }
       Store.set('hiddenGames', next);
