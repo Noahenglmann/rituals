@@ -317,7 +317,7 @@
 
   // one card, up close: the picture, all it means, and the same card in every deck
   let close = null;
-  function showCard(id, { r = 0, deck: dk, list } = {}) {
+  function showCard(id, { r = 0, deck: dk, list, others = false } = {}) {
     if (close) close(true);
     const v = document.createElement('div'); v.className = 'tz'; document.body.appendChild(v); document.body.classList.add('tz-on');
     let d = deckOf(dk || set().deck), rev = !!r;
@@ -331,8 +331,10 @@
           <div class="tz-way"><button data-w="0" class="${rev ? '' : 'on'}">Upright</button><button data-w="1" class="${rev ? 'on' : ''}">Reversed</button></div>
           ${meaning(c, rev)}
           <div class="tz-facts">${facts(c)}</div>${n ? `<p class="tz-n">You’ve drawn this card ${n === 1 ? 'once' : n === 2 ? 'twice' : n + ' times'}.</p>` : ''}</div></div>
-        <div class="tz-decks"><div class="tz-dn"><span class="eyebrow">In every deck</span><b>${esc(d.name)}</b>${infoBtn(d)}</div><div class="tz-row">${decks().filter((x) => has(x, id)).map((x) => `<button data-d="${x.id}" class="${x.id === d.id ? 'on' : ''}" title="${esc(x.name)}">${mini(x, id)}</button>`).join('')}</div></div>`;
+        <div class="tz-decks ${others ? 'open' : ''}"><div class="tz-dn"><b>${esc(d.name)}</b>${infoBtn(d)}<button class="btn ghost small tz-more" aria-expanded="${others}" aria-controls="tzRow">${I('layers')}<span>${others ? 'Hide other versions' : 'See other versions'}</span></button></div>
+          <div class="tz-fold"><div class="tz-row" id="tzRow" ${others ? '' : 'inert'}>${decks().filter((x) => has(x, id)).map((x, i) => `<button style="--i:${i}" data-d="${x.id}" class="${x.id === d.id ? 'on' : ''}" title="${esc(x.name)}">${mini(x, id)}</button>`).join('')}</div></div></div>`;
       wireInfo(v);
+      v.querySelector('.tz-more').addEventListener('click', toggle);
       v.querySelector('.tz-art').addEventListener('click', () => {
         const L = list && list.length > 1 ? list : [id];
         TarotView.show(L.map((x) => ({ c: x, r: x === id && rev ? 1 : 0, deck: d.id })), L.indexOf(id), { from: () => v.querySelector('.tz-art'), moved: (k) => { if (L[k] !== id) { id = L[k]; rev = false; paint(); } } });
@@ -340,6 +342,15 @@
       v.querySelectorAll('[data-z]').forEach((b) => b.addEventListener('click', () => { if (b.dataset.z === 'x') shut(); else step(+b.dataset.z); }));
       v.querySelectorAll('[data-w]').forEach((b) => b.addEventListener('click', () => { rev = b.dataset.w === '1'; Sound.tap(); const y = v.querySelector('.tz-t').scrollTop; paint(); v.querySelector('.tz-t').scrollTop = y; }));
       v.querySelectorAll('[data-d]').forEach((b) => b.addEventListener('click', () => { d = deckOf(b.dataset.d); Sound.tarot('swap'); const x = v.querySelector('.tz-row').scrollLeft; paint(); v.querySelector('.tz-row').scrollLeft = x; }));
+    }
+    // the same card in the other decks: dealt out from the left when she asks, gathered up again when she's done
+    function toggle() {
+      others = !others;
+      const D = v.querySelector('.tz-decks'), b = v.querySelector('.tz-more'), R = v.querySelector('.tz-row'), on = R.querySelector('.on');
+      if (others && on) R.scrollLeft = on.offsetLeft - 200;
+      D.classList.add('moving'); D.offsetWidth; D.classList.toggle('open', others); R.inert = !others;
+      b.setAttribute('aria-expanded', others); b.querySelector('span').textContent = others ? 'Hide other versions' : 'See other versions';
+      Sound.tarot(others ? 'fan' : 'swap'); setTimeout(() => { if (D.classList.contains('open') === others) D.classList.remove('moving'); }, 1100);
     }
     const key = (e) => { if (e.key === 'Escape') shut(); else if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1); else return; e.stopPropagation(); e.preventDefault(); };
     function shut(now) { document.removeEventListener('keydown', key, true); close = null; document.body.classList.remove('tz-on'); v.classList.remove('show'); setTimeout(() => v.remove(), now ? 0 : 350); }

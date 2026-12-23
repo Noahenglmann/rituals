@@ -318,7 +318,7 @@
     P.innerHTML = `<div class="rm-tabs">${T.map(([k, n]) => `<button data-p="${k}" class="${k === tab ? 'on' : ''}">${n}${k === 'notes' && r.note ? '<i></i>' : ''}</button>`).join('')}</div><div class="rm-body">${({ card: cardText, all: allText, notes: noteText })[tab]()}</div>`;
     P.querySelectorAll('[data-p]').forEach((b) => b.addEventListener('click', () => { Sound.tap(); tabTo(b.dataset.p); }));
     P.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => { Sound.tarot('swap'); choose(+b.dataset.go); }));
-    const z = P.querySelector('#rmZoom'); if (z) z.addEventListener('click', () => { Sound.tarot('swap'); const x = items[sel].x; Tarot.showCard(x.c, { r: x.r, deck: d.id }); });
+    const z = P.querySelector('#rmZoom'); if (z) z.addEventListener('click', () => { Sound.tarot('swap'); const x = items[sel].x; Tarot.showCard(x.c, { r: x.r, deck: d.id, others: true }); });
     const n = P.querySelector('#rmNote'); if (n) { n.addEventListener('input', () => { r.note = n.value; keepNote(); }); }
     const qi = P.querySelector('#rmQ'); if (qi) qi.addEventListener('input', () => { r.q = qi.value; title(); keepNote(); });
     const s = P.querySelector('#rmStar'); if (s) s.addEventListener('click', () => { r.star = !r.star; Tarot.save(r); Sound.tap(); panel(true); });
@@ -334,7 +334,7 @@
       ${spread.yesno && !x.x ? `<div class="rm-yes">${YES[c.yes][x.r ? 1 : 0]}</div>` : ''}
       <h2>${esc(c.name)}${x.r ? ' <small>reversed</small>' : ''}</h2>${Tarot.meaning(c, !!x.r)}
       <div class="tz-facts">${Tarot.facts(c)}</div>
-      <button class="tr-link" id="rmZoom">Look closer, and see it in other decks</button>`;
+      <button class="tr-link" id="rmZoom">See this card in other decks</button>`;
   }
   // what the cards have in common: plain counting, said kindly
   function together(up) {
