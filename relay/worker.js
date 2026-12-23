@@ -127,6 +127,11 @@ export class Pair extends DurableObject {
       for (const w of this.ctx.getWebSockets('waiting')) { if (b.yes === true) { try { w.send('{"t":"ok"}'); } catch {} } this.drop(w, b.yes === true ? 4002 : 4003, 'answered'); }
       await this.tell('noah'); return { ok: true };
     }
+    if (path === '/wipe') {   // the /test seats only (see the bottom of this file): Bubsy's first launch can be tried again
+      const mine = await S.get('tok:noah'); await S.deleteAll(); await S.put('tok:noah', mine);
+      for (const w of [...this.open('bubsy'), ...this.ctx.getWebSockets('waiting')]) this.drop(w, 4001, 'started over');
+      await this.tell('noah'); return { ok: true };
+    }
     if (path === '/reset') { await S.delete('pw:bubsy'); return { ok: true }; }   // she stays signed in where she is
     return null;
   }
@@ -212,6 +217,7 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
     if (pathname === '/live' && req.headers.get('Upgrade') === 'websocket') return pair.fetch(req);
     if (req.method === 'POST') {
+      if (pathname === '/wipe' && !test) return json({ error: 'No' }, 403);
       const text = await req.text(); if (text.length > 1e6) return json({ error: 'too big' }, 413);
       let b = {}; try { b = JSON.parse(text) || {}; } catch {}
       const r = await pair.act(pathname, b, (req.headers.get('Authorization') || '').replace(/^Bearer /, ''));
