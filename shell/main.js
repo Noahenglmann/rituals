@@ -289,7 +289,7 @@ if (!app.requestSingleInstanceLock()) {
       { label: 'Window', submenu: [{ role: 'minimize' }, { role: 'zoom' }, { role: 'close' }] },
     ]));
     app.setAboutPanelOptions({ applicationName: 'Rituals', applicationVersion: app.getVersion(), credits: 'Made with love, for Bubsy.' });
-    if (!await findLibrary()) { app.quit(); return; }
+    if (!await findLibrary()) { app.exit(0); return; }   // (nothing is open yet, so nothing to save)
     ready = true;
     createWindow();
     // catch up on anything the last session didn't get to back up
