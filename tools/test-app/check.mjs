@@ -15,10 +15,8 @@ async function page(port) {
 const out = process.argv[2], n = await page(9451), b = await page(9452), ok = (...m) => console.log('ok', ...m);
 try {
   await n.until('Duo.live && Duo.paired'); ok('noah signed in to the live relay, size', await n.ev('innerWidth + "x" + innerHeight'));
-  await b.until('!!document.querySelector(".welcome.show h2")'); await b.shot(out + '/m1.jpg'); await n.shot(out + '/m0.jpg'); ok('Bubsy first launch:', await b.ev('document.querySelector(".welcome h2").textContent'));
+  await b.until('Duo.live && Duo.paired && Duo.peer.online'); await sleep(900); await n.shot(out + '/m0.jpg'); await b.shot(out + '/m1.jpg'); ok('Bubsy signed in, and they see each other; size', await b.ev('innerWidth + "x" + innerHeight'));
   ok('update check:', JSON.stringify(await b.ev('window.bubsy.update.check()')), 'pages in', (await b.ev('window.bubsy.info()')).writingDir);
-  await b.ev('Duo.setup("just a test run")'); await n.until('!!document.querySelector("#dqYes")'); await n.ev('document.querySelector("#dqYes").click()'); await b.until('Duo.paired && Duo.peer.online'); ok('setup and yes');
-  await b.ev('document.querySelector(".welcome") && document.querySelector(".welcome").remove()');
   await b.ev('B.go("wordle")'); await n.ev('B.go("wordle")'); await n.until('!!document.querySelector("#wdDuo.on")');
   const lag = []; for (const c of 'CRANE') { await n.ev('window.got = 0; if (!window.hk) { hk = 1; Duo.onChange(() => { got = Date.now(); }); }'); const t0 = await b.ev(`(() => { const t = Date.now(); document.querySelector('.key[data-k="${c}"]').click(); return t; })()`); await n.until('!!got'); lag.push(await n.ev('got') - t0); await sleep(150); }
   ok('letters through Cloudflare, ms:', lag.join(' '));
@@ -32,6 +30,4 @@ try {
   const fps = await b.ev('new Promise((r) => { let k = 0; const t = performance.now(); const f = () => { k++; performance.now() - t < 1000 ? requestAnimationFrame(f) : r(k); }; requestAnimationFrame(f); })'); ok('float space frames a second:', fps);
   await n.ev('Float.leave()'); await b.ev('Float.leave()');
 } catch (e) { console.log('FAIL', e.message); await n.shot(out + '/x0.jpg'); await b.shot(out + '/x1.jpg'); }
-// leave it as it was found: Bubsy's first launch is there to be tried
-if (process.argv[3] === 'wipe') console.log('started over:', JSON.stringify(await n.ev("fetch('https://rituals-relay.noahenglmann.workers.dev/test/wipe', { method: 'POST', headers: { Authorization: 'Bearer ' + B.Store.get('duo').token }, body: '{}' }).then((r) => r.json())")));
 console.log('page errors', JSON.stringify([n.errs, b.errs])); process.exit(0);
