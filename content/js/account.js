@@ -160,21 +160,29 @@
   }
   async function answer(yes) { try { await Duo.approve(yes); if (yes) { Sound.sparkle(); B.toast('Bubsy is in ✦'); } } catch (e) { B.toast(oops({}), 2800); } }
 
+  const inTheWay = () => document.getElementById('modalBack').classList.contains('show') || !!document.querySelector('.nt, .fl, .burn-canvas');
+
   // noah's question, when she has set hers up
   let asked = false;
-  Duo.onChange(() => {
-    if (paint) paint();
+  let askT = 0;
+  Duo.onChange(() => { if (paint) paint(); ask(); });
+  function ask() {
+    clearTimeout(askT);
     if (!Duo.peer.ask) { asked = false; return; }
-    if (asked || document.getElementById('modalBack').classList.contains('show')) return;
+    if (asked) return;
+    if (inTheWay()) { askT = setTimeout(ask, 1500); return; }   // something else is being asked: wait for it, don't skip this
     asked = true; Sound.chime(2);
     B.modal(`<div class="big-ico">♡</div><h2>Did Bubsy just set up her account?</h2><p>Someone chose a password for Bubsy. Check with her first, then say yes so you can see each other.</p>
       <div class="actions"><button class="btn" id="dqYes">Yes, that’s her</button><button class="btn ghost" id="dqNo">No</button></div>`);
     document.getElementById('dqYes').onclick = () => { B.closeModal(); answer(true); };
     document.getElementById('dqNo').onclick = () => { B.closeModal(); answer(false); };
-  });
+  }
 
   // the first few launches with this in it: offer to set it up
   const tries = Store.get('duoAsked', 0);
-  if (Duo.ready && !Duo.off && B.api && Duo.signedOut && tries < 3) { Store.set('duoAsked', tries + 1); setTimeout(() => { if (Duo.signedOut && !box) open(); }, 1200); }
+  if (Duo.ready && !Duo.off && B.api && Duo.signedOut && tries < 3) {
+    const first = () => { if (!Duo.signedOut || box) return; if (inTheWay()) { setTimeout(first, 1500); return; } Store.set('duoAsked', tries + 1); open(); };
+    setTimeout(first, 1200);
+  }
   window.Account = { open, card };
 })();

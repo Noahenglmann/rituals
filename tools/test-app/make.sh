@@ -21,10 +21,11 @@ for s in noah bubsy; do
   PACK="$HOME/Library/Application Support/Rituals/packs/tarot"
   [ -d "$PACK" ] && [ ! -e "$D/packs/tarot" ] && cp -cR "$PACK" "$D/packs/tarot"
 done
+[ -f "$BASE/bubsy/Rituals/bubsy-data.json" ] || echo '{"tarotOn":true}' > "$BASE/bubsy/Rituals/bubsy-data.json"
 # noah's window starts signed in. His key goes straight from the relay into that window's own data file.
 D="$BASE/noah/Rituals/bubsy-data.json"
 if [ ! -f "$D" ]; then
-  python3 - "$HOME/.rituals-relay/setup-code.txt" <<'PY' | curl -sf -m 20 -H 'Content-Type: application/json' --data-binary @- "$RELAY/test/pair" | (umask 077; python3 -c 'import json,sys; r=json.load(sys.stdin); assert r["me"]=="noah"; json.dump({"duo":{"token":r["token"],"me":"noah"}}, open(sys.argv[1],"w"))' "$D")
+  python3 - "$HOME/.rituals-relay/setup-code.txt" <<'PY' | curl -sf -m 20 -H 'Content-Type: application/json' --data-binary @- "$RELAY/test/pair" | (umask 077; python3 -c 'import json,sys; r=json.load(sys.stdin); assert r["me"]=="noah"; json.dump({"tarotOn":True,"duo":{"token":r["token"],"me":"noah"}}, open(sys.argv[1],"w"))' "$D")
 import json, sys
 print(json.dumps({"code": open(sys.argv[1]).read().strip()}))
 PY

@@ -32,4 +32,6 @@ try {
   const fps = await b.ev('new Promise((r) => { let k = 0; const t = performance.now(); const f = () => { k++; performance.now() - t < 1000 ? requestAnimationFrame(f) : r(k); }; requestAnimationFrame(f); })'); ok('float space frames a second:', fps);
   await n.ev('Float.leave()'); await b.ev('Float.leave()');
 } catch (e) { console.log('FAIL', e.message); await n.shot(out + '/x0.jpg'); await b.shot(out + '/x1.jpg'); }
+// leave it as it was found: Bubsy's first launch is there to be tried
+if (process.argv[3] === 'wipe') console.log('started over:', JSON.stringify(await n.ev("fetch('https://rituals-relay.noahenglmann.workers.dev/test/wipe', { method: 'POST', headers: { Authorization: 'Bearer ' + B.Store.get('duo').token }, body: '{}' }).then((r) => r.json())")));
 console.log('page errors', JSON.stringify([n.errs, b.errs])); process.exit(0);
