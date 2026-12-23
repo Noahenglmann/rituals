@@ -35,6 +35,12 @@
     document.dispatchEvent(new Event('sound:change'));
     setTimeout(paint, 50);
   }
+  // turn a whole layer on or off: on goes back to the last thing she picked, or the first
+  function flip(x) {
+    if (x.playing) x.stop();
+    else if (x.toggle) { if (!x.start()) x.toggle(x.list[0].id); } else if (!(x.cur && x.start())) x.pick(x.list[0].file);
+    changed();
+  }
   function paint() {
     const F = window.Focus || {};
     const fx = effects(F.Fx);
@@ -52,15 +58,13 @@
     panel.querySelectorAll('[data-vol]').forEach((r) => r.addEventListener('input', () => { fill(r); L(r.dataset.vol).setVol(+r.value); }));
     // the switch turns a layer on (the last thing she picked, or the first) and off again
     panel.querySelectorAll('[data-sw]').forEach((b) => b.addEventListener('click', () => {
-      const x = L(b.dataset.sw);
-      if (x.playing) x.stop(); else if (!(x.cur && x.start())) x.pick(x.list[0].file);
-      changed();
+      flip(L(b.dataset.sw));
     }));
     const X = F.Fx;
     const fv = panel.querySelector('[data-fxvol]');
     if (fv) fv.addEventListener('input', () => { fill(fv); X.setVol(+fv.value); Sound.stepTone('fxAmount', +fv.value); });
     const fs = panel.querySelector('[data-fxsw]');
-    if (fs) fs.addEventListener('click', () => { if (X.playing) X.stop(); else if (!X.start()) X.toggle(X.list[0].id); changed(); });
+    if (fs) fs.addEventListener('click', () => flip(X));
     const fxSec = panel.querySelector('.sp-fx');
     if (fxSec) FxChips.bind(fxSec, X, () => {
       fxSec.classList.toggle('off', !X.playing);
@@ -86,5 +90,5 @@
   document.addEventListener('keydown', (e) => { if (open && e.key === 'Escape') setOpen(false); });
   document.addEventListener('sound:change', () => { if (open) paint(); });
   paintBtn();
-  window.SoundPanel = { paintBtn, get open() { return open; }, close() { setOpen(false); }, toggleAbove(el) { if (!open) above = el; setOpen(!open); } };
+  window.SoundPanel = { paintBtn, flip, changed, get open() { return open; }, close() { setOpen(false); }, toggleAbove(el) { if (!open) above = el; setOpen(!open); } };
 })();
