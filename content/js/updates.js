@@ -28,6 +28,9 @@
     if (!res || !res.available) return;
     asking = true;
     const m = res.manifest;
+    // the Touch Bar shows the same thing: what's new, then how far along it is
+    const tell = (state, p = 0) => { B.updating = state ? { state, p, notes: m.notes || '' } : null; document.dispatchEvent(new Event('update:change')); };
+    tell('ask');
     B.modal(`
       <div class="big-ico">✦</div>
       <h2>Noah added new features</h2>
@@ -35,16 +38,18 @@
       <p style="font-size:13px">Your games, streaks and writing stay just as they are.</p>
       <div class="progress" id="upProg" style="display:none"><div></div></div>
       <div class="actions" id="upActs"><button class="btn" id="upYes">Update now</button><button class="btn ghost" id="upNo">Maybe later</button></div>`, { dismiss: false });
-    document.getElementById('upNo').onclick = () => { B.closeModal(); asking = false; snoozedUntil = Date.now() + 6 * 3600 * 1000; };
+    document.getElementById('upNo').onclick = () => { B.closeModal(); tell(null); asking = false; snoozedUntil = Date.now() + 6 * 3600 * 1000; };
     document.getElementById('upYes').onclick = async () => {
       B.Store.flush();
       document.getElementById('upActs').innerHTML = `<div style="color:var(--muted)">${res.needsApp ? 'Downloading the new version…' : 'Updating…'}</div>`;
-      const prog = document.getElementById('upProg'); prog.style.display = 'block';
-      api.update.onProgress((p) => { prog.firstElementChild.style.width = Math.round(p * 100) + '%'; });
+      const prog = document.getElementById('upProg'); prog.style.display = 'block'; tell('going');
+      api.update.onProgress((p) => { prog.firstElementChild.style.width = Math.round(p * 100) + '%'; tell('going', p); });
       try {
         const r = await api.update.install(m);
+        tell('done', 1);
         document.getElementById('upActs').innerHTML = `<div style="color:var(--mint2)">${r.type === 'app' ? 'All set. Rituals will close and open again by itself.' : 'All set ✦'}</div>`;
       } catch (e) {
+        tell(null);
         document.getElementById('upActs').innerHTML = `<div style="color:var(--muted)">That didn’t work this time, but nothing is lost. It will try again later.</div><button class="btn ghost" data-close>OK</button>`;
         asking = false; snoozedUntil = Date.now() + 3600 * 1000;
       }

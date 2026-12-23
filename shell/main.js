@@ -1,11 +1,12 @@
 // Rituals: the Mac app shell.
 // It shows the web content (games, writing) and keeps it up to date from GitHub.
-const { app, BrowserWindow, ipcMain, shell, Menu, nativeTheme, TouchBar, nativeImage } = require('electron');
+const { app, BrowserWindow, ipcMain, shell, Menu, nativeTheme } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const os = require('os');
 const { pathToFileURL } = require('url');
 const updater = require('./updater');
+const touchbar = require('./touchbar');
 
 app.setName('Rituals');
 // The app used to be called Bubsy Daily: carry its saved games and settings over once.
@@ -55,6 +56,7 @@ function createWindow() {
       spellcheck: true,
     },
   });
+  showTouchBar = touchbar.create((bar) => win && win.setTouchBar(bar), (id, value) => win && win.webContents.send('touchbar:click', id, value));
   loadContent();
   win.once('ready-to-show', () => win.show());
   // Links open in her browser, never inside the app.
@@ -73,42 +75,15 @@ function loadContent() {
   win.loadFile(path.join(activeContentDir(), 'index.html'));
 }
 
-// ---------- data store (game progress, streaks, settings) ----------
 // ---------- Touch Bar (MacBook Pros that have one) ----------
-// The page sends what to show: the stone she's holding, and themed buttons for each part of the app.
-ipcMain.on('touchbar', (e, p) => {
-  if (process.platform !== 'darwin' || !win || !p) return;
-  try {
-    const { TouchBarButton, TouchBarSpacer, TouchBarLabel } = TouchBar;
-    const img = (url, h) => { if (!url) return undefined; const i = nativeImage.createFromDataURL(url); return i.isEmpty() ? undefined : i.resize({ height: h }); };
-    const send = (id) => win && win.webContents.send('touchbar:click', id);
-    const items = [];
-    if (p.stone) {
-      items.push(new TouchBarButton({ icon: img(p.stone.png, 24), iconPosition: 'left', label: p.stone.label, backgroundColor: p.stone.color, accessibilityLabel: p.stone.name, click: () => send('stone') }));
-    } else {
-      items.push(new TouchBarButton({ label: 'Hold a stone', backgroundColor: '#123a48', click: () => send('stone') }));
-    }
-    items.push(new TouchBarSpacer({ size: 'large' }));
-    // this page's own controls
-    for (const a of p.actions || []) {
-      items.push(new TouchBarButton({
-        icon: img(a.png, 18), iconPosition: 'left', label: a.label, accessibilityLabel: a.label, enabled: a.enabled !== false,
-        backgroundColor: a.color || '#1b4b5a', click: () => send(a.id),
-      }));
-    }
-    if ((p.actions || []).length) items.push(new TouchBarSpacer({ size: 'flexible' }));
-    for (const b of p.nav || []) {
-      items.push(new TouchBarButton({
-        icon: img(b.png, 18), iconPosition: 'left', label: b.label, accessibilityLabel: b.label,
-        backgroundColor: b.id === p.active ? '#3fcf9c' : '#123a48',
-        click: () => send(b.id),
-      }));
-    }
-    if (!items.length) items.push(new TouchBarLabel({ label: 'Rituals' }));
-    win.setTouchBar(new TouchBar({ items, escapeItem: null }));
-  } catch (err) { /* no Touch Bar, or an image it didn't like: never let this break the app */ }
+let showTouchBar = null;
+ipcMain.on('touchbar', (e, items) => {
+  if (process.platform !== 'darwin' || !win || !Array.isArray(items)) return;
+  // no Touch Bar, or something it didn't like: never let this break the app
+  try { showTouchBar(items); } catch (err) { console.error('Touch Bar:', err); }
 });
 
+// ---------- data store (game progress, streaks, settings) ----------
 ipcMain.on('store:load', (e) => {
   try { e.returnValue = JSON.parse(fs.readFileSync(DATA_FILE(), 'utf8')); }
   catch {
