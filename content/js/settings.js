@@ -59,6 +59,38 @@
     paint();
   }
 
+  // ---- the two of them: pairing once with a code ----
+  function together(card) {
+    if (!Duo.ready) return;
+    let code = '', busy = false;
+    const paint = () => {
+      if (!card.isConnected) return;
+      card.hidden = false;
+      const body = card.querySelector('.duo-set');
+      if (!Duo.paired) {
+        if (body.querySelector('input')) return;   // never redraw under her typing
+        body.innerHTML = `<p>Connect with a pairing code. You only do this once.</p><form class="duo-form"><input type="text" placeholder="Pairing code" aria-label="Pairing code" spellcheck="false" autocomplete="off"><button class="btn small">Connect</button></form>`;
+        body.querySelector('form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const v = body.querySelector('input').value.trim(); if (!v || busy) return;
+          busy = true;
+          try { await Duo.pair(v); Sound.sparkle(); B.toast('This Mac is paired ✦'); body.innerHTML = ''; paint(); }
+          catch (x) { Sound.soft(); B.toast(x.message === 'no' ? 'That code didn’t work. Ask for a new one.' : 'Couldn’t connect. Check the internet and try again.', 2800); }
+          busy = false;
+        });
+        return;
+      }
+      const p = Duo.peer, n = Duo.peerName;
+      body.innerHTML = `<p>${!Duo.live ? 'Connecting…' : p.online ? `${n} is online.` : p.paired ? `${n} isn’t online right now.` : `${n} isn’t paired yet.`} When you’re both playing Daily Word, you can peek at each other’s boards. The switch for yours is at the top of Daily Word.</p>
+        ${Duo.me === 'noah' ? (code ? `<div class="duo-code">${esc(code)}</div><p>Type this into Settings in Rituals on Bubsy’s Mac. It works once, within a day.</p>` : `<button class="btn ghost small" id="duoCode">${p.paired ? 'Pair Bubsy’s Mac again' : 'Make a code for Bubsy'}</button>`) : ''}`;
+      const mk = body.querySelector('#duoCode');
+      if (mk) mk.addEventListener('click', async () => { Sound.tap(); mk.disabled = true; try { code = await Duo.makeCode(); } catch (x) { B.toast('Couldn’t make a code. Check the internet and try again.', 2800); } paint(); });
+    };
+    duoPaint = paint; paint();
+  }
+  let duoPaint = null;
+  Duo.onChange(() => { if (duoPaint) duoPaint(); });
+
   async function render() {
     const el = document.getElementById('view-settings');
     const hidden = Store.get('hiddenGames', []);
@@ -99,18 +131,23 @@
           <p>Drag a game up or down to put it where you like. Turn off anything you don’t play: it disappears from the top bar and from Today, and your progress is kept if you turn it back on.</p>
           <div class="dl-list" id="setGames">${B.ordered(games.filter((g) => !B.isSelf(g.id))).map(row).join('')}</div>
         </div>
+        <div class="glass set-card" id="setDuo" hidden>
+          <h3>${Duo.paired ? `You and ${esc(Duo.peerName)}` : 'Play together'}</h3>
+          <div class="duo-set"></div>
+        </div>
         <div class="glass set-card">
           <h3>Sound</h3>
           <div class="set-row"><div class="g"><span>♪</span><span>Gentle sounds and chimes</span></div><button class="switch ${Sound.on ? 'on' : ''}" id="setSound"></button></div>
         </div>
+        ${B.library.card()}
         <div class="glass set-card" id="setNew" hidden>
           <h3>What’s new</h3>
           <div class="set-new"></div>
         </div>
         ${info ? `<div class="glass set-card">
           <h3>About</h3>
-          <p>Rituals ${esc(info.contentVersion || '')} · made with love.<br>Your writing is saved in Documents › Daily Writing.<br>Real sky: Yale Bright Star Catalogue, NASA Deep Star Maps, cities from GeoNames. Card sounds: Epidemic Sound, Kenney.</p>
-          <button class="btn ghost small" id="setFolder">Show my writing folder</button>
+          <p>Rituals ${esc(info.contentVersion || '')} · made with love.<br>${B.library.ready ? '' : 'Your writing is saved in Documents › Daily Writing.<br>'}Real sky: Yale Bright Star Catalogue, NASA Deep Star Maps, cities from GeoNames. Card sounds: Epidemic Sound, Kenney.</p>
+          ${B.library.ready ? '' : '<button class="btn ghost small" id="setFolder">Show my writing folder</button>'}
         </div>` : ''}
       </div>`;
     // the notes that came with this version
@@ -121,6 +158,8 @@
       };
       x.onerror = () => {}; x.send(); }
     looks(el);
+    together(el.querySelector('#setDuo'));
+    B.library.bind(el);
     el.querySelectorAll('[data-g]').forEach((b) => b.addEventListener('click', () => {
       const id = b.dataset.g;
       if (id === 'breathe') {

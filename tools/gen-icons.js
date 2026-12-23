@@ -1,7 +1,7 @@
 // Builds content/js/icons.js from lucide-static (ISC license). Run: node tools/gen-icons.js <lucide-static/icons dir>
 const fs = require('fs'), path = require('path');
 const dir = process.argv[2];
-const names = 'share copy rotate-3d pin minus image sparkle sparkles moon sun star spade heart diamond club grid-3x3 hexagon pen-line music volume-2 volume-x settings lock delete corner-down-left hand repeat arrow-left-right refresh-cw x check arrow-right waves circle telescope eclipse circle-dot wand-sparkles landmark infinity hand-heart flower-2 leaf sprout cloud moon-star orbit party-popper coins shield maximize-2 minimize-2 shuffle flame timer pause play square hash bomb flag eraser info'.split(' ');
+const names = 'share copy rotate-3d pin minus image sparkle sparkles moon sun star spade heart diamond club grid-3x3 hexagon pen-line music volume-2 volume-x settings lock delete corner-down-left hand repeat arrow-left-right refresh-cw x check arrow-right waves circle telescope eclipse circle-dot wand-sparkles landmark infinity hand-heart flower-2 leaf sprout cloud moon-star orbit party-popper coins shield maximize-2 minimize-2 shuffle flame timer pause play square hash bomb flag eraser info eye eye-off'.split(' ');
 const out = {};
 for (const n of names) {
   const s = fs.readFileSync(path.join(dir, n + '.svg'), 'utf8');
