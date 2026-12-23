@@ -12,7 +12,7 @@
   function build() {
     room = document.createElement('div'); room.className = 'rm'; tok = {};
     room.innerHTML = `<div class="rm-top"><div class="rm-title"><div class="eyebrow">${esc(spread.name)}</div><div class="rm-q">${esc(r.q)}</div></div>
-        <div class="rm-tools"><button class="rm-b ic" id="rmFull" title="Full screen" aria-label="Full screen">${I('maximize-2')}</button><button class="rm-b ic" id="rmX" title="Close" aria-label="Close">${I('x')}</button></div></div>
+        <div class="rm-tools"><button class="rm-b" id="rmShare" hidden>${I('share')}Share</button><button class="rm-b ic" id="rmFull" title="Full screen" aria-label="Full screen">${I('maximize-2')}</button><button class="rm-b ic" id="rmX" title="Close" aria-label="Close">${I('x')}</button></div></div>
       <div class="rm-stage" id="rmStage"></div>
       <div class="rm-foot" id="rmFoot"></div>
       <aside class="rm-panel" id="rmPanel"></aside>
@@ -22,6 +22,7 @@
     document.body.appendChild(room); document.body.classList.add('in-room');
     stage = $('#rmStage'); items = []; sel = -1; tab = 'card'; busy = false; pile = []; fanN = 0;
     $('#rmX').addEventListener('click', close);
+    $('#rmShare').addEventListener('click', () => { Sound.tap(); keepNote(true); TarotShare.open(r); });
     $('#rmFull').addEventListener('click', () => { Sound.tap(); full(!document.fullscreenElement); });
     $('#rmDeck').addEventListener('click', () => { Sound.tap(); pop(); });
     room.addEventListener('pointerdown', (e) => { if (!e.target.closest('#rmPop, #rmDeck')) $('#rmPop').classList.remove('show'); });
@@ -44,6 +45,7 @@
     keepNote(true);
     if (window.SoundPanel && SoundPanel.open) SoundPanel.close();
     if (Tarot.closeCard) Tarot.closeCard();
+    TarotView.close(true);
     const v = room; room = null; tok = null;
     document.removeEventListener('keydown', onKey, true);
     document.removeEventListener('fullscreenchange', onFull);
@@ -56,7 +58,7 @@
     document.dispatchEvent(new Event('tarot:closed'));
   }
   function onKey(e) {
-    if (Tarot.closeCard || document.getElementById('modalBack').classList.contains('show')) return;
+    if (Tarot.closeCard || TarotView.open || TarotShare.isOpen || document.getElementById('modalBack').classList.contains('show')) return;
     if (window.SoundPanel && SoundPanel.open) return;
     const typing = /^(textarea|input)$/i.test(e.target.tagName || '') && e.target.type !== 'range';
     if (e.key === 'Escape') { e.stopPropagation(); if ($('#rmPop').classList.contains('show')) $('#rmPop').classList.remove('show'); else if (typing) e.target.blur(); else close(); return; }
@@ -64,7 +66,7 @@
     if (e.key === ' ' || e.key === 'Enter') {
       e.preventDefault(); e.stopPropagation();
       if (step === 'read') { const n = items.findIndex((x) => !x.x.up); if (n >= 0) turn(n); else choose((sel + 1) % items.length); }
-      else { const b = $('#rmGo') || $('#rmDeal'); if (b) b.click(); }
+      else { const b = $('#raGo') || $('#rmGo') || $('#rmDeal'); if (b) b.click(); }
     } else if (step === 'read' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
       e.preventDefault(); e.stopPropagation(); choose((Math.max(sel, 0) + (e.key === 'ArrowRight' ? 1 : items.length - 1)) % items.length);
     }
@@ -79,7 +81,10 @@
     r = { id: +now, d: Dates.today(), spread: id, name: spread.name, q: q || '', deck: d.id, note: '', star: false, cards: [] };
     order = Tarot.shuffled(Tarot.pool(d));
     // a deck with only its major cards can't fill a bigger spread than it has cards (it never needs to: 22 > 13)
-    Sound.soft(); build(); toShuffle();
+    Sound.soft(); build();
+    // she can say what it's about first. If she already wrote her question on the page, there's no need to ask again
+    const ask = (spread.ask || []).filter(([k]) => k !== 'q' || !r.q);
+    if (ask.length) toAsk(ask); else toShuffle();
   }
   function show(id) {
     if (room || Tarot.state !== 'ready') return;
@@ -92,6 +97,31 @@
     place(); step = 'read'; foot();
     if (r.cards.some((c) => c.up)) { choose(Math.max(0, r.cards.findIndex((c) => c.up)), true); if (r.note) tabTo('notes'); }
   }
+
+  // ---- her question ----
+  function toAsk(ask) {
+    step = 'ask';
+    const v = document.createElement('div'); v.className = 'rm-ask';
+    v.innerHTML = `<div class="ra-in">${ask.map(([k, t, ex], i) => `<label class="${k === 'q' ? 'big' : ''}" style="--i:${i}"><span>${esc(t)}</span><textarea data-k="${k}" rows="1" maxlength="${k === 'q' ? 300 : 40}" placeholder="${esc(ex)}" spellcheck="true"></textarea></label>`).join('')}
+      <div class="rm-btns" style="--i:${ask.length}"><button class="btn" id="raGo">On to the cards</button><button class="btn ghost" id="raSkip">Keep it to myself</button></div></div>`;
+    room.appendChild(v);
+    const f = [...v.querySelectorAll('textarea')], grow = (n) => { n.style.height = 'auto'; n.style.height = n.scrollHeight + 'px'; };
+    const go = (keep) => {
+      if (step !== 'ask') return;
+      if (keep) f.forEach((n) => { const t = n.value.replace(/\s+/g, ' ').trim(); if (!t) return; if (n.dataset.k === 'q') r.q = t; else (r.a = r.a || {})[n.dataset.k] = t; });
+      spread = TarotSpreads.named(spread, r.a); title();
+      v.classList.add('gone'); setTimeout(() => v.remove(), 500); if (document.activeElement) document.activeElement.blur();
+      Sound.chime(1); toShuffle();
+    };
+    f.forEach((n, i) => {
+      n.addEventListener('input', () => grow(n));
+      n.addEventListener('keydown', (e) => { if (e.key !== 'Enter' || e.shiftKey) return; e.preventDefault(); e.stopPropagation(); if (f[i + 1]) f[i + 1].focus(); else go(true); });
+    });
+    v.querySelector('#raGo').addEventListener('click', () => go(true));
+    v.querySelector('#raSkip').addEventListener('click', () => go(false));
+    later(() => f[0].focus(), 350);
+  }
+  function title() { $('.rm-q').textContent = r.q; $('.rm-q').title = r.q; }
 
   // ---- shuffle ----
   const words = (h, p = '') => `<div class="rm-say"><h2>${h}</h2>${p ? `<p>${p}</p>` : ''}</div>`;
@@ -156,43 +186,36 @@
     b.innerHTML = `<span class="tc-in"><span class="tc-back"><img src="${Tarot.back(d)}" alt="" draggable="false"></span><span class="tc-face">${Tarot.face(d, c.c)}</span></span><span class="tc-lab">${esc(c.p)}</span>`;
     b.setAttribute('aria-label', c.p + (c.up ? ', ' + CARDS[c.c].name : ', face down'));
     if (from) { b.style.width = from.w + 'px'; b.style.height = from.h + 'px'; b.style.transform = `translate(${from.x}px, ${from.y}px) rotate(${from.a || 0}deg)`; }
-    b.addEventListener('click', () => { if (step !== 'read') return; const i = items.indexOf(it); if (!c.up) turn(i); else if (sel === i && tab === 'card') Tarot.showCard(c.c, { r: c.r, deck: d.id }); else choose(i); });
+    b.addEventListener('click', () => { if (step !== 'read') return; const i = items.indexOf(it); if (!c.up) turn(i); else look(i); });
     stage.appendChild(b); void b.offsetWidth;
     return it;
-  }
-  // where every card goes, in card units: the spread's own places, then any extra cards to the right
-  function places(n) {
-    const main = r.cards.filter((c) => !c.x).length, total = Math.max(n, main);
-    let P;
-    if (spread.open) return TarotSpreads.lay(total).map((p) => [p[0], p[1], 0, 1]);
-    P = spread.pos && spread.pos.length >= main ? spread.pos.map((p) => [p[2], p[3], p[4] || 0, p[5] || 1]) : TarotSpreads.lay(main).map((p) => [...p, 0, 1]);
-    const X = Math.max(...P.map((p) => p[0])), Y = Math.min(...P.map((p) => p[1])), rows = Math.max(1, Math.floor(Math.max(...P.map((p) => p[1])) - Y + 1));
-    for (let k = 0; P.length < total; k++) P.push([X + 1.2 + Math.floor(k / rows), Y + (k % rows), 0, 1]);
-    return P;
   }
   let slots = [];
   function place() {
     if (!room) return;
+    if (step === 'ask') return;
     if (step === 'shuffle') return placePile();
     const picking = step === 'pick', { w, h } = area(), open = room.classList.contains('paneled');
-    const A = { x: 48, y: 78, w: w - 96 - (open ? Math.min(400, w * 0.36) + 8 : 0), h: h - 78 - (picking ? 368 : items.length && !items.some((x) => x.x.up) ? 252 : 178) };
-    const P = places(Math.max(items.length, picking ? items.length + need : 0)), gx = spread.id === 'celtic' ? 1.5 + Math.max(0, 0.58 - d.ar) : 1.16, lab = 32;
-    const box = (H) => { const W = H * d.ar, L = P.map((p) => [p[0] * W * gx + (1 - p[3]) * W / 2, p[1] * (H + lab), W * p[3], H * p[3], p[2]]);
-      const x0 = Math.min(...L.map((p) => p[4] ? p[0] + (p[2] - p[3]) / 2 : p[0])), y0 = Math.min(...L.map((p) => p[1]));
-      return { L, x0, y0, W: Math.max(...L.map((p) => (p[4] ? p[0] + (p[2] + p[3]) / 2 : p[0] + p[2]))) - x0, H: Math.max(...L.map((p) => p[1] + p[3])) - y0 + lab }; };
+    const top = Math.max(78, $('.rm-title').offsetHeight + 34);   // her question sits above the cards
+    const A = { x: 48, y: top, w: w - 96 - (open ? Math.min(400, w * 0.36) + 8 : 0), h: h - top - (picking ? 368 : items.length && !items.some((x) => x.x.up) ? 252 : 178) };
+    const main = r.cards.filter((c) => !c.x).length, lab = 32, P = TarotSpreads.places(spread, main, Math.max(items.length, main, picking ? items.length + need : 0));
+    const box = (H) => TarotSpreads.boxes(P, H, { ar: d.ar, lab, id: spread.id });
     let H = 440, b = box(H); while (H > 60 && (b.W > A.w || b.H > A.h)) { H -= 4; b = box(H); }
     const ox = A.x + (A.w - b.W) / 2 - b.x0, oy = A.y + (A.h - b.H) / 2 - b.y0;
+    // in a spread of her own, a card can lie over the name of another: that name moves above its card
+    const under = (i) => { const [x, y, W, HH, t] = b.L[i], ly = y + HH + 6; return !t && b.L.some(([X, Y, w2, h2], k) => k !== i && ly + 18 > Y && ly < Y + h2 && x + W * 0.8 > X && x + W * 0.2 < X + w2); };
     items.forEach((it, i) => {
       const [x, y, W, HH, t] = b.L[i], s = it.el.style;
-      s.width = W + 'px'; s.height = HH + 'px'; s.transform = `translate(${ox + x}px, ${oy + y}px)${t ? ' rotate(90deg)' : ''}`; s.zIndex = i + 2;
-      it.el.classList.toggle('turned', !!t); it.el.classList.toggle('tiny', W < 92);
+      s.width = W + 'px'; s.height = HH + 'px'; s.transform = `translate(${ox + x}px, ${oy + y}px)${t ? ' rotate(90deg)' : ''}`; s.zIndex = i + 2; s.setProperty('--cw', W + 'px');
+      it.el.classList.toggle('labup', under(i));
+      it.el.classList.toggle('turned', !!t); it.el.classList.toggle('tiny', W < 92); it.el.classList.toggle('small', W < 140);
     });
     // empty places, while she is choosing
     slots.forEach((x) => x.remove()); slots = [];
     if (picking) b.L.slice(items.length).forEach(([x, y, W, HH, t], k) => {
       const p = spread.pos[items.length + k], n = document.createElement('div');
-      n.className = `slot ${k === 0 ? 'next' : ''} ${W < 92 ? 'tiny' : ''}`; n.style.cssText = `width:${W}px;height:${HH}px;transform:translate(${ox + x}px, ${oy + y}px)${t ? ' rotate(90deg)' : ''}`;
-      n.innerHTML = t ? '' : `<span class="tc-lab">${esc(p ? p[0] : 'One more')}</span>`; stage.appendChild(n); slots.push(n);
+      n.className = `slot ${k === 0 ? 'next' : ''} ${W < 92 ? 'tiny' : ''} ${W < 140 ? 'small' : ''} ${t ? 'turned' : ''} ${under(items.length + k) ? 'labup' : ''}`; n.style.cssText = `--cw:${W}px;width:${W}px;height:${HH}px;transform:translate(${ox + x}px, ${oy + y}px)${t ? ' rotate(90deg)' : ''}`;
+      n.innerHTML = `<span class="tc-lab">${esc(p ? p[0] : 'One more')}</span>`; stage.appendChild(n); slots.push(n);
     });
     if (picking) placeFan();
   }
@@ -251,7 +274,7 @@
       <div class="rm-btns">${down > 1 ? '<button class="btn ghost small" id="rmAll">Turn them all over</button>' : ''}${!down && cap ? `<button class="btn ghost small" id="rmMore">${I('plus')}Draw one more</button>` : ''}</div>`;
     const a = $('#rmAll'); if (a) a.addEventListener('click', () => items.map((x, i) => i).filter((i) => !items[i].x.up).forEach((i, k, L) => later(() => flip(i, k === L.length - 1), k * 260)));
     const m = $('#rmMore'); if (m) m.addEventListener('click', more);
-    $('#rmDeck').style.display = '';
+    $('#rmDeck').style.display = ''; $('#rmShare').hidden = !any;
   }
   // another card, to say more about what's already there. It comes from the cards still in the deck
   function more() {
@@ -272,6 +295,12 @@
     if (CARDS[it.x.c].major) later(() => { if (it.el.isConnected) { if (!all && last === undefined) Sound.tarot('reveal'); it.el.classList.add('glint'); setTimeout(() => it.el.classList.remove('glint'), 1400); } }, 380);
   }
   function turn(i) { flip(i); later(() => choose(i), 420); }
+  // a card that's face up opens in the viewer; the arrows there go through the rest of the reading
+  function look(i) {
+    const up = items.filter((x) => x.x.up), at = (k) => items.indexOf(up[k]);
+    TarotView.show(up.map((x) => ({ c: x.x.c, r: x.x.r, deck: d.id, p: x.x.p })), up.indexOf(items[i]), { from: (k) => up[k].el, moved: (k) => { if (room) choose(at(k)); } });
+    if (sel !== i) choose(i);
+  }
   function choose(i, quiet) {
     sel = i; items.forEach((x, k) => x.el.classList.toggle('sel', k === i && items.length > 1));
     if (!quiet && step === 'read' && !items[i].x.up) return panel(false);
@@ -291,7 +320,7 @@
     P.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => { Sound.tarot('swap'); choose(+b.dataset.go); }));
     const z = P.querySelector('#rmZoom'); if (z) z.addEventListener('click', () => { Sound.tarot('swap'); const x = items[sel].x; Tarot.showCard(x.c, { r: x.r, deck: d.id }); });
     const n = P.querySelector('#rmNote'); if (n) { n.addEventListener('input', () => { r.note = n.value; keepNote(); }); }
-    const qi = P.querySelector('#rmQ'); if (qi) qi.addEventListener('input', () => { r.q = qi.value; $('.rm-q').textContent = r.q; keepNote(); });
+    const qi = P.querySelector('#rmQ'); if (qi) qi.addEventListener('input', () => { r.q = qi.value; title(); keepNote(); });
     const s = P.querySelector('#rmStar'); if (s) s.addEventListener('click', () => { r.star = !r.star; Tarot.save(r); Sound.tap(); panel(true); });
     const w = P.querySelector('#rmWrite'); if (w) w.addEventListener('click', () => { const x = (items[sel] && items[sel].x.up ? items[sel] : up[0]).x, c = CARDS[x.c]; const t = r.q || c.ask; close(); setTimeout(() => Tarot.toPage(c.name, t), 350); });
   }
