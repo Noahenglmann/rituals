@@ -407,7 +407,7 @@
   function hide() { Store.set('tarotOn', false); B.applyNav(); }
   function ask() {
     if (Store.get('tarotOn', null) !== null) return;
-    if (document.getElementById('modalBack').classList.contains('show') || document.querySelector('.breathview, .moonview')) { setTimeout(ask, 4000); return; }
+    if (document.getElementById('modalBack').classList.contains('show') || document.querySelector('.breathview, .moonview, .welcome')) { setTimeout(ask, 4000); return; }
     if (state !== 'ready' && !(api && api.packs)) return;   // nothing to add yet
     B.modal(`<div class="tr-askfan" aria-hidden="true"><img src="img/tarot-back.svg" alt=""><img src="img/tarot-back.svg" alt=""><img src="img/tarot-back.svg" alt=""></div>
       <h2>Would you like to add the tarot reader?</h2>

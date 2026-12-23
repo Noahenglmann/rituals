@@ -32,6 +32,7 @@
     document.getElementById('settingsBtn').classList.toggle('on', view === 'settings');
     const v = B.views[view];
     if (v && v.onShow) v.onShow();
+    if (!(window.Breath && Breath.open_)) Duo.at(view);
     B.Store.set('lastView', view);
     B.paintDone();
   }
@@ -49,7 +50,7 @@
     // Tarot and Breathe are tabs only once she adds them
     nav.querySelectorAll('button[data-view]').forEach((b) => b.classList.toggle('hidden', b.dataset.view === 'tarot' ? !Tarot.isOn() : b.dataset.view === 'breathe' ? !B.Store.get('breatheTab', false) : hidden.includes(b.dataset.view)));
     B.orderNav();
-    fitNav();
+    fitNav(); paintDot();
   };
   // a tab fills in once she's done (or played) that one today
   B.paintDone = () => {
@@ -60,6 +61,18 @@
       b.classList.toggle('done', done);
     });
   };
+  // a dot on the tab the other one is in: Bubsy is green, noah is blue
+  const dot = document.createElement('i'); dot.className = 'duo-dot'; dot.setAttribute('role', 'img');
+  function paintDot() {
+    const tab = (id) => nav.querySelector(`button[data-view="${id}"]:not(.hidden)`);
+    // someone breathing shows on Today if Breathe isn't in this top bar
+    const at = Duo.peer.at, b = at && (at === 'settings' ? document.getElementById('settingsBtn') : tab(at) || (at === 'breathe' ? tab('home') : null));
+    if (!b) { dot.remove(); return; }
+    dot.classList.toggle('bubsy', Duo.me === 'noah'); dot.classList.toggle('noah', Duo.me !== 'noah');
+    dot.setAttribute('aria-label', `${Duo.peerName} is here`);
+    if (dot.parentNode !== b) b.appendChild(dot);
+  }
+  Duo.onChange(paintDot);
   document.addEventListener('played', () => B.paintDone());
   nav.querySelectorAll('button[data-view]').forEach((b) => { b.title = b.textContent.trim(); });
   B.applyNav();

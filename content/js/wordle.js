@@ -119,6 +119,7 @@
     el.querySelectorAll('.key').forEach((b) => { b.addEventListener('mousedown', (e) => e.preventDefault()); b.addEventListener('click', () => press(b.dataset.k)); });   // no focus, or a real Enter would press it again
     el.querySelector('#wdStats').addEventListener('click', showStats);
     const sh = el.querySelector('#wdShare');
+    if (sh) sh.addEventListener('mousedown', (e) => e.preventDefault());   // no focus, or Enter on a guess would flip it back
     if (sh) sh.addEventListener('click', () => { Sound.tap(); Duo.sharing = !Duo.sharing; B.toast(Duo.sharing ? `${Duo.peerName} can see your board` : `Your board is hidden from ${Duo.peerName}`, 1800); });
     paintDuo();
     // click a spot in the row she's on to put the next letter there

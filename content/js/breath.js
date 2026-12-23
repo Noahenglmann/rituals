@@ -31,6 +31,7 @@
     if (view) return;
     view = document.createElement('div');
     view.className = 'breathview';
+    Duo.at('breathe');
     const rk = RHYTHMS[Store.get('breathRhythm', 'calm')] ? Store.get('breathRhythm', 'calm') : 'calm';
     view.innerHTML = `
       <button class="mv-x br-x" aria-label="Close">${I('x')}</button>
@@ -84,6 +85,7 @@
     if (!view) return;
     clearTimeout(timer); keep();
     const v = view; view = null;
+    Duo.at(B.current());
     document.removeEventListener('keydown', onKey, true);
     v.classList.remove('show'); v.classList.add('closing');
     document.body.classList.remove('breathing');
