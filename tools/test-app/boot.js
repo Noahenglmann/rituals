@@ -20,11 +20,15 @@ if (!SEATS.includes(seat)) {
   const docs = path.join(home(seat), 'Documents'); fs.mkdirSync(docs, { recursive: true }); fs.mkdirSync(path.join(home(seat), 'Rituals'), { recursive: true });
   app.setPath('appData', home(seat)); app.setPath('documents', docs);
   app.on('browser-window-created', (e, w) => {
-    const a = screen.getPrimaryDisplay().workArea, half = Math.floor(a.width / 2) - 8, tall = Math.min(a.height - 12, 860);
-    w.setMinimumSize(520, 480);
-    w.setBounds({ x: a.x + (seat === 'noah' ? 5 : half + 11), y: a.y + 6, width: half, height: tall });
+    // the same rectangle for both: the real window's shape (1200 by 820), shrunk to fit two side by side.
+    // Made bigger or smaller, a window keeps its shape, and everything in it scales along.
+    const a = screen.getPrimaryDisplay().workArea, W = Math.floor(a.width / 2) - 9, H = Math.round(W * 820 / 1200);
+    const scale = () => { if (!w.isDestroyed()) w.webContents.setZoomFactor(Math.max(0.3, w.getContentBounds().width / 1200)); };
+    w.setMinimumSize(480, 328); w.setAspectRatio(1200 / 820);
+    w.setBounds({ x: a.x + (seat === 'noah' ? 6 : W + 12), y: a.y + Math.round((a.height - H) / 2), width: W, height: H });
+    w.on('resize', scale);
     w.webContents.on('dom-ready', () => {
-      w.webContents.setZoomFactor(Math.min(1, half / 960));
+      scale();
       w.webContents.insertCSS(`body::after { content: '${seat === 'noah' ? 'NOAH' : 'BUBSY'}'; position: fixed; left: 16px; bottom: 14px; z-index: 9999; pointer-events: none; padding: 5px 13px; border-radius: 999px; font: 700 12px/1.3 Figtree, sans-serif; letter-spacing: 0.16em; color: #04131f; background: ${seat === 'noah' ? '#4d9dff' : '#4fe08a'}; }`);
     });
   });
