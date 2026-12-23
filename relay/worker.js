@@ -3,13 +3,14 @@
 //   POST /setup {salt, proof}   Bubsy chooses her password. noah's app then asks him if that was really her.
 //   POST /login {user, proof}   sign in on another Mac
 //   POST /pair {code}           noah's first sign-in, with SETUP_CODE
-//   signed in: /password, /logout, /save, /load. noah only: /approve, /reset
+//   signed in: /password, /logout, /save, /load, /peer (which puzzles the other one has done).
+//   noah only: /approve, /reset
 //   GET  /live                  the live connection (the key travels in the WebSocket subprotocol, never in an address)
 // The password itself never comes here: each Mac turns it into a long key first (PBKDF2), and only a hash of that is kept.
-// PAGES NEVER COME HERE. /save takes game scores and calendar entries by name and nothing else, and refuses any text
+// PAGES ARE NEVER SAVED HERE. /save takes game scores and calendar entries by name and nothing else, and refuses any text
 // with a space in it or longer than a sudoku grid, so a piece of writing could not fit even by mistake.
 // Chats, light and words from the float space are passed straight across and never written down. A note waits here only until
-// the other Mac has it, then it is deleted.
+// the other Mac has it, then it is deleted. A page someone chooses to send travels as a note and is treated just the same.
 // Which tab each is in, and their boards, are only passed along. They are kept with the open connection and vanish with it.
 import { DurableObject } from 'cloudflare:workers';
 
@@ -32,6 +33,23 @@ function plain(v, d = 0) {
   if (typeof v !== 'object' || d > 5) return false;
   if (Array.isArray(v)) return v.length <= 600 && v.every((x) => plain(x, d + 1));
   return Object.entries(v).every(([k, x]) => /^[A-Za-z0-9:.,_-]{1,24}$/.test(k) && k !== 'writing' && plain(x, d + 1));
+}
+
+// for the other one's calendars and level lists: how each puzzle went, without the answers
+const DONE = {
+  wordle: (r) => (r.guesses && r.guesses.length ? [r.done ? (r.won ? 2 : 3) : 1, r.guesses.length] : 0),
+  cross: (r) => (r.done ? [2] : Object.keys(r.fill || {}).length ? [1] : 0),
+  hive: (r) => (r.found && r.found.length ? [1, ...r.found] : 0),   // the app works out the rank from the words
+  sudoku: (r) => (r.done ? [2] : /[1-9]/.test(r.v || '') ? [1] : 0),
+  mines: (r) => (r.won ? [2] : r.done || (r.tries || 1) > 1 ? [1] : 0),
+  bjDays: (r) => (r.hands ? [2, r.hands, r.wins || 0] : 0),
+  cribDays: (r) => (r.games ? [2, r.games.length, r.games.filter((g) => g && g.won).length] : 0),
+};
+for (const [lv, k] of [['wordLv', 'wordle'], ['crossLv', 'cross'], ['hiveLv', 'hive'], ['sudokuLv', 'sudoku'], ['minesLv', 'mines']]) DONE[lv] = DONE[k];
+function marks(k, v) {
+  const o = {}; if (!v || typeof v !== 'object') return o;
+  for (const [d, r] of Object.entries(v)) { if (!r || typeof r !== 'object') continue; try { const x = DONE[k](r); if (x) o[d] = x; } catch {} }
+  return o;
 }
 
 // only a word board gets through, in exactly this shape
@@ -117,8 +135,10 @@ export class Pair extends DurableObject {
       const all = b.data && typeof b.data === 'object' ? Object.entries(b.data) : [];
       const ok = all.filter(([k, v]) => SAVE.includes(k) && plain(v));
       for (const [k, v] of ok) await S.put('data:' + seat + ':' + k, v);
+      if (ok.some(([k]) => DONE[k])) for (const w of this.open(other(seat))) { try { w.send('{"t":"saved"}'); } catch {} }
       return { ok: true, refused: all.length - ok.length };
     }
+    if (path === '/peer') return { marks: Object.fromEntries(await Promise.all(Object.keys(DONE).map(async (k) => [k, marks(k, await S.get('data:' + other(seat) + ':' + k))]))) };
     if (seat !== 'noah') return null;
     if (path === '/approve') {
       const p = await S.get('pending'); if (!p) return null;
@@ -181,11 +201,13 @@ export class Pair extends DurableObject {
   }
   // a note waits here until the other Mac says it has it
   async note(ws, seat, m) {
-    if (!isId(m.id) || !isText(m.f, 1500) || !isText(m.b, 1500) || !(m.f + m.b).trim()) return;
+    // p: a page from Daily Page, sent on purpose. h: its heading (intention and prompt), w: the handwriting it was written in
+    const top = m.p === 1 ? 4000 : 1500, page = m.p === 1 ? { p: 1, ...(Array.isArray(m.h) && m.h.length === 2 && m.h.every((x) => isText(x, 400)) ? { h: m.h } : {}), ...(typeof m.w === 'string' && /^[a-z]{4,12}$/.test(m.w) ? { w: m.w } : {}) } : {};
+    if (!isId(m.id) || !isText(m.f, top) || !isText(m.b, top) || !(m.f + m.b).trim()) return;
     const k = 'notes:' + other(seat), all = (await this.ctx.storage.get(k)) || [];
     if (!all.some((n) => n.id === m.id)) {
       if (all.length >= 20) { ws.send(JSON.stringify({ t: 'full', id: m.id })); return; }
-      const n = { id: m.id, f: m.f, b: m.b, at: Date.now() };
+      const n = { id: m.id, f: m.f, b: m.b, at: Date.now(), ...page };
       await this.ctx.storage.put(k, [...all, n]);
       for (const w of this.open(other(seat))) { try { w.send(JSON.stringify({ t: 'note', ...n })); } catch {} }
     }

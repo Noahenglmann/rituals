@@ -27,12 +27,12 @@
 
   const side = B.side('view-sudoku', { box: '#sdSide', buttons: { cal: '#sdCalBtn', lv: '#sdLvBtn' }, paint(w, box) {
     if (w === 'cal') {
-      box.innerHTML = B.calRows({ start: START, sel: mode === 'day' ? day : null, info: (k) => { const x = all()[k], p = dailyFor(k), d = p ? NAME[p[2]] : ''; return x && (x.done || /\d/.test(x.v)) ? { done: x.done, sub: d, right: x.done ? `<span class="ws-n">${x.helped ? 'With hints' : 'Solved'}</span>` : '<span class="ws-n part">Started</span>' } : { sub: d }; } });
+      box.innerHTML = B.calRows({ game: 'sudoku', start: START, sel: mode === 'day' ? day : null, info: (k) => { const x = all()[k], p = dailyFor(k), d = p ? NAME[p[2]] : ''; return x && (x.done || /\d/.test(x.v)) ? { done: x.done, sub: d, right: x.done ? `<span class="ws-n">${x.helped ? 'With hints' : 'Solved'}</span>` : '<span class="ws-n part">Started</span>' } : { sub: d }; } });
       box.querySelectorAll('[data-day]').forEach((b) => b.addEventListener('click', () => { Sound.tap(); mode = 'day'; day = b.dataset.day; sel = -1; side.reset(); render(); }));
       return;
     }
     const a = allLv();
-    box.innerHTML = B.levelRows({ count: LV.length, sel: mode === 'lv' ? lv : 0, info: (n) => {
+    box.innerHTML = B.levelRows({ game: 'sudoku', count: LV.length, sel: mode === 'lv' ? lv : 0, info: (n) => {
       const r = a[n], d = NAME[LV[n - 1][2]] || '';
       return { open: lvOpen(n), done: !!(r && r.done), part: !!(r && !r.done && /\d/.test(r.v)), sub: r && r.done ? `Solved · ${d}` : r && /\d/.test(r.v) ? `Started · ${d}` : undefined,
         right: `<span class="ws-n ${r && r.done ? '' : 'part'}">${d}</span>` };

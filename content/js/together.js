@@ -3,7 +3,7 @@
    Everything here stays on the two Macs: chats are passed straight across, and a note leaves the relay once it has arrived. */
 (function () {
   const { Store, Dates, esc } = B;
-  const TOP = 500, SIDE = 1500, KEEP = 200;
+  const TOP = 500, SIDE = 1500, PAGE = 4000, KEEP = 200;
   const newId = () => [...crypto.getRandomValues(new Uint8Array(8))].map((x) => x.toString(16).padStart(2, '0')).join('');
   // two people floating
   const FLOAT = '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.6" cy="6.4" r="2.1"/><path d="M8 9.6c1.4 1.5 1.5 3.2.7 5l1.6 3.2M7.7 10.7l3.3-.6M8.6 14.7l-3.4 2.4M7.2 10.4 3.8 12"/><circle cx="17.6" cy="4.4" r="2.1"/><path d="M16.4 7.7c-1.2 1.6-1.1 3.3-.1 5l-1.3 3.4M16.6 8.8l-3-.2M16.4 12.7l3.6 2M17 8.4l3.4 1.4"/><path d="M4 21.2h.01M12 21h.01M20 19.8h.01"/></svg>';
@@ -64,19 +64,20 @@
   }
 
   // ---- notes: one sheet of parchment with a front and a back ----
-  const W = 520, H = 752;
+  const W = 520, H = 752, PW = 760, PH = 1100;   // a note, and a page from Daily Page
   let sheet = null;
-  function stage(cls, front, back, tools) {
+  function stage(cls, front, back, tools, big) {
+    const W0 = big ? PW : W, H0 = big ? PH : H;
     const box = document.createElement('div'); box.className = `nt ${cls}`; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
     box.innerHTML = `<div class="nt-say"></div><div class="nt-hold"><div class="nt-paper"><div class="nt-turn"><div class="nt-face">${front}</div><div class="nt-face nt-back">${back}</div></div></div></div><div class="nt-tools">${tools}</div>`;
     document.body.appendChild(box);
-    const fit = () => { const k = Math.min(1, (innerHeight - 190) / H, (innerWidth - 60) / W); box.style.setProperty('--k', k.toFixed(4)); };
+    const fit = () => { const k = Math.min(1, (innerHeight - 190) / H0, (innerWidth - 60) / W0); box.style.setProperty('--k', k.toFixed(4)); };
     fit(); addEventListener('resize', fit);
     // while a note is open, nothing behind it can be clicked or typed into
     const keys = (e) => { if (e.metaKey || e.ctrlKey) return; if (!box.contains(e.target)) { e.preventDefault(); if (document.activeElement) document.activeElement.blur(); } e.stopPropagation(); if (e.key === 'Escape' && sheet && sheet.esc) sheet.esc(); };
     addEventListener('keydown', keys, true);
     requestAnimationFrame(() => box.classList.add('on'));
-    const s = sheet = { box, paper: box.querySelector('.nt-paper'), turn: box.querySelector('.nt-turn'), flipped: false,
+    const s = sheet = { box, paper: box.querySelector('.nt-paper'), turn: box.querySelector('.nt-turn'), flipped: false, W: W0, H: H0,
       flip() { s.flipped = !s.flipped; s.turn.classList.toggle('flipped', s.flipped); Sound.paperRustle(); },
       q: (x) => box.querySelector(x),
       close() { if (sheet !== s) return; sheet = null; removeEventListener('keydown', keys, true); removeEventListener('resize', fit); box.classList.remove('on'); setTimeout(() => box.remove(), 600); setTimeout(next, 1200); } };
@@ -119,6 +120,14 @@
       waits[n.id] = end; if (!Duo.send({ t: 'note', ...n })) end('no');
     });
   }
+  // a copy of a page, sent from Daily Page (writing.js). It arrives as a note and never joins their own pages.
+  async function page(n) {
+    if (n.f.length > PAGE || n.b.length > PAGE) { Sound.soft(); B.toast('That page is too long to send'); return false; }
+    const r = await post({ ...n, p: 1 });
+    if (r !== 'sent') { Sound.soft(); B.toast(r === 'full' ? `${Duo.peerName} has a lot of notes waiting. Try again later` : 'Couldn’t send it just now. Try again in a moment', 3000); return false; }
+    log({ k: 'note', me: true, x: `You sent ${Duo.peerName} a page` }); Sound.paperMagic();
+    B.toast(Duo.peer.online ? `On its way to ${Duo.peerName}` : `${Duo.peerName} will get it next time Rituals is open`, 2800); return true;
+  }
   Duo.hear('sent', (m) => waits[m.id] && waits[m.id]('sent'));
   Duo.hear('full', (m) => waits[m.id] && waits[m.id]('full'));
 
@@ -126,8 +135,8 @@
   Duo.hear('note', (m) => {
     if (typeof m.id !== 'string' || !/^[a-z0-9]{6,24}$/.test(m.id) || typeof m.f !== 'string' || typeof m.b !== 'string') return;
     if (!feed().some((x) => x.n === m.id)) {
-      Store.set('duoNotes', { ...notes(), [m.id]: { f: m.f.slice(0, SIDE), b: m.b.slice(0, SIDE), at: +m.at || Date.now(), fresh: true } });
-      log({ k: 'note', n: m.id, x: `${Duo.peerName} sent you a note` });
+      Store.set('duoNotes', { ...notes(), [m.id]: { f: m.f.slice(0, m.p ? PAGE : SIDE), b: m.b.slice(0, m.p ? PAGE : SIDE), at: +m.at || Date.now(), fresh: true, ...(m.p ? { p: 1, w: String(m.w || '').slice(0, 12), h: Array.isArray(m.h) ? m.h.slice(0, 2).map((x) => String(x).slice(0, 400)) : null } : {}) } });
+      log({ k: 'note', n: m.id, x: `${Duo.peerName} sent you a ${m.p ? 'page' : 'note'}` });
     }
     Store.flush(); Duo.send({ t: 'got', id: m.id }); next();
   });
@@ -149,9 +158,13 @@
     if (sheet) return;
     if (open) show(false); hideCard();
     if (document.activeElement) document.activeElement.blur();
-    const two = !!n.b.trim(), page = (t) => `<div class="nt-text">${esc(t)}</div>`;
-    const s = stage('nt-read', page(n.f), page(n.b), `${two ? `<button class="btn ghost small" id="ntFlip">${I('repeat')} Turn it over</button>` : ''}<button class="btn ghost small" id="ntBurn">${I('flame')} Burn it</button><button class="btn ghost small" id="ntDel">Delete</button><button class="btn small" id="ntKeep">Keep it</button>`);
-    s.q('.nt-say').textContent = fresh ? `${Duo.peerName} sent you a note` : `From ${Duo.peerName}, ${Dates.nice(dayOf(n.at), { month: 'long', day: 'numeric' })}`;
+    const two = !!n.b.trim(), page = (t) => `<div class="nt-text">${esc(t)}</div>`, head = n.p && n.h && n.h.length === 2 ? `<div class="nt-head"><div class="nt-k">${esc(n.h[0])}</div><div class="nt-q">${esc(n.h[1])}</div></div>` : '';
+    const s = stage(n.p ? 'nt-read nt-page' : 'nt-read', head + page(n.f), page(n.b), `${two ? `<button class="btn ghost small" id="ntFlip">${I('repeat')} Turn it over</button>` : ''}<button class="btn ghost small" id="ntBurn">${I('flame')} Burn it</button><button class="btn ghost small" id="ntDel">Delete</button><button class="btn small" id="ntKeep">Keep it</button>`, !!n.p);
+    if (n.p) {   // laid out as it was written: the same letters, on the same lines
+      const f = B.views.writing.font(n.w); s.box.style.setProperty('--nf', f.css); s.box.style.setProperty('--nfs', f.size + 'px'); s.box.style.setProperty('--nfl', f.ls + 'px');
+      const h = s.q('.nt-head'); if (h) s.q('.nt-text').style.top = 84 + Math.max(2, Math.ceil((h.offsetHeight + 10) / 34)) * 34 + 'px';
+    }
+    s.q('.nt-say').textContent = fresh ? `${Duo.peerName} sent you a ${n.p ? 'page' : 'note'}` : `From ${Duo.peerName}, ${Dates.nice(dayOf(n.at), { month: 'long', day: 'numeric' })}`;
     if (two && !n.f.trim()) { s.flipped = true; s.turn.classList.add('flipped'); }
     if (n.fresh) { const all = notes(); all[id] = { ...n, fresh: false }; Store.set('duoNotes', all); }
     if (fresh) {
@@ -179,24 +192,27 @@
 
   // the page as it looks now, drawn for the fire
   const PARCH = new Image(); PARCH.src = 'img/parchment.webp';
-  function picture(s, text, w, h, dpr) {
+  function picture(s, w, h, dpr) {
     const c = document.createElement('canvas'); c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
-    const g = c.getContext('2d'); g.scale(c.width / W, c.height / H); g.drawImage(PARCH, 0, 0, W, H);
-    const cs = getComputedStyle(s.q('.nt-text')), lh = parseFloat(cs.lineHeight), pl = parseFloat(cs.paddingLeft), max = W - pl - parseFloat(cs.paddingRight);
-    g.font = cs.font; g.fillStyle = cs.color; g.textBaseline = 'middle'; let y = parseFloat(cs.paddingTop) + lh / 2;
-    for (const para of text.split('\n')) {
+    const g = c.getContext('2d'); g.scale(c.width / s.W, c.height / s.H); g.drawImage(PARCH, 0, 0, s.W, s.H); g.textBaseline = 'middle';
+    for (const b of s.q(s.flipped ? '.nt-back' : '.nt-face').querySelectorAll('.nt-k, .nt-q, .nt-text')) write1(g, b);
+    return c;
+  }
+  function write1(g, b) {
+    const cs = getComputedStyle(b), lh = parseFloat(cs.lineHeight), up = b.classList.contains('nt-text') ? null : b.offsetParent, pl = b.offsetLeft + (up ? up.offsetLeft : 0) + parseFloat(cs.paddingLeft), max = b.offsetWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    g.font = cs.font; g.fillStyle = cs.color; g.letterSpacing = cs.letterSpacing === 'normal' ? '0px' : cs.letterSpacing; let y = b.offsetTop + (up ? up.offsetTop : 0) + parseFloat(cs.paddingTop) + lh / 2;
+    for (const para of b.textContent.split('\n')) {
       let line = '';
       for (const word of para.split(/(\s+)/)) { if (g.measureText(line + word).width > max && line.trim()) { g.fillText(line, pl, y); y += lh; line = word.trimStart(); } else line += word; }
       g.fillText(line, pl, y); y += lh;
     }
-    return c;
   }
   function forget(id) { const all = notes(); delete all[id]; Store.set('duoNotes', all); Store.flush(); paint(); }
   async function burn(id, n, s) {
     if (s.burning || s.box.classList.contains('coming')) return;
     s.burning = true; Sound.tap();
     const r0 = s.paper.getBoundingClientRect(), rect = { left: r0.left, top: r0.top, width: r0.width, height: r0.height, right: r0.right, bottom: r0.bottom }, dpr = Math.min(2, devicePixelRatio || 1);
-    let pre = null; try { pre = BurnGL.prepare({ rect, paper: picture(s, s.flipped ? n.b : n.f, r0.width, r0.height, dpr), dpr }); } catch (e) { console.warn('burn', e); }   // then it fades instead
+    let pre = null; try { pre = BurnGL.prepare({ rect, paper: picture(s, r0.width, r0.height, dpr), dpr }); } catch (e) { console.warn('burn', e); }   // then it fades instead
     if (pre) { pre.canvas.style.transition = 'none'; pre.canvas.style.opacity = '0'; }
     s.q('.nt-say').textContent = ''; s.box.classList.add('burning'); s.q('#ntKeep').textContent = 'Keep it after all';
     const alive = () => !s.out, lighter = Lighter.run({ rect, alive });
@@ -246,5 +262,5 @@
     wasFl = p.fl;
   }
   document.addEventListener('DOMContentLoaded', () => { Duo.onChange(look); look(); setTimeout(next, 3000); });
-  window.Together = { write, hideCard, next, get open() { return open; } };
+  window.Together = { write, page, newId, hideCard, next, get open() { return open; } };
 })();

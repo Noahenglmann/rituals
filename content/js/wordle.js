@@ -55,26 +55,26 @@
   document.addEventListener('keydown', (e) => { if (side && e.key === 'Escape') { e.stopPropagation(); setSide(null); } }, true);
   // one line for a finished or started game: the word once it's done, and how many tries
   const tries = (r) => (!r || !r.guesses.length ? '' : !r.done ? `${r.guesses.length}/6 so far` : r.won ? `${r.guesses.length}/6` : 'X/6');
-  function row(attrs, title, sub, r, word, cls) {
+  function row(key, attrs, title, sub, r, word, cls) {
     const right = r && r.done ? `<span class="ws-word ${r.won ? '' : 'lost'}">${word}</span><span class="ws-n ${r.won ? '' : 'lost'}">${tries(r)}</span>`
       : r && r.guesses.length ? `<span class="ws-n part">${tries(r)}</span>` : '';
-    return `<button class="ws-row ${cls}" ${attrs}><span class="ws-t"><b>${title}</b><span>${sub}</span></span><span class="ws-r">${right}</span></button>`;
+    return `<button class="ws-row ${cls}" ${attrs}><span class="ws-t"><b>${title}</b><span>${sub}</span></span><span class="ws-r">${right}${side === 'cal' ? Marks.tag('wordle', key) : Marks.tag('wordle', key, true)}</span></button>`;
   }
   function paintSide(box) {
     if (side === 'cal') {
       const days = []; for (let k = Dates.today(); Dates.diff(k, START) >= 0; k = Dates.add(k, -1)) days.push(k);
       const a = all();
-      box.innerHTML = `<div class="ws-head"><div class="eyebrow">Every day so far</div><h3>Calendar</h3></div><div class="ws-list">${days.map((k) => {
+      box.innerHTML = `<div class="ws-head"><div class="eyebrow">Every day so far</div><h3>Calendar</h3>${Marks.head('wordle')}</div><div class="ws-list">${days.map((k) => {
         const r = a[k], n = Dates.diff(k, START) + 1, isToday = k === Dates.today();
-        return row(`data-day="${k}"`, isToday ? 'Today' : esc(Dates.nice(k, { weekday: 'short', month: 'short', day: 'numeric' })), `No. ${n}`, r, r && r.done ? answerFor(k) : '', `${mode === 'day' && k === day ? 'sel' : ''} ${r && r.done ? (r.won ? 'won' : 'lost') : ''}`);
+        return row(k, `data-day="${k}"`, isToday ? 'Today' : esc(Dates.nice(k, { weekday: 'short', month: 'short', day: 'numeric' })), `No. ${n}`, r, r && r.done ? answerFor(k) : '', `${mode === 'day' && k === day ? 'sel' : ''} ${r && r.done ? (r.won ? 'won' : 'lost') : ''}`);
       }).join('')}</div>`;
     } else {
       const a = allLv(), open = nextLv();
       const solved = Object.values(a).filter((r) => r.done && r.won).length;
-      box.innerHTML = `<div class="ws-head"><div class="eyebrow">${solved} of ${LV.length} solved</div><h3>Levels</h3></div><div class="ws-list">${LV.map((w, i) => {
+      box.innerHTML = `<div class="ws-head"><div class="eyebrow">${solved} of ${LV.length} solved</div><h3>Levels</h3>${Marks.head('wordle', true)}</div><div class="ws-list">${LV.map((w, i) => {
         const n = i + 1, r = a[n], ok = lvOpen(n);
         const sub = r && r.done ? (r.won ? 'Solved' : 'Finished') : ok ? (n === open ? 'Up next' : 'Open') : 'Locked';
-        return row(`data-lv="${n}" ${ok ? '' : 'disabled'}`, `Level ${n}`, sub, r, r && r.done ? w : '', `${mode === 'lv' && n === lv ? 'sel' : ''} ${ok ? '' : 'locked'} ${r && r.done ? (r.won ? 'won' : 'lost') : ''}`);
+        return row(n, `data-lv="${n}" ${ok ? '' : 'disabled'}`, `Level ${n}`, sub, r, r && r.done ? w : '', `${mode === 'lv' && n === lv ? 'sel' : ''} ${ok ? '' : 'locked'} ${r && r.done ? (r.won ? 'won' : 'lost') : ''}`);
       }).join('')}</div>`;
     }
     box.querySelectorAll('[data-day]').forEach((b) => b.addEventListener('click', () => { Sound.tap(); mode = 'day'; day = b.dataset.day; clearRow(); side = null; render(); }));

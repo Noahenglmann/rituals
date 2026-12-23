@@ -305,17 +305,17 @@
   document.addEventListener('keydown', (e) => { if (calOpen && e.key === 'Escape') { e.stopPropagation(); setCal(false); } }, true);
   function paintCal(box) {
     const days = Store.get('bjDays', {}), log = Store.get('playLog', {});
-    const keys = [...new Set([...Object.keys(days), ...Object.keys(log).filter((k) => log[k].blackjack)])].sort().reverse();
+    const keys = [...new Set([...Object.keys(days), ...Object.keys(log).filter((k) => log[k].blackjack), ...Marks.days('blackjack')])].sort().reverse();
     const top = Math.max(0, ...Object.values(days).map((t) => t.net || 0));   // her best day ever, in stars won
     const nice = (k) => (k === B.Dates.today() ? 'Today' : B.esc(B.Dates.nice(k, { weekday: 'short', month: 'short', day: 'numeric' })));
     const rows = keys.map((k) => {
       const t = days[k];
-      if (!t) return `<div class="ws-row"><span class="ws-t"><b>${nice(k)}</b><span>Played (before scores were kept)</span></span></div>`;
+      if (!t) return `<div class="ws-row"><span class="ws-t"><b>${nice(k)}</b><span>${log[k] && log[k].blackjack ? 'Played (before scores were kept)' : 'You didn’t play'}</span></span><span class="ws-r">${Marks.tag('blackjack', k)}</span></div>`;
       const n = t.net, cls = n > 0 ? '' : n < 0 ? 'lost' : 'part', high = top > 0 && n === top;
       return `<div class="ws-row ${high ? 'high' : ''}"><span class="ws-t"><b>${nice(k)}</b><span>${t.hands} hand${t.hands === 1 ? '' : 's'} · ${t.wins} won${t.blackjacks ? ` · ${t.blackjacks} blackjack${t.blackjacks === 1 ? '' : 's'}` : ''}</span>${high ? `<i class="ws-high">${I('star')}High score · +${n}</i>` : ''}</span>
-        <span class="ws-r"><span class="ws-word bj-end">${t.end} ✦</span><span class="ws-n ${cls}">${n > 0 ? '+' : ''}${n}</span></span></div>`;
+        <span class="ws-r"><span class="ws-word bj-end">${t.end} ✦</span><span class="ws-n ${cls}">${n > 0 ? '+' : ''}${n}</span>${Marks.tag('blackjack', k)}</span></div>`;
     });
-    box.innerHTML = `<div class="ws-head"><div class="eyebrow">Your days at the table</div><h3>Calendar</h3></div>
+    box.innerHTML = `<div class="ws-head"><div class="eyebrow">Your days at the table</div><h3>Calendar</h3>${Marks.head('blackjack')}</div>
       <div class="ws-list">${rows.join('') || '<div class="ws-empty">Play a hand and today shows up here.</div>'}</div>`;
   }
 

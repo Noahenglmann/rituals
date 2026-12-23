@@ -397,21 +397,21 @@
   document.addEventListener('keydown', (e) => { if (calOpen && e.key === 'Escape') { e.stopPropagation(); setCal(false); } }, true);
   function paintCal(box) {
     const D = Store.get('cribDays', {}), log = Store.get('playLog', {});
-    const keys = [...new Set([...Object.keys(D), ...Object.keys(log).filter((k) => log[k].cribbage)])].sort().reverse();
+    const keys = [...new Set([...Object.keys(D), ...Object.keys(log).filter((k) => log[k].cribbage), ...Marks.days('cribbage')])].sort().reverse();
     const top = Math.max(0, ...Object.values(D).map((t) => t.bestHand || 0));
     const nice = (k) => (k === B.Dates.today() ? 'Today' : esc(B.Dates.nice(k, { weekday: 'short', month: 'short', day: 'numeric' })));
     const rows = keys.map((k) => {
       const t = D[k];
-      if (!t) return `<div class="ws-row"><span class="ws-t"><b>${nice(k)}</b><span>Played (before scores were kept)</span></span></div>`;
+      if (!t) return `<div class="ws-row"><span class="ws-t"><b>${nice(k)}</b><span>${log[k] && log[k].cribbage ? 'Played (before scores were kept)' : 'You didn’t play'}</span></span><span class="ws-r">${Marks.tag('cribbage', k)}</span></div>`;
       const g = t.games, won = g.filter((x) => x.won).length;
       // the day's score: her best game that day
       const best = g.slice().sort((a, b) => (b.won - a.won) || (b.me - b.ai) - (a.me - a.ai))[0];
       const high = top > 0 && t.bestHand === top;
       const sub = `${g.length ? `${g.length} game${g.length === 1 ? '' : 's'} · ${won} won` : 'Game in progress'}${t.bestHand ? ` · best hand ${t.bestHand}` : ''}`;
       return `<div class="ws-row ${high ? 'high' : ''}"><span class="ws-t"><b>${nice(k)}</b><span>${sub}</span>${high ? `<i class="ws-high">${I('star')}High score · ${t.bestHand}</i>` : ''}</span>
-        <span class="ws-r">${best ? `<span class="ws-n ${best.won ? '' : 'lost'}">${best.me}–${best.ai}</span>` : ''}</span></div>`;
+        <span class="ws-r">${best ? `<span class="ws-n ${best.won ? '' : 'lost'}">${best.me}–${best.ai}</span>` : ''}${Marks.tag('cribbage', k)}</span></div>`;
     });
-    box.innerHTML = `<div class="ws-head"><div class="eyebrow">You against the Moon</div><h3>Calendar</h3></div>
+    box.innerHTML = `<div class="ws-head"><div class="eyebrow">You against the Moon</div><h3>Calendar</h3>${Marks.head('cribbage')}</div>
       <div class="ws-list">${rows.join('') || '<div class="ws-empty">Finish a game and today shows up here.</div>'}</div>`;
   }
 

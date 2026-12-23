@@ -201,7 +201,7 @@ B.side = function (viewId, { box, buttons, paint }) {
 };
 /* Rows for a list of levels that open one after another.
    info(n) -> { open, done, won, part, right } ; right is the html on the right of a finished or started row */
-B.levelRows = function ({ count, info, sel, title = 'Levels', solvedWord = 'solved' }) {
+B.levelRows = function ({ game, count, info, sel, title = 'Levels', solvedWord = 'solved' }) {
   let solved = 0, next = 0;
   const rows = [];
   for (let n = 1; n <= count; n++) {
@@ -210,19 +210,19 @@ B.levelRows = function ({ count, info, sel, title = 'Levels', solvedWord = 'solv
     if (!next && x.open && !x.done) next = n;
     const sub = x.done ? (x.won === false ? 'Finished' : 'Solved') : x.part ? 'Started' : x.open ? (n === next ? 'Up next' : 'Open') : 'Locked';
     rows.push(`<button class="ws-row ${n === sel ? 'sel' : ''} ${x.open ? '' : 'locked'} ${x.done ? (x.won === false ? 'lost' : 'won') : ''}" data-lv="${n}" ${x.open ? '' : 'disabled'}>
-      <span class="ws-t"><b>Level ${n}</b><span>${x.sub || sub}</span></span><span class="ws-r">${x.right || ''}</span></button>`);
+      <span class="ws-t"><b>Level ${n}</b><span>${x.sub || sub}</span></span><span class="ws-r">${x.right || ''}${Marks.tag(game, n, true)}</span></button>`);
   }
-  return `<div class="ws-head"><div class="eyebrow">${solved} of ${count} ${solvedWord}</div><h3>${title}</h3></div><div class="ws-list">${rows.join('')}</div>`;
+  return `<div class="ws-head"><div class="eyebrow">${solved} of ${count} ${solvedWord}</div><h3>${title}</h3>${Marks.head(game, true)}</div><div class="ws-list">${rows.join('')}</div>`;
 };
 /* Rows for a Calendar side list, newest day first, the way Daily Word shows it.
    info(k) -> { done, won, part, sub, right } for each day she can play */
-B.calRows = function ({ start, sel, info }) {
+B.calRows = function ({ game, start, sel, info }) {
   const { Dates, esc } = B;
   const rows = [];
   for (let k = Dates.today(); Dates.diff(k, start) >= 0; k = Dates.add(k, -1)) {
     const x = info(k) || {}, n = Dates.diff(k, start) + 1;
     rows.push(`<button class="ws-row ${k === sel ? 'sel' : ''} ${x.done ? (x.won === false ? 'lost' : 'won') : ''}" data-day="${k}">
-      <span class="ws-t"><b>${k === Dates.today() ? 'Today' : esc(Dates.nice(k, { weekday: 'short', month: 'short', day: 'numeric' }))}</b><span>${x.sub || `No. ${n}`}</span></span><span class="ws-r">${x.right || ''}</span></button>`);
+      <span class="ws-t"><b>${k === Dates.today() ? 'Today' : esc(Dates.nice(k, { weekday: 'short', month: 'short', day: 'numeric' }))}</b><span>${x.sub || `No. ${n}`}</span></span><span class="ws-r">${x.right || ''}${Marks.tag(game, k)}</span></button>`);
   }
-  return `<div class="ws-head"><div class="eyebrow">Every day so far</div><h3>Calendar</h3></div><div class="ws-list">${rows.join('')}</div>`;
+  return `<div class="ws-head"><div class="eyebrow">Every day so far</div><h3>Calendar</h3>${Marks.head(game)}</div><div class="ws-list">${rows.join('')}</div>`;
 };

@@ -40,12 +40,12 @@
 
   const side = B.side('view-mines', { box: '#msSide', buttons: { cal: '#msCalBtn', lv: '#msLvBtn' }, paint(w, box) {
     if (w === 'cal') {
-      box.innerHTML = B.calRows({ start: START, sel: mode === 'day' ? day : null, info: (k) => { const x = all()[k]; if (!x || (!x.done && x.open.length <= 1 && (x.tries || 1) === 1)) return null; return { done: x.won, right: x.won ? `<span class="ws-n">${x.tries === 1 ? 'First try' : `${x.tries} tries`}</span>` : '<span class="ws-n part">Started</span>' }; } });
+      box.innerHTML = B.calRows({ game: 'mines', start: START, sel: mode === 'day' ? day : null, info: (k) => { const x = all()[k]; if (!x || (!x.done && x.open.length <= 1 && (x.tries || 1) === 1)) return null; return { done: x.won, right: x.won ? `<span class="ws-n">${x.tries === 1 ? 'First try' : `${x.tries} tries`}</span>` : '<span class="ws-n part">Started</span>' }; } });
       box.querySelectorAll('[data-day]').forEach((b) => b.addEventListener('click', () => { Sound.tap(); mode = 'day'; day = b.dataset.day; side.reset(); render(); }));
       return;
     }
     const a = allLv();
-    box.innerHTML = B.levelRows({ count: LV.length, sel: mode === 'lv' ? lv : 0, solvedWord: 'cleared', info: (n) => {
+    box.innerHTML = B.levelRows({ game: 'mines', count: LV.length, sel: mode === 'lv' ? lv : 0, solvedWord: 'cleared', info: (n) => {
       const r = a[n], p = LV[n - 1], size = `${p[0]}×${p[1]} · ${p[4].length} mines`;
       return { open: lvOpen(n), done: !!(r && r.won), part: !!(r && !r.won && (r.open.length > 1 || r.tries > 1)), sub: r && r.won ? `Cleared · ${size}` : size,
         right: r && r.won ? `<span class="ws-n">${r.tries === 1 ? 'First try' : `${r.tries} tries`}</span>` : '' };

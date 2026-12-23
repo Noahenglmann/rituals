@@ -18,12 +18,12 @@
   const saveC = (r) => { if (mode === 'day') saveRec(day, r); else { const a = allLv(); a[lv] = r; Store.set('crossLv', a); } };
   const side = B.side('view-crossword', { box: '#cwSide', buttons: { cal: '#cwCalBtn', lv: '#cwLvBtn' }, paint(w, box) {
     if (w === 'cal') {
-      box.innerHTML = B.calRows({ start: START, sel: mode === 'day' ? day : null, info: (k) => { const x = all()[k]; return x && (x.done || Object.keys(x.fill).length) ? { done: x.done, part: !x.done, right: x.done ? `<span class="ws-n">${Object.keys(x.revealed || {}).length ? 'With help' : 'Solved'}</span>` : '<span class="ws-n part">Started</span>' } : null; } });
+      box.innerHTML = B.calRows({ game: 'crossword', start: START, sel: mode === 'day' ? day : null, info: (k) => { const x = all()[k]; return x && (x.done || Object.keys(x.fill).length) ? { done: x.done, part: !x.done, right: x.done ? `<span class="ws-n">${Object.keys(x.revealed || {}).length ? 'With help' : 'Solved'}</span>` : '<span class="ws-n part">Started</span>' } : null; } });
       box.querySelectorAll('[data-day]').forEach((b) => b.addEventListener('click', () => { Sound.tap(); mode = 'day'; day = b.dataset.day; side.reset(); render(); }));
       return;
     }
     const a = allLv();
-    box.innerHTML = B.levelRows({ count: LV.length, sel: mode === 'lv' ? lv : 0, info: (n) => {
+    box.innerHTML = B.levelRows({ game: 'crossword', count: LV.length, sel: mode === 'lv' ? lv : 0, info: (n) => {
       const r = a[n], cells = LV[n - 1].g.length + '×' + LV[n - 1].g[0].length;
       return { open: lvOpen(n), done: !!(r && r.done), part: !!(r && !r.done && Object.keys(r.fill).length), sub: r && r.done ? `Solved · ${cells}` : undefined,
         right: r && r.done ? `<span class="ws-n">${Object.keys(r.revealed || {}).length ? 'With help' : 'Clean'}</span>` : '' };

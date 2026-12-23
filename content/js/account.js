@@ -43,7 +43,7 @@
   function promise() {
     const on = page(`<div class="eyebrow">Step 1 of 2</div><h2>What your account keeps</h2>
       <div class="wl-keep"><b>${I('check')} Saved</b><p>Your game scores and your calendar, so they’re safe if you ever change Macs.</p></div>
-      <div class="wl-keep never"><b>${I('lock')} Never saved</b><p>Your pages. Anything you write in Daily Page stays on this Mac and is never sent to the account, or to noah.</p></div>
+      <div class="wl-keep never"><b>${I('lock')} Never saved</b><p>Your pages. Anything you write in Daily Page stays on this Mac and is never saved to the account. noah only sees a page if you press send on it yourself.</p></div>
       <p class="wl-small">While Rituals is open, you and noah can see when the other is here and which tab they’re in. You can hide your Daily Word board whenever you like. Chats and notes you send each other aren’t kept in the account either.</p>
       <div class="actions"><button class="btn" id="wlGo">Sounds good</button></div>`);
     on('#wlGo', async (b) => {

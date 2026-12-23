@@ -118,6 +118,34 @@ body:has(.lt-peek.on) .tg-card { bottom: 216px; }
 .nt-tools { display: flex; gap: 10px; height: 40px; position: relative; z-index: 2; transition: opacity 0.5s; }
 .nt.coming .nt-tools { opacity: 0; pointer-events: none; }
 .nt.burning #ntBurn, .nt.burning #ntFlip, .nt.burning #ntDel { display: none; }
+/* a page someone sent from Daily Page: its own size, lines and handwriting */
+.nt-page .nt-hold { width: calc(760px * var(--k)); height: calc(1100px * var(--k)); }
+.nt-page .nt-turn { width: 760px; height: 1100px; }
+.nt-page .nt-text { inset: auto; left: 78px; top: 84px; width: 604px; height: auto; max-height: 952px; padding: 0; font: 400 var(--nfs, 22px)/34px var(--nf, 'La Belle Aurore', cursive); letter-spacing: var(--nfl, 0.2px); color: #2c2118; }
+.nt-head { position: absolute; left: 78px; top: 84px; width: 604px; }
+.nt-k { font: 400 25px/34px 'La Belle Aurore', cursive; color: #3a2a1c; padding-right: 104px; }
+.nt-q { font: 400 21px/34px 'La Belle Aurore', cursive; color: rgba(70, 50, 32, 0.78); padding-right: 104px; }
+.wr-rb[hidden] { display: none; }
+.sp-pick { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 4px 0 10px; }
+.sp-pick .sel { border-color: var(--mint); color: var(--mint2); }
+.sp-line { font: italic 19px/1.4 var(--serif); color: var(--ink); overflow-wrap: anywhere; }
+/* ---------- which puzzles the other one has done ---------- */
+.pm, .pm-day, .pm-key { --who: 79, 224, 138; }
+.pm.noah, .pm-day.noah, .pm-key.noah { --who: 77, 157, 255; }
+.pm { flex: none; width: 18px; height: 18px; border-radius: 50%; display: inline-grid; place-items: center; color: #04121c; border: 1.5px solid rgba(var(--who), 0.35); }
+.pm.s1 { border-color: rgb(var(--who)); background: linear-gradient(90deg, rgba(var(--who), 0.75) 50%, transparent 50%); }
+.pm.s2 { background: rgb(var(--who)); border-color: rgb(var(--who)); }
+.pm.s3 { border-color: rgb(var(--who)); color: rgb(var(--who)); }
+.pm svg { width: 11px; height: 11px; stroke-width: 3.5; }
+.pmh { display: flex; align-items: center; gap: 7px; margin-top: 6px; font-size: 12.5px; color: var(--muted); }
+.ws-row.locked:has(.pm) { opacity: 1; }
+.ws-row.locked:has(.pm) .ws-t, .ws-row.locked:has(.pm) .ws-r > :not(.pm) { opacity: 0.35; }
+.pm-day { position: absolute; top: 8px; left: 9px; width: 7px; height: 7px; border-radius: 50%; background: rgb(var(--who)); box-shadow: 0 0 7px rgba(var(--who), 0.8); }
+.cal-key i.pm-key { background: rgb(var(--who)); box-shadow: 0 0 6px rgb(var(--who)); }
+.cal-peer { margin-top: 16px; }
+.cal-peer > div:last-child { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 8px; }
+.cal-peer span { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+.cal-peer .did { color: var(--ink); }
 /* ---------- the float space ---------- */
 .fl { position: fixed; inset: 0; z-index: 570; overflow: hidden; background: #03060f; cursor: none; opacity: 0; transition: opacity 0.9s ease; -webkit-app-region: no-drag; touch-action: none; }
 .fl.on { opacity: 1; }

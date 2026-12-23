@@ -238,6 +238,7 @@
           <span class="wr-rsep"></span>
           <button class="wr-rb" id="wrFont" title="Handwriting and fonts">${I('type')}</button>
           <button class="wr-rb" id="wrPages" title="Your pages">${I('book-open')}</button>
+          <button class="wr-rb" id="wrSend" title="" hidden>${I('send')}</button>
           <button class="wr-rb" id="wrOpen" title="Show my writing folder">${I('folder')}</button>
           <span class="wr-rsep"></span>
           <button class="wr-rb wr-fs" id="wrFs" title="Full screen" aria-label="Full screen">${I('maximize-2')}</button>
@@ -275,6 +276,7 @@
     el.querySelector('#zenExit').addEventListener('click', exitZen);
     el.querySelector('#wrOpen').addEventListener('click', () => io.open(day));
     el.querySelector('#wrPages').addEventListener('click', openPages);
+    el.querySelector('#wrSend').addEventListener('click', sendPage); paintSend();
     el.querySelector('#wrFont').addEventListener('click', (e) => { e.stopPropagation(); Sound.tap(); fontPicker(e.currentTarget); });
     el.querySelector('#wrNew').addEventListener('click', newNote);
     el.querySelector('#wrCalBtn').addEventListener('click', openCal);
@@ -1558,7 +1560,34 @@
   const outside = (e) => { if (fontPop && !e.target.closest('.wr-fontpop, #wrFont')) closeFonts(); };
   function closeFonts() { document.removeEventListener('pointerdown', outside, true); if (fontPop) { const p = fontPop; fontPop = null; p.classList.remove('in'); setTimeout(() => p.remove(), 250); } }
 
+  // ---------- send one page to the other one. Only ever from this button, and only the page picked here ----------
+  function paintSend() { const b = document.querySelector('#wrSend'); if (b) { b.hidden = !Duo.paired || !Duo.peer.paired; b.title = `Send to ${Duo.peerName}`; b.setAttribute('aria-label', b.title); } }
+  Duo.onChange(paintSend);
+  function sendPage() {
+    const box = document.querySelector('#wrText'); if (!box) return;
+    Sound.tap();
+    const all = [...box.querySelectorAll('.sheet')], full = all.filter(sheetHasWords), name = Duo.peerName;
+    if (!full.length) { B.toast('There’s nothing on this page yet'); return; }
+    // the one in front of her to begin with
+    const seen = (s) => { const r = s.getBoundingClientRect(); return Math.min(innerHeight, r.bottom) - Math.max(0, r.top); };
+    let pick = full.slice().sort((a, b) => seen(b) - seen(a))[0];
+    const m = B.modal(`<h2>Send this page to ${name}?</h2>
+      ${full.length > 1 ? `<div class="sp-pick">${full.map((s) => `<button class="btn ghost small" data-i="${all.indexOf(s)}">Page ${all.indexOf(s) + 1}</button>`).join('')}</div>` : ''}
+      <p class="sp-line"></p><p>${name} gets a copy that flies in like a note. Your page stays here, and nothing goes to your account.</p>
+      <div class="actions"><button class="btn" id="spGo">${I('send')} Send it</button><button class="btn ghost" data-close>Not now</button></div>`);
+    const paint = () => { const t = [...pick.querySelectorAll('.sheet-ta')].map((x) => x.value).join(' ').trim().replace(/\s+/g, ' '); m.querySelector('.sp-line').textContent = '“' + (t.length > 90 ? t.slice(0, 90) + '…' : t) + '”'; m.querySelectorAll('[data-i]').forEach((b) => { const on = all[+b.dataset.i] === pick; b.classList.toggle('sel', on); b.setAttribute('aria-pressed', on); }); };
+    m.querySelectorAll('[data-i]').forEach((b) => b.addEventListener('click', () => { pick = all[+b.dataset.i]; Sound.tap(); paint(); })); paint();
+    let id;
+    m.querySelector('#spGo').addEventListener('click', async (e) => {
+      const go = e.currentTarget, [f, b] = pick.querySelectorAll('.sheet-ta'), p = pick === all[0] ? curPrompt() : null, st = p && stoneOf(p.cat);
+      go.disabled = true;
+      const r = await Together.page({ id: id || (id = Together.newId()), f: f.value.trimEnd(), b: b.value.trimEnd(), w: fontOf().id, ...(p ? { h: [`Today my intention is: ${(st ? st.intention : p.cat).toLowerCase()}`, p.text] } : {}) });
+      if (r) B.closeModal(); else go.disabled = false;
+    });
+  }
+
   B.views.writing = {
+    font: (id) => FONTS.find((f) => f.id === id) || FONTS[0],
     todayWords,
     // for the calendar: words written on each date, and the first entry of a date
     dayCounts: async () => { counts = await io.list(); return dayCounts(); },

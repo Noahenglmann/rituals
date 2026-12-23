@@ -21,12 +21,12 @@
   const lvOpen = (n) => n === 1 || lvDone(n - 1);
   const side = B.side('view-hive', { box: '#hvSide2', buttons: { cal: '#hvCalBtn', lv: '#hvLvBtn' }, paint(w, box) {
     if (w === 'cal') {
-      box.innerHTML = B.calRows({ start: START, sel: mode === 'day' ? day : null, info: (k) => { const x = all()[k]; if (!x || !x.found.length) return null; const rk = rankIn(puzzleFor(k), x); return { done: rk.i >= 5, right: `<span class="ws-n ${rk.i >= 5 ? '' : 'part'}">${rk.name}</span>`, sub: `${x.found.length} word${x.found.length === 1 ? '' : 's'}` }; } });
+      box.innerHTML = B.calRows({ game: 'hive', start: START, sel: mode === 'day' ? day : null, info: (k) => { const x = all()[k]; if (!x || !x.found.length) return null; const rk = rankIn(puzzleFor(k), x); return { done: rk.i >= 5, right: `<span class="ws-n ${rk.i >= 5 ? '' : 'part'}">${rk.name}</span>`, sub: `${x.found.length} word${x.found.length === 1 ? '' : 's'}` }; } });
       box.querySelectorAll('[data-day]').forEach((b) => b.addEventListener('click', () => { Sound.tap(); mode = 'day'; day = b.dataset.day; side.reset(); render(); }));
       return;
     }
     const a = allLv();
-    box.innerHTML = B.levelRows({ count: LV.length, sel: mode === 'lv' ? lv : 0, solvedWord: 'past Moonbeam', info: (n) => {
+    box.innerHTML = B.levelRows({ game: 'hive', count: LV.length, sel: mode === 'lv' ? lv : 0, solvedWord: 'past Moonbeam', info: (n) => {
       const r = a[n], rk = r && r.found.length ? rankIn(LV[n - 1], r) : null;
       return { open: lvOpen(n), done: !!(rk && rk.i >= OPENS), part: !!rk, sub: rk ? `${rk.name} · ${r.found.length} of ${LV[n - 1].w.length} words` : undefined,
         right: `<span class="ws-word">${LV[n - 1].c.toUpperCase()}</span>` };
@@ -148,5 +148,7 @@
     const out = r.found.length ? { text: `${rankOf(score(r)).name} · ${r.found.length} words`, done: rankOf(score(r)).i >= 5 } : { text: 'Today’s letters are ready' };
     P = save; return out;
   }
-  B.views.hive = { render, onShow() { if (Dates.diff(day, Dates.today()) > 0) day = Dates.today(); render(); }, onKey, status };
+  B.views.hive = { render, // how far the other one got, from the words they found (marks.js)
+    peer(k, isLv, found) { const p = isLv ? LV[k - 1] : puzzleFor(k); if (!p || !found.length) return null; const rk = rankIn(p, { found }); return { name: rk.name, done: rk.i >= (isLv ? OPENS : 5) }; },
+    onShow() { if (Dates.diff(day, Dates.today()) > 0) day = Dates.today(); render(); }, onKey, status };
 })();

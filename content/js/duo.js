@@ -3,7 +3,7 @@
    which tab she's in, the word board she's playing (that one only while she lets it be seen), and the chats, notes
    and float space light they choose to send each other (together.js, float.js).
    Only changes are sent, gathered for a blink, so it feels live and stays far under the relay's free daily allowance.
-   PAGES ARE NEVER SENT. The account keeps the game scores and calendar entries named in SAVE and nothing else; this file
+   PAGES ARE NEVER SAVED. The account keeps the game scores and calendar entries named in SAVE and nothing else; this file
    never touches her writing, and the relay refuses anything that isn't on the same list. */
 (function () {
   const { Store } = B;
@@ -134,7 +134,8 @@
     put(k, v);
     if (!SAVE.includes(k) || !Duo.paired) return;
     const d = Store.get('duoDirty', []); if (!d.includes(k)) put('duoDirty', d.concat(k));
-    if (!saveT) saveT = setTimeout(save, 20e3);   // a whole game becomes a handful of saves
+    // a whole game becomes a handful of saves; a finished one (that's when playLog changes) goes up almost at once
+    if (k === 'playLog') { clearTimeout(saveT); saveT = setTimeout(save, 1500); } else if (!saveT) saveT = setTimeout(save, 20e3);
   };
   window.addEventListener('blur', () => { if (saveT) save(); });
 
@@ -160,6 +161,7 @@
     async code(code) { seated(await post('/pair', { code })); },   // noah's very first sign-in
     async password(pass) { const salt = newSalt(); await post('/password', { salt, proof: await prove(pass, salt) }, key().token); },
     approve: (yes) => post('/approve', { yes }, key().token),
+    marks: () => post('/peer', {}, key().token),   // which puzzles the other one has done (marks.js)
     reset: () => post('/reset', {}, key().token),
     async logout() { await save(); try { await post('/logout', {}, key().token); } catch (e) {} put('duo', null); put('duoSynced', false); Store.flush(); stopped = true; hangUp(); },
     get off() { return off(); },

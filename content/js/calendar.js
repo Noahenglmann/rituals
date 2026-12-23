@@ -101,6 +101,13 @@
     return `<span class="cal-cards" aria-hidden="true">${'<i></i>'.repeat(n)}</span>`;
   }
 
+  // the same day for the other one: which of the dailies they've done, and which they haven't
+  function peerHtml(d) {
+    const list = Marks.day(d); if (!list.length) return '';
+    return `<div class="cal-peer"><div class="eyebrow">${Duo.peerName}’s puzzles</div><div>${list.map((x) => `<span class="${x.s > 1 ? 'did' : ''}" title="${x.say}"><i class="pm ${Marks.who} s${x.s}">${x.s === 2 ? I('check') : x.s === 3 ? I('x') : ''}</i>${x.name}</span>`).join('')}</div></div>`;
+  }
+  document.addEventListener('marks', () => { if (box && box.isConnected) paint(); });
+
   function cells() {
     const [y, mo] = month.split('-').map(Number);
     const first = `${month}-01`, start = new Date(y, mo - 1, 1).getDay();
@@ -117,7 +124,7 @@
       html += `<button class="cal-d ${on ? 'on' : ''} ${br ? 'br' : ''} ${future ? 'future' : ''} ${d === today ? 'today' : ''} ${full ? 'full' : ''} ${newm ? 'new' : ''} ${linkL ? 'll' : ''} ${linkR ? 'lr' : ''} ${d === sel ? 'sel' : ''} ${d === kept ? 'kept' : ''}"
         data-d="${d}" style="--i:${n}" ${future ? 'tabindex="-1"' : ''} aria-label="${esc(Dates.nice(d))}">
         <span class="cal-band"></span>${moonImg(d, 26, 'cal-moon')}<span class="cal-n">${n}</span>
-        <span class="cal-dots">${list.filter((g) => g.id !== 'tarot').map((g) => `<i style="--c:${GAMES.find((x) => x.id === g.id).c}"></i>`).join('')}</span>${tarotMark(d, list)}</button>`;
+        <span class="cal-dots">${list.filter((g) => g.id !== 'tarot').map((g) => `<i style="--c:${GAMES.find((x) => x.id === g.id).c}"></i>`).join('')}</span>${tarotMark(d, list)}${!future && Marks.day(d).some((x) => x.s > 1) ? `<i class="pm-day ${Marks.who}"></i>` : ''}</button>`;
     }
     return html;
   }
@@ -141,7 +148,7 @@
           <button class="cal-arr next" data-m="1" aria-label="Next month" ${atNow ? 'disabled' : ''}>${I('arrow-right')}</button></div>
         <div class="cal-stats">${stats()}</div>
         <div class="cal-grid ${fresh ? 'fresh' : ''}">${cells()}</div>
-        <div class="cal-key">${GAMES.filter((g) => g.id !== 'tarot' || (window.Tarot && Tarot.isOn())).map((g) => `<span>${g.id === 'tarot' ? '<span class="cal-cards"><i></i></span>' : `<i style="--c:${g.c}"></i>`}${esc(g.name)}</span>`).join('')}</div>
+        <div class="cal-key">${GAMES.filter((g) => g.id !== 'tarot' || (window.Tarot && Tarot.isOn())).map((g) => `<span>${g.id === 'tarot' ? '<span class="cal-cards"><i></i></span>' : `<i style="--c:${g.c}"></i>`}${esc(g.name)}</span>`).join('')}${Marks.day(Dates.today()).length ? `<span><i class="pm-key ${Marks.who}"></i>${Duo.peerName} did a puzzle</span>` : ''}</div>
       </div>
       <div class="cal-right" id="calDay"></div>`;
     box.querySelectorAll('.cal-arr').forEach((b) => b.addEventListener('click', () => {
@@ -195,6 +202,7 @@
       ${cards}
       <ul class="cal-list">${rest.length ? rest.map((g, i) => { const G = GAMES.find((x) => x.id === g.id); return `<li style="--c:${G.c};--j:${i}">${I(G.icon)}<span>${esc(G.name)}</span><b>${esc(g.text)}</b></li>`; }).join('')
         : br || cards ? '' : `<li class="none">${Dates.diff(d, Dates.today()) === 0 ? 'Nothing yet today. The day is still yours.' : 'A quiet day.'}</li>`}</ul>
+      ${peerHtml(d)}
       <div class="cal-note" hidden></div>`;
     r.appendChild(el);
     el.querySelector('.cal-keep').addEventListener('click', () => { if (window.Sound) Sound.tap(); keep(null); });
