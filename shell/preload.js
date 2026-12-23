@@ -34,7 +34,7 @@ contextBridge.exposeInMainWorld('bubsy', {
   },
   info: () => ipcRenderer.invoke('app:info'),
   touchbar: {
-    set: (p) => ipcRenderer.send('touchbar', p),
-    onClick: (cb) => ipcRenderer.on('touchbar:click', (e, id) => cb(id)),
+    show: (items) => ipcRenderer.send('touchbar', items),
+    onTouch: (cb) => ipcRenderer.on('touchbar:click', (e, id, value) => cb(id, value)),
   },
 });

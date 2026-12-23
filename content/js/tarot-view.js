@@ -46,11 +46,11 @@
     v.querySelector('.tv-name').innerHTML = `${x.p ? `<span class="eyebrow">${esc(x.p)}</span>` : ''}<h2>${esc(c.name)}${x.r ? ' <small>reversed</small>' : ''}</h2><p>${esc((x.r ? c.kRev : c.kUp).slice(0, 3).join(', '))}</p>`;
   }
   function place() {
-    const d = deckAt(), room = innerHeight - 214;
+    const d = deckAt(), room = innerHeight - 236;
     h = Math.min(room, 900, (innerWidth - 220) / d.ar); w = h * d.ar;
     card.style.width = w + 'px'; card.style.height = h + 'px'; card.style.left = (innerWidth - w) / 2 + 'px'; card.style.top = 34 + (room - h) / 2 + 'px';
   }
-  const mid = () => ({ x: innerWidth / 2, y: 34 + (innerHeight - 214) / 2 });
+  const mid = () => ({ x: innerWidth / 2, y: 34 + (innerHeight - 236) / 2 });
   // where the card sits on the page behind, as a position and size for this one
   function seat() {
     const n = opt.from && opt.from(at), r = n && n.isConnected && n.getBoundingClientRect(); if (!r || !r.width) return null;
@@ -82,7 +82,7 @@
 
   function down(e) {
     if (e.button || shutting) return;
-    drag = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, vx: 0, t: e.timeStamp, on: !!e.target.closest('.tv-card') };
+    drag = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, vx: 0, was: side(), t: e.timeStamp, on: !!e.target.closest('.tv-card') };
     try { e.currentTarget.setPointerCapture(e.pointerId); } catch {}
     v.classList.add('held');
   }
@@ -103,7 +103,7 @@
     if (!g.far) { if (!g.on && to.z <= 1.05 && e.type === 'pointerup') close(); return; }   // a tap beside the card closes it
     if (to.z > 1.05) return;
     if (e.timeStamp - g.t < 60) to.ry += clamp(g.vx * 90, -150, 150);   // a flick carries on turning
-    const was = Math.abs(Math.round(now.ry / 180) - Math.round(to.ry / 180)) > 0; to.ry = side(); to.rx = 0; if (was) Sound.tarot('turn');
+    to.ry = clamp(side(), g.was - 180, g.was + 180); to.rx = 0; if (to.ry !== g.was) Sound.tarot('turn');
     go();
   }
   function wheel(e) {

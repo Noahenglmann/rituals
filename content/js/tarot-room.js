@@ -208,13 +208,13 @@
       const [x, y, W, HH, t] = b.L[i], s = it.el.style;
       s.width = W + 'px'; s.height = HH + 'px'; s.transform = `translate(${ox + x}px, ${oy + y}px)${t ? ' rotate(90deg)' : ''}`; s.zIndex = i + 2; s.setProperty('--cw', W + 'px');
       it.el.classList.toggle('labup', under(i));
-      it.el.classList.toggle('turned', !!t); it.el.classList.toggle('tiny', W < 92);
+      it.el.classList.toggle('turned', !!t); it.el.classList.toggle('tiny', W < 92); it.el.classList.toggle('small', W < 140);
     });
     // empty places, while she is choosing
     slots.forEach((x) => x.remove()); slots = [];
     if (picking) b.L.slice(items.length).forEach(([x, y, W, HH, t], k) => {
       const p = spread.pos[items.length + k], n = document.createElement('div');
-      n.className = `slot ${k === 0 ? 'next' : ''} ${W < 92 ? 'tiny' : ''} ${t ? 'turned' : ''} ${under(items.length + k) ? 'labup' : ''}`; n.style.cssText = `--cw:${W}px;width:${W}px;height:${HH}px;transform:translate(${ox + x}px, ${oy + y}px)${t ? ' rotate(90deg)' : ''}`;
+      n.className = `slot ${k === 0 ? 'next' : ''} ${W < 92 ? 'tiny' : ''} ${W < 140 ? 'small' : ''} ${t ? 'turned' : ''} ${under(items.length + k) ? 'labup' : ''}`; n.style.cssText = `--cw:${W}px;width:${W}px;height:${HH}px;transform:translate(${ox + x}px, ${oy + y}px)${t ? ' rotate(90deg)' : ''}`;
       n.innerHTML = `<span class="tc-lab">${esc(p ? p[0] : 'One more')}</span>`; stage.appendChild(n); slots.push(n);
     });
     if (picking) placeFan();
