@@ -46,7 +46,7 @@
 .cal-key span { display: inline-flex; align-items: center; gap: 6px; }
 /* the day, opened */
 .cal-right { position: relative; min-height: 420px; background: radial-gradient(120% 80% at 70% 0%, rgba(var(--sky-rgb), 0.09), transparent 60%); }
-.cal-in { position: absolute; inset: 0; padding: 26px 26px 22px; display: flex; flex-direction: column; gap: 14px; animation: calDay 0.55s var(--ease) both; overflow: hidden; }
+.cal-in { position: absolute; inset: 0; padding: 26px 26px 22px; display: flex; flex-direction: column; gap: 14px; animation: calDay 0.55s var(--ease) both; overflow: hidden auto; }
 .cal-in.out { animation: calDayOut 0.35s ease both; pointer-events: none; }
 @keyframes calDay { from { opacity: 0; transform: translateX(14px); filter: blur(4px); } }
 @keyframes calDayOut { to { opacity: 0; transform: translateX(-10px); filter: blur(4px); } }
@@ -95,3 +95,19 @@
 .cal-br-orb i { width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle at 38% 35%, #e6fbff, #8fd8f5 45%, #4fb3d9); box-shadow: 0 0 18px rgba(169, 232, 255, 0.6);
   animation: calBreath 8s ease-in-out infinite; }
 @keyframes calBreath { 0%, 100% { transform: scale(0.72); } 45%, 55% { transform: scale(1.05); } }
+/* a day she clicked stays open */
+.cal-d.kept, .cal-d.kept:hover { background: rgba(var(--mint-rgb), 0.13); box-shadow: inset 0 0 0 2px var(--mint); }
+.cal-in > * { flex: none; }
+.cal-dhead { position: relative; }
+.cal-keep { position: absolute; right: -8px; top: -10px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--mint2); background: rgba(var(--mint-rgb), 0.12); border: 1px solid rgba(var(--mint-rgb), 0.35); transition: background 0.2s; }
+.cal-keep[hidden] { display: none; } .cal-keep:hover { background: rgba(var(--mint-rgb), 0.24); } .cal-keep svg.i { width: 12px; height: 12px; }
+/* tarot in the calendar: little cards on the day, and each reading in the panel */
+.cal-cards { display: inline-flex; } .cal-cards i { width: 6px; height: 9px; border-radius: 1.5px; background: linear-gradient(160deg, #f0dcff, #b98af0); box-shadow: 0 0 6px rgba(208, 160, 255, 0.6); } .cal-cards i + i { margin-left: -2px; rotate: 9deg; } .cal-cards i + i + i { rotate: 18deg; }
+.cal-key .cal-cards i { width: 5px; height: 8px; }
+.cal-d .cal-cards { position: absolute; top: 7px; right: 8px; }
+.cal-tarot { display: grid; gap: 7px; }
+.cal-read { display: flex; align-items: center; gap: 13px; width: 100%; padding: 8px 12px 8px 9px; text-align: left; border-radius: 15px; background: rgba(208, 176, 255, 0.08); border: 1px solid rgba(208, 176, 255, 0.22); transition: background 0.2s, border-color 0.2s; }
+.cal-read:hover { background: rgba(208, 176, 255, 0.17); border-color: rgba(208, 176, 255, 0.45); }
+.cal-read > svg.i { width: 15px; height: 15px; flex: none; color: #d6b6ff; }
+.cal-fan { display: flex; flex: none; width: 62px; justify-content: center; } .cal-fan .tm { height: 46px; border-radius: 3px; } .cal-fan .tm + .tm { margin-left: -11px; }
+.cal-rt { flex: 1; min-width: 0; } .cal-rt b { display: block; font: 500 18px/1.15 var(--serif); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .cal-rt > span { font-size: 12px; color: var(--muted); }

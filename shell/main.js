@@ -1,6 +1,6 @@
 // Rituals: the Mac app shell.
 // It shows the web content (games, writing) and keeps it up to date from GitHub.
-const { app, BrowserWindow, ipcMain, shell, Menu, nativeTheme, TouchBar, nativeImage } = require('electron');
+const { app, BrowserWindow, ipcMain, shell, Menu, nativeTheme, TouchBar, nativeImage, ShareMenu, clipboard } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const os = require('os');
@@ -214,6 +214,23 @@ ipcMain.handle('packs:get', (e, name) => {
   const send = (p) => { if (win && !win.isDestroyed()) win.webContents.send('packs:progress', name, p); };
   if (!getting[name]) getting[name] = updater.getPack(name, packDir(name), send).finally(() => { delete getting[name]; });
   return getting[name];
+});
+// ---------- sharing a picture she made ----------
+const picture = (bytes) => { const b = Buffer.from(bytes); if (b.length > 60e6 || b.readUInt32BE(0) !== 0x89504e47) throw new Error('Not a picture'); return b; };
+const pictureName = (name) => { const n = path.basename(String(name || '')).replace(/[/\\:\0]/g, '').replace(/^\.+/, '').slice(0, 100); return n.endsWith('.png') ? n : (n || 'Rituals') + '.png'; };
+// the Mac's own share menu: Messages, Mail, AirDrop and the rest
+ipcMain.handle('share:menu', (e, bytes, name) => {
+  const dir = path.join(app.getPath('temp'), 'rituals-share'); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
+  const file = path.join(dir, pictureName(name)); fs.writeFileSync(file, picture(bytes));
+  new ShareMenu({ filePaths: [file] }).popup({ window: win });
+  return true;
+});
+ipcMain.handle('share:copy', (e, bytes) => { clipboard.writeImage(nativeImage.createFromBuffer(picture(bytes))); return true; });
+ipcMain.handle('share:save', (e, bytes, name) => {
+  const dir = app.getPath('downloads'), n = pictureName(name); let file = path.join(dir, n);
+  for (let i = 2; fs.existsSync(file); i++) file = path.join(dir, n.replace(/\.png$/, ` ${i}.png`));
+  fs.writeFileSync(file, picture(bytes));
+  return path.basename(file);
 });
 ipcMain.handle('app:info', () => ({
   shellVersion: app.getVersion(),

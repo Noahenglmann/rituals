@@ -38,8 +38,11 @@
   if (api && api.packs) api.packs.onProgress((n, p) => { if (n !== POOL) return; progress = p; const b = document.querySelector('#trProg > div'); if (b) b.style.width = Math.round(p * 100) + '%'; });
   const changed = () => document.dispatchEvent(new Event('tarot:pack'));
 
-  const decks = () => (PACK ? PACK.decks : []);
-  const deckOf = (id) => decks().find((d) => d.id === id) || decks()[0] || { id: '', name: '', ar: 0.583, missing: [] };
+  // decks that were taken out of the app. Someone may still have their files from an earlier download, so they're skipped here
+  const GONE = ['soimoi', 'golden-hour', 'hunch'];
+  const decks = () => (PACK ? PACK.decks.filter((d) => !GONE.includes(d.id)) : []);
+  // a reading done with a deck that's gone shows the same cards in the classic one
+  const deckOf = (id) => decks().find((d) => d.id === id) || decks().find((d) => d.id === DEF.deck) || decks()[0] || { id: '', name: '', ar: 0.583, missing: [] };
   const deck = () => deckOf(set().deck);
   const has = (d, c) => (d.missing === 'minors' ? c.startsWith('major') : !d.missing.includes(c));
   const src = (d, c, small) => `${base}${d.id}/${small ? 't/' : ''}${c}.webp`;
@@ -120,7 +123,7 @@
     const can = api && api.packs;
     box.innerHTML = `<div class="glass tr-get"><div class="tr-get-ico">${I('tarot')}</div>
       ${state === 'looking' ? '<h2>Finding your decks</h2>' : state === 'loading' ? `<h2>Bringing your decks</h2><p>You can use the rest of Rituals while they arrive.</p><div class="progress" id="trProg"><div style="width:${Math.round(progress * 100)}%"></div></div>`
-        : `<h2>${state === 'failed' ? 'That didn’t work this time' : 'Your decks aren’t here yet'}</h2><p>${state === 'failed' ? 'Nothing is lost. Check that you’re online and try again.' : 'Sixteen decks, about 100 MB. They only need to download once.'}</p>${can ? `<div class="actions"><button class="btn" id="trGet">${state === 'failed' ? 'Try again' : 'Get the decks'}</button></div>` : ''}`}</div>`;
+        : `<h2>${state === 'failed' ? 'That didn’t work this time' : 'Your decks aren’t here yet'}</h2><p>${state === 'failed' ? 'Nothing is lost. Check that you’re online and try again.' : 'Fourteen decks, about 80 MB. They only need to download once.'}</p>${can ? `<div class="actions"><button class="btn" id="trGet">${state === 'failed' ? 'Try again' : 'Get the decks'}</button></div>` : ''}`}</div>`;
     const g = box.querySelector('#trGet'); if (g) g.addEventListener('click', () => { Sound.tap(); download(); });
   }
 
@@ -175,7 +178,7 @@
       <div class="tr-dayt">${dayText(x, c)}</div>`;
     const b = box.querySelector('#trDayCard');
     b.addEventListener('click', () => {
-      if (daily()) return showCard(daily().c, { r: daily().r, deck: daily().deck });
+      if (daily()) { const y = daily(); return TarotView.show([{ c: y.c, r: y.r, deck: y.deck, p: 'Card of the day' }], 0, { from: () => b }); }
       const y = drawDaily(), im = new Image();
       b.querySelector('.tc-face').innerHTML = face(d, y.c); b.classList.toggle('rev', !!y.r);
       Sound.tarot('turn');
@@ -195,6 +198,9 @@
     return `<div class="eyebrow">Card of the day</div><h2>${esc(c.name)}${x.r ? ' <small>reversed</small>' : ''}</h2><div class="tr-ks">${chips(x.r ? c.kRev : c.kUp)}</div>
       <p>${esc(x.r ? c.rev : c.up)}</p><div class="tr-dayb"><button class="btn ghost small" id="trDayMore">More about this card</button><button class="btn ghost small" id="trDayWrite">${I('pen-line')}Write about it</button></div>`;
   }
+
+  // from anywhere else in the app: one reading, laid out again, with all the others behind it
+  function openReading(id) { tab = 'past'; past = ''; star = false; B.go('tarot'); TarotRoom.show(id); }
 
   // ---- making a spread ----
   function editSpread(id) {
@@ -320,13 +326,17 @@
       const c = CARDS[id], n = seenOf(id);
       v.innerHTML = `<button class="mv-x" data-z="x" aria-label="Close">${I('x')}</button>
         ${list && list.length > 1 ? `<button class="tz-a l" data-z="-1" aria-label="Previous card">${I('chevron-left')}</button><button class="tz-a r" data-z="1" aria-label="Next card">${I('chevron-right')}</button>` : ''}
-        <div class="tz-in"><div class="tz-art ${rev ? 'rev' : ''}" style="--ar:${d.ar}">${face(d, id)}</div>
+        <div class="tz-in"><button class="tz-art ${rev ? 'rev' : ''}" style="--ar:${d.ar}" title="See it full screen" aria-label="See ${esc(c.name)} full screen">${face(d, id)}<span class="tz-3d">${I('rotate-3d')}</span></button>
         <div class="tz-t"><div class="eyebrow">${esc(c.major ? `Major Arcana ${c.rank}` : SUITS[c.suit].name)}</div><h2>${esc(c.name)}</h2>
           <div class="tz-way"><button data-w="0" class="${rev ? '' : 'on'}">Upright</button><button data-w="1" class="${rev ? 'on' : ''}">Reversed</button></div>
           ${meaning(c, rev)}
           <div class="tz-facts">${facts(c)}</div>${n ? `<p class="tz-n">You’ve drawn this card ${n === 1 ? 'once' : n === 2 ? 'twice' : n + ' times'}.</p>` : ''}</div></div>
         <div class="tz-decks"><div class="tz-dn"><span class="eyebrow">In every deck</span><b>${esc(d.name)}</b>${infoBtn(d)}</div><div class="tz-row">${decks().filter((x) => has(x, id)).map((x) => `<button data-d="${x.id}" class="${x.id === d.id ? 'on' : ''}" title="${esc(x.name)}">${mini(x, id)}</button>`).join('')}</div></div>`;
       wireInfo(v);
+      v.querySelector('.tz-art').addEventListener('click', () => {
+        const L = list && list.length > 1 ? list : [id];
+        TarotView.show(L.map((x) => ({ c: x, r: x === id && rev ? 1 : 0, deck: d.id })), L.indexOf(id), { from: () => v.querySelector('.tz-art'), moved: (k) => { if (L[k] !== id) { id = L[k]; rev = false; paint(); } } });
+      });
       v.querySelectorAll('[data-z]').forEach((b) => b.addEventListener('click', () => { if (b.dataset.z === 'x') shut(); else step(+b.dataset.z); }));
       v.querySelectorAll('[data-w]').forEach((b) => b.addEventListener('click', () => { rev = b.dataset.w === '1'; Sound.tap(); const y = v.querySelector('.tz-t').scrollTop; paint(); v.querySelector('.tz-t').scrollTop = y; }));
       v.querySelectorAll('[data-d]').forEach((b) => b.addEventListener('click', () => { d = deckOf(b.dataset.d); Sound.tarot('swap'); const x = v.querySelector('.tz-row').scrollLeft; paint(); v.querySelector('.tz-row').scrollLeft = x; }));
@@ -383,9 +393,10 @@
       const L = log().filter((r) => (!star || r.star) && (!t || [r.q, r.note, r.name, ...r.cards.filter((x) => x.up).map((x) => CARDS[x.c].name)].join(' ').toLowerCase().includes(t)));
       box.querySelector('#trList').innerHTML = L.map((r) => { const dk = deckOf(r.deck); return `<div class="glass tr-r" data-r="${r.id}" role="button" tabindex="0"><div class="tr-rt"><span class="tr-when">${esc(when(r))}</span><b>${esc(r.q || r.name)}</b>${r.q ? `<span>${esc(r.name)}</span>` : ''}${r.note ? `<p>${esc(r.note.length > 140 ? r.note.slice(0, 140) + '…' : r.note)}</p>` : ''}</div>
         <div class="tr-rc">${r.cards.slice(0, 7).map((x) => (x.up ? mini(dk, x.c, x.r) : `<span class="tm" style="--ar:${dk.ar}"><img src="${back(dk, true)}" alt=""></span>`)).join('')}${r.cards.length > 7 ? `<em>+${r.cards.length - 7}</em>` : ''}</div>
-        <div class="tr-rb"><button data-star="${r.id}" class="${r.star ? 'on' : ''}" title="Keep close">${I('star')}</button><button data-del="${r.id}" title="Delete">${I('trash-2')}</button></div></div>`; }).join('') || '<p class="tr-none">Nothing matches that.</p>';
+        <div class="tr-rb">${r.cards.some((x) => x.up) ? `<button data-share="${r.id}" title="Share a picture">${I('share')}</button>` : ''}<button data-star="${r.id}" class="${r.star ? 'on' : ''}" title="Keep close">${I('star')}</button><button data-del="${r.id}" title="Delete">${I('trash-2')}</button></div></div>`; }).join('') || '<p class="tr-none">Nothing matches that.</p>';
       box.querySelectorAll('[data-r]').forEach((b) => { const o = () => TarotRoom.show(+b.dataset.r); b.addEventListener('click', o); b.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target === b) o(); }); });
       box.querySelectorAll('[data-star]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); const r = log().find((x) => x.id === +b.dataset.star); r.star = !r.star; save(r); Sound.tap(); list(); }));
+      box.querySelectorAll('[data-share]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); Sound.tap(); TarotShare.open(log().find((x) => x.id === +b.dataset.share)); }));
       box.querySelectorAll('[data-del]').forEach((b) => b.addEventListener('click', (e) => {
         e.stopPropagation(); const r = log().find((x) => x.id === +b.dataset.del);
         B.modal(`<h2>Delete this reading?</h2><p>${esc(r.q || r.name)}, ${esc(when(r))}. Your notes on it go too.</p><div class="actions"><button class="btn" id="trDelY">Delete it</button><button class="btn ghost" data-close>Keep it</button></div>`);
@@ -411,7 +422,7 @@
     if (state !== 'ready' && !(api && api.packs)) return;   // nothing to add yet
     B.modal(`<div class="tr-askfan" aria-hidden="true"><img src="img/tarot-back.svg" alt=""><img src="img/tarot-back.svg" alt=""><img src="img/tarot-back.svg" alt=""></div>
       <h2>Would you like to add the tarot reader?</h2>
-      <p>A card for every day, readings for any question, and ${PACK ? decks().length : 'sixteen'} beautiful decks to choose from.${state === 'ready' ? '' : ' It’s a 100 MB download.'}</p>
+      <p>A card for every day, readings for any question, and ${PACK ? decks().length : 'fourteen'} beautiful decks to choose from.${state === 'ready' ? '' : ' It’s an 80 MB download.'}</p>
       <div class="actions"><button class="btn" id="taYes">Yes, add it</button><button class="btn ghost" id="taNo">Not now</button></div>`, { dismiss: false });
     document.getElementById('taYes').onclick = () => { B.closeModal(); Sound.sparkle(); add(); };
     document.getElementById('taNo').onclick = () => { Store.set('tarotOn', false); B.closeModal(); Sound.soft(); B.toast('You can add it any time in Settings', 3200); };
@@ -426,7 +437,7 @@
     },
     onKey(e) { if (tab === 'read' && e.key === ' ' && !daily()) { const c = document.getElementById('trDayCard'); if (c) { e.preventDefault(); c.click(); } } },
   };
-  window.Tarot = { set, put, decks, deckOf, deck, has, src, back, face, mini, rnd, shuffled, pool, daily, log, save, drop, meaning, facts, chips, showCard, aboutDeck, infoBtn, wireInfo, toPage, when, plan, add, hide, isOn, download,
+  window.Tarot = { set, put, decks, deckOf, deck, has, src, back, face, mini, rnd, shuffled, pool, daily, log, save, drop, meaning, facts, chips, showCard, aboutDeck, infoBtn, wireInfo, toPage, when, plan, openReading, add, hide, isOn, download,
     get state() { return state; }, get closeCard() { return close; } };
   find().then(() => setTimeout(ask, 900));
 })();

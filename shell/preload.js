@@ -26,6 +26,12 @@ contextBridge.exposeInMainWorld('bubsy', {
     get: (name) => ipcRenderer.invoke('packs:get', name),
     onProgress: (cb) => ipcRenderer.on('packs:progress', (e, name, p) => cb(name, p)),
   },
+  // a picture (PNG bytes): the Mac's share menu, the clipboard, or her Downloads folder
+  share: {
+    menu: (bytes, name) => ipcRenderer.invoke('share:menu', bytes, name),
+    copy: (bytes) => ipcRenderer.invoke('share:copy', bytes),
+    save: (bytes, name) => ipcRenderer.invoke('share:save', bytes, name),
+  },
   info: () => ipcRenderer.invoke('app:info'),
   touchbar: {
     set: (p) => ipcRenderer.send('touchbar', p),
