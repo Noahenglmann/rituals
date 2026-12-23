@@ -95,10 +95,9 @@
       <div class="wordle">
         <div class="game-head">
           <div><div class="eyebrow">${eyebrow}</div><h1>${mode === 'day' ? 'Daily Word' : 'Word Levels'}</h1></div>
-          <div class="tools"><button class="btn ghost small" id="wdCalBtn">${I('calendar')} Calendar</button><button class="btn ghost small" id="wdLvBtn">${I('star')} Levels</button><button class="btn ghost small" id="wdStats">Stats</button>${Duo.paired ? '<button class="btn ghost small" id="wdShare"></button>' : ''}</div>
+          <div class="tools"><button class="btn ghost small" id="wdCalBtn">${I('calendar')} Calendar</button><button class="btn ghost small" id="wdLvBtn">${I('star')} Levels</button><button class="btn ghost small" id="wdStats">Stats</button></div>
         </div>
         <div class="glass wd-side" id="wdSide"></div>
-        <div class="duo-board" id="wdDuo"></div>
         <div class="wd-board" id="wdBoard">
           ${Array.from({ length: 6 }, (_, i) => `<div class="wd-row" data-r="${i}">${Array.from({ length: 5 }, () => '<div class="tile"><div class="in"><div class="f"></div><div class="b"></div></div></div>').join('')}</div>`).join('')}
         </div>
@@ -118,9 +117,6 @@
     if (r.done) note((r.won ? `Solved in ${r.guesses.length} ✦` : `The word was <b>${answer}</b>`) + nextBtn());
     el.querySelectorAll('.key').forEach((b) => { b.addEventListener('mousedown', (e) => e.preventDefault()); b.addEventListener('click', () => press(b.dataset.k)); });   // no focus, or a real Enter would press it again
     el.querySelector('#wdStats').addEventListener('click', showStats);
-    const sh = el.querySelector('#wdShare');
-    if (sh) sh.addEventListener('click', () => { Sound.tap(); Duo.sharing = !Duo.sharing; B.toast(Duo.sharing ? `${Duo.peerName} can see your board` : `Your board is hidden from ${Duo.peerName}`, 1800); });
-    paintDuo();
     // click a spot in the row she's on to put the next letter there
     el.querySelector('#wdBoard').addEventListener('click', (e) => {
       const t = e.target.closest('.wd-row.now .tile'); if (!t || busy) return;
@@ -135,41 +131,8 @@
   const nextBtn = () => (mode === 'lv' && lv < LV.length ? `<div><button class="btn small wd-next" id="wdNext">Level ${lv + 1} ${I('arrow-right')}</button></div>` : '');
 
   function rowEl(i) { return el.querySelector(`.wd-row[data-r="${i}"]`); }
-  // ---- playing at the same time: the other one's board, on the right. It stays covered until it's clicked. ----
-  const BIT = { correct: 'c', present: 'p', absent: 'a' }, FULL = { c: 'correct', p: 'present', a: 'absent' };
-  let peek = false, peekKey = '';
-  function share() {
-    const r = recCur(), answer = ans();
-    Duo.board({ m: mode, k: mode === 'day' ? day : lv, g: r.guesses.map((g) => [g, evaluate(g, answer).map((s) => BIT[s]).join('')]), c: r.done ? blank() : cur.slice() });
-  }
-  function paintDuo() {
-    if (!el || !el.querySelector('#wdDuo')) return;
-    const sh = el.querySelector('#wdShare');
-    if (sh) { const on = Duo.sharing; sh.innerHTML = `${I(on ? 'eye' : 'eye-off')} ${on ? 'Board shared' : 'Board hidden'}`; sh.classList.toggle('off', !on); sh.setAttribute('aria-pressed', on); }
-    const box = el.querySelector('#wdDuo'), b = Duo.paired && Duo.peer.board, k = b ? b.m + b.k : '';
-    if (k !== peekKey) { peek = false; peekKey = k; }   // a new puzzle, or a new visit: covered again
-    box.classList.toggle('on', !!b); box.classList.toggle('peek', peek);
-    if (!b) { box.innerHTML = ''; return; }
-    if (!box.firstChild) {
-      box.innerHTML = `<div class="duo-name"></div><button class="duo-frame"><span class="duo-grid">${'<i></i>'.repeat(30)}</span><span class="duo-cover">${I('eye')}<b>Click to peek</b><em>It might give letters away</em></span></button><div class="duo-sub"></div>`;
-      box.querySelector('.duo-frame').addEventListener('mousedown', (e) => e.preventDefault());   // typing stays on her own board
-      box.querySelector('.duo-frame').addEventListener('click', () => { peek = !peek; Sound.tap(); paintDuo(); });
-    }
-    box.querySelector('.duo-name').textContent = Duo.peerName.toUpperCase();
-    box.querySelector('.duo-frame').setAttribute('aria-label', `${peek ? 'Hide' : 'Show'} ${Duo.peerName}’s board`);
-    box.querySelector('.duo-sub').textContent = b.m === 'lv' ? `Level ${b.k}` : b.k === Dates.today() ? 'Today’s word' : Dates.nice(b.k, { month: 'short', day: 'numeric' });
-    // while it's covered, nothing of it is on the page
-    box.querySelectorAll('.duo-grid i').forEach((t, n) => {
-      const i = Math.floor(n / 5), j = n % 5, g = peek && b.g[i];
-      t.textContent = g ? g[0][j] : peek && i === b.g.length ? b.c[j] : '';
-      t.className = g ? FULL[g[1][j]] : t.textContent ? 'typed' : '';
-    });
-  }
-  Duo.onChange(paintDuo);
-
   function paintCur() {
     const r = recCur();
-    share();
     el.querySelectorAll('.wd-row').forEach((x, i) => {
       x.classList.toggle('now', !r.done && i === r.guesses.length);
       x.querySelectorAll('.tile').forEach((t, j) => t.classList.toggle('at', !r.done && i === r.guesses.length && j === at));
@@ -255,7 +218,7 @@
     const won = word === answer;
     if (won || r.guesses.length === 6) { r.done = true; r.won = won; r.finishedOn = Dates.today(); }
     saveCur(r);
-    busy = true; clearRow(); share();
+    busy = true; clearRow();
     if (!(await reveal(idx, word, res))) return;   // she went somewhere else: the board is already up to date
     const mine = run;
     busy = false; paintKeys(); paintCur(); B.paintDone();
@@ -320,7 +283,7 @@
     return { text: 'Today’s word is waiting', extra: s ? `${s} day streak` : '' };
   }
 
-  B.views.wordle = { render, onShow() { side = null; peek = false; if (Dates.diff(day, Dates.today()) > 0) day = Dates.today(); render(); }, onHide() { Duo.board(null); }, onKey, status, _answerFor: answerFor,
+  B.views.wordle = { render, onShow() { side = null; if (Dates.diff(day, Dates.today()) > 0) day = Dates.today(); render(); }, onKey, status, _answerFor: answerFor,
     // today's colours only (never the letters), for the little preview on Today
     previewRows() { const r = rec(Dates.today()), a = answerFor(Dates.today()); return r.guesses.map((g) => evaluate(g, a)); } };
 })();
