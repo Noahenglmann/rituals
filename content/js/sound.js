@@ -125,6 +125,8 @@
       if (many && p.src) p.src.playbackRate.value = 0.95 + Math.random() * 0.09;
     },
     flip(i = 0) { if (sample('card-flip')) return; tone(PENT[i % PENT.length], { dur: 0.35, vol: 0.07, delay: 0, type: 'triangle' }); noise({ dur: 0.03, vol: 0.05, freq: 5000 }); },
+    // a right letter in Daily Word: a small bell, one step higher for each spot along the row
+    found(i = 0) { tone(PENT[2 + i], { dur: 0.9, vol: 0.07 }); tone(PENT[2 + i] * 2, { dur: 0.4, vol: 0.02 }); },
     peg() { if (sample('peg')) return; tone(1400, { dur: 0.09, vol: 0.06, type: 'triangle' }); noise({ dur: 0.04, vol: 0.1, freq: 900, q: 2 }); },
     chime(n = 1) { if (sample('chime')) return; for (let i = 0; i < Math.min(n, 6); i++) tone(PENT[(i * 2) % PENT.length] * 1, { dur: 1.2, vol: 0.09, delay: i * 0.07 }); },
     sparkle() { if (sample('sparkle')) return; [0, 2, 4, 5, 7].forEach((p, i) => tone(PENT[p], { dur: 1.4, vol: 0.08, delay: i * 0.08 })); },
