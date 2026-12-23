@@ -147,3 +147,5 @@ body:has(.lt-peek.on) .tg-card { bottom: 216px; }
 .fl-x svg { width: 18px; height: 18px; }
 body.floating main, body.floating .nav, body.floating .stone-badge, body.floating .sky { visibility: hidden; }
 .duo-sw { border-top: 0; padding-top: 4px; }
+/* the app rests its animations when it isn't in front or nobody touches it; what the other one is doing should still move */
+body.app-away .fl *, body.app-still .fl *, body.app-away .duo-dot, body.app-still .duo-dot { animation-play-state: running !important; }

@@ -26,7 +26,9 @@ try {
   await b.ev(`document.querySelector('.lighter[data-state="touch"]')._act()`); await b.until('!!document.querySelector(".ash-field")'); await sleep(6000); await b.shot(out + '/m3.jpg'); await b.until('!document.querySelector(".nt")', 25000); ok('note arrives, burns in the real app');
   await n.ev('Float.enter()'); await b.until('!!document.querySelector("[data-do=go]")'); await b.ev('document.querySelector("[data-do=go]").click()'); await n.until('Duo.peer.fl'); await sleep(500);
   await n.cmd('Input.dispatchMouseEvent', { type: 'mousePressed', x: 200, y: 400, button: 'left', clickCount: 1 }); for (let i = 0; i < 50; i++) await n.cmd('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 200 + i * 8, y: 400 + Math.sin(i / 7) * 90, button: 'left', buttons: 1 }), await sleep(12);
-  await sleep(250); await b.shot(out + '/m4.jpg'); await n.cmd('Input.dispatchMouseEvent', { type: 'mouseReleased', x: 600, y: 400, button: 'left' }); ok('float space');
+  for (const c of 'hello bubsy') { await n.cmd('Input.dispatchKeyEvent', { type: 'keyDown', key: c, text: c }); await sleep(30); }
+  await sleep(700); ok('words show while her window is in the background:', await b.ev('document.body.className + " / " + [...document.querySelectorAll(".fl-word span")].map((x) => (+getComputedStyle(x).opacity).toFixed(1)).join(" ")'));
+  await b.shot(out + '/m4.jpg'); await n.cmd('Input.dispatchMouseEvent', { type: 'mouseReleased', x: 600, y: 400, button: 'left' }); ok('float space');
   const fps = await b.ev('new Promise((r) => { let k = 0; const t = performance.now(); const f = () => { k++; performance.now() - t < 1000 ? requestAnimationFrame(f) : r(k); }; requestAnimationFrame(f); })'); ok('float space frames a second:', fps);
   await n.ev('Float.leave()'); await b.ev('Float.leave()');
 } catch (e) { console.log('FAIL', e.message); await n.shot(out + '/x0.jpg'); await b.shot(out + '/x1.jpg'); }
