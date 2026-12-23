@@ -144,13 +144,13 @@
   }
   addEventListener('input', (e) => { if (e.target.closest && e.target.closest('textarea, input') && !e.target.closest('.nt, .tg-panel')) lastType = Date.now(); }, true);
 
-  // reading one: it can be turned over, burned, or kept. Nothing else answers until she's done.
+  // reading one: it can be turned over, burned, deleted, or kept. Nothing else answers until she's done.
   function read(id, n, fresh) {
     if (sheet) return;
     if (open) show(false); hideCard();
     if (document.activeElement) document.activeElement.blur();
     const two = !!n.b.trim(), page = (t) => `<div class="nt-text">${esc(t)}</div>`;
-    const s = stage('nt-read', page(n.f), page(n.b), `${two ? `<button class="btn ghost small" id="ntFlip">${I('repeat')} Turn it over</button>` : ''}<button class="btn ghost small" id="ntBurn">${I('flame')} Burn it</button><button class="btn small" id="ntKeep">Keep it</button>`);
+    const s = stage('nt-read', page(n.f), page(n.b), `${two ? `<button class="btn ghost small" id="ntFlip">${I('repeat')} Turn it over</button>` : ''}<button class="btn ghost small" id="ntBurn">${I('flame')} Burn it</button><button class="btn ghost small" id="ntDel">Delete</button><button class="btn small" id="ntKeep">Keep it</button>`);
     s.q('.nt-say').textContent = fresh ? `${Duo.peerName} sent you a note` : `From ${Duo.peerName}, ${Dates.nice(dayOf(n.at), { month: 'long', day: 'numeric' })}`;
     if (two && !n.f.trim()) { s.flipped = true; s.turn.classList.add('flipped'); }
     if (n.fresh) { const all = notes(); all[id] = { ...n, fresh: false }; Store.set('duoNotes', all); }
@@ -167,6 +167,14 @@
     s.q('#ntKeep').onclick = () => { Sound.tap(); keep(); if (fresh) B.toast('Kept in your chat with ' + Duo.peerName, 2200); };
     if (two) { s.q('#ntFlip').onclick = () => s.flip(); s.turn.addEventListener('click', () => { if (!s.burning && !String(getSelection())) s.flip(); }); }
     s.q('#ntBurn').onclick = () => burn(id, n, s);
+    // the same as burning, without the fire. It asks once more on the button itself, since there's no way back.
+    let sure = 0; const del = s.q('#ntDel');
+    del.onclick = () => {
+      if (s.burning || s.box.classList.contains('coming')) return;
+      Sound.tap();
+      if (!sure) { del.textContent = 'Delete for good?'; sure = setTimeout(() => { sure = 0; del.textContent = 'Delete'; }, 4000); return; }
+      clearTimeout(sure); s.burning = true; forget(id); s.close();
+    };
   }
 
   // the page as it looks now, drawn for the fire
@@ -183,6 +191,7 @@
     }
     return c;
   }
+  function forget(id) { const all = notes(); delete all[id]; Store.set('duoNotes', all); Store.flush(); paint(); }
   async function burn(id, n, s) {
     if (s.burning || s.box.classList.contains('coming')) return;
     s.burning = true; Sound.tap();
@@ -195,7 +204,7 @@
     const ignite = await lighter.touch();
     if (s.out) return;
     // it has caught: gone for good, even if the app closes now
-    const all = notes(); delete all[id]; Store.set('duoNotes', all); Store.flush(); paint();
+    forget(id);
     s.esc = null; s.q('.nt-tools').style.visibility = 'hidden';
     setTimeout(() => lighter.away(), 1100);
     if (pre) {

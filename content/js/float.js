@@ -1,11 +1,11 @@
 /* The float space: noah and Bubsy, adrift together. Words begin wherever the mouse is, holding the button draws a line of
-   light, and both fade away. Nothing is kept. What one does is sent in small batches (about 11 a second, and only while
+   light, and both fade away. In draw mode the lines stay instead (inks.js). What one does is sent in small batches (about 11 a second, and only while
    something is moving and the other one is here too), and played back a beat behind so it glides. */
 (function () {
   const GATHER = 88, LIFE = 4200, WORD = 7500, U = 10000;
   const HUE = { noah: [77, 157, 255], bubsy: [79, 224, 138] };
   let box = null, cv, g, w = 0, h = 0, raf = 0, on = false, dpr = 1;
-  let strokes = [], motes = [], words = {}, me, them, mouse, mine = null, cur = null, lastSend = 0, sendT = 0, sid = 0, out;
+  let strokes = [], motes = [], words = {}, me, them, mouse, mine = null, inking = false, overBar = false, cur = null, lastSend = 0, sendT = 0, sid = 0, out, drawing = false, tool = -1;
   const fresh = () => ({ c: null, s: [], k: {} });
   const clamp = (v) => Math.max(0, Math.min(1, v));
 
@@ -23,6 +23,7 @@
   }
   function size() {
     w = innerWidth; h = innerHeight; dpr = Math.min(1.5, devicePixelRatio || 1); cv.width = w * dpr; cv.height = h * dpr;
+    Inks.size(w, h, dpr);
     sky(box.querySelector('.fl-far'), 260, 1, true); sky(box.querySelector('.fl-near'), 70, 1.5, false);
   }
 
@@ -31,7 +32,7 @@
   const at = (p, now) => { const a = Math.max(0, now - p.t) / LIFE, d = a * a * 26; return [p.x * w + Math.sin(p.s + a * 3) * d, p.y * h + Math.cos(p.s * 1.7 + a * 2.4) * d - a * 12]; };
   function frame(now) {
     if (!on) return; raf = requestAnimationFrame(frame); now = performance.now();
-    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h); g.globalCompositeOperation = 'lighter'; g.lineCap = 'butt';
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h); Inks.frame(g); g.globalCompositeOperation = 'lighter'; g.lineCap = 'butt';
     strokes = strokes.filter((s) => s === mine || s.live > now - LIFE - 400);
     for (const s of strokes) {
       const P = s.p.filter((p) => p.t <= now && now - p.t < LIFE); if (!P.length) continue;
@@ -51,9 +52,13 @@
     for (const m of motes) { if (m.t > now) continue; const a = (now - m.t) / m.life, z = m.z * (1 - a * 0.5); g.globalAlpha = Math.sin(a * Math.PI) * 0.8; g.drawImage(ORB[m.who], m.x * w + m.vx * a - z, m.y * h + m.vy * a - z, z * 2, z * 2); }
     // the two of them
     for (const o of [them, me]) {
-      if (!o || !o.seen) continue;
+      if (!o || !o.seen || (o === me && drawing)) continue;
       o.x += (o.tx - o.x) * (o === me ? 0.55 : 0.2); o.y += (o.ty - o.y) * (o === me ? 0.55 : 0.2);
       const r = (o.down ? 30 : 22) + Math.sin(now / 700 + (o === me ? 0 : 2)) * 2; g.globalAlpha = o === me ? 0.85 : 1; g.drawImage(ORB[o.who], o.x * w - r, o.y * h - r, r * 2, r * 2);
+    }
+    if (drawing && me.seen && !overBar) {   // the tip of the pen, or the eraser's edge
+      const rub = tool === Inks.ERASER, r = Inks.wide(tool) / 2; g.globalCompositeOperation = 'source-over'; g.globalAlpha = rub ? 0.8 : 1; g.beginPath(); g.arc(mouse.x * w, mouse.y * h, rub ? r : r + 1, 0, 7);
+      if (rub) { g.strokeStyle = '#e2f0ff'; g.lineWidth = 1.5; g.stroke(); } else { g.fillStyle = Inks.COLOURS[tool][1]; g.fill(); g.strokeStyle = 'rgba(255,255,255,0.55)'; g.lineWidth = 1; g.stroke(); }
     }
     const tag = box.querySelector('.fl-tag'); tag.classList.toggle('on', !!(them.seen && Duo.peer.fl)); tag.style.transform = `translate(${(them.x * w).toFixed(1)}px, ${(them.y * h + 26).toFixed(1)}px)`;
   }
@@ -72,7 +77,7 @@
   }
   function type(e) {
     if (!on) return;
-    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); leave(); return; }
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (drawing) mode(false); else leave(); return; }
     if (e.metaKey || e.ctrlKey) return;
     e.stopPropagation();
     if (e.key === 'Tab') return e.preventDefault();
@@ -95,14 +100,16 @@
   function soon() { if (!Duo.peer.fl) { out = fresh(); return; } if (!sendT) sendT = setTimeout(send, Math.max(0, lastSend + GATHER - Date.now())); }
   function send() {
     sendT = 0; if (!on || !Duo.peer.fl) { out = fresh(); return; }
-    const m = { t: 'fx' }; if (out.c) m.c = out.c; if (out.s.length) m.s = out.s; const k = Object.values(out.k); if (k.length) m.k = k;
+    const m = { t: 'fx' }; if (out.c) m.c = out.c; if (out.s.length) m.s = out.s; const k = Object.values(out.k); if (k.length) m.k = k; const more = Inks.take(m);
     out = fresh(); lastSend = Date.now(); if (mine) out.s.push([mine.id]);   // the same line carries on in the next batch
-    if (m.c || m.k || (m.s && m.s.some((s) => s.length > 1))) Duo.send(m);
+    if (m.c || m.k || (m.s && m.s.some((s) => s.length > 1)) || m.d || m.z) Duo.send(m);
+    if (more) soon();
   }
   const num = (v) => Number.isInteger(v) && v >= 0 && v <= U;
   Duo.hear('fx', (m) => {
     if (!on) return; const now = performance.now(), who = them.who;
     if (Array.isArray(m.c) && num(m.c[0]) && num(m.c[1])) { them.tx = m.c[0] / U; them.ty = m.c[1] / U; them.down = !!m.c[2]; if (!them.seen) { them.x = them.tx; them.y = them.ty; them.seen = true; } }
+    Inks.hear(m);
     for (const s of Array.isArray(m.s) ? m.s.slice(0, 8) : []) {
       if (!Array.isArray(s) || !Number.isInteger(s[0]) || s.length > 200 || !s.slice(1).every(num)) continue;
       let k = strokes.find((x) => x.who === who && x.id === s[0]); if (!k) strokes.push(k = { who, id: s[0], p: [], live: now });
@@ -117,30 +124,49 @@
       const P = mine.p[mine.p.length - 1];
       if (!P || Math.hypot((P.x - mouse.x) * w, (P.y - mouse.y) * h) > 3) { point(mine, mouse.x, mouse.y, performance.now()); const s = out.s[out.s.length - 1]; if (s && s[0] === mine.id && s.length < 120) s.push(n4(mouse.x), n4(mouse.y)); }
     }
-    out.c = [n4(mouse.x), n4(mouse.y), mine ? 1 : 0]; soon();
+    overBar = !inking && !mine && !!(e.target.closest && e.target.closest('.fl-bar, .fl-x'));
+    if (inking) Inks.draw(mouse.x, mouse.y, tool);
+    out.c = [n4(mouse.x), n4(mouse.y), mine || inking ? 1 : 0]; soon();
   }
-  function down(e) { if (e.button || e.target.closest('.fl-x')) return; mine = { who: Duo.me, id: ++sid, p: [], live: performance.now() }; me.down = true; strokes.push(mine); out.s.push([mine.id]); move(e); }
-  function up() { if (!mine) return; mine.live = performance.now(); mine = null; me.down = false; if (out.c) out.c[2] = 0; else out.c = [n4(mouse.x), n4(mouse.y), 0]; soon(); }
+  function down(e) { if (e.button || e.target.closest('.fl-x, .fl-bar')) return; if (drawing) { inking = me.down = true; move(e); return; } mine = { who: Duo.me, id: ++sid, p: [], live: performance.now() }; me.down = true; strokes.push(mine); out.s.push([mine.id]); move(e); }
+  function up() { if (!mine && !inking) return; if (inking) { Inks.lift(); inking = false; } else { mine.live = performance.now(); mine = null; } me.down = false; if (out.c) out.c[2] = 0; else out.c = [n4(mouse.x), n4(mouse.y), 0]; soon(); }
+
+  // ---- draw mode ----
+  function mode(on) {
+    up(); drawing = on; box.classList.toggle('drawing', on); box.querySelector('.fl-hint').classList.add('gone');
+    for (const b of box.querySelectorAll('.fl-bar button')) { const sel = b.dataset.tool ? +b.dataset.tool === tool : b.dataset.do === 'mode' && on; b.classList.toggle('sel', sel); if (b.dataset.do !== 'reset') b.setAttribute('aria-pressed', sel); }
+  }
+  function press(e) {
+    const b = e.target.closest('button'); if (!b) return; Sound.tap();
+    if (b.dataset.tool) { tool = +b.dataset.tool; mode(true); }
+    else if (b.dataset.do === 'mode') mode(!drawing);
+    else { Inks.reset(); soon(); }
+  }
 
   // ---- coming and going ----
   function here() {
     if (!on) return;
     if (!Duo.paired) return leave();
     const s = box.querySelector('.fl-here'), n = Duo.peerName, was = s.dataset.fl;
-    if (!Duo.peer.fl) them.seen = false;
+    if (!Duo.peer.fl) { them.seen = false; Inks.finish(); }
     s.textContent = Duo.peer.fl ? `${n} is here` : was === '1' ? `${n} drifted off` : Duo.peer.online ? `Waiting for ${n} to float over` : `${n} isn’t online right now`;
-    if (Duo.peer.fl && was !== '1') { Sound.chime(2); if (me.seen) { out.c = [n4(me.tx), n4(me.ty), 0]; soon(); } }
+    if (Duo.peer.fl && was !== '1') { Sound.chime(2); Inks.all(); soon(); if (me.seen) { out.c = [n4(me.tx), n4(me.ty), 0]; soon(); } }
     s.dataset.fl = Duo.peer.fl ? '1' : was === '1' ? '2' : was || '0'; s.classList.toggle('quiet', Duo.peer.fl);
   }
   function enter() {
     if (on || !Duo.paired) return;
-    on = true; out = fresh(); strokes = []; motes = []; words = {}; mine = cur = null; mouse = { x: 0.5, y: 0.5 };
+    on = true; out = fresh(); strokes = []; motes = []; words = {}; mine = cur = null; inking = drawing = overBar = false; if (tool < 0) tool = Duo.me === 'noah' ? 1 : 2; mouse = { x: 0.5, y: 0.5 };
     me = { who: Duo.me, x: 0.5, y: 0.5, tx: 0.5, ty: 0.5, seen: false }; them = { who: Duo.me === 'noah' ? 'bubsy' : 'noah', x: 0.5, y: 0.5, tx: 0.5, ty: 0.5, seen: false };
     if (window.Together) Together.hideCard(); if (document.activeElement) document.activeElement.blur();
     box = document.createElement('div'); box.className = 'fl'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Float space');
-    box.innerHTML = `<canvas class="fl-far"></canvas><canvas class="fl-near"></canvas><canvas class="fl-light"></canvas><div class="fl-words"></div><div class="fl-tag ${them.who}">${Duo.peerName}</div><div class="fl-here"></div>
-      <div class="fl-hint">Type anywhere. Hold and move to draw with light.</div><button class="fl-x" aria-label="Leave the float space" title="Leave">${I('x')}</button>`;
-    document.body.appendChild(box); cv = box.querySelector('.fl-light'); g = cv.getContext('2d'); size();
+    box.innerHTML = `<canvas class="fl-far"></canvas><canvas class="fl-near"></canvas><canvas class="fl-ink"></canvas><canvas class="fl-light"></canvas><div class="fl-words"></div><div class="fl-tag ${them.who}">${Duo.peerName}</div><div class="fl-here"></div>
+      <div class="fl-hint">Type anywhere. Hold and move to draw with light.</div><div class="fl-bar" role="toolbar" aria-label="Drawing">
+        <button data-do="mode" aria-label="Draw mode" title="Draw mode">${I('pencil')}</button>
+        <div class="fl-tools">${Inks.COLOURS.map(([n, c], i) => `<button data-tool="${i}" class="fl-dot" style="--c:${c}" aria-label="${n}" title="${n}"></button>`).join('')}
+          <button data-tool="${Inks.ERASER}" aria-label="Eraser" title="Eraser">${I('eraser')}</button><button data-do="reset" class="fl-reset" title="Clear every drawing, for both of you">${I('rotate-ccw')} Reset</button></div>
+      </div><button class="fl-x" aria-label="Leave the float space" title="Leave">${I('x')}</button>`;
+    document.body.appendChild(box); cv = box.querySelector('.fl-light'); g = cv.getContext('2d'); Inks.open(box.querySelector('.fl-ink')); size(); mode(false); box.querySelector('.fl-hint').classList.remove('gone');
+    const bar = box.querySelector('.fl-bar'); bar.addEventListener('mousedown', (e) => e.preventDefault()); bar.addEventListener('click', press);
     box.addEventListener('pointermove', move); box.addEventListener('pointerdown', down); addEventListener('pointerup', up); addEventListener('blur', up); addEventListener('resize', size); addEventListener('keydown', type, true);
     const x = box.querySelector('.fl-x'); x.addEventListener('click', leave);
     requestAnimationFrame(() => { if (box) box.classList.add('on'); }); setTimeout(() => { if (on) document.body.classList.add('floating'); }, 1200);
@@ -148,7 +174,7 @@
     Sound.sparkle(); Duo.float(true); here(); raf = requestAnimationFrame(frame);
   }
   function leave() {
-    if (!on) return; on = false; cancelAnimationFrame(raf); clearTimeout(sendT); sendT = 0; mine = cur = null;
+    if (!on) return; up(); if (Inks.waiting && Duo.peer.fl) { clearTimeout(sendT); send(); } on = false; cancelAnimationFrame(raf); clearTimeout(sendT); sendT = 0; mine = cur = null;
     removeEventListener('pointerup', up); removeEventListener('blur', up); removeEventListener('resize', size); removeEventListener('keydown', type, true);
     document.body.classList.remove('floating'); Duo.float(false); Sound.soft();
     const b = box; box = null; b.classList.remove('on'); setTimeout(() => b.remove(), 900);

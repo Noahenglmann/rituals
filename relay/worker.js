@@ -161,7 +161,7 @@ export class Pair extends DurableObject {
     let m; try { m = JSON.parse(msg); } catch { return; }
     if (!m || typeof m !== 'object') return;
     const them = this.open(other(a.seat)), pass = (o) => { const s = JSON.stringify(o); for (const w of them) { try { w.send(s); } catch {} } };
-    if (m.t === 'fx') { if (msg.length <= 3000) pass({ t: 'fx', c: m.c, s: m.s, k: m.k }); return; }   // light and words in the float space
+    if (m.t === 'fx') { if (msg.length <= 3000) pass({ t: 'fx', c: m.c, s: m.s, k: m.k, d: m.d, z: m.z }); return; }   // light, words and drawings in the float space
     if (m.t === 'chat') { if (isId(m.id) && isText(m.x, 500) && m.x.trim()) pass({ t: 'chat', id: m.id, x: m.x }); return; }
     if (m.t === 'note') return this.note(ws, a.seat, m);
     if (m.t === 'got') {

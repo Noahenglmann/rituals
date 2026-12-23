@@ -117,7 +117,7 @@ body:has(.lt-peek.on) .tg-card { bottom: 216px; }
 .nt textarea::placeholder { color: rgba(70, 52, 34, 0.42); }
 .nt-tools { display: flex; gap: 10px; height: 40px; position: relative; z-index: 2; transition: opacity 0.5s; }
 .nt.coming .nt-tools { opacity: 0; pointer-events: none; }
-.nt.burning #ntBurn, .nt.burning #ntFlip { display: none; }
+.nt.burning #ntBurn, .nt.burning #ntFlip, .nt.burning #ntDel { display: none; }
 /* ---------- the float space ---------- */
 .fl { position: fixed; inset: 0; z-index: 570; overflow: hidden; background: #03060f; cursor: none; opacity: 0; transition: opacity 0.9s ease; -webkit-app-region: no-drag; touch-action: none; }
 .fl.on { opacity: 1; }
@@ -125,7 +125,7 @@ body:has(.lt-peek.on) .tg-card { bottom: 216px; }
 .fl-far, .fl-near { left: -10%; top: -10%; width: 120%; height: 120%; animation: flDrift 140s ease-in-out infinite alternate; }
 .fl-near { animation-duration: 80s; animation-direction: alternate-reverse; }
 @keyframes flDrift { from { transform: translate(-4%, -3%) rotate(-1.5deg) scale(1.04); } to { transform: translate(4%, 3%) rotate(1.5deg); } }
-.fl .fl-light { left: 0; top: 0; width: 100%; height: 100%; }
+.fl .fl-light, .fl .fl-ink { left: 0; top: 0; width: 100%; height: 100%; }
 .fl-words { position: absolute; inset: 0; pointer-events: none; }
 .fl-word { position: absolute; white-space: nowrap; font: 400 34px/1.35 var(--serif); }
 .fl-word.noah { color: #cfe4ff; text-shadow: 0 0 14px rgba(77, 157, 255, 0.95), 0 0 34px rgba(77, 157, 255, 0.6); }
@@ -140,11 +140,22 @@ body:has(.lt-peek.on) .tg-card { bottom: 216px; }
 .fl-tag.noah { color: #9cc8ff; } .fl-tag.bubsy { color: #9ff0bf; }
 .fl-here { position: absolute; left: 50%; top: 26px; transform: translateX(-50%); font: italic 19px var(--serif); color: rgba(226, 240, 255, 0.75); pointer-events: none; transition: opacity 2s ease 3s; white-space: nowrap; }
 .fl-here.quiet { opacity: 0; }
-.fl-hint { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); font-size: 14px; color: rgba(226, 240, 255, 0.6); pointer-events: none; transition: opacity 1.6s ease; white-space: nowrap; }
+.fl-hint { position: absolute; left: 50%; bottom: 92px; transform: translateX(-50%); font-size: 14px; color: rgba(226, 240, 255, 0.6); pointer-events: none; transition: opacity 1.6s ease; white-space: nowrap; }
 .fl-hint.gone { opacity: 0; }
 .fl-x { position: absolute; right: 20px; top: 18px; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: rgba(226, 240, 255, 0.7); border: 1px solid rgba(226, 240, 255, 0.18); transition: background 0.2s, color 0.2s; }
 .fl-x:hover { background: rgba(226, 240, 255, 0.12); color: #fff; }
 .fl-x svg { width: 18px; height: 18px; }
+.fl-bar { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); display: flex; align-items: center; padding: 5px; border-radius: 999px; border: 1px solid rgba(226, 240, 255, 0.16); background: rgba(8, 14, 30, 0.82); cursor: default; opacity: 0.6; transition: opacity 0.3s; }
+.fl-bar:hover, .fl.drawing .fl-bar { opacity: 1; }
+.fl-bar button { height: 38px; min-width: 38px; border-radius: 999px; display: flex; align-items: center; justify-content: center; gap: 7px; cursor: pointer; color: rgba(226, 240, 255, 0.75); font-size: 13.5px; white-space: nowrap; transition: background 0.2s, color 0.2s; }
+.fl-bar button:hover { background: rgba(226, 240, 255, 0.1); color: #fff; }
+.fl-bar button.sel { background: rgba(226, 240, 255, 0.18); color: #fff; }
+.fl-bar svg { width: 18px; height: 18px; }
+.fl-tools { display: none; align-items: center; gap: 2px; margin-left: 6px; padding-left: 8px; border-left: 1px solid rgba(226, 240, 255, 0.16); }
+.fl.drawing .fl-tools { display: flex; }
+.fl-dot::before { content: ''; width: 18px; height: 18px; border-radius: 50%; background: var(--c); transition: transform 0.2s; }
+.fl-dot.sel::before { transform: scale(1.25); }
+.fl-bar .fl-reset { padding: 0 14px 0 11px; }
 body.floating main, body.floating .nav, body.floating .stone-badge, body.floating .sky { visibility: hidden; }
 .duo-sw { border-top: 0; padding-top: 4px; }
 /* the app rests its animations when it isn't in front or nobody touches it; what the other one is doing should still move */
