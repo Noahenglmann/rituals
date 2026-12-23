@@ -181,8 +181,7 @@
     }
     const isFx = X === F.Fx, isOn = (t) => X.playing && (isFx ? X.has(t.id) : X.cur === t.file);
     const now = X.list.filter(isOn);
-    const play = button({ id: 'play', icon: X.playing ? 'pause' : 'play', color: X.playing ? ON : PLAIN, name: X.playing ? 'Pause' : 'Play',
-      label: X.playing && now.length ? (isFx ? `${now.length} on` : cut(now[0].title.replace(/ · .*/, ''), 18)) : 'Play', run: () => SoundPanel.flip(X) });
+    const play = button({ id: 'play', icon: X.playing ? 'pause' : 'play', color: X.playing ? ON : PLAIN, name: X.playing ? 'Pause' : 'Play', run: () => SoundPanel.flip(X) });
     // whatever is playing comes first, so it's always in reach
     const opts = [...now, ...X.list.filter((t) => !now.includes(t))].map((t) => ({
       id: t.id || t.file, label: t.title, on: isOn(t), color: isFx ? t.c : t.stone ? shade(t.stone.c[1]) : null, level: isFx ? (isOn(t) ? Math.round(X.level(t.id) * 20) / 20 : 0) : null,
@@ -212,7 +211,7 @@
     if (where === 'breathing') return [closeBtn(() => Breath.close()), music, strip('strip', from('.br-r', words, 'waves'))].filter(Boolean);
     const acts = actions(view), rows = ROWS[view] ? ROWS[view]() : [];
     if (room) return [closeBtn(press($('#rmX'))), music, ...spread(acts, rows)].filter(Boolean);
-    const tabs = $$('#nav button[data-view]').filter((b) => !b.classList.contains('hidden')).map((b) => ({ id: 'tab:' + b.dataset.view, label: b.title || b.textContent.trim(), icon: ICON[b.dataset.view] || 'sparkle', on: b.dataset.view === view, run: press(b) }));
+    const tabs = $$('#nav button[data-view]').filter((b) => !b.classList.contains('hidden') && !(view === 'home' && b.dataset.view === 'breathe')).map((b) => ({ id: 'tab:' + b.dataset.view, label: b.title || b.textContent.trim(), icon: ICON[b.dataset.view] || 'sparkle', on: b.dataset.view === view, run: press(b) }));
     tabs.push({ id: 'tab:settings', label: 'Settings', icon: 'settings', on: view === 'settings', run: () => { if (B.current() !== 'settings') $('#settingsBtn').click(); } });
     const s = window.Stones ? Stones.held() : null, roomy = !acts.length || view === 'home';
     const stone = s ? button({ id: 'stone', label: roomy ? s.intention : '', name: s.name, stone: s, color: shade(s.c[1]), run: () => Stones.open(s.id) })
@@ -268,7 +267,7 @@
   setTimeout(push, 800);
   // the Touch Bar only shows for the app in front, so there's nothing to keep up to date while it's away
   setInterval(() => { if (!(B.power && B.power.away)) push(); }, 700);
-  document.addEventListener('click', soon(60));
+  document.addEventListener('click', soon(60), true);
   document.addEventListener('sound:change', soon(80));
   document.addEventListener('update:change', soon(0));
   if (B.power) B.power.onChange((st) => { if (!st.away) push(); });
