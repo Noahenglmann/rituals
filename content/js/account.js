@@ -22,7 +22,7 @@
   function form(run) {
     const f = box.querySelector('form'), err = box.querySelector('.wl-err'), go = f.querySelector('.btn'), label = go.textContent;
     const eye = box.querySelector('#wlShow');
-    if (eye) eye.addEventListener('change', () => f.querySelectorAll('.wl-f input').forEach((i) => { if (i.id !== 'wlUser') i.type = eye.checked ? 'text' : 'password'; }));
+    if (eye) eye.addEventListener('change', () => f.querySelectorAll('.wl-f input').forEach((i) => { if (i.id !== 'wlUser' && i.id !== 'wlName') i.type = eye.checked ? 'text' : 'password'; }));
     f.addEventListener('submit', async (e) => {
       e.preventDefault(); if (go.disabled) return;
       err.textContent = ''; go.disabled = true; go.textContent = 'One moment…';
@@ -55,15 +55,16 @@
   function choose() {
     page(`<div class="eyebrow">Step 2 of 2</div><h2>Choose your password</h2>
       <form><label class="wl-f"><span>Username</span><input type="text" id="wlUser" value="Bubsy" readonly tabindex="-1" autocomplete="username"></label>
+      <label class="wl-f"><span>The name noah sees (change it if you like)</span><input type="text" id="wlName" value="Bubsy" maxlength="16" autocomplete="off" spellcheck="false"></label>
       ${field('wlA', 'Password', 'new-password')}${field('wlB', 'Same password again', 'new-password')}${show}
       <p class="wl-small">At least ${MIN} characters. Three words you like together work well. You’ll stay signed in, so you’ll hardly ever need it.</p>
       <div class="wl-err" role="alert"></div><div class="actions"><button class="btn">Save my password</button></div></form>`);
     box.querySelector('#wlA').focus();
     form(async (say) => {
-      const a = val('wlA'); if (a.length < MIN) say(`A little longer, please: at least ${MIN} characters.`);
+      const a = val('wlA'), name = val('wlName'); if (a.length < MIN) say(`A little longer, please: at least ${MIN} characters.`);
       if (a !== val('wlB')) say('Those two don’t match. Type it again in both boxes.');
       try { await Duo.setup(a); } catch (e) { if (e.message === 'no') return taken(); throw e; }
-      done();
+      Duo.name = name; done();
     });
   }
   function done() {
@@ -96,6 +97,13 @@
   async function open() {
     let s = {}; try { s = await Duo.state('bubsy'); } catch (e) {}
     if (s.state === 'set') signIn('bubsy'); else if (s.state === 'waiting') taken(); else hello();
+  }
+
+  function rename() {
+    const on = page(`<h2>What should ${Duo.peerName} see you as?</h2><form><label class="wl-f"><span>Your name</span><input type="text" id="wlName" value="${esc(Duo.name)}" maxlength="16" autocomplete="off" spellcheck="false"></label>
+      <div class="actions"><button class="btn">Save</button><button type="button" class="btn ghost" id="wlNo">Cancel</button></div></form>`);
+    on('#wlNo', shut); box.querySelector('#wlName').select();
+    box.querySelector('form').addEventListener('submit', (e) => { e.preventDefault(); Duo.name = val('wlName'); Sound.sparkle(); shut(); B.toast(`${Duo.peerName} sees you as ${Duo.name}`, 2400); });
   }
 
   // ---- changing the password, and signing out (on purpose only) ----
@@ -132,15 +140,15 @@
       if (Duo.off) html += '<p>It’s all off: no connection, no dots, no chats, no invitations. Your account and scores are kept for when you want it back.</p>';
       else if (Duo.waiting) html += '<p>You’re signed in as Bubsy. noah still has to say yes on his Mac, and then you’ll see each other.</p>';
       else if (Duo.signedOut) html += `<p>${Duo.declined ? 'noah wasn’t sure that was you. Set it up again and let him know.' : 'Sign in to see each other in Rituals and keep your scores safe.'}</p><button class="btn small" id="acIn">Set up or sign in</button>`;
-      else html += `<p>Signed in as <b>${Duo.me === 'noah' ? 'noah' : 'Bubsy'}</b>. ${!Duo.live ? 'Connecting…' : p.online ? `${n} is here now.` : p.paired ? `${n} isn’t here right now.` : `${n} hasn’t set up an account yet.`}</p>
+      else html += `<p>Signed in as <b>${Duo.name}</b>. ${!Duo.live ? 'Connecting…' : p.online ? `${n} is here now.` : p.paired ? `${n} isn’t here right now.` : `${n} hasn’t set up an account yet.`}</p>
         <p>Your account keeps your game scores and calendar. Your pages are never saved to it.</p>
         ${p.ask ? '<div class="duo-ask"><p>Someone just set up Bubsy’s account. Was it her?</p><button class="btn small" id="acYes">Yes, that’s Bubsy</button> <button class="btn ghost small" id="acNo">No</button></div>' : ''}
-        ${p.paired ? `<button class="btn small" id="acNote">Write ${n} a note</button> ` : ''}<button class="btn ghost small" id="acPw">Choose a new password</button> ${Duo.me === 'noah' && p.paired ? '<button class="btn ghost small" id="acReset">Bubsy forgot hers</button>' : ''}
+        ${p.paired ? `<button class="btn small" id="acNote">Write ${n} a note</button> ` : ''}<button class="btn ghost small" id="acName">Change my name</button> <button class="btn ghost small" id="acPw">Choose a new password</button> ${Duo.me === 'noah' && p.paired ? '<button class="btn ghost small" id="acReset">Bubsy forgot hers</button>' : ''}
         <div><button class="wl-link" id="acOut">Sign out of this Mac</button></div>`;
       if (html === body.dataset.was) return; body.dataset.was = html; body.innerHTML = html;
       const on = (q, f) => { const x = body.querySelector(q); if (x) x.addEventListener('click', () => { Sound.tap(); f(x); }); };
       on('#acOff', () => { Duo.off = !Duo.off; paint(); });
-      on('#acIn', open); on('#acPw', change); on('#acNote', () => Together.write()); on('#acOut', leave);
+      on('#acIn', open); on('#acPw', change); on('#acName', rename); on('#acNote', () => Together.write()); on('#acOut', leave);
       on('#acYes', () => answer(true)); on('#acNo', () => answer(false));
       on('#acReset', () => {
         B.modal(`<h2>Let Bubsy choose a new password?</h2><p>Her old one stops working. She stays signed in wherever she is now, and her scores are kept. You’ll be asked to say yes when she’s done.</p>

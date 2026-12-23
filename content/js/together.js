@@ -195,7 +195,7 @@
     const ignite = await lighter.touch();
     if (s.out) return;
     // it has caught: gone for good, even if the app closes now
-    const all = notes(); delete all[id]; Store.set('duoNotes', all); Store.flush();
+    const all = notes(); delete all[id]; Store.set('duoNotes', all); Store.flush(); paint();
     s.esc = null; s.q('.nt-tools').style.visibility = 'hidden';
     setTimeout(() => lighter.away(), 1100);
     if (pre) {

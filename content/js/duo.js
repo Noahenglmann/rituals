@@ -12,6 +12,8 @@
   const NAMES = { noah: 'noah', bubsy: 'Bubsy' };
   let ws = null, tries = 0, retryT = 0, pingT = 0, heard = 0, sendT = 0, lastSend = 0, mine = null, where = null, floating = false, sent = {}, stopped = false;
   let peer = { paired: false, online: false, at: null, board: null, fl: false };
+  // the name each likes to go by. It ends up inside the page, so nothing that could pass for markup stays in it.
+  const cleanName = (v) => (typeof v === 'string' ? [...v.replace(/[<>&"`\\\u0000-\u001f\u007f]/g, '').replace(/\s+/g, ' ').trim()].slice(0, 16).join('').slice(0, 20) : '');
   const hears = {};   // together.js and float.js listen here for their own messages
   const SAVE = ['wordle', 'wordLv', 'cross', 'crossLv', 'hive', 'hiveLv', 'sudoku', 'sudokuLv', 'mines', 'minesLv', 'bjDays', 'bjStats', 'bjBank',
     'cribDays', 'cribStats', 'setsStats', 'playLog', 'breaths', 'stoneLog', 'stoneTime', 'tarotDaily'];
@@ -33,8 +35,8 @@
   function flush() {
     clearTimeout(sendT); sendT = 0;
     if (!ws || ws.readyState !== 1) return;
-    const now = { at: where, board: Duo.sharing ? mine : null, fl: floating }, m = { t: 'me' }; let any = false;
-    for (const k of ['at', 'board', 'fl']) { const s = JSON.stringify(now[k]); if (s !== sent[k]) { sent[k] = s; m[k] = now[k]; any = true; } }
+    const now = { at: where, board: Duo.sharing ? mine : null, fl: floating, nm: Store.get('duoName', '') || null }, m = { t: 'me' }; let any = false;
+    for (const k of ['at', 'board', 'fl', 'nm']) { const s = JSON.stringify(now[k]); if (s !== sent[k]) { sent[k] = s; m[k] = now[k]; any = true; } }
     if (any) { lastSend = Date.now(); ws.send(JSON.stringify(m)); }
   }
   // the first change goes out at once; a burst is gathered into one message
@@ -50,7 +52,8 @@
       let m; try { m = JSON.parse(e.data); } catch (x) { return; }
       if (m.t === 'waiting') tries = 0;
       if (m.t === 'ok') { put('duo', { token: key().token, me: key().me }); again(); return; }
-      if (m.t === 'hello') { tries = 0; sent = { at: 'null', board: 'null', fl: 'false' }; if (key().waiting) put('duo', { token: key().token, me: key().me }); flush(); sync(); }
+      if (m.t === 'hello') { tries = 0; sent = { at: 'null', board: 'null', fl: 'false', nm: 'null' }; if (key().waiting) put('duo', { token: key().token, me: key().me }); flush(); sync(); }
+      if ((m.t === 'peer' && m.online || m.t === 'move') && 'nm' in m) put('duoPeerName', cleanName(m.nm));
       if (m.t === 'peer') { peer = { paired: !!m.paired, ask: !!m.ask, online: !!m.online, at: m.online ? cleanAt(m.at) : null, board: m.online ? cleanBoard(m.board) : null, fl: !!m.online && m.fl === true }; change(); }
       if (m.t === 'move') { peer = { ...peer, ...('at' in m ? { at: cleanAt(m.at) } : {}), ...('board' in m ? { board: cleanBoard(m.board) } : {}), ...('fl' in m ? { fl: m.fl === true } : {}) }; change(); }
       if (hears[m.t]) { try { hears[m.t](m); } catch (x) {} }
@@ -144,7 +147,9 @@
     get live() { return !!ws && ws.readyState === 1; },
     get me() { return key() ? key().me : null; },
     get peer() { return peer; },
-    get peerName() { return NAMES[Duo.me === 'noah' ? 'bubsy' : 'noah']; },
+    get peerName() { return cleanName(Store.get('duoPeerName', '')) || NAMES[Duo.me === 'noah' ? 'bubsy' : 'noah']; },   // cleaned, so it can go straight into the page
+    get name() { return cleanName(Store.get('duoName', '')) || NAMES[Duo.me] || ''; },
+    set name(v) { const n = cleanName(v); put('duoName', n === NAMES[Duo.me] ? '' : n); Store.flush(); flush(); change(); },
     onChange(f) { subs.push(f); },
     state: (user) => post('/state', { user }),
     async setup(pass) { const salt = newSalt(); seated(await post('/setup', { salt, proof: await prove(pass, salt) })); },

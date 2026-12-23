@@ -65,7 +65,7 @@ export class Pair extends DurableObject {
   open(seat) { return this.ctx.getWebSockets(seat).filter((w) => w.readyState === 1 && !(w.deserializeAttachment() || {}).gone); }
   async peerOf(seat) {
     const o = other(seat), [w] = this.open(o);
-    return { t: 'peer', paired: !!(await this.ctx.storage.get('tok:' + o)), ...(seat === 'noah' ? { ask: !!(await this.ctx.storage.get('pending')) } : {}), online: !!w, at: (w && w.deserializeAttachment().at) || null, board: (w && w.deserializeAttachment().board) || null, fl: !!(w && w.deserializeAttachment().fl) };
+    return { t: 'peer', paired: !!(await this.ctx.storage.get('tok:' + o)), ...(seat === 'noah' ? { ask: !!(await this.ctx.storage.get('pending')) } : {}), online: !!w, at: (w && w.deserializeAttachment().at) || null, board: (w && w.deserializeAttachment().board) || null, fl: !!(w && w.deserializeAttachment().fl), nm: (w && w.deserializeAttachment().nm) || null };
   }
   async tell(seat) { const m = JSON.stringify(await this.peerOf(seat)); for (const w of this.open(seat)) { try { w.send(m); } catch {} } }
   drop(ws, code, why) { ws.serializeAttachment({ gone: true }); try { ws.close(code, why); } catch {} }
@@ -169,6 +169,7 @@ export class Pair extends DurableObject {
     const out = { t: 'move' };
     if ('at' in m) out.at = a.at = typeof m.at === 'string' && /^[a-z]{2,16}$/.test(m.at) ? m.at : null;
     if ('board' in m) out.board = a.board = cleanBoard(m.board);
+    if ('nm' in m) out.nm = a.nm = isText(m.nm, 20) ? m.nm : null;
     if ('fl' in m) out.fl = a.fl = m.fl === true;
     ws.serializeAttachment(a);
     pass(out);
