@@ -102,7 +102,7 @@
 .cal-keep { position: absolute; right: -8px; top: -10px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--mint2); background: rgba(var(--mint-rgb), 0.12); border: 1px solid rgba(var(--mint-rgb), 0.35); transition: background 0.2s; }
 .cal-keep[hidden] { display: none; } .cal-keep:hover { background: rgba(var(--mint-rgb), 0.24); } .cal-keep svg.i { width: 12px; height: 12px; }
 /* tarot in the calendar: little cards on the day, and each reading in the panel */
-.cal-cards { display: inline-flex; } .cal-cards i { width: 6px; height: 9px; border-radius: 1.5px; background: linear-gradient(160deg, #f0dcff, #b98af0); box-shadow: 0 0 6px rgba(208, 160, 255, 0.6); } .cal-cards i + i { margin-left: -2px; rotate: 9deg; } .cal-cards i + i + i { rotate: 18deg; }
+.cal-cards { display: inline-flex; } .cal-cards i { width: 6px; height: 9px; border-radius: 1.5px; background: linear-gradient(160deg, #f0dcff, #b98af0); box-shadow: 0 0 6px rgba(208, 160, 255, 0.6); } .cal-cards i + i { margin-left: 1.5px; }
 .cal-key .cal-cards i { width: 5px; height: 8px; }
 .cal-d .cal-cards { position: absolute; top: 7px; right: 8px; }
 .cal-tarot { display: grid; gap: 7px; }

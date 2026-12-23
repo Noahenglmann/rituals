@@ -69,9 +69,11 @@
       tags.push({ c, cx, y: t ? cy + w / 2 : oy + yy + h, w: t ? h : w, t });
     });
     tags.forEach(({ c, cx, y: ty, w, t }) => {
-      const px = clampPx(w * 0.125), room = w * 1.13;
+      const px = clampPx(w * 0.125);
+      // as wide as the space to the next name along
+      const room = Math.min(w * 2.2, 2 * Math.min(cx, W - cx) - 30, ...tags.filter((o) => o.c !== c && !o.t && Math.abs(o.y - ty) < lab + 10).map((o) => Math.abs(o.cx - cx) - 12));
       g.font = `500 ${px}px ${SERIF}`; const p = fit(g, c.p, room), nm = o.names && c.up ? CARDS[c.c].name + (c.r ? ', reversed' : '') : '';
-      if (t) { g.font = `500 ${px * 0.9}px ${SERIF}`; const s2 = fit(g, nm ? `${c.p}: ${nm}` : c.p, w * 1.3), tw = g.measureText(s2).width; g.fillStyle = 'rgba(6,24,35,0.88)'; box(g, cx - tw / 2 - 12, ty + 7, tw + 24, px * 1.4, px * 0.7); g.fill(); g.fillStyle = '#eefaf7'; g.fillText(s2, cx, ty + 7 + px); return; }
+      if (t) { g.font = `500 ${px * 0.9}px ${SERIF}`; const s2 = fit(g, nm ? `${c.p}: ${nm}` : c.p, w * 1.8), tw = g.measureText(s2).width; g.fillStyle = 'rgba(6,24,35,0.88)'; box(g, cx - tw / 2 - 12, ty + 7, tw + 24, px * 1.4, px * 0.7); g.fill(); g.fillStyle = '#eefaf7'; g.fillText(s2, cx, ty + 7 + px); return; }
       g.fillStyle = 'rgba(226,246,244,0.92)'; g.fillText(p, cx, ty + 8 + px);
       if (nm) { g.fillStyle = '#9be8cf'; let q = px * 0.78; do { g.font = `600 ${q}px ${SANS}`; q -= 1; } while (q > 11 && g.measureText(nm).width > room); g.fillText(fit(g, nm, room), cx, ty + 12 + px * 2); }
     });
@@ -87,7 +89,7 @@
       <div class="ts-side"><button class="da-x" aria-label="Close">${I('x')}</button><h2>Share this reading</h2>
         <div class="tz-way ts-shape">${Object.entries(SHAPES).map(([k, x]) => `<button data-s="${k}" class="${k === set.shape ? 'on' : ''}">${x[0]}</button>`).join('')}</div>
         ${r.q ? sw('q', 'Show my question') : ''}${sw('names', 'Show the card names')}
-        <div class="ts-do">${api && api.share ? `<button class="btn" id="tsShare">${I('share')}Share</button>` : ''}<button class="btn ghost" id="tsCopy">${I('copy')}Copy picture</button><button class="btn ghost" id="tsSave">${I('download')}Save to Downloads</button></div></div></div>`;
+        <div class="ts-do">${api && api.share ? `<button class="btn" id="tsShare">${I('share')}Share</button>` : ''}<button class="btn ghost" id="tsCopy">${I('copy')}Copy picture</button><button class="btn ghost" id="tsSave">${I('download')}${api && api.share ? 'Save to Downloads' : 'Save picture'}</button></div></div></div>`;
     document.body.appendChild(v);
     const cv = v.querySelector('canvas'); let job = Promise.resolve();
     const paint = () => { const o = { ...set }; job = job.catch(() => {}).then(() => v && draw(cv, r, o)); job.then(() => v && v.classList.add('ready'), () => v && B.toast('The picture couldn’t be drawn this time')); return job; };
