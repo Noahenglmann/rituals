@@ -3,7 +3,7 @@
    for now, the word board she's playing, and only while she lets it be seen. */
 (function () {
   const { Store } = B;
-  const RELAY = '';   // the relay's address, like https://rituals-relay.name.workers.dev (index.html must allow it too). Empty: all of this stays hidden.
+  const RELAY = 'https://rituals-relay.noahenglmann.workers.dev';   // the relay's address (index.html must allow it too)
   const PING = 40e3;
   const NAMES = { noah: 'noah', bubsy: 'Bubsy' };
   let ws = null, tries = 0, retryT = 0, pingT = 0, heard = 0, sendT = 0, mine = null, sent = '', stopped = false;
