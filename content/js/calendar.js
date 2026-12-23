@@ -1,5 +1,6 @@
 // The calendar on the Today page: a month under the moon. Each day shows its moon, and small coloured
-// marks for the rituals she did. Streaks join neighbouring days. Hovering a day opens it on the right:
+// marks for the rituals she did. Streaks join neighbouring days. Hovering a day opens it on the right, and
+// clicking keeps it open (click it again to let go):
 // the moon that night, what she played, and the first lines of what she wrote.
 (function () {
   'use strict';
@@ -21,7 +22,7 @@
   const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
   let words = {};          // date -> words written
-  let month = Dates.today().slice(0, 7), sel = null, box = null;
+  let month = Dates.today().slice(0, 7), sel = null, box = null, kept = null;   // kept: the day she clicked, which stays open
 
   // what she did on a date: a list of { id, text }
   function dayOf(d) {
@@ -53,6 +54,18 @@
     const card = x && window.TarotCards && TarotCards.CARDS[x.c];
     return [card && card.name, n && plural(n, 'reading')].filter(Boolean).join(' · ');
   }
+  // every reading that day, oldest first, each one opening its own spread
+  const readings = (d) => Store.get('tarotLog', []).filter((r) => r.d === d && r.cards && r.cards.length).sort((a, b) => a.id - b.id);
+  function tarotHtml(d) {
+    const x = (Store.get('tarotDaily', {}))[d], L = readings(d);
+    if (!window.Tarot || !Tarot.isOn() || (!x && !L.length)) return '';
+    const pics = Tarot.state === 'ready', time = (r) => new Date(r.id).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+    const fan = (r) => { const dk = Tarot.deckOf(r.deck); return `<span class="cal-fan">${r.cards.slice(0, 3).map((c) => (c.up ? Tarot.mini(dk, c.c, c.r) : `<span class="tm" style="--ar:${dk.ar}"><img src="${Tarot.back(dk, true)}" alt=""></span>`)).join('')}</span>`; };
+    const row = (attr, img, t, sub) => `<button class="cal-read" ${attr}>${pics ? img : I('tarot')}<span class="cal-rt"><b>${esc(t)}</b><span>${esc(sub)}</span></span>${I('chevron-right')}</button>`;
+    return `<div class="cal-tarot"><div class="eyebrow">Tarot</div>
+      ${x ? row('data-daily', `<span class="cal-fan">${pics ? Tarot.mini(Tarot.deckOf(x.deck), x.c, x.r) : ''}</span>`, TarotCards.CARDS[x.c].name + (x.r ? ', reversed' : ''), 'Card of the day') : ''}
+      ${L.map((r) => row(`data-read="${r.id}"`, pics ? fan(r) : '', r.q || r.name, `${r.q ? r.name + ' · ' : ''}${r.cards.length > 1 ? r.cards.length + ' cards · ' : ''}${time(r)}`)).join('')}</div>`;
+  }
   const active = (d) => dayOf(d).length > 0;
   // her breathing that day: how long, how many breaths, which rhythms
   const hm = (t) => { const [h, m] = t.split(':').map(Number); return new Date(2000, 0, 1, h, m).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }); };
@@ -81,6 +94,13 @@
     return (window.Moon && Moon.img && Moon.img(m.phase, px, cls)) || `<span class="cal-moon-dot ${cls || ''}" style="--lit:${m.illum.toFixed(2)}"></span>`;
   };
 
+  // tarot gets little cards in the corner of the day instead of a dot: one for each reading, up to three
+  function tarotMark(d, list) {
+    if (!list.some((g) => g.id === 'tarot')) return '';
+    const n = Math.min(3, Math.max(1, readings(d).length));
+    return `<span class="cal-cards" aria-hidden="true">${'<i></i>'.repeat(n)}</span>`;
+  }
+
   function cells() {
     const [y, mo] = month.split('-').map(Number);
     const first = `${month}-01`, start = new Date(y, mo - 1, 1).getDay();
@@ -94,10 +114,10 @@
       const linkL = on && col > 0 && n > 1 && active(Dates.add(d, -1));
       const linkR = on && col < 6 && n < days && active(Dates.add(d, 1));
       const full = m.name === 'Full Moon', newm = m.name === 'New Moon', br = !future && !!breathOf(d);
-      html += `<button class="cal-d ${on ? 'on' : ''} ${br ? 'br' : ''} ${future ? 'future' : ''} ${d === today ? 'today' : ''} ${full ? 'full' : ''} ${newm ? 'new' : ''} ${linkL ? 'll' : ''} ${linkR ? 'lr' : ''} ${d === sel ? 'sel' : ''}"
+      html += `<button class="cal-d ${on ? 'on' : ''} ${br ? 'br' : ''} ${future ? 'future' : ''} ${d === today ? 'today' : ''} ${full ? 'full' : ''} ${newm ? 'new' : ''} ${linkL ? 'll' : ''} ${linkR ? 'lr' : ''} ${d === sel ? 'sel' : ''} ${d === kept ? 'kept' : ''}"
         data-d="${d}" style="--i:${n}" ${future ? 'tabindex="-1"' : ''} aria-label="${esc(Dates.nice(d))}">
         <span class="cal-band"></span>${moonImg(d, 26, 'cal-moon')}<span class="cal-n">${n}</span>
-        <span class="cal-dots">${list.map((g) => `<i style="--c:${GAMES.find((x) => x.id === g.id).c}"></i>`).join('')}</span></button>`;
+        <span class="cal-dots">${list.filter((g) => g.id !== 'tarot').map((g) => `<i style="--c:${GAMES.find((x) => x.id === g.id).c}"></i>`).join('')}</span>${tarotMark(d, list)}</button>`;
     }
     return html;
   }
@@ -121,22 +141,31 @@
           <button class="cal-arr next" data-m="1" aria-label="Next month" ${atNow ? 'disabled' : ''}>${I('arrow-right')}</button></div>
         <div class="cal-stats">${stats()}</div>
         <div class="cal-grid ${fresh ? 'fresh' : ''}">${cells()}</div>
-        <div class="cal-key">${GAMES.filter((g) => g.id !== 'tarot' || (window.Tarot && Tarot.isOn())).map((g) => `<span><i style="--c:${g.c}"></i>${esc(g.name)}</span>`).join('')}</div>
+        <div class="cal-key">${GAMES.filter((g) => g.id !== 'tarot' || (window.Tarot && Tarot.isOn())).map((g) => `<span>${g.id === 'tarot' ? '<span class="cal-cards"><i></i></span>' : `<i style="--c:${g.c}"></i>`}${esc(g.name)}</span>`).join('')}</div>
       </div>
       <div class="cal-right" id="calDay"></div>`;
     box.querySelectorAll('.cal-arr').forEach((b) => b.addEventListener('click', () => {
       const [y, mo] = month.split('-').map(Number), dt = new Date(y, mo - 1 + Number(b.dataset.m), 1);
       month = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`;
       if (window.Sound) Sound.tap();
-      paint(true);
+      kept = null; paint(true);
     }));
     box.querySelectorAll('.cal-d:not(.future)').forEach((c) => {
-      const pick = () => show(c.dataset.d);
-      c.addEventListener('mouseenter', pick); c.addEventListener('focus', pick); c.addEventListener('click', pick);
+      const d = c.dataset.d, peek = () => { if (!kept) show(d); };
+      c.addEventListener('mouseenter', peek); c.addEventListener('focus', peek);
+      c.addEventListener('click', () => { keep(kept === d ? null : d); if (window.Sound) Sound.tap(); });
     });
-    const keep = sel && sel.startsWith(month) ? sel : month === Dates.today().slice(0, 7) ? Dates.today() : null;
-    if (keep) show(keep, true);
-    else { const r = box.querySelector('#calDay'); r.innerHTML = `<div class="cal-in cal-empty">${moonImg(`${month}-15`, 120, 'cal-big')}<p>Hover over a day to see it again.</p></div>`; }
+    const first = sel && sel.startsWith(month) ? sel : month === Dates.today().slice(0, 7) ? Dates.today() : null;
+    if (first) show(first, true);
+    else { const r = box.querySelector('#calDay'); r.innerHTML = `<div class="cal-in cal-empty">${moonImg(`${month}-15`, 120, 'cal-big')}<p>Hover over a day to see it again. Click to keep it open.</p></div>`; }
+  }
+
+  // click a day and it stays, wherever the pointer goes next
+  function keep(d) {
+    kept = d;
+    box.querySelectorAll('.cal-d.kept').forEach((x) => x.classList.remove('kept'));
+    if (d) { const c = box.querySelector(`.cal-d[data-d="${d}"]`); if (c) c.classList.add('kept'); show(d); }
+    const b = box.querySelector('.cal-in:not(.out) .cal-keep'); if (b) b.hidden = !d;
   }
 
   // one day, opened on the right
@@ -151,20 +180,27 @@
     const stone = window.Stones && Stones.mostHeld ? Stones.mostHeld(d) : null;
     const prompt = (Store.get('prompts', {}))[d];
     const br = breathOf(d), R = (window.Breath && Breath.RHYTHMS) || {};
+    const cards = tarotHtml(d), rest = list.filter((g) => g.id !== 'breathe' && !(cards && g.id === 'tarot'));
     const r = box.querySelector('#calDay');
     // every panel still showing slides away (moving fast across days can leave more than one), so none pile up
     r.querySelectorAll('.cal-in:not(.out)').forEach((old) => { old.classList.add('out'); setTimeout(() => old.remove(), 380); });
     const el = document.createElement('div'); el.className = 'cal-in';
     el.innerHTML = `<div class="cal-dhead">${moonImg(d, 84, 'cal-big')}
         <div><div class="eyebrow">${esc(Dates.nice(d, { weekday: 'long' }))}</div><h3>${esc(Dates.nice(d, { month: 'long', day: 'numeric' }))}</h3>
-        <div class="cal-mn">${esc(m.name)} · ${Math.round(m.illum * 100)}% lit</div></div></div>
+        <div class="cal-mn">${esc(m.name)} · ${Math.round(m.illum * 100)}% lit</div></div>
+        <button class="cal-keep" title="Stop keeping this day open" ${kept === d ? '' : 'hidden'}>${I('pin')}Kept open${I('x')}</button></div>
       ${stone ? `<div class="cal-stones"><div class="eyebrow">The stone you held</div><div class="cal-stone-row"><div class="cal-stone" style="--j:0">${Stones.pic(stone.id)}<div><b>${esc(stone.name)}</b><span>${esc(stone.intention || '')}</span></div></div></div></div>` : ''}
       ${br ? `<div class="cal-breath"><span class="cal-br-orb"><i></i></span><div><div class="eyebrow">You stopped to breathe</div>
         <b>${mins(br.s)} · ${br.b} breaths</b><span>${br.list.map((x) => `${esc(R[x.r] ? R[x.r].name : x.r)} at ${esc(hm(x.at))}`).join(' · ')}</span></div></div>` : ''}
-      <ul class="cal-list">${list.filter((g) => g.id !== 'breathe').length ? list.filter((g) => g.id !== 'breathe').map((g, i) => { const G = GAMES.find((x) => x.id === g.id); return `<li style="--c:${G.c};--j:${i}">${I(G.icon)}<span>${esc(G.name)}</span><b>${esc(g.text)}</b></li>`; }).join('')
-        : br ? '' : `<li class="none">${Dates.diff(d, Dates.today()) === 0 ? 'Nothing yet today. The day is still yours.' : 'A quiet day.'}</li>`}</ul>
+      ${cards}
+      <ul class="cal-list">${rest.length ? rest.map((g, i) => { const G = GAMES.find((x) => x.id === g.id); return `<li style="--c:${G.c};--j:${i}">${I(G.icon)}<span>${esc(G.name)}</span><b>${esc(g.text)}</b></li>`; }).join('')
+        : br || cards ? '' : `<li class="none">${Dates.diff(d, Dates.today()) === 0 ? 'Nothing yet today. The day is still yours.' : 'A quiet day.'}</li>`}</ul>
       <div class="cal-note" hidden></div>`;
     r.appendChild(el);
+    el.querySelector('.cal-keep').addEventListener('click', () => { if (window.Sound) Sound.tap(); keep(null); });
+    el.querySelectorAll('[data-read]').forEach((b) => b.addEventListener('click', () => { if (Tarot.state === 'ready') Tarot.openReading(+b.dataset.read); else B.go('tarot'); }));
+    const day = el.querySelector('[data-daily]');
+    if (day) day.addEventListener('click', () => { const x = (Store.get('tarotDaily', {}))[d]; if (Tarot.state === 'ready') TarotView.show([{ c: x.c, r: x.r, deck: x.deck, p: 'Card of the day' }], 0, { from: () => day.querySelector('.tm') }); else B.go('tarot'); });
     // the first lines of what she wrote that day, on a scrap of parchment
     if (words[d] && B.views.writing && B.views.writing.readDay) {
       const tok = ++readTok;
@@ -183,11 +219,12 @@
   }
 
   async function mount(el) {
-    box = el; shown = null;
+    box = el; shown = null; kept = null;
     paint(true);
     try { words = B.views.writing && B.views.writing.dayCounts ? await B.views.writing.dayCounts() : {}; } catch { words = {}; }
     if (box === el && el.isConnected) { shown = null; paint(false); }
   }
+  document.addEventListener('tarot:pack', () => { if (box && box.isConnected) { shown = null; paint(false); } });
   document.addEventListener('moon:ready', () => { if (box && box.isConnected) { shown = null; paint(false); } });
 
   window.Calendar = { mount };

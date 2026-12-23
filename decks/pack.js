@@ -13,26 +13,6 @@ window.TAROT_PACK={
    "missing": []
   },
   {
-   "id": "soimoi",
-   "name": "Soimoi",
-   "by": "Mike Koz",
-   "about": "The familiar scenes painted again in rich, glowing colour. Made with AI.",
-   "credit": "Soimoi by Mike Koz, CC BY 4.0, resized",
-   "ar": 0.667,
-   "back": true,
-   "missing": []
-  },
-  {
-   "id": "golden-hour",
-   "name": "Golden Hour",
-   "by": "Zuujis",
-   "about": "Square paintings in warm evening light, with no names or frames. Made with AI.",
-   "credit": "Zuujis, CC0",
-   "ar": 1.0,
-   "back": false,
-   "missing": []
-  },
-  {
    "id": "aquatic",
    "name": "Aquatic Tarot",
    "by": "Andreas Schröter",

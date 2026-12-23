@@ -58,16 +58,6 @@ window.TarotDecks = {
       'The big cards are little scenes of everyday life, with town at one end and country at the other. They have nothing to do with the usual names, so here they’re matched by number. Hearts are Cups, clubs are Wands, spades are Swords and diamonds are Pentacles.'],
     facts: [['Made', '1898, Paris'], ['Printed by', 'Grimaud'], ['Kept in', 'Bibliothèque nationale de France'], ['Good for', 'Light, playful questions']],
     look: [['major-00', 'The Fool is a musician with a lute'], ['major-21', 'The highest card in the game: soldiers on parade'], ['major-01', 'The lowest one, yet players fight to keep it']] },
-  soimoi: {
-    story: ['Mike Koz made this deck with an AI image model and shared it with the world. The scenes follow the 1909 cards, moved into a dreamlike East Asian world of lanterns, bamboo and warm red robes.',
-      'It’s a modern deck with no long history, just a strong mood. Dark teal and ember orange run through all seventy-eight cards, and they look lovely laid out side by side.'],
-    facts: [['Made by', 'Mike Koz, with AI'], ['Based on', 'The 1909 Rider-Waite-Smith scenes'], ['Shared', 'Free for anyone, with credit'], ['Good for', 'Night-time readings']],
-    look: [['major-18', 'The Moon carries a lantern and a fox mask'], ['major-17', 'Paper birds around the Star'], ['major-00', 'The Fool steps out over a glowing city']] },
-  'golden-hour': {
-    story: ['These paintings come from Zuujis, who makes art with AI and gives it away for people to use in games. Every picture is square, and there are no names or numbers on the cards.',
-      'The scenes follow Pamela Colman Smith’s closely, so they’re easy to recognise if you know her deck. The light is what’s different: low, warm and golden, like the last hour before sunset.'],
-    facts: [['Made by', 'Zuujis, with AI'], ['Based on', 'The 1909 Rider-Waite-Smith scenes'], ['Shared', 'Free for anyone'], ['Good for', 'Comforting, gentle readings']],
-    look: [['major-06', 'Two trees behind the Lovers, one with fruit and one with fire'], ['major-18', 'A dog and a wolf, both singing at the Moon'], ['major-00', 'The Fool, bathed in evening sun']] },
   aquatic: {
     story: ['Andreas Schröter painted this deck in watercolour, starting from Pamela Colman Smith’s drawings and letting the water in. Rivers, pools and reflections turn up on card after card.',
       'He never sold it as a printed deck. He put it online for anyone to enjoy instead, and people have been reading with it on their screens for years.'],

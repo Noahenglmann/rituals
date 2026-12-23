@@ -594,3 +594,22 @@ body.app-still *, body.app-still *::before, body.app-still *::after { animation-
 .set-note { display: inline; margin-left: 8px; font-style: normal; font-size: 12.5px; color: var(--faint); }
 /* Settings: what's new in this version */
 .set-new .up-list { margin: 12px 0 0; max-width: none; }
+
+/* Settings: where her things are saved, and the backup */
+.lib-row { gap: 18px; padding: 14px 2px; }
+.lib-row .btn { flex: none; }
+.lib-t { min-width: 0; }
+.lib-t b { display: block; font-weight: 600; margin-bottom: 3px; }
+.lib-path { display: block; padding: 0; max-width: 100%; color: var(--mint2); font-size: 14px; text-align: left; overflow-wrap: anywhere; }
+.lib-path:hover, .lib-off:hover { text-decoration: underline; }
+.lib-note { display: block; color: var(--muted); font-size: 13px; line-height: 1.5; margin-top: 2px; }
+.lib-note.warn { color: var(--gold, #f6c97b); }
+.lib-off { padding: 0; color: var(--faint); font-size: 13px; margin-left: 4px; }
+.lib-say, .lib-pct { font-variant-numeric: tabular-nums; }
+.lib-pct { color: var(--muted); font-size: 13px; margin-top: 8px; }
+.lib-where { color: var(--mint2); font-weight: 600; overflow-wrap: anywhere; }
+.lib-choice { display: grid; gap: 10px; text-align: left; }
+.lib-choice button { text-align: left; padding: 14px 18px; border-radius: 16px; border: 1px solid var(--line2); background: var(--glass); transition: border-color 0.2s, background 0.2s; }
+.lib-choice button:hover { border-color: var(--mint); background: var(--glass2); }
+.lib-choice b { display: block; font-size: 15.5px; margin-bottom: 3px; }
+.lib-choice span { color: var(--muted); font-size: 13.5px; line-height: 1.45; }
