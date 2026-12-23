@@ -26,6 +26,19 @@ contextBridge.exposeInMainWorld('bubsy', {
     get: (name) => ipcRenderer.invoke('packs:get', name),
     onProgress: (cb) => ipcRenderer.on('packs:progress', (e, name, p) => cb(name, p)),
   },
+  // where her things are saved, and the backup
+  library: {
+    info: () => ipcRenderer.invoke('library:info'),
+    pick: () => ipcRenderer.invoke('library:pick'),
+    move: () => ipcRenderer.invoke('library:move'),
+    adopt: () => ipcRenderer.invoke('library:adopt'),
+    backupPick: () => ipcRenderer.invoke('library:backupPick'),
+    backupNow: () => ipcRenderer.invoke('library:backupNow'),
+    backupOff: () => ipcRenderer.invoke('library:backupOff'),
+    show: (which) => ipcRenderer.invoke('library:show', which),
+    onProgress: (cb) => { const f = (e, p) => cb(p); ipcRenderer.on('library:progress', f); return () => ipcRenderer.removeListener('library:progress', f); },
+    onBackup: (cb) => ipcRenderer.on('library:backup', (e, info) => cb(info)),
+  },
   info: () => ipcRenderer.invoke('app:info'),
   touchbar: {
     show: (items) => ipcRenderer.send('touchbar', items),

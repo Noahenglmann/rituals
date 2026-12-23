@@ -1,11 +1,12 @@
 // Rituals: the Mac app shell.
 // It shows the web content (games, writing) and keeps it up to date from GitHub.
-const { app, BrowserWindow, ipcMain, shell, Menu, nativeTheme } = require('electron');
+const { app, BrowserWindow, ipcMain, shell, dialog, Menu, nativeTheme } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const os = require('os');
 const { pathToFileURL } = require('url');
 const updater = require('./updater');
+const library = require('./library');
 const touchbar = require('./touchbar');
 
 app.setName('Rituals');
@@ -20,8 +21,12 @@ nativeTheme.themeSource = 'dark';
 
 const BUNDLED_CONTENT = path.join(__dirname, '..', 'content');
 const USER = () => app.getPath('userData');
-const DATA_FILE = () => path.join(USER(), 'bubsy-data.json');
-const WRITING_DIR = () => path.join(app.getPath('documents'), 'Daily Writing');
+const lib = library.create({
+  userData: USER(),
+  documents: app.getPath('documents'),
+  trash: (p) => shell.trashItem(p),
+  onBackup: (info) => { if (win && !win.isDestroyed()) win.webContents.send('library:backup', info); },
+});
 
 let win = null;
 
@@ -69,6 +74,7 @@ function createWindow() {
     try { fs.rmSync(path.join(USER(), 'content', 'active.json'), { force: true }); } catch {}
     win.loadFile(path.join(BUNDLED_CONTENT, 'index.html'));
   });
+  win.on('close', (e) => { if (lib.moving()) e.preventDefault(); });
   win.on('closed', () => { win = null; });
 }
 function loadContent() {
@@ -84,26 +90,18 @@ ipcMain.on('touchbar', (e, items) => {
 });
 
 // ---------- data store (game progress, streaks, settings) ----------
-ipcMain.on('store:load', (e) => {
-  try { e.returnValue = JSON.parse(fs.readFileSync(DATA_FILE(), 'utf8')); }
-  catch {
-    // Try the backup before giving up.
-    try { e.returnValue = JSON.parse(fs.readFileSync(DATA_FILE() + '.bak', 'utf8')); } catch { e.returnValue = {}; }
-  }
-});
-ipcMain.handle('store:save', (e, obj) => {
-  const file = DATA_FILE();
-  const tmp = file + '.tmp';
-  fs.writeFileSync(tmp, JSON.stringify(obj));
-  if (fs.existsSync(file)) fs.copyFileSync(file, file + '.bak');
-  fs.renameSync(tmp, file);
+let staleStore = false;   // she switched to another folder's data: ignore the page's old copy until it has reloaded
+ipcMain.on('store:load', (e) => { staleStore = false; e.returnValue = lib.loadStore(); });
+ipcMain.handle('store:save', async (e, obj) => {
+  await lib.moving();
+  if (!staleStore) lib.saveStore(obj);
   return true;
 });
 
 // ---------- 300 words a day ----------
 // a page: one day's note, or a later note that day (2026-12-18-2)
 const DATE_RE = /^\d{4}-\d{2}-\d{2}(-\d{1,2})?$/;
-function ensureWritingDir() { fs.mkdirSync(WRITING_DIR(), { recursive: true }); return WRITING_DIR(); }
+const ensureWritingDir = lib.ensureWritingDir;
 // the intention and prompt at the top of a page (above the · · · line) don't count as her words
 function stripHead(t) {
   const L = t.split('\n');
@@ -117,7 +115,8 @@ ipcMain.handle('writing:access', () => {
   try { fs.readdirSync(ensureWritingDir()); return 'ok'; } catch (e) { return e.code === 'EPERM' || e.code === 'EACCES' ? 'denied' : 'error'; }
 });
 ipcMain.handle('writing:fixAccess', () => shell.openExternal('x-apple.systempreferences:com.apple.preference.security?Privacy_FilesAndFolders'));
-ipcMain.handle('writing:list', () => {
+ipcMain.handle('writing:list', async () => {
+  await lib.moving();
   const out = {};
   let names = [], dir;
   try { dir = ensureWritingDir(); names = fs.readdirSync(dir); } catch { return out; }
@@ -128,35 +127,108 @@ ipcMain.handle('writing:list', () => {
   }
   return out;
 });
-ipcMain.handle('writing:read', (e, date) => {
+ipcMain.handle('writing:read', async (e, date) => {
+  await lib.moving();
   if (!DATE_RE.test(date)) return '';
-  try { return fs.readFileSync(path.join(WRITING_DIR(), date + '.txt'), 'utf8'); } catch { return ''; }
+  try { return fs.readFileSync(path.join(lib.writingDir(), date + '.txt'), 'utf8'); } catch { return ''; }
 });
-ipcMain.handle('writing:write', (e, date, text) => {
+ipcMain.handle('writing:write', async (e, date, text) => {
+  await lib.moving();
   if (!DATE_RE.test(date) || typeof text !== 'string') return false;
   try {
   const file = path.join(ensureWritingDir(), date + '.txt');
   if (!text.trim() && !fs.existsSync(file)) return true; // don't create empty files
   fs.writeFileSync(file + '.tmp', text);
   fs.renameSync(file + '.tmp', file);
+  lib.changed();
   return true;
   } catch { return false; }
 });
 // Burn: remove the day's page for good (straight delete, not the Trash).
-ipcMain.handle('writing:burn', (e, date) => {
+ipcMain.handle('writing:burn', async (e, date) => {
+  await lib.moving();
   if (!DATE_RE.test(date)) return false;
-  const file = path.join(ensureWritingDir(), date + '.txt');
   try {
+    const file = path.join(ensureWritingDir(), date + '.txt');
     if (fs.existsSync(file)) { const n = fs.statSync(file).size; fs.writeFileSync(file, Buffer.alloc(n, 32)); fs.rmSync(file, { force: true }); }
     fs.rmSync(file + '.tmp', { force: true });
+    lib.burned(date + '.txt');
     return true;
   } catch { return false; }
 });
 ipcMain.handle('writing:open', (e, date) => {
-  const dir = ensureWritingDir();
+  let dir;
+  try { dir = ensureWritingDir(); } catch { return; }
   if (date && DATE_RE.test(date) && fs.existsSync(path.join(dir, date + '.txt'))) shell.showItemInFolder(path.join(dir, date + '.txt'));
   else shell.openPath(dir);
 });
+
+// ---------- where her things are saved, and the backup ----------
+// Each returns { error } with words she can read, instead of throwing.
+const kindly = (fn) => async (...a) => { try { return await fn(...a); } catch (e) { console.error('Library:', e); return { error: library.explain(e) }; } };
+const home = (p) => (p ? p.replace(os.homedir(), '~') : p);
+const libraryInfo = () => ({ dir: lib.root(), writing: lib.writingDir(), state: lib.state(), backup: lib.backupInfo(), home: os.homedir() });
+const tellProgress = (p) => { if (win && !win.isDestroyed()) win.webContents.send('library:progress', p); };
+async function pickFolder(title, button) {
+  const r = await dialog.showOpenDialog(win, { title, message: title, buttonLabel: button, properties: ['openDirectory', 'createDirectory'] });
+  return r.canceled ? null : r.filePaths[0];
+}
+let picked = null;   // the folder she just chose, waiting for the page to go ahead with it
+ipcMain.handle('library:info', libraryInfo);
+ipcMain.handle('library:pick', kindly(async () => {
+  picked = null;
+  const dir = await pickFolder('Choose where Rituals saves your data', 'Save here');
+  if (!dir) return { canceled: true };
+  picked = lib.plan(dir);
+  return picked;
+}));
+ipcMain.handle('library:move', kindly(async () => {
+  const p = picked; picked = null;
+  if (!p || p.kind === 'same') return { canceled: true };
+  return lib.move(p.dest, tellProgress);
+}));
+ipcMain.handle('library:adopt', kindly(async () => {
+  const p = picked; picked = null;
+  if (!p || p.kind !== 'has') return { canceled: true };
+  staleStore = true;
+  try { return await lib.adopt(p.dest); } catch (e) { staleStore = false; throw e; }
+}));
+ipcMain.handle('library:backupPick', kindly(async () => {
+  const dir = await pickFolder('Choose where Rituals keeps your backup', 'Back up here');
+  return dir ? lib.setBackup(dir, tellProgress) : { canceled: true };
+}));
+ipcMain.handle('library:backupNow', kindly(() => lib.backup()));
+ipcMain.handle('library:backupOff', kindly(() => lib.stopBackup()));
+ipcMain.handle('library:show', (e, which) => {
+  const dir = which === 'backup' ? lib.backupInfo().dir : lib.root() || lib.writingDir();
+  if (dir && fs.existsSync(dir)) shell.openPath(dir);
+});
+
+// If the folder she chose can't be found when the app opens (a drive that isn't plugged in, say), ask before
+// opening anything, so she never sees an empty app and thinks her pages are gone. False means quit.
+async function findLibrary() {
+  while (lib.state() !== 'ok') {
+    const no = lib.state() === 'denied', saved = lib.backupInfo().state === 'ok';
+    const { response } = await dialog.showMessageBox({
+      type: 'info', title: 'Rituals',
+      message: no ? 'Your Mac isn’t letting Rituals open your folder' : 'Rituals can’t find your folder',
+      detail: `Your data is saved in ${home(lib.root())}.\n\n` + (no
+        ? 'Open System Settings, Privacy & Security, Files and Folders, and switch Rituals on. Then try again.'
+        : 'If it’s on a drive, plug the drive in and try again. If you moved or renamed the folder, choose it again.'
+          + (saved ? ' If it’s gone, choose a new folder and your backup will be put there.' : '')),
+      buttons: ['Try Again', 'Choose Folder…', 'Quit'], defaultId: 0, cancelId: 2, noLink: true,
+    });
+    if (response === 2) return false;
+    if (response === 0) continue;
+    const r = await dialog.showOpenDialog({ message: 'Choose your Rituals folder, or a new place for it', buttonLabel: 'Use this folder', properties: ['openDirectory', 'createDirectory'] });
+    if (r.canceled) continue;
+    try {
+      const p = lib.plan(r.filePaths[0]);
+      if (p.kind === 'has') await lib.adopt(p.dest); else if (p.kind === 'new') await lib.rebuild(p.dest);
+    } catch (e) { console.error('Library:', e); await dialog.showMessageBox({ type: 'info', message: library.explain(e), buttons: ['OK'] }); }
+  }
+  return true;
+}
 
 // ---------- updates ----------
 ipcMain.handle('update:check', async () => {
@@ -194,7 +266,7 @@ ipcMain.handle('app:info', () => ({
   shellVersion: app.getVersion(),
   contentVersion: readVersion(activeContentDir()),
   platform: process.platform,
-  writingDir: WRITING_DIR(),
+  writingDir: lib.writingDir(),
 }));
 function currentAppBundle() {
   // .../Rituals.app/Contents/MacOS/Rituals  ->  .../Rituals.app
@@ -208,7 +280,8 @@ if (!app.requestSingleInstanceLock()) {
   app.quit();
 } else {
   app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
-  app.whenReady().then(() => {
+  let ready = false;
+  app.whenReady().then(async () => {
     Menu.setApplicationMenu(Menu.buildFromTemplate([
       { label: 'Rituals', submenu: [{ role: 'about' }, { type: 'separator' }, { role: 'hide' }, { role: 'hideOthers' }, { type: 'separator' }, { role: 'quit' }] },
       { label: 'Edit', submenu: [{ role: 'undo' }, { role: 'redo' }, { type: 'separator' }, { role: 'cut' }, { role: 'copy' }, { role: 'paste' }, { role: 'selectAll' }] },
@@ -216,8 +289,19 @@ if (!app.requestSingleInstanceLock()) {
       { label: 'Window', submenu: [{ role: 'minimize' }, { role: 'zoom' }, { role: 'close' }] },
     ]));
     app.setAboutPanelOptions({ applicationName: 'Rituals', applicationVersion: app.getVersion(), credits: 'Made with love, for Bubsy.' });
+    if (!await findLibrary()) { app.quit(); return; }
+    ready = true;
     createWindow();
+    // catch up on anything the last session didn't get to back up
+    setTimeout(() => lib.backup().catch(() => {}), 8000);
   });
-  app.on('activate', () => { if (!win) createWindow(); });
-  app.on('window-all-closed', () => app.quit());
+  app.on('activate', () => { if (!win && ready) createWindow(); });
+  app.on('window-all-closed', () => { if (ready) app.quit(); });
+  app.on('before-quit', (e) => { if (lib.moving()) e.preventDefault(); });
+  // a last backup on the way out, without keeping her waiting
+  app.on('will-quit', (e) => {
+    if (!ready || !lib.needsBackup()) return;
+    e.preventDefault();
+    Promise.race([lib.backup().catch(() => {}), new Promise((r) => setTimeout(r, 4000))]).then(() => app.exit(0));
+  });
 }

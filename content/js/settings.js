@@ -139,14 +139,15 @@
           <h3>Sound</h3>
           <div class="set-row"><div class="g"><span>♪</span><span>Gentle sounds and chimes</span></div><button class="switch ${Sound.on ? 'on' : ''}" id="setSound"></button></div>
         </div>
+        ${B.library.card()}
         <div class="glass set-card" id="setNew" hidden>
           <h3>What’s new</h3>
           <div class="set-new"></div>
         </div>
         ${info ? `<div class="glass set-card">
           <h3>About</h3>
-          <p>Rituals ${esc(info.contentVersion || '')} · made with love.<br>Your writing is saved in Documents › Daily Writing.<br>Real sky: Yale Bright Star Catalogue, NASA Deep Star Maps, cities from GeoNames. Card sounds: Epidemic Sound, Kenney.</p>
-          <button class="btn ghost small" id="setFolder">Show my writing folder</button>
+          <p>Rituals ${esc(info.contentVersion || '')} · made with love.<br>${B.library.ready ? '' : 'Your writing is saved in Documents › Daily Writing.<br>'}Real sky: Yale Bright Star Catalogue, NASA Deep Star Maps, cities from GeoNames. Card sounds: Epidemic Sound, Kenney.</p>
+          ${B.library.ready ? '' : '<button class="btn ghost small" id="setFolder">Show my writing folder</button>'}
         </div>` : ''}
       </div>`;
     // the notes that came with this version
@@ -158,6 +159,7 @@
       x.onerror = () => {}; x.send(); }
     looks(el);
     together(el.querySelector('#setDuo'));
+    B.library.bind(el);
     el.querySelectorAll('[data-g]').forEach((b) => b.addEventListener('click', () => {
       const id = b.dataset.g;
       if (id === 'breathe') {
