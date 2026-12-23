@@ -1,10 +1,6 @@
 // Rituals: the Mac app shell.
 // It shows the web content (games, writing) and keeps it up to date from GitHub.
-<<<<<<< HEAD
-const { app, BrowserWindow, ipcMain, shell, dialog, Menu, nativeTheme } = require('electron');
-=======
-const { app, BrowserWindow, ipcMain, shell, Menu, nativeTheme, nativeImage, ShareMenu, clipboard } = require('electron');
->>>>>>> origin/claude/project-thread-3gajoz
+const { app, BrowserWindow, ipcMain, shell, dialog, Menu, nativeTheme, nativeImage, ShareMenu, clipboard } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const os = require('os');
