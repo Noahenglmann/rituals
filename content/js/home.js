@@ -29,7 +29,8 @@
     { id: 'writing', title: 'Daily Page', glyph: '✎', sub: 'Write 300 words today. Good or bad, you wrote.', orb: 'radial-gradient(circle at 35% 35%, #d7fff6, #2bc4c9 45%, transparent 70%)' },
   ];
 
-  // not a game: shown on Today once she has added it
+  // not games: these sit with Daily Page under Self care. Tarot shows once she has added it.
+  const BREATHE = { id: 'breathe', title: 'Breathe', glyph: '≈', sub: 'A quiet minute to slow down and breathe.' };
   const TAROT = { id: 'tarot', title: 'Tarot', glyph: '❖', sub: 'A card for the day, and readings for any question.' };
 
   // a small, quiet preview of each game for the corner of its card
@@ -58,6 +59,7 @@
       if (x) return Tarot.mini(Tarot.deckOf(x.deck), x.c, x.r);
       return `<span class="mt" style="--ar:${Tarot.deck().ar}"><img src="${Tarot.back(Tarot.deck(), true)}" alt=""></span>`.repeat(2);
     }
+    if (id === 'breathe') return '<i></i>';
     if (id === 'writing') {
       const n = V.todayWords ? V.todayWords() : 0, lines = 7, full = Math.min(lines, Math.ceil((n / 300) * lines));
       return `<div class="mp">${Array.from({ length: lines }, (_, i) => `<i class="${i < full ? 'on' : ''}" style="width:${[86, 92, 70, 88, 80, 90, 54][i]}%"></i>`).join('')}</div>`;
@@ -87,6 +89,21 @@
     const ch = CHAKRAS[now.getDay()];
     const daysToFull = Math.round(m.toFull);
     const fullLine = m.name === 'Full Moon' ? 'The moon is full tonight' : daysToFull <= 1 ? 'Full moon tomorrow' : `Full moon in ${daysToFull} days`;
+
+    const hidden = B.Store.get('hiddenGames', []);
+    const care = { writing: hidden.includes('writing') ? null : GAMES.find((g) => g.id === 'writing'), tarot: window.Tarot && Tarot.isOn() ? TAROT : null, breathe: window.Breath ? BREATHE : null };
+    const self = B.selfOrder().map((id) => care[id]).filter(Boolean);
+    const games = B.ordered(GAMES.filter((g) => !B.isSelf(g.id) && !hidden.includes(g.id)), undefined, true);
+    const card = (g) => {
+      const st = g.id === 'breathe' ? breathStatus() : (B.views[g.id] && B.views[g.id].status) ? B.views[g.id].status() : { text: '', done: false };
+      return `<button class="glass game-card" data-go="${g.id}">
+              <div class="mini mini-${g.id}" aria-hidden="true">${preview(g.id)}</div>
+              <div class="glyph">${g.glyph}</div>
+              <h3>${g.title}</h3>
+              <div class="sub">${g.sub}</div>
+              <div class="status"><span class="pill ${st.done ? 'done' : ''}">${esc(st.text)}</span>${st.extra ? `<span style="color:var(--muted);font-weight:500">${esc(st.extra)}</span>` : ''}</div>
+            </button>`;
+    };
 
     el.innerHTML = `
       <div class="home">
@@ -118,19 +135,8 @@
           </div>
         </div>
         ${window.Stones ? Stones.section() : ''}
-        <div class="section-title"><h2>Today’s little rituals</h2></div>
-        <div class="cards">
-          ${B.ordered(GAMES, undefined, true).filter((g) => !B.Store.get('hiddenGames', []).includes(g.id)).concat(window.Tarot && Tarot.isOn() ? [TAROT] : []).map((g) => {
-            const st = (B.views[g.id] && B.views[g.id].status) ? B.views[g.id].status() : { text: '', done: false };
-            return `<button class="glass game-card" data-go="${g.id}">
-              <div class="mini mini-${g.id}" aria-hidden="true">${preview(g.id)}</div>
-              <div class="glyph">${g.glyph}</div>
-              <h3>${g.title}</h3>
-              <div class="sub">${g.sub}</div>
-              <div class="status"><span class="pill ${st.done ? 'done' : ''}">${esc(st.text)}</span>${st.extra ? `<span style="color:var(--muted);font-weight:500">${esc(st.extra)}</span>` : ''}</div>
-            </button>`;
-          }).join('')}
-        </div>
+        ${self.length ? `<div class="section-title"><h2>Self care</h2></div><div class="cards">${self.map(card).join('')}</div>` : ''}
+        ${games.length ? `<div class="section-title"><h2>Games</h2></div><div class="cards">${games.map(card).join('')}</div>` : ''}
         <div class="section-title"><h2>Your month under the moon</h2></div>
         <div class="glass cal-wrap" id="homeCal"></div>
       </div>`;
@@ -138,7 +144,7 @@
     Sky.drawMoon(hm, m.phase, 150);
     hm.title = 'See the moon up close';
     hm.addEventListener('click', () => window.Moon && Moon.open());
-    el.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => { Sound.nav(b.dataset.go); B.go(b.dataset.go); }));
+    el.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => { if (b.dataset.go === 'breathe') { Sound.tap(); breathe(); return; } Sound.nav(b.dataset.go); B.go(b.dataset.go); }));
     const bb = el.querySelector('#breatheBtn'); if (bb) bb.addEventListener('click', () => { Sound.tap(); breathe(); });
     if (window.Stones) { Stones.bind(); Stones.paintBadge(); }
     if (window.Calendar) Calendar.mount(el.querySelector('#homeCal'));
@@ -150,7 +156,14 @@
   // the little card on Today needs her decks
   document.addEventListener('tarot:pack', () => { const c = document.querySelector('#view-home .mini-tarot'); if (c) c.innerHTML = preview('tarot'); });
 
+  function breathStatus() {
+    const n = (B.Store.get('breaths', {})[Dates.today()] || []).length;
+    return n ? { text: n === 1 ? 'Breathed today' : `${n} times today`, done: true } : { text: 'Whenever you need it' };
+  }
   function breathe() { if (window.Breath) Breath.open(); }
+
+  // back from the breathing room: her card already counts it
+  document.addEventListener('played', () => { const p = document.querySelector('#view-home [data-go="breathe"] .pill'); if (p) { const st = breathStatus(); p.textContent = st.text; p.classList.toggle('done', !!st.done); } });
 
   B.views.home = { render, onShow: render, GAMES, breathe };
 })();

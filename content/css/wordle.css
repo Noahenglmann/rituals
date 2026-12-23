@@ -10,7 +10,7 @@
   font-family: var(--serif); font-size: 32px; font-weight: 600; text-transform: uppercase;
 }
 .tile .in {
-  position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 0.55s var(--ease);
+  position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 0.46s cubic-bezier(0.45, 0.05, 0.35, 1);
 }
 .tile .f, .tile .b {
   position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
@@ -25,6 +25,13 @@
 .tile.correct .b { background: linear-gradient(150deg, #b9f5c6, #3cc46a); color: #06321a; box-shadow: 0 0 26px -4px rgba(80, 210, 120, 0.75); }
 .tile.present .b { background: linear-gradient(150deg, #fff0a8, #f2c230); color: #3a2a02; box-shadow: 0 0 22px -6px rgba(245, 200, 60, 0.7); }
 .tile.absent .b { background: rgba(255, 255, 255, 0.06); color: rgba(238, 252, 248, 0.55); border: 1px solid rgba(255, 255, 255, 0.06); }
+/* the row she's typing in: click a spot to put the next letter there */
+.wd-row.now .tile { cursor: pointer; }
+.wd-row.now .tile:hover .f { border-color: rgba(var(--mint2-rgb), 0.45); }
+.wd-row.now .tile.at .f { border-color: var(--mint); box-shadow: 0 0 0 1px var(--mint), 0 0 16px -4px rgba(var(--mint-rgb), 0.7); }
+/* a found letter bounces as it lands */
+.tile.landed { animation: landed 0.34s var(--spring); }
+@keyframes landed { 45% { transform: scale(1.13); } }
 .wd-row.win .tile { animation: hop 0.5s var(--spring) both; }
 @keyframes hop { 40% { transform: translateY(-16px); } 100% { transform: none; } }
 

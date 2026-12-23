@@ -3,9 +3,9 @@
 (function () {
   const { Store } = B;
   // a list sorted by her order; anything new goes where it was in the original list
-  // Until she sorts them, the top bar's own order (Daily Page, then the games) is the order; Today keeps its
+  // Until she sorts them, the top bar's own order is the order; Today keeps its
   // cards as they are (pass keep) until then.
-  const NAV = ['writing', 'breathe', 'wordle', 'crossword', 'hive', 'sudoku', 'mines', 'cribbage', 'blackjack', 'sets'];
+  const NAV = ['wordle', 'crossword', 'hive', 'sudoku', 'mines', 'cribbage', 'blackjack', 'sets'];
   B.ordered = function (list, id = (x) => x.id, keep = false) {
     const mine = Store.get('gameOrder', []);
     if (!mine.length && keep) return list.slice();
@@ -13,21 +13,24 @@
     const at = (x) => { const i = order.indexOf(id(x)); return i < 0 ? 1000 + list.indexOf(x) : i; };
     return list.slice().sort((a, b) => at(a) - at(b));
   };
-  // put the top bar's tabs in her order: Today first, then the rest. Tarot isn't a game, so it stays up front with
-  // Daily Page: the divider sits after the two of them. If she has moved Daily Page in among the games, the divider
-  // comes after Tarot, or straight after Today.
+  // Self care is its own group, never mixed in with the games: Daily Page, Tarot and Breathe. Its order comes from
+  // the same list; one she hasn't placed yet (or placed before this group existed) keeps its usual spot.
+  B.SELF = ['writing', 'tarot', 'breathe'];
+  B.isSelf = (id) => B.SELF.includes(id);
+  B.selfOrder = function () {
+    const out = Store.get('gameOrder', []).filter(B.isSelf);
+    B.SELF.forEach((id, i) => { if (!out.includes(id)) out.splice(i ? out.indexOf(B.SELF[i - 1]) + 1 : 0, 0, id); });
+    return out;
+  };
+  // put the top bar's tabs in her order: Today, self care, the divider, then the games
   B.orderNav = function () {
     const nav = document.getElementById('nav'); if (!nav) return;
-    const btns = [...nav.querySelectorAll('button[data-view]')].filter((b) => b.dataset.view !== 'home' && b.dataset.view !== 'tarot');
-    const tarot = nav.querySelector('button[data-view="tarot"]');
-    const seps = nav.querySelectorAll('.nav-sep'), first = seps[0], second = seps[1];
+    const tab = (id) => nav.querySelector(`button[data-view="${id}"]`);
+    const games = [...nav.querySelectorAll('button[data-view]')].filter((b) => b.dataset.view !== 'home' && !B.isSelf(b.dataset.view));
+    const [first, second] = nav.querySelectorAll('.nav-sep');
     if (!first || !second) return;
-    const sorted = B.ordered(btns, (b) => b.dataset.view);
-    const home = nav.querySelector('button[data-view="home"]');
-    const lead = sorted.find((b) => !b.classList.contains('hidden')), page = lead && lead.dataset.view === 'writing' ? lead : null;
-    const front = [home, page, tarot].filter(Boolean), rest = sorted.filter((b) => b !== page);
     let after = null;
-    for (const x of [...front, first, ...rest]) { if (after) after.after(x); after = x; }
+    for (const x of [tab('home'), ...B.selfOrder().map(tab), first, ...B.ordered(games, (b) => b.dataset.view)].filter(Boolean)) { if (after) after.after(x); after = x; }
     after.after(second);   // the sound and settings buttons stay last
   };
 
