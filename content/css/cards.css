@@ -9,10 +9,10 @@
 .pcard.red { color: #d64c74; }
 .pcard svg.pip { display: block; fill: currentColor; }
 /* corner index: identical boxes in opposite corners, the lower one turned exactly 180 degrees */
-.pcard .pc { position: absolute; width: calc(var(--cw) * 0.2); display: flex; flex-direction: column; align-items: center; gap: calc(var(--cw) * 0.025); }
-.pcard .pc b { font-family: var(--sans); font-weight: 650; font-size: calc(var(--cw) * 0.2); line-height: 1; font-variant-numeric: lining-nums; letter-spacing: -0.02em; }
-.pcard .pc b.ten { font-size: calc(var(--cw) * 0.175); letter-spacing: -0.1em; margin-left: -0.1em; }
-.pcard .pc .ci { width: calc(var(--cw) * 0.13); height: calc(var(--cw) * 0.13); }
+.pcard .corner { position: absolute; width: calc(var(--cw) * 0.2); display: flex; flex-direction: column; align-items: center; gap: calc(var(--cw) * 0.025); }
+.pcard .corner b { font-family: var(--sans); font-weight: 650; font-size: calc(var(--cw) * 0.2); line-height: 1; font-variant-numeric: lining-nums; letter-spacing: -0.02em; }
+.pcard .corner b.ten { font-size: calc(var(--cw) * 0.175); letter-spacing: -0.1em; margin-left: -0.1em; }
+.pcard .corner .ci { width: calc(var(--cw) * 0.13); height: calc(var(--cw) * 0.13); }
 .pcard .tl { left: calc(var(--cw) * 0.03); top: calc(var(--cw) * 0.06); }
 .pcard .br { right: calc(var(--cw) * 0.03); bottom: calc(var(--cw) * 0.06); transform: rotate(180deg); }
 /* number cards: pips on a centred grid, the lower half turned upside down like a real deck */
@@ -21,19 +21,11 @@
 .pcard .pips .pip.flip { transform: translate(-50%, -50%) rotate(180deg); }
 .pcard .pace { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
 .pcard .pace .ace { width: calc(var(--cw) * 0.42); height: calc(var(--cw) * 0.42); filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.12)); }
-.pcard .pace::before { content: ''; position: absolute; width: calc(var(--cw) * 0.62); aspect-ratio: 1; border-radius: 50%; border: 1px solid currentColor; opacity: 0.18; }
+.pcard .pace .ace-ring { position: absolute; left: 50%; top: 50%; width: calc(var(--cw) * 0.62); height: calc(var(--cw) * 0.62); transform: translate(-50%, -50%); opacity: 0.32; }
+.pcard .pace.grand .ace { width: calc(var(--cw) * 0.46); height: calc(var(--cw) * 0.46); }
 /* court cards: a framed night-sky panel that stays clear of the corner indexes */
-.pcard .pface { position: absolute; left: 25%; right: 25%; top: 11%; bottom: 11%; border-radius: calc(var(--cw) * 0.06); padding: calc(var(--cw) * 0.03);
-  background: linear-gradient(170deg, #134a58, #0c2c40); box-shadow: inset 0 0 0 1.2px rgba(230, 200, 130, 0.75); }
-.pcard .pf-in { position: relative; height: 100%; border-radius: calc(var(--cw) * 0.04); box-shadow: inset 0 0 0 1px rgba(230, 200, 130, 0.3);
-  display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: calc(var(--cw) * 0.06) 0;
-  background: radial-gradient(circle at 50% 50%, rgba(243, 216, 154, 0.16), transparent 60%); }
-.pcard .pf-in .pip { width: calc(var(--cw) * 0.12); height: calc(var(--cw) * 0.12); }
-.pcard .pf-in .pf-bot { transform: rotate(180deg); }
-.pcard .pface .emb { display: flex; color: #f3d89a; filter: drop-shadow(0 0 6px rgba(243, 216, 154, 0.55)); }
-.pcard .pface .emb svg { width: calc(var(--cw) * 0.26); height: calc(var(--cw) * 0.26); }
-.pcard.red .pf-in .pip { color: #ff9ab6; }
-.pcard.blk .pf-in .pip { color: #9fe8d2; }
+.pcard .pface { position: absolute; left: 24%; right: 24%; top: 9%; bottom: 9%; filter: drop-shadow(0 1px 1.5px rgba(8, 30, 44, 0.35)); }
+.pcard .pface .court { display: block; width: 100%; height: 100%; }
 .pcard.back { background: #0d2f40; }
 .pcard .pback {
   position: absolute; inset: 6%; border-radius: calc(var(--cw) * 0.07);

@@ -105,7 +105,7 @@
     else if (FACE[c.r]) center = `<div class="pface">${courtSvg(c)}</div>`; else {
       center = `<div class="pips">${LAYOUT[c.r].map(([x, y]) => pip(c.s, y > 0.5 ? 'flip' : '', `left:${x * 100}%;top:${y * 100}%`)).join('')}</div>`;
     }
-    const idx = (pos) => `<div class="pc ${pos}"><b class="${c.r === 10 ? 'ten' : ''}">${RANK[c.r]}</b>${pip(c.s, 'ci')}</div>`;
+    const idx = (pos) => `<div class="corner ${pos}"><b class="${c.r === 10 ? 'ten' : ''}">${RANK[c.r]}</b>${pip(c.s, 'ci')}</div>`;
     return `<div class="pcard ${red ? 'red' : 'blk'} ${cls}" data-id="${c.id}">${idx('tl')}${center}${idx('br')}</div>`;
   }
   function name(c) { return RANK[c.r] + SYM[c.s]; }

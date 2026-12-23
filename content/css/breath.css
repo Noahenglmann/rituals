@@ -51,3 +51,12 @@ body.breathing .view.active, body.breathing .nav, body.breathing .stone-badge, b
 .br-m-play:hover { background: linear-gradient(135deg, var(--mint), #6fb8ff); transform: scale(1.06); }
 .br-m-play svg { fill: currentColor; }
 .br-m-vol { width: 110px; flex: none; --a: #8c9cff; --b: #c9a6ff; }
+
+/* the Breathe tab sits with Daily Page and Tarot, in its own sky blue */
+.nav .nav-breathe { color: #c4ecff; }
+.nav .nav-breathe .ico, .nav .nav-breathe svg { color: #a9e8ff; }
+.nav .nav-breathe:hover { color: #ecf9ff; }
+/* its card on Today: the same slow light, still until she opens it */
+.mini-breathe { display: flex; align-items: center; justify-content: center; }
+.mini-breathe i { width: 62px; height: 62px; border-radius: 50%; background: radial-gradient(circle at 50% 45%, rgba(220, 247, 255, 0.95), rgba(120, 205, 240, 0.45) 45%, rgba(120, 205, 240, 0) 72%);
+  box-shadow: 0 0 0 9px rgba(169, 232, 255, 0.07), 0 0 0 20px rgba(169, 232, 255, 0.04); }

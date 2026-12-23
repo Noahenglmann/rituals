@@ -30,7 +30,13 @@
     return res;
   }
 
-  let day = Dates.today(), cur = '', busy = false, el, mode = 'day', lv = 1, side = null;
+  // the row she's typing: five spots, each a letter or ''. `at` is the spot the next letter goes in (5 = the row is
+  // full); `picked` is true when she chose that spot herself; `trail` is the spots in the order she filled them. `run` changes with every new board, so a reveal
+  // that is still going stops touching the page.
+  let cur = blank(), at = 0, picked = false, trail = [], run = 0;
+  function blank() { return ['', '', '', '', '']; }
+  function clearRow() { cur = blank(); at = 0; picked = false; trail = []; }
+  let day = Dates.today(), busy = false, el, mode = 'day', lv = 1, side = null;
   // what's on the board now: a day or a level
   const recCur = () => (mode === 'day' ? rec(day) : recLv(lv));
   const saveCur = (r) => { if (mode === 'day') saveRec(day, r); else { const a = allLv(); a[lv] = r; Store.set('wordLv', a); } };
@@ -71,8 +77,8 @@
         return row(`data-lv="${n}" ${ok ? '' : 'disabled'}`, `Level ${n}`, sub, r, r && r.done ? w : '', `${mode === 'lv' && n === lv ? 'sel' : ''} ${ok ? '' : 'locked'} ${r && r.done ? (r.won ? 'won' : 'lost') : ''}`);
       }).join('')}</div>`;
     }
-    box.querySelectorAll('[data-day]').forEach((b) => b.addEventListener('click', () => { Sound.tap(); mode = 'day'; day = b.dataset.day; cur = ''; side = null; render(); }));
-    box.querySelectorAll('[data-lv]').forEach((b) => b.addEventListener('click', () => { if (b.disabled) return; Sound.tap(); mode = 'lv'; lv = +b.dataset.lv; cur = ''; side = null; render(); }));
+    box.querySelectorAll('[data-day]').forEach((b) => b.addEventListener('click', () => { Sound.tap(); mode = 'day'; day = b.dataset.day; clearRow(); side = null; render(); }));
+    box.querySelectorAll('[data-lv]').forEach((b) => b.addEventListener('click', () => { if (b.disabled) return; Sound.tap(); mode = 'lv'; lv = +b.dataset.lv; clearRow(); side = null; render(); }));
     const sel = box.querySelector('.ws-row.sel') || box.querySelector('.ws-row:not(.won):not(.lost):not(.locked)');
     if (sel) requestAnimationFrame(() => { const l = box.querySelector('.ws-list'); l.scrollTop = sel.offsetTop - l.clientHeight / 2 + sel.offsetHeight / 2; });
   }
@@ -81,6 +87,7 @@
 
   function render() {
     el = document.getElementById('view-wordle');
+    run++; busy = false;
     const r = recCur();
     const n = Dates.diff(day, START) + 1;
     const eyebrow = mode === 'day' ? `No. ${n} · ${esc(Dates.nice(day))}` : `Level ${lv} of ${LV.length}`;
@@ -104,22 +111,35 @@
     side = null;   // never left open while she plays
     // fill in previous guesses
     const answer = ans();
-    r.guesses.forEach((g, i) => paintRow(i, g, evaluate(g, answer), false));
+    r.guesses.forEach((g, i) => paintRow(i, g, evaluate(g, answer)));
     paintKeys();
-    if (!r.done) paintRow(r.guesses.length, cur, null, false);
+    paintCur();
     if (r.done) note((r.won ? `Solved in ${r.guesses.length} ✦` : `The word was <b>${answer}</b>`) + nextBtn());
-    el.querySelectorAll('.key').forEach((b) => b.addEventListener('click', () => press(b.dataset.k)));
+    el.querySelectorAll('.key').forEach((b) => { b.addEventListener('mousedown', (e) => e.preventDefault()); b.addEventListener('click', () => press(b.dataset.k)); });   // no focus, or a real Enter would press it again
     el.querySelector('#wdStats').addEventListener('click', showStats);
+    // click a spot in the row she's on to put the next letter there
+    el.querySelector('#wdBoard').addEventListener('click', (e) => {
+      const t = e.target.closest('.wd-row.now .tile'); if (!t || busy) return;
+      at = [...t.parentNode.children].indexOf(t); picked = true; Sound.tap(); paintCur();
+    });
   }
   function note(html) {
     const n = el.querySelector('#wdNote'); if (!n) return;
     n.innerHTML = html;
-    const nb = n.querySelector('#wdNext'); if (nb) nb.addEventListener('click', () => { Sound.tap(); mode = 'lv'; lv = Math.min(LV.length, lv + 1); cur = ''; render(); });
+    const nb = n.querySelector('#wdNext'); if (nb) nb.addEventListener('click', () => { Sound.tap(); mode = 'lv'; lv = Math.min(LV.length, lv + 1); clearRow(); render(); });
   }
   const nextBtn = () => (mode === 'lv' && lv < LV.length ? `<div><button class="btn small wd-next" id="wdNext">Level ${lv + 1} ${I('arrow-right')}</button></div>` : '');
 
   function rowEl(i) { return el.querySelector(`.wd-row[data-r="${i}"]`); }
-  function paintRow(i, word, res, animate) {
+  function paintCur() {
+    const r = recCur();
+    el.querySelectorAll('.wd-row').forEach((x, i) => {
+      x.classList.toggle('now', !r.done && i === r.guesses.length);
+      x.querySelectorAll('.tile').forEach((t, j) => t.classList.toggle('at', !r.done && i === r.guesses.length && j === at));
+    });
+    if (!r.done) paintRow(r.guesses.length, cur, null);
+  }
+  function paintRow(i, word, res) {
     const tiles = rowEl(i).querySelectorAll('.tile');
     tiles.forEach((t, j) => {
       // letters she has already found in this spot show as faint hints until she types them
@@ -129,10 +149,27 @@
       t.querySelector('.b').textContent = word[j] || '';
       t.classList.toggle('filled', !!word[j]);
       if (res) {
-        const go = () => { t.classList.add(res[j], 'flip'); if (animate) Sound.flip(j); };
-        if (animate) setTimeout(go, j * 280); else { t.querySelector('.in').style.transition = 'none'; go(); }
+        t.querySelector('.in').style.transition = 'none'; t.classList.add(res[j], 'flip');
       }
     });
+  }
+  // Enter: the letters turn over one at a time. Each finishes before the next begins, its key takes the
+  // colour as it lands, and a letter in the right spot gets a little bounce and a chime that climbs along the row.
+  const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+  const TURN = 460;
+  async function reveal(i, word, res) {
+    const mine = run, tiles = [...rowEl(i).querySelectorAll('.tile')], rank = { absent: 1, present: 2, correct: 3 };
+    el.querySelectorAll('.tile.at').forEach((t) => t.classList.remove('at'));
+    rowEl(i).classList.remove('now');
+    for (let j = 0; j < 5; j++) {
+      tiles[j].classList.add(res[j], 'flip'); Sound.flip(j);
+      await wait(TURN); if (mine !== run) return false;
+      if (res[j] !== 'absent') { tiles[j].classList.add('landed'); if (res[j] === 'correct') Sound.found(j); }
+      const k = el.querySelector(`.key[data-k="${word[j]}"]`), had = ['correct', 'present', 'absent'].find((c) => k.classList.contains(c));
+      if (!had || rank[res[j]] > rank[had]) { k.classList.remove('correct', 'present', 'absent'); k.classList.add(res[j]); }
+    }
+    await wait(260);
+    return mine === run;
   }
   function known() {
     const r = recCur(), answer = ans(), k = Array(5).fill('');
@@ -149,38 +186,51 @@
   function press(k) {
     const r = recCur();
     if (busy || r.done) return;
-    if (k === '⌫' || k === 'Backspace') { cur = cur.slice(0, -1); Sound.key(); }
-    else if (k === '⏎' || k === 'Enter') return submit();
-    else if (/^[A-Z]$/.test(k) && cur.length < 5) { cur += k; Sound.key(); }
-    paintRow(r.guesses.length, cur, null, false);
+    if (k === '⏎' || k === 'Enter') return submit();
+    if (k === 'ArrowLeft' || k === 'ArrowRight') { at = Math.max(0, Math.min(4, at + (k === 'ArrowLeft' ? -1 : 1))); picked = true; }
+    else if (k === '⌫' || k === 'Backspace') { erase(); Sound.key(); }
+    else if (/^[A-Z]$/.test(k) && at < 5) { type(k); Sound.key(); }
+    paintCur();
   }
-  function submit() {
-    const r = recCur(), row = rowEl(r.guesses.length);
-    if (cur.length < 5) return shake(row, 'Not enough letters');
-    if (!VALID.has(cur)) return shake(row, 'Not in the word list');
-    const answer = ans(), res = evaluate(cur, answer);
-    r.guesses.push(cur);
-    const won = cur === answer;
+  function type(k) {
+    const over = !!cur[at];
+    cur[at] = k; picked = false; trail = trail.filter((j) => j !== at).concat(at);
+    // over an old letter she carries on to the next spot; otherwise on to the next empty one
+    if (over && at < 4) { at++; return; }
+    const right = cur.findIndex((c, j) => j > at && !c), any = cur.indexOf('');
+    at = right >= 0 ? right : any >= 0 ? any : 5;
+  }
+  // Backspace: the spot she picked; if that's empty, the letter to its left; otherwise the last letter she typed
+  function erase() {
+    let j = at;
+    if (!picked) { while (trail.length && !cur[trail[trail.length - 1]]) trail.pop(); j = trail.length ? trail.pop() : -1; }
+    else while (j >= 0 && !cur[j]) j--;
+    if (j < 0) return;
+    picked = picked && j === at; cur[j] = ''; at = j;
+    if (!picked && !cur.some(Boolean)) at = 0;   // an empty row starts from the beginning again
+  }
+  async function submit() {
+    const r = recCur(), idx = r.guesses.length, row = rowEl(idx), word = cur.join('');
+    if (word.length < 5) return shake(row, 'Not enough letters');
+    if (!VALID.has(word)) return shake(row, 'Not in the word list');
+    const answer = ans(), res = evaluate(word, answer), today = mode === 'day';
+    r.guesses.push(word);
+    const won = word === answer;
     if (won || r.guesses.length === 6) { r.done = true; r.won = won; r.finishedOn = Dates.today(); }
     saveCur(r);
-    busy = true;
-    paintRow(r.guesses.length - 1, cur, res, true);
-    const idx = r.guesses.length - 1;
-    cur = '';
-    setTimeout(() => {
-      busy = false; paintKeys();
-      if (!r.done) paintRow(r.guesses.length, cur, null, false);
-      if (won) {
-        rowEl(idx).classList.add('win');
-        rowEl(idx).querySelectorAll('.tile').forEach((t, j) => (t.style.animationDelay = j * 0.08 + 's'));
-        Sound.sparkle(); B.burstAt(rowEl(idx), 26, 160);
-        B.toast(PRAISE[idx]); note(`Solved in ${idx + 1} ✦` + nextBtn());
-        if (mode === 'day') setTimeout(showStats, 1800);
-      } else if (r.done) {
-        Sound.soft(); note(`The word was <b>${answer}</b>` + nextBtn());
-        if (mode === 'day') setTimeout(showStats, 2200);
-      }
-    }, 5 * 280 + 350);
+    busy = true; clearRow();
+    if (!(await reveal(idx, word, res))) return;   // she went somewhere else: the board is already up to date
+    const mine = run;
+    busy = false; paintKeys(); paintCur(); B.paintDone();
+    const later = (ms) => { if (today) setTimeout(() => { if (mine === run && B.current() === 'wordle') showStats(); }, ms); };
+    if (won) {
+      row.querySelectorAll('.tile').forEach((t, j) => { t.classList.remove('landed'); t.style.animationDelay = j * 0.08 + 's'; });
+      row.classList.add('win');
+      Sound.sparkle(); B.burstAt(row, 26, 160);
+      B.toast(PRAISE[idx]); note(`Solved in ${idx + 1} ✦` + nextBtn()); later(1800);
+    } else if (r.done) {
+      Sound.soft(); note(`The word was <b>${answer}</b>` + nextBtn()); later(2200);
+    }
   }
   function shake(row, msg) {
     row.classList.remove('shake'); void row.offsetWidth; row.classList.add('shake');
@@ -210,7 +260,7 @@
     B.modal(`
       <div class="big-ico">✦</div>
       <h2>How to play</h2>
-      <p>Guess the five-letter word in six tries. Type a word and press <b>Enter</b>.</p>
+      <p>Guess the five-letter word in six tries. Type a word and press <b>Enter</b>. Click a spot in the row to put a letter there.</p>
       <p><span style="color:#6fdc8c">Green</span> means the letter is in the right spot.<br><span style="color:#f5cf4a">Yellow</span> means it’s in the word, but somewhere else.<br>Dim means it isn’t in the word. Letters you’ve already found show faintly in the next row as a reminder. You still type them in.</p>
       <p>There’s a new word every day. Open <b>Calendar</b> to play a day you missed, or <b>Levels</b> for a thousand more words.</p>
       <div class="actions"><button class="btn" data-close>Let’s play</button></div>`);
@@ -219,11 +269,13 @@
   function onKey(e) {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === 'Enter') press('Enter');
-    else if (e.key === 'Backspace') press('Backspace');
+    else if (e.key === 'Backspace' || e.key === 'ArrowLeft' || e.key === 'ArrowRight') press(e.key);
     else if (/^[a-zA-Z]$/.test(e.key)) press(e.key.toUpperCase());
   }
 
   function status() {
+    // while the letters are still turning over, the top bar doesn't give the ending away
+    if (busy && mode === 'day' && day === Dates.today()) return { text: 'In progress', extra: '' };
     const r = rec(Dates.today());
     const s = B.streak((k) => all()[k] && all()[k].won);
     if (r.done) return { text: r.won ? `Solved in ${r.guesses.length} ✦` : 'Played today', done: true, extra: s ? `${s} day streak` : '' };
