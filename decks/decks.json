@@ -1,7 +1,5 @@
 {"v": 1, "decks": [
 {"id":"rider-waite-smith","name":"Rider-Waite-Smith","year":"1909","by":"Pamela Colman Smith","about":"The deck most people picture when they think of tarot. Every card is a little scene, so it’s the easiest one to learn with.","credit":"Public domain, via Wikimedia Commons"},
-{"id":"soimoi","name":"Soimoi","by":"Mike Koz","about":"The familiar scenes painted again in rich, glowing colour. Made with AI.","credit":"Soimoi by Mike Koz, CC BY 4.0, resized"},
-{"id":"golden-hour","name":"Golden Hour","by":"Zuujis","about":"Square paintings in warm evening light, with no names or frames. Made with AI.","credit":"Zuujis, CC0"},
 {"id":"aquatic","name":"Aquatic Tarot","by":"Andreas Schröter","about":"Soft watercolours where everything happens in or near the water.","credit":"Aquatic Tarot by Andreas Schröter, www.aquatictarot.net, CC BY-NC-SA 3.0, resized"},
 {"id":"visconti-sforza","name":"Visconti-Sforza","year":"about 1450","by":"Bonifacio Bembo, Milan","about":"Painted on gold leaf for the Dukes of Milan, and among the oldest tarot cards in the world. Five cards are missing here, most of them lost for centuries.","credit":"Public domain, via Wikimedia Commons"},
 {"id":"sola-busca","name":"Sola Busca","year":"about 1491","by":"Northern Italy","about":"The oldest complete tarot, full of strange Roman heroes. Its numbered cards were the first with scenes on them.","credit":"Public domain, via Wikimedia Commons"},
