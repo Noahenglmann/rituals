@@ -33,6 +33,11 @@ in it. Level answers never repeat Rituals' daily words.
 - Text: `width height rows/joined/by/slash`, a tab, then the entries joined by `|`, each
   `A|D row col ANSWER clue` (A = across, D = down; the clue is the rest of the entry). Daily lines start with the
   date and a tab.
+- Classics (`crossword/classic/`, `crossword/classic.txt`): real crosswords made by people, from Judge magazine,
+  1924-1930, public domain in the US, restored by the [Every Puzzle Project](https://github.com/EveryPuzzleProject/judge).
+  Same fields as a level plus `title`, `author`, `date` (first printed), `source` (the archive.org scan) and `credit`.
+  Grids are 13x13 to 17x17. A text line is a level line, a tab, then `title|author|date`.
+  Built by `tools/classic.py <judge checkout>`; never edit by hand.
 
 ## honeycomb
 

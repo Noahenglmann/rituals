@@ -112,6 +112,18 @@ for (const game of Object.keys(TEXT)) {
       source: ['word', 'crossword', 'honeycomb'].includes(game) ? 'rituals' : 'generated' },
   };
 }
+// Crossword classics: real crosswords made by people (tools/classic.py builds crossword/classic/). Kept apart from
+// the levels, so Rituals' own level bank (tools/gen-bank.js) is unchanged.
+let classicText = '';
+if (fs.existsSync(path.join(OUT, 'crossword', 'classic'))) {
+  const classic = readAll('crossword', 'classic');
+  classicText = classic.puzzles.map((p) => TEXT.crossword(p) + '\t' +
+    [p.title, p.author, p.date].map((v) => String(v || '').replace(/[\t|]/g, ' ')).join('|')).join('\n') + '\n';
+  fs.writeFileSync(path.join(OUT, 'crossword', 'classic.txt'), classicText);
+  games.crossword.classic = { count: classic.puzzles.length, per_file: 100, files: classic.files, text: 'crossword/classic.txt',
+    about: 'Real crosswords made by people: Judge magazine, 1924-1930 (public domain in the US), restored by the Every Puzzle Project. Up to 17x17.',
+    line: 'Like a level line, then a tab and "title|author|date".' };
+}
 games.word.allowed = { file: 'word/allowed.txt', count: allowed.size };
 games.word.rituals = { file: 'content/js/words.js', start: WORDS.START, answers: WORDS.ANSWERS.length };
 games.crossword.rituals = { file: 'content/js/cross-data.js', start: CROSS.START, puzzles: CROSS.P.length };
@@ -129,7 +141,7 @@ writeJson('index.json', {
     check_for_changes: 'Compare index.json "version" with the one you saved; download again when it changes.',
   },
   version: require('crypto').createHash('sha1').update(JSON.stringify(games) +
-    Object.keys(TEXT).map((g) => fs.readFileSync(path.join(OUT, g, 'daily.txt'), 'utf8') + fs.readFileSync(path.join(OUT, g, 'levels.txt'), 'utf8')).join('')).digest('hex').slice(0, 12),
+    Object.keys(TEXT).map((g) => fs.readFileSync(path.join(OUT, g, 'daily.txt'), 'utf8') + fs.readFileSync(path.join(OUT, g, 'levels.txt'), 'utf8')).join('') + classicText).digest('hex').slice(0, 12),
   games,
 });
 console.log('exported', Object.entries(games).map(([g, e]) => `${g} ${e.levels.count}+${e.daily.count}`).join(', '));

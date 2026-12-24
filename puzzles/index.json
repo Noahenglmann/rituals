@@ -9,7 +9,7 @@
   "after_the_last_day": "Wrap: entry (days since daily.from) mod daily.count. Rituals itself wraps its lists the same way.",
   "check_for_changes": "Compare index.json \"version\" with the one you saved; download again when it changes."
  },
- "version": "98cc8136c6db",
+ "version": "c46639be7c5d",
  "games": {
   "word": {
    "title": "Word",
@@ -104,6 +104,18 @@
     ],
     "text": "crossword/daily.txt",
     "source": "rituals"
+   },
+   "classic": {
+    "count": 299,
+    "per_file": 100,
+    "files": [
+     "crossword/classic/0001-0100.json",
+     "crossword/classic/0101-0200.json",
+     "crossword/classic/0201-0299.json"
+    ],
+    "text": "crossword/classic.txt",
+    "about": "Real crosswords made by people: Judge magazine, 1924-1930 (public domain in the US), restored by the Every Puzzle Project. Up to 17x17.",
+    "line": "Like a level line, then a tab and \"title|author|date\"."
    },
    "rituals": {
     "file": "content/js/cross-data.js",
