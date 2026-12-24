@@ -1,0 +1,211 @@
+GIVE|Cause to have, in the abstract sense or physical sense
+GIRL|A young woman
+JOHN|Toilet
+YEAH|Not only so, but
+MISS|Lose
+SITE|The piece of land on which something is located
+PICK|The person or thing chosen or selected
+ANTI|Not in favor of
+THUS|From that fact or reason or as a result
+HOLY|A sacred place of pilgrimage
+MASS|A large number or amount or extent
+FELL|Drop
+CENT|A fractional monetary unit of several countries
+JACK|A small worthless amount
+DUDE|An informal form of address for a man
+MIKE|Microphone
+TILL|Unstratified soil deposited by a glacier
+BLOG|Read, write, or edit a shared on-line journal
+VICE|Moral weakness
+USER|A person who makes use of a thing
+MODE|How something is done or how it happens
+INFO|A message received and understood
+NICK|An impression in a surface
+LAID|Set down according to a plan:
+MATT|Flatness
+SEMI|Rig
+DUKE|A British peer of the highest rank
+MINI|A very short skirt
+SUCK|Draw something in by or as if by a vacuum
+DEAN|Doyen
+POPE|The head of the Roman Catholic Church
+ANNA|A former copper coin of Pakistan and India
+CANT|A slope in the turn of a road or track
+JOSH|Be silly or tease one another
+SEPT|People descended from a common ancestor
+BANG|Strike violently
+RICK|Kink
+BASS|The lowest part of the musical range
+VARY|Be at variance with
+MAMA|Informal terms for a mother
+BETA|Second in order of importance
+PUNK|An aggressive and violent young criminal
+BIAS|Influence in an unfair way
+COLE|Coarse curly-leafed cabbage
+DISC|A flat circular plate
+MERE|Being nothing more than specified
+VISA|Approve officially
+BRAD|A small nail
+BABE|Baby
+CULT|Fad
+RIOT|A public act of violence by an unruly mob
+SLOT|A small slit
+WONT|An established custom
+COKE|Carbon fuel produced by distillation of coal
+DUMP|Throw away as refuse
+DEMO|A visual presentation showing how something works
+HULL|Dry outer covering of a fruit or seed or nut
+BOUT|A period of illness
+HACK|One who works hard at boring tasks
+SPAM|Unwanted e-mail
+BUST|Ruin completely
+HART|Stag
+HYPE|Blatant or sensational promotion
+MARC|Made from residue of grapes or apples after pressing
+BAIL|Release after a security has been paid
+BUCK|To strive with determination
+DISK|A flat circular plate
+VOID|The state of nonexistence
+COUP|A brilliant and notable success
+JERK|A dull stupid fatuous person
+DEAF|People who have severe hearing impairments
+SLAP|Hit with something flat, like a paddle or the open hand
+DAME|Informal terms for a woman
+IDOL|A material effigy that is worshipped
+PAPA|An informal term for a father
+DOPE|Street names for marijuana
+RACK|Framework for holding objects
+BURY|Cover from sight
+BAIT|Anything that serves as an enticement
+BARK|A sailing ship with 3 masts
+LEVY|Impose and collect
+MOCK|Treat with contempt
+SPIT|Expel or eject from the mouth
+BASH|A vigorous blow
+TICK|A metallic tapping sound
+VENT|Give expression or utterance to
+JADE|A semiprecious gemstone that takes a high polish
+STAB|Use a knife on
+PROP|Shore
+VEIN|A distinctive style or manner
+BIND|Stick to firmly
+MESH|The number of openings per linear inch of a screen
+COMA|A state of deep and often prolonged unconsciousness
+VAIN|Characteristic of false pride
+FLEX|Contract
+NULL|Lacking any legal or binding force
+HULK|A very large person
+JEEP|Landrover
+AKIN|Similar in quality or character
+GRIM|Inexorable
+WATT|A unit of power equal to 1 joule per second
+CHIC|Elegant and stylish
+PIKE|Expressway
+PULP|Any soft or soggy mass
+DENT|Make a depression into
+MUTE|Expressed without speech
+SPUR|Goad
+VEIL|A garment that covers the head and face
+SWAY|Move back and forth or sideways
+VETO|A vote that blocks a decision
+ZINC|A bluish-white lustrous metallic element
+COVE|A small inlet
+RIFT|A gap between cloud masses
+ATOP|On, to, or at the top
+RITE|An established ceremony prescribed by a religion
+WARP|Make false by mutilation or addition
+WOMB|Uterus
+VILE|Morally reprehensible
+BALE|A large bundle bound for storage or transport
+CHAP|A boy or man
+DARN|Repair by sewing
+BLOC|A group of countries in special alliance
+BUFF|An ardent follower and admirer
+BEAU|Boyfriend
+TANG|A tart spicy quality
+COLT|A young male horse under the age of four
+FLUX|A flow or discharge
+WARY|Marked by keen caution and watchful prudence
+FLOP|Fall loosely
+LORE|Knowledge gained through tradition or anecdote
+SECT|A subdivision of a larger religious group
+NUMB|Lacking sensation
+REAP|Gather, as of natural products
+AXLE|A shaft on which a wheel rotates
+BRAG|Show off
+DINE|Have supper
+FLAP|Any broad thin and limber covering attached at one edge
+GLEE|Great merriment
+KNOB|Boss
+LOOT|Goods or money obtained illegally
+AMMO|Projectiles to be fired from a gun
+CRIB|Baby bed with high sides made of slats
+PUNT|Kick the ball
+EDDY|Flow in a circular current, of liquids
+HUSH|Become quiet or still
+SLIT|A long narrow opening
+PECK|Hit lightly with a picking motion
+BOON|A desirable state
+BUNK|A long trough for feeding cattle
+GASP|Pant
+SHAM|Something that is a counterfeit
+BEAD|A small ball with a hole through the middle
+DULY|At the proper time
+SEAM|Joint consisting of a line formed by joining two pieces
+LIMP|Gimp
+SIRE|Make children
+DEFY|Resist or confront with resistance
+HAZE|Daze
+COOP|A farm building for housing poultry
+HOOP|A light curved skeleton to spread out a skirt
+EDGY|Being in a tense state
+PEEP|Look furtively
+SOAR|Rise rapidly
+KALE|Informal terms for money
+LASH|Beat severely with a whip or rod
+MOAN|Groan
+STUN|Stupefy
+TART|Tasting sour like a lemon
+WEEP|Cry
+BURR|Seed vessel having hooks or prickles
+AFAR|At or from or to a great distance
+OILY|Greasy
+DEEM|Hold
+LOOM|Come into view indistinctly, often threateningly
+MEND|Heal or recover
+WELD|Join together by heating
+BERG|A large mass of ice floating at sea
+BRIG|Two-masted sailing vessel square-rigged on both masts
+MEEK|Humble in spirit or manner
+SLUG|A projectile that is fired from a gun
+SMUG|Self-satisfied
+BEAK|Horny projecting mouth of a bird
+LOBE|A somewhat rounded subdivision of a bodily organ or part
+WRIT|A legal document issued by a court or judicial officer
+DUNE|A ridge of sand created by the wind
+PORE|Any tiny hole admitting passage of a liquid
+PUKE|Rotter
+ROSY|Reflecting optimism
+SKID|Slide without control
+WHIM|A sudden desire
+ZEAL|A feeling of strong eagerness
+FRET|Worry unnecessarily or excessively
+DANK|Unpleasantly cool and humid
+BONY|Cadaverous
+EMIT|Expel
+PROD|To push against gently
+YELP|Bark in a high-pitched tone
+ORGY|Any act of immoderate indulgence
+SHUN|Avoid and stay away from deliberately
+DUNG|Fecal matter of animals
+LACY|Made of or resembling lace
+LAIR|The habitation of wild animals
+CLAM|Burrowing marine mollusk living on sand or mud
+GAGE|Street names for marijuana
+TINT|Color lightly
+WILT|Lose strength
+PLOW|Cover
+TROT|Run at a moderately swift pace
+AIRY|Open to or abounding in fresh air
+ANEW|Again but in a new or different way
+GERM|Source

@@ -38,6 +38,8 @@ in it. Level answers never repeat Rituals' daily words.
   Same fields as a level plus `title`, `author`, `date` (first printed), `source` (the archive.org scan) and `credit`.
   Grids are 13x13 to 17x17. A text line is a level line, a tab, then `title|author|date`.
   Built by `tools/classic.py <judge checkout>`; never edit by hand.
+- Minis (`crossword/minis.txt`): 4x4 crosswords where no word appears more than twice across the set, in the
+  level line format. Built by `tools/minis.py`.
 
 ## honeycomb
 
